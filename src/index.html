@@ -1700,7 +1700,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V397</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V398</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -3887,6 +3887,50 @@ async function airRefresh() {
     else { air.c = now; }
   } catch (e) {} finally { airBusy = false; }
 }
+// V398: Crunchyroll-Zeiten der laufenden Staffeln (mit Untertiteln), von Hand gepflegt, jede Saison neu:
+// AniList-ID → [Wochentag und Uhrzeit in Pacific Time (so nennt Crunchyroll sie), gültig bis]. Stand 04.12.2026.
+// Der Tag kommt weiter aus dem täglichen Lauf (Ausstrahlung in Japan). Genommen wird der erste passende Termin ab der Ausstrahlung.
+// Passt der Wochentag nicht (Folge verschoben), ist die Angabe abgelaufen oder fehlt sie: nur der Tag, keine Uhrzeit.
+const CR_TIME = {
+  178868: ["Wed 08:30", "2027-01-10"],
+  180894: ["Sat 06:00", "2027-01-10"],
+  185756: ["Sun 08:00", "2027-01-10"],
+  186541: ["Sun 07:00", "2027-01-10"],
+  187402: ["Sat 06:00", "2027-01-10"],
+  191788: ["Sun 02:00", "2027-01-10"],
+  195516: ["Fri 08:00", "2027-01-10"],
+  195571: ["Sat 02:30", "2027-01-10"],
+  195604: ["Sat 08:00", "2027-01-10"],
+  198727: ["Tue 09:30", "2027-01-10"],
+  200455: ["Sun 07:30", "2027-01-10"],
+  203490: ["Fri 09:30", "2027-01-10"],
+  204011: ["Mon 07:30", "2027-01-10"],
+  204389: ["Sat 06:30", "2027-01-10"],
+  204650: ["Fri 09:00", "2027-01-10"],
+  205909: ["Fri 09:00", "2027-01-10"],
+  207191: ["Mon 05:30", "2027-01-10"],
+  209463: ["Sun 09:00", "2027-01-10"],
+  209502: ["Tue 06:30", "2027-01-10"],
+  212888: ["Sun 07:30", "2027-01-10"],
+  213658: ["Sun 02:00", "2027-01-10"]
+};
+const fmtLA = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+const laParts = t => { const p = {}; fmtLA.formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
+// Uhrzeit in Los Angeles (Sommer- und Winterzeit dort) → Zeitpunkt
+function laTime(y, mo, d, h, mi) {
+  const want = Date.UTC(y, mo - 1, d, h, mi); let t = want;
+  for (let i = 0; i < 2; i++) { const p = laParts(t); t += want - Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute); }
+  return t;
+}
+function crAt(at, mid) {
+  const c = CR_TIME[mid]; if (!c || at > Date.parse(c[1] + "T00:00:00Z")) return 0;
+  const [wd, hhmm] = c[0].split(" "), [h, mi] = hhmm.split(":").map(Number), base = at - 3600e3, p = laParts(base);
+  for (let k = 0; k < 3; k++) {
+    const t = laTime(+p.year, +p.month, +p.day + k, h, mi);
+    if (t >= base) return laParts(t).weekday === wd && t - at < 12 * 3600e3 ? t : 0;
+  }
+  return 0;
+}
 // Nächster Termin eines Titels: { kind: "ep" (Folge mit Zeitpunkt) | "soon" (Staffel angekündigt), at, ep, first, own, y, mo, d, mid }
 function airOf(it) {
   const ids = (air.w || WATCH)[it.key]; if (!ids) return null;
@@ -3894,7 +3938,7 @@ function airOf(it) {
   for (const raw of ids) {
     const a = air.m[Math.abs(raw)]; if (!a) continue;
     const [st, at, ep, y, mo, d] = a; let x = null;
-    if (at && at * 1000 > now - 36 * 3600e3) x = { it, kind: "ep", at: at * 1000, ep, first: ep === 1, own: raw < 0, mid: Math.abs(raw) };
+    if (at && at * 1000 > now - 36 * 3600e3) { const cr = crAt(at * 1000, Math.abs(raw)); x = { it, kind: "ep", at: cr || at * 1000, tm: !!cr, ep, first: ep === 1, own: raw < 0, mid: Math.abs(raw) }; }
     else if (st === 2) {
       const t = y ? new Date(y, (mo || 12) - 1, d || (mo ? 28 : 31), 23).getTime() : Infinity;
       if (t > now - 2 * DAY_MS) x = { it, kind: "soon", at: t, y, mo, d, own: raw < 0, mid: Math.abs(raw) }; // Termin schon vorbei: Daten veraltet, nichts zeigen
@@ -3931,10 +3975,10 @@ function soonText(x) {
   return x.mo ? `startet im ${MON_DE[x.mo - 1]} ${x.y}` : x.y ? `startet ${x.y}` : "ist angekündigt";
 }
 const capFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
-// V397: Uhrzeit zum Termin. Quelle ist die Ausstrahlung in Japan (AniList), immer in deutscher Zeit angezeigt.
+// V397/V398: Uhrzeit zum Termin, immer in deutscher Zeit. Nur wenn die Crunchyroll-Zeit bekannt ist (tm), sonst nur der Tag.
 const hm = t => fmtDeTime.format(new Date(t));
-const dayTime = t => dayLabel(t) + ", " + hm(t) + " Uhr";
-const dtWhen = t => esc(dayLabel(t)) + ", <span class=\"nw1\">" + hm(t) + " Uhr</span>";
+const dayTime = (t, tm) => dayLabel(t) + (tm ? ", " + hm(t) + " Uhr" : "");
+const dtWhen = (t, tm) => esc(dayLabel(t)) + (tm ? ", <span class=\"nw1\">" + hm(t) + " Uhr</span>" : "");
 
 // --- Fenster: Trailer oben, Termin ---
 function dtDress(el, it) {
@@ -3943,7 +3987,7 @@ function dtDress(el, it) {
   if (x && foot) {
     const p = document.createElement("p"); p.className = "nxl";
     p.innerHTML = V_CLOCK + "<span>" + (x.kind === "ep"
-      ? (x.at <= Date.now() ? `Neue Folge: <b>${dtWhen(x.at)}</b> · <span class="nw1">Folge ${x.ep}</span>` : `${x.first ? (x.own ? "Start" : "Neue Staffel") : "Nächste Folge"}: <b>${dtWhen(x.at)}</b> · <span class="nw1">Folge ${x.ep}</span>`)
+      ? (x.at <= Date.now() ? `Neue Folge: <b>${dtWhen(x.at, x.tm)}</b> · <span class="nw1">Folge ${x.ep}</span>` : `${x.first ? (x.own ? "Start" : "Neue Staffel") : "Nächste Folge"}: <b>${dtWhen(x.at, x.tm)}</b> · <span class="nw1">Folge ${x.ep}</span>`)
       : `${x.own ? "Der Anime" : "Neue Staffel"} <b>${soonText(x)}</b>`) + "</span>";
     foot.before(p);
   }
@@ -4074,17 +4118,17 @@ function renderNews() {
   const th = it => { const u = coverOf(it); return `<span class="th">${u ? `<img${coverAttrs(u, "58px")} alt="" loading="lazy" decoding="async" draggable="false" data-cv="rm">` : ""}</span>`; };
   const dub = it => it.dub === "de" ? '<span class="de">Deutsch</span>' : "Untertitel";
   const st = it => `<span class="stamp ${tier(it.mine)}" title="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></span>`; // V386: Wertung rechts wie bei „Gemerkt“
-  const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))} ${hm(x.at)}<span class="${x.first ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span></small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · ${dub(x.it)}</span></span>${st(x.it)}</button>`;
-  const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
+  const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))}${x.tm ? " " + hm(x.at) : ""}<span class="${x.first || !x.tm ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span></small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · ${dub(x.it)}</span></span>${st(x.it)}</button>`;
+  const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
   let h = "";
   if (big) { const u = coverOf(big.it);
-    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i><img${coverAttrs(u, "104px")} alt="" decoding="async" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
+    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i><img${coverAttrs(u, "104px")} alt="" decoding="async" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
   // Überschrift „Nächste 7 Tage“ (vorher „Diese Woche“ – stimmte nicht, wenn ein Termin erst in der nächsten Kalenderwoche lag)
   if (week.length) h += `<h3 class="nw-h">Nächste 7 Tage</h3>` + week.map(rowEp).join("");
   if (dated.length) h += `<h3 class="nw-h">Bald</h3>` + dated.slice(0, 12).map(rowSoon).join("");
   if (open.length) h += `<h3 class="nw-h">Angekündigt</h3>` + open.slice(0, 12).map(rowSoon).join("");
   if (!big && !week.length && !soon.length) h += `<p class="nw-empty">${mode === "mine" ? (saved.size + seen.size ? "Zu deinen gemerkten und gesehenen Titeln gibt es gerade nichts Neues." : "Hier erscheinen Neuigkeiten zu Titeln, die du gemerkt oder als gesehen markiert hast.") : "Gerade läuft keine neue Staffel von Titeln aus der Liste."}</p>`;
-  h += `<p class="nw-note">Die Uhrzeit ist die Ausstrahlung in Japan, in deutscher Zeit. Auf Crunchyroll kommt die Folge meist kurz danach mit Untertiteln, die deutsche Fassung folgt später.${REAL_HOST ? "" : " Im Artifact ist der Stand fest, in der echten App immer aktuell."}</p>`;
+  h += `<p class="nw-note">Die Uhrzeit ist die Crunchyroll-Zeit mit Untertiteln, in deutscher Zeit. Steht keine da, ist sie noch nicht bekannt. Die deutsche Fassung folgt meist später.${REAL_HOST ? "" : " Im Artifact ist der Stand fest, in der echten App immer aktuell."}</p>`;
   box.innerHTML = h;
 }
 function v369Refresh() {
