@@ -1,6 +1,6 @@
 // Kurzer Test der fertigen App (index.html) in iPhone-Größen, als Home-Bildschirm-App und im Safari-Fenster.
 // Für die tägliche Pflege der Crunchyroll-Uhrzeiten: node tools/check.js  (braucht Playwright mit Chromium)
-// Prüft: keine Fehler, alle Karten da, kein Querscrollen, News mit Uhrzeiten ohne Umbruch, Fenster mit Uhrzeit.
+// Prüft: keine Fehler, alle Karten da, kein Querscrollen, News mit Uhrzeiten ohne Umbruch, kein Erklärtext unten, Fenster mit Uhrzeit.
 // Am Ende stehen die Folgen mit Uhrzeit, wie die App sie zeigt (deutsche Zeit).
 const { chromium, devices } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -42,7 +42,7 @@ srv.listen(0, "127.0.0.1", async () => {
           two: ep.filter(r => r.querySelector("small").getBoundingClientRect().height > 18).map(r => r.querySelector("small").innerText), note: (document.querySelector("#news .nw-note") || {}).textContent || "" };
       });
       if (n.two.length) fail.push("Umbruch: " + n.two.join(" | "));
-      if (!/Crunchyroll-Zeit mit Untertiteln/.test(n.note)) fail.push("Hinweis fehlt");
+      if (n.note) fail.push("Erklärtext unten ist wieder da");
       if (w === 393 && app) times = n.ep;
       if (n.id) {
         await p.evaluate(id => document.querySelector('#news .nw-it[data-open="' + id + '"]').click(), n.id); await p.waitForTimeout(900);
