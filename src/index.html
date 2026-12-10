@@ -358,8 +358,17 @@ html.prisc .tiles { grid-auto-rows: 1fr; }
 .shelf li:active .sc { filter: brightness(.85); }
 .gone-h { margin: 26px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
 .gone-h small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.shelf.gone li { cursor: default; }
-.shelf.gone .sc, .shelf.gone li:active .sc { filter: grayscale(1) brightness(.62); }
+.shelf.gone li { cursor: pointer; }
+.shelf.gone .sc { position: relative; }
+.shelf.gone .sc img { filter: grayscale(1) brightness(.62); }
+.shelf.gone li:active .sc img { filter: grayscale(1) brightness(.5); }
+.shelf.gone .na { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 4px 6px; background: rgba(10, 11, 18, .78); color: #F2A29C; font-size: 10px; font-weight: 700; line-height: 1.2; text-align: center; }
+/* V404: Fenster eines entfernten Titels (eigenes Profil) */
+.card.gn-card .cv img { filter: grayscale(1) brightness(.62); }
+.card.gn-card .stamp { filter: grayscale(1); opacity: .8; }
+.card.gn-card .foot { justify-content: flex-start; }
+.gn-offw { margin: 2px 0 10px; }
+.gn-off { display: inline-block; border: 1px solid rgba(240, 90, 80, .65); color: #F2726A; padding: 4px 10px; border-radius: 7px; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .shelf.gone .stamp { filter: grayscale(1); opacity: .75; }
 .shelf.gone .tt { color: var(--muted); }
 .fp-row li.gn { cursor: default; }
@@ -1712,7 +1721,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V403</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V404</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4606,7 +4615,7 @@ function renderShelf(list) {
   gb.hidden = !gl.length;
   if (gb.dataset.sig !== gsig) {
     gb.dataset.sig = gsig;
-    $("#goneShelf").innerHTML = gl.map(it => `<li data-gone="${it.id}" aria-label="${esc(it.title)}, nicht mehr auf Crunchyroll"><div class="sc">${GONE_COV[it.key] ? `<img src="${GONE_COV[it.key]}" alt="" loading="lazy" decoding="async" draggable="false">` : ""}</div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div><div class="tt">${esc(shortT(it.title))}</div></li>`).join("");
+    $("#goneShelf").innerHTML = gl.map(it => `<li data-gone="${it.id}" tabindex="0" role="button" aria-label="${esc(it.title)}, nicht mehr auf Crunchyroll"><div class="sc">${GONE_COV[it.key] ? `<img src="${GONE_COV[it.key]}" alt="" loading="lazy" decoding="async" draggable="false">` : ""}<span class="na" aria-hidden="true">Nicht mehr verfügbar</span></div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div><div class="tt">${esc(shortT(it.title))}</div></li>`).join("");
   }
   $("#list").hidden = true;
   shelfList = list;
@@ -4710,19 +4719,39 @@ function openShelf(id, plain) {
   if (!plain) { const it = IT369.get(id); if (it) dtDress(el, it); $(".shelf-one").scrollTop = 0; }
   requestAnimationFrame(() => { if (window.fitAll) window.fitAll(); });
 }
+// V404: Entfernten Titel im eigenen Profil öffnen – Fenster ohne Crunchyroll, Trailer und Teilen, nur „Nicht gesehen“
+function openGone(id) {
+  if (shelfEl) return;
+  const it = goneItems.find(x => x.id === id); if (!it || !seen.has(id)) return;
+  const t = document.createElement("template"); t.innerHTML = card(it).trim();
+  const el = t.content.firstElementChild; el._gone = true; el.classList.add("gn-card"); el.classList.remove("has-tr");
+  el.querySelector(".cv").innerHTML = GONE_COV[it.key] ? `<img alt="" draggable="false" decoding="async" src="${GONE_COV[it.key]}" onload="this.classList.add('ok')">` : "";
+  el.querySelector(".meta").innerHTML = `<span>${it.type === "F" ? "Film" : "Serie"}</span>`;
+  el.querySelectorAll(".note, .more").forEach(x => x.remove());
+  const d = el.querySelector(".desc"); d.classList.remove("clamp");
+  d.insertAdjacentHTML("beforebegin", '<div class="gn-offw"><span class="gn-off">Nicht mehr auf Crunchyroll</span></div>');
+  d.insertAdjacentHTML("afterend", '<p class="note"><b>Hinweis:</b> Du hast ihn gesehen, deshalb zählt er weiter. Mit „Nicht gesehen“ nimmst du den Haken weg.</p>');
+  el.querySelector(".foot").innerHTML = `<button type="button" class="btn cr" data-id="${id}" data-act="seen">${ICON.seen}<span>Nicht gesehen</span></button>`;
+  shelfEl = el; shelfPh = null;
+  $("#shelfOne").append(el); shelfOv.hidden = false; $(".shelf-one").scrollTop = 0;
+  const x = document.createElement("button"); x.type = "button"; x.className = "ov-btn sclose"; x.dataset.close = ""; x.textContent = "Schließen"; el.append(x);
+}
 function closeShelf() {
   pkUnstage();
   const o = $("#shelfOne").querySelector(":scope > .card.pk-out"); if (o) pkReturn(o);
   if (shelfEl) { shelfEl.getAnimations().forEach(a => a.cancel()); pkStrip(shelfEl); dtStrip(shelfEl); }
   $(".shelf-one").classList.remove("pk-x");
   pickOpen = false; shelfOv.classList.remove("pk", "pk-pre");
-  if (shelfEl && shelfPh) shelfPh.replaceWith(shelfEl);
+  if (shelfEl && shelfEl._gone) shelfEl.remove(); // V404: Fenster eines entfernten Titels wird nur weggeräumt
+  else if (shelfEl && shelfPh) shelfPh.replaceWith(shelfEl);
   shelfEl = shelfPh = null; shelfOv.hidden = true;
   if (state.view !== "seen") render(); // Karte aus Tipp-Reihe o. Ä. geöffnet: wieder richtig ein- oder ausblenden
   try { if (!frOv.hidden && frCur) frShow(frCur); } catch (e) {}
   if (tipBack) { tipBack = false; setTimeout(() => tipResume(0), 280); } // aus „Neuer Tipp“ geöffnet: nächster Tipp
 }
 $("#shelf").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
+$("#goneShelf").addEventListener("click", e => { const li = e.target.closest("li[data-gone]"); if (li) openGone(li.dataset.gone); });
+$("#goneShelf").addEventListener("keydown", e => { const li = e.target.closest("li[data-gone]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openGone(li.dataset.gone); } });
 $("#shelf").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
 shelfOv.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) { closeShelf(); return; }
@@ -4789,7 +4818,7 @@ function setMark(id, act, on) {
     store(act === "seen" ? KEY.seen : KEY.saved, [...set]);
     if (unsave) store(KEY.saved, [...saved]);
     renderDayTip();
-    if (!b) return;
+    if (!b) { if (goneIds.has(id) && state.view === "seen") render(); return; } // V404: entfernter Titel abgewählt: Profil neu zeichnen
     if ((act === "seen" && (state.hideSeen || state.view === "seen" || (unsave && state.view === "saved"))) || (act === "save" && state.view === "saved")) { render(); return; }
     if (state.view === "genres" && !state.g2) { render(); return; } // Kachelübersicht: Zähler der Kacheln, nicht der Karten
     if (state.view === "news") { status(-1); newsSig = ""; renderNews(); updNewsDot(); return; } // News: Anzahl der Neuigkeiten, nicht der Karten (stand sonst „519 Titel“ da)
@@ -4857,7 +4886,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !rankSheet
 const seenAsk = $("#seenAsk");
 let seenAskId = null;
 function askUnseen(id) {
-  const it = items.find(x => x.id === id);
+  const it = withGone.find(x => x.id === id);
   $("#seenAskText").textContent = "„" + (it ? it.title : "Dieser Titel") + "“ zählt dann nicht mehr zu deinem Fortschritt.";
   seenAskId = id; seenAsk.hidden = false;
   $("#seenAskOk").focus({ preventScroll: true });
@@ -5459,6 +5488,7 @@ function acctSync() {
   if (busy) { again = true; return syncRun; }
   syncRun = acctSyncRun(); return syncRun;
 }
+const KEY_GFIX = "cr-top100-gone-fix"; // V404: Konto, für das die entfernten Titel schon einmal zurückgeholt wurden
 const KEY_GUEST = "cr-top100-guest"; // Stand von vor der Anmeldung (Gesehen, Gemerkt, Erfolge)
 // Nach einem Fehler von selbst neu versuchen: erst schnell, dann seltener
 let syncErr = "", syncTry = 0;
@@ -5476,7 +5506,8 @@ async function acctSyncRun() {
     const mine = acct.uid === uid, base = mine && acct.base ? acct.base : { seen: [], saved: [] };
     const rSeen = r ? r.seen || [] : [], rSaved = r ? r.saved || [] : [];
     // Titel, die diese Version der Liste nicht kennt (z. B. neuer auf dem anderen Gerät), bleiben im Konto erhalten
-    const keepS = rSeen.filter(id => !known.has(id)), keepM = rSaved.filter(id => !known.has(id));
+    // V404: Entfernte Titel (GONE) gehören jetzt dazu: Nimmt man ihren Haken weg, geht das auch ins Konto
+    const keepS = rSeen.filter(id => !known.has(id) && !goneIds.has(id)), keepM = rSaved.filter(id => !known.has(id));
     // Erste Anmeldung auf diesem Gerät (z. B. nach dem Abmelden): Hat das Konto schon eine Liste, gilt sie ohne Nachfrage.
     // Ist das Konto noch leer (gerade erstellt), kommt hinein, was hier schon abgehakt ist. Die alte Frage „Welche Liste soll gelten?“ kommt nicht mehr
     let how = "";
@@ -5494,9 +5525,10 @@ async function acctSyncRun() {
       if (mine && !acct.dirty) applyMarks(new Set(rSeen), new Set(rSaved));
       else applyMarks(merge3(seen, rSeen, base.seen), merge3(saved, rSaved, base.saved));
     }
-    // V401: Entfernte, gesehene Titel (GONE) aus dem Konto immer auch hier zeigen. In der App kann man sie nicht abwählen,
-    // also gilt für sie der Stand im Konto – auch wenn sich dort sonst nichts geändert hat oder hier etwas geändert wurde
-    const gBack = rSeen.filter(id => goneIds.has(id) && !seen.has(id));
+    // V401: Entfernte, gesehene Titel (GONE) aus dem Konto auch hier zeigen – auch wenn sich dort sonst nichts geändert hat oder hier etwas geändert wurde.
+    // V404: nur noch beim ersten Abgleich je Konto auf diesem Gerät. Danach kann man sie im Profil abwählen, dann gilt der normale Abgleich
+    const gFix = load(KEY_GFIX, "") !== uid;
+    const gBack = gFix ? rSeen.filter(id => goneIds.has(id) && !seen.has(id)) : [];
     if (gBack.length) applyMarks(new Set([...seen, ...gBack]), new Set(saved));
     const outSeen = [...new Set([...seen, ...keepS])], outSaved = [...saved, ...keepM];
     let ver = r && r.ver;
@@ -5506,6 +5538,7 @@ async function acctSyncRun() {
     }
     if (!user || user.uid !== uid) throw 0; // inzwischen abgemeldet
     acct = { uid, ver, dirty: gen !== g, base: { seen: outSeen, saved: outSaved }, name: nameOf(user), email: user.email || "", av: avOf(user), code: mine ? acct.code : undefined, prof: mine ? acct.prof : undefined }; saveAcct();
+    if (gFix) store(KEY_GFIX, uid);
     syncSt = "ok"; syncAt = Date.now(); syncErr = ""; syncTry = 0;
     if (gen !== g) again = true;
     profPush(); // Profil für Freunde (Name, Bild, Gesehen) – ohne Freunde-Regeln schlägt das still fehl
