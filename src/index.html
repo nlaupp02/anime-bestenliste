@@ -1712,7 +1712,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V402</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V403</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -6149,10 +6149,10 @@ function frShow(uid) {
   const f = friends.find(x => x.uid === uid); if (!f) { frOv.hidden = true; frCur = ""; return; }
   const oldRow = !frOv.hidden && frCur === uid && $("#fpShelf"), keepX = oldRow ? oldRow.scrollLeft : 0; // gleiche Ansicht neu gezeichnet: Reihe bleibt, wo sie war
   const keepLi = new Map(oldRow ? [...oldRow.children].map(li => [li.dataset.id, li]) : []); // vorhandene Cover weiterverwenden: nichts lädt neu, nichts blitzt
-  // V402: Unter „Gemeinsam“ auch entfernte Titel, die ihr beide gesehen habt (grau, „Nicht mehr verfügbar“, nicht antippbar)
-  const st = frStat(f), both = st.all.filter(it => seen.has(it.id)), forMe = st.list.filter(it => !seen.has(it.id));
+  // V402/V403: Entfernte Titel stehen hinten in beiden Reihen (grau, „Nicht mehr verfügbar“, nicht antippbar)
+  const st = frStat(f), both = st.all.filter(it => seen.has(it.id)), forMe = st.all.filter(it => !seen.has(it.id));
   // Neuer Freund geöffnet: mit „Nur … gesehen“ starten (oder der ersten Liste, in der etwas steht)
-  if (frCur !== uid || !frTab) frTab = forMe.length || !both.length ? "new" : "both";
+  if (frCur !== uid || !frTab) frTab = forMe.some(it => !goneIds.has(it.id)) || !both.length ? "new" : "both";
   frCur = uid;
   const hrs = Math.round(st.all.reduce((a, it) => a + minutesOf(it), 0) / 60);
   const fav = favTop(st.all)[0];
