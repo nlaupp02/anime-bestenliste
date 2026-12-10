@@ -1272,6 +1272,11 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 #ruOk { background: var(--rc); border-color: transparent; color: #14110A; font-size: 16px; font-weight: 800; padding: 13px; border-radius: 14px; }
 #ruOk:disabled { opacity: 1; color: rgba(20, 17, 10, .55); background: linear-gradient(90deg, var(--rc) 50%, color-mix(in srgb, var(--rc) 28%, var(--chip)) 50%);
   background-size: 200% 100%; background-position: 100% 0; animation: ruFill 1s linear forwards; }
+/* V409: Weihnachten – leiser Schnee vom 1. Dezember bis 6. Januar. Über der Liste, unter Leiste, Fenstern und Meldungen; Tippen geht durch */
+#snow { position: fixed; inset: 0; z-index: 21; pointer-events: none; overflow: hidden; contain: strict; }
+#snow i { position: absolute; top: -12px; border-radius: 50%; background: radial-gradient(circle, #fff 0 45%, rgba(255, 255, 255, 0) 72%); animation: snowFall linear infinite; will-change: transform; }
+@keyframes snowFall { from { transform: translate3d(0, -20px, 0); } 50% { transform: translate3d(var(--dx), 50vh, 0); } to { transform: translate3d(0, 105vh, 0); } }
+@media (prefers-reduced-motion: reduce) { #snow { display: none; } }
 @keyframes ruFill { to { background-position: 0 0; } }
 /* Test-Knöpfe (nur im Artifact) */
 .ach-test { margin: 12px 14px 0; padding: 10px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
@@ -1721,7 +1726,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V408</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V409</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7000,6 +7005,18 @@ var ACHM = (() => {
     store(KEY_A, got); prof();
   }
   return { prof, check, evt, dice, priscOn, friend, open, push, reset, quiet, undo, snap, restore, cnt: () => doneOf(N).length + doneOf(P).length };
+})();
+// V409: Weihnachten – vom 1. Dezember bis 6. Januar fällt leise Schnee (gleich im Priscilla-Modus, nicht bei „Bewegung reduzieren“)
+(() => {
+  const d = new Date(), m = d.getMonth(), t = d.getDate();
+  if (!(m === 11 || (m === 0 && t <= 6)) || document.getElementById("snow")) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let seed = 7, h = ""; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 30; i++) {
+    const z = (2.5 + r() * 4).toFixed(1);
+    h += `<i style="left:${(r() * 100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.5 + r() * .4).toFixed(2)};animation-duration:${(9 + r() * 9).toFixed(1)}s;animation-delay:-${(r() * 18).toFixed(1)}s;--dx:${Math.round(r() * 30 - 15)}px"></i>`;
+  }
+  const s = document.createElement("div"); s.id = "snow"; s.setAttribute("aria-hidden", "true"); s.innerHTML = h; document.body.append(s);
 })();
 </script>
 <script>
