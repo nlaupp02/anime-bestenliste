@@ -614,6 +614,13 @@ html.prisc .prog.max .ring svg { filter: drop-shadow(0 0 4px rgba(246, 196, 83, 
 .card.is-seen .frw .pf-stack .avr.ld { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--gold); }
 /* Tipp schicken */
 .tp-head { display: flex; gap: 12px; align-items: center; min-width: 0; }
+/* V412: Nachricht beim Tipp – ein Feld beim Schicken, eine Sprechblase beim Freund */
+.tp-msg { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; -webkit-appearance: none; appearance: none; }
+.tp-msg::placeholder { color: var(--muted); opacity: 1; }
+.tp-msg:focus { outline: none; border-color: var(--gold); }
+.tp-bub { max-width: 92%; margin: 4px auto 6px; padding: 10px 14px; border-radius: 14px; background: rgba(242, 190, 76, .12); border: 1px solid rgba(242, 190, 76, .35); color: var(--ink); font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.tp-bub[hidden] { display: none; }
+.tp-bub p { margin: 0; } .tp-bub p + p { margin-top: 6px; } .tp-bub b { font-weight: 700; }
 .tp-x { position: absolute; top: 12px; right: 12px; z-index: 1; }
 .tp-x:focus { outline: none; }
 #tipSendOv .tp-head { padding-right: 36px; }
@@ -1726,7 +1733,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V411</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V412</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -1912,6 +1919,7 @@ html:not(.app) .dt { max-width: 560px; }
     <button type="button" class="inst-x tp-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div class="tp-head"><img id="tpsCv" alt="" draggable="false"><div><b id="tpsTitle"></b><small>An wen soll der Tipp gehen?</small></div></div>
     <div class="tp-fr" id="tpsFr"></div>
+    <input type="text" class="tp-msg" id="tpsMsg" maxlength="120" placeholder="Nachricht dazu …" autocomplete="off" enterkeyhint="send" aria-label="Nachricht dazu">
     <button type="button" class="ov-btn main" id="tpsGo" disabled>Freund auswählen</button>
     <div class="tp-or">oder</div>
     <button type="button" class="ov-btn tp-share" id="tpsShare"><span>Link teilen</span></button>
@@ -1924,6 +1932,7 @@ html:not(.app) .dt { max-width: 560px; }
     <div class="lbl" id="tpLbl">NEUER TIPP</div>
     <div class="cvw"><img id="tpCv" alt="" draggable="false"><span class="ph" id="tpPh" hidden></span><span class="av" id="tpAv"></span></div>
     <div class="who" id="tpWho"></div>
+    <div class="tp-bub" id="tpMsg" hidden></div>
     <h4 id="tpTitle"></h4>
     <div class="facts2" id="tpFacts"></div>
     <div class="tp-btns"><div class="two"><button type="button" class="ov-btn" id="tpSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>Merken</span></button><button type="button" class="ov-btn main" id="tpOpen">Ansehen</button></div><div class="tp-hint">Später findest du ihn unter Gemerkt › Tipps von Freunden</div></div>
@@ -5961,7 +5970,7 @@ async function tipLoad(force) {
     const qs = await fb.F.getDocs(fb.F.collection(fb.db, "tips", uid, "list"));
     // Für das Nachsehen alle 30 Sekunden: welche Tipps (und von wann) schon bekannt sind
     tipKnown = new Map(qs.docs.map(d => [d.id, +d.data().at || 0])); tipMaxAt = Math.max(0, ...tipKnown.values());
-    let list = qs.docs.map(d => { const x = d.data(); return { k: d.id, from: String(x.from || ""), id: String(x.id || ""), at: +x.at || 0 }; })
+    let list = qs.docs.map(d => { const x = d.data(); return { k: d.id, from: String(x.from || ""), id: String(x.id || ""), at: +x.at || 0, msg: typeof x.msg === "string" ? x.msg.slice(0, 120) : "" }; })
       .filter(t => t.from && ok.has(t.id)).sort((a, b) => b.at - a.at);
     // Weggeklickt, aber ohne Netz noch nicht gelöscht: jetzt löschen. Mehr als 50 alte Tipps: aufräumen.
     const gone = new Set(load(KEY_TIPD, []) || []);
@@ -6070,6 +6079,11 @@ function tipStep(anim) {
     const when = !at ? "" : m < 2 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : m < 1440 ? `vor ${Math.round(m / 60)} Std.` : m < 2880 ? "gestern" : `vor ${Math.round(m / 1440)} Tagen`;
     $("#tpWho").innerHTML = `${nmList(from.map(f => ({ name: f.name.trim().split(/\s+/)[0] })))} ${from.length === 1 ? "empfiehlt" : "empfehlen"} dir${when ? ` <span class="when">· ${when}</span>` : ""}`;
   }
+  { // V412: Nachrichten der Freunde zu diesem Titel (neueste zuletzt); bei mehreren mit Vornamen davor
+    const ms = tipsIn.filter(x => x.id === id && x.msg && fr.has(x.from)).sort((a, b) => a.at - b.at), box = $("#tpMsg");
+    box.hidden = !ms.length;
+    box.innerHTML = ms.map(x => `<p>${ms.length > 1 ? `<b>${esc(fr.get(x.from).name.trim().split(/\s+/)[0])}:</b> ` : ""}„${esc(x.msg)}“</p>`).join("");
+  }
   { const sv = saved.has(id), b = $("#tpSave"); b.disabled = sv; b.querySelector("span").textContent = sv ? "Gemerkt" : "Merken"; }
   tipOv.dataset.t0 = Date.now();
   $("#tpTitle").textContent = it.title.split(" – ")[0];
@@ -6139,7 +6153,7 @@ function tipDismiss(id) {
 // Teilen-Knopf: mit Freunden erst „Empfehlen“, sonst gleich Link teilen
 function tipOrShare(id) {
   if (!user || !fb || !FB_HOST || !friends.length) { shareOne(id); return; }
-  tpsId = id; tpsSel = new Set(); tpsRender(); tipSendOv.hidden = false;
+  tpsId = id; tpsSel = new Set(); $("#tpsMsg").value = ""; tpsRender(); tipSendOv.hidden = false;
 }
 function tpsRender() {
   const it = items.find(x => x.id === tpsId); if (!it) return;
@@ -6159,22 +6173,32 @@ tipSendOv.addEventListener("click", e => {
   const b = e.target.closest(".tp-f[data-uid]"); if (!b || b.disabled) return;
   const u = b.dataset.uid; tpsSel.has(u) ? tpsSel.delete(u) : tpsSel.add(u); tpsRender();
 });
+$("#tpsMsg").addEventListener("keydown", e => { if (e.key !== "Enter") return; e.preventDefault(); const go = $("#tpsGo"); e.target.blur(); if (!go.disabled) go.click(); });
 $("#tpsShare").addEventListener("click", () => { const id = tpsId; tipSendOv.hidden = true; shareOne(id); });
 $("#tpsGo").addEventListener("click", async () => {
   const sel = friends.filter(f => tpsSel.has(f.uid)), id = tpsId;
   if (!sel.length || !user || !fb) return;
   const uid = user.uid, at = Date.now(), go = $("#tpsGo");
   go.disabled = true; go.textContent = "Wird geschickt …";
-  const ok = []; let rules = false;
+  const ok = []; let rules = false, msgLost = false;
+  // V412: Nachricht dazu (eine Zeile, höchstens 120 Zeichen). Lehnt Firebase das Feld ab (alte Regel), geht der Tipp ohne Nachricht raus
+  const msg = ($("#tpsMsg").value || "").replace(/\s+/g, " ").trim().slice(0, 120);
   await Promise.all(sel.map(async f => {
-    try { await fb.F.setDoc(fb.F.doc(fb.db, "tips", f.uid, "list", tipKey(uid, id)), { from: uid, id, at }); ok.push(f); }
-    catch (e) { if (e && e.code === "permission-denied") rules = true; }
+    const ref = fb.F.doc(fb.db, "tips", f.uid, "list", tipKey(uid, id));
+    try { await fb.F.setDoc(ref, msg ? { from: uid, id, at, msg } : { from: uid, id, at }); ok.push(f); }
+    catch (e) {
+      if (e && e.code === "permission-denied" && msg) {
+        try { await fb.F.setDoc(ref, { from: uid, id, at }); ok.push(f); msgLost = true; return; } catch (e2) { e = e2; }
+      }
+      if (e && e.code === "permission-denied") rules = true;
+    }
   }));
   if (!user || user.uid !== uid) return;
   ok.forEach(f => { tipsOut = tipsOut.filter(t => !(t.to === f.uid && t.id === id)); tipsOut.push({ to: f.uid, id, at }); });
   store(KEY_SENT, tipsOut); ACHM && ACHM.check();
-  tipSendOv.hidden = true; tpsSel = new Set();
-  if (ok.length) toast(`Tipp an ${ok.length === 1 ? ok[0].name : ok.length + " Freunde"} geschickt`);
+  tipSendOv.hidden = true; tpsSel = new Set(); $("#tpsMsg").value = "";
+  if (ok.length && msgLost) toast(`Tipp geschickt – die Nachricht ging nicht mit: In Firebase fehlt die neue Regel.`, null, 5000);
+  else if (ok.length) toast(`Tipp an ${ok.length === 1 ? ok[0].name : ok.length + " Freunde"} geschickt`);
   else toast(rules ? "Tipps gehen noch nicht: In Firebase fehlt die neue Regel." : "Der Tipp ging nicht raus. Prüf dein Internet.");
   // Schickt der Freund mehrere auf einmal, hat ggf. einer nicht geklappt: das sagt der nächste Versuch
 });
@@ -6806,7 +6830,7 @@ var ACHM = (() => {
       const pick = [...new Set([free[Math.floor(Math.random() * Math.min(15, free.length))], free[Math.floor(Math.random() * free.length)]])];
       const add = !friends.includes(fr), keep = tipsIn.filter(t => !/^test/.test(t.k)), old = tipsIn.filter(t => /^test/.test(t.k)); // Beispiel-Tipps von vorher kommen danach wieder dazu
       if (add) friends.push(fr);
-      const run = Date.now().toString(36); tipsIn = pick.map((it, i) => ({ id: it.id, from: fr.uid, at: Date.now() - (i ? 2 * 3600e3 : 4 * 60e3), k: "test" + run + i }));
+      const run = Date.now().toString(36); tipsIn = pick.map((it, i) => ({ id: it.id, from: fr.uid, at: Date.now() - (i ? 2 * 3600e3 : 4 * 60e3), k: "test" + run + i, msg: i ? "" : "Musst du sehen, das Ende ist krass! 😭" }));
       const tipEl = document.getElementById("tipOv");
       // Ende des Beispiels: alle Tipps durch und kein Titel mehr offen. Dann die Beispiel-Tipps weg, auch die Zeilen „… empfiehlt dir das“ an den Karten
       const shOv = document.getElementById("shelfOv");
