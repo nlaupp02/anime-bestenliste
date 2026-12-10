@@ -1336,7 +1336,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 #tab-seen .cdot { position: absolute; top: 4px; left: calc(50% + 9px); width: 9px; height: 9px; border-radius: 50%; background: #E5534B; box-shadow: 0 0 0 2px rgba(34, 37, 52, .94); }
 #tab-seen .cdot[hidden], .cbdg[hidden], [data-chat] em[hidden] { display: none; }
 .cbdg { font-style: normal; margin-left: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #E5534B; color: #fff; font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; }
-.fl-it { grid-template-columns: 46px minmax(0, 1fr) auto auto; }
+.fl-it { grid-template-columns: 46px minmax(0, 1fr) auto; }
 .fl-it .fl-msg { display: block; font-size: 13.5px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fl-it .fl-msg.nu { color: var(--ink); font-weight: 700; }
 .fl-it .fl-msg:empty { display: none; }
@@ -1344,6 +1344,11 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .fl-chat svg { width: 19px; height: 19px; }
 .fl-chat em, .fp-msg em { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #E5534B; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
 .fl-when { font-size: 11.5px; color: var(--muted); }
+.fl-r { display: grid; justify-items: end; gap: 5px; align-self: center; }
+.fl-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #E5534B; color: #fff; font-style: normal; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; }
+.fl-n[hidden] { display: none; }
+.ch-pf { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; }
+.ch-pf:active { opacity: .7; }
 .fp-msg { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 4px; }
 .fp-msg svg { width: 18px; height: 18px; }
 @keyframes ruFill { to { background-position: 0 0; } }
@@ -1795,7 +1800,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Chat-Test</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Chat-Test 2</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5960,11 +5965,10 @@ function frRender() {
   chip.classList.toggle("none", !n);
   chip.innerHTML = n ? `<span class="pf-stack" aria-hidden="true">${friends.slice(0, 3).map(frFace).join("")}</span>${n} ${n === 1 ? "Freund" : "Freunde"}` : "+ Freunde";
   chip.setAttribute("aria-label", n ? `${n} ${n === 1 ? "Freund" : "Freunde"} anzeigen` : "Freunde hinzufügen");
-  const chatMode = CHAT_DEMO === true && frListOv.dataset.mode === "chat"; // TEST: Liste als „Nachrichten“, neueste oben
-  $("#frListTitle").textContent = chatMode ? "Nachrichten" : "Freunde";
+  const chatMode = CHAT_DEMO === true; // TEST 2: eine Liste für Freunde und Gespräche, neuestes Gespräch oben
   const frL = chatMode ? friends.slice().sort((a, b) => ((chatLast(b.uid) || {}).at || 0) - ((chatLast(a.uid) || {}).at || 0)) : friends;
   $("#frList").innerHTML = frL.map(f => { const st = frStat(f), both = st.list.filter(it => seen.has(it.id)).length;
-    return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b><small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>${CHAT_DEMO === true ? `<span class="fl-msg"></span>` : ""}</span>${CHAT_DEMO === true ? `<span class="fl-chat" data-chat="${esc(f.uid)}" role="button" aria-label="Nachrichten mit ${esc(f.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><em hidden></em></span>` : ""}<span class="chev" aria-hidden="true">›</span></button>`;
+    return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-r"><span class="fl-when"></span><em class="fl-n" hidden></em></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
   }).join("");
   const m = $("#frListNone");
   m.textContent = frErrSt === "rules" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln."
@@ -6305,7 +6309,7 @@ frListOv.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) { frListOv.hidden = true; delete frListOv.dataset.mode; frSig = ""; return; }
   if (e.target.closest("#frListAdd")) { frOpenAdd(); return; }
   const ch = e.target.closest("[data-chat]"); if (ch) { chatOpen(ch.dataset.chat); return; } // TEST: Nachrichten
-  if (frListOv.dataset.mode === "chat") { const r = e.target.closest(".fl-it[data-uid]"); if (r) { chatOpen(r.dataset.uid); return; } }
+  if (CHAT_DEMO === true) { const r = e.target.closest(".fl-it[data-uid]"); if (r && !e.target.closest(".fr-av")) { chatOpen(r.dataset.uid); return; } } // TEST 2: Zeile = Chat, Bild = Profil
   const b = e.target.closest("[data-uid]");
   if (b && friends.some(f => f.uid === b.dataset.uid)) { frListOv.classList.add("under"); frOv.classList.add("from-list"); frShow(b.dataset.uid); }
 });
@@ -6314,7 +6318,7 @@ new MutationObserver(() => { if (frOv.hidden) { frListOv.classList.remove("under
 let rmUid = "";
 const frAsk = $("#frAsk");
 frOv.addEventListener("click", e => {
-  { const ch = e.target.closest("[data-chat]"); if (ch) { chatOpen(ch.dataset.chat); return; } } // TEST: Nachrichten
+  { const ch = e.target.closest("[data-chat]"); if (ch) { if (frOv.style.zIndex) { frOv.hidden = true; frCur = ""; frOv.style.zIndex = ""; } chatOpen(ch.dataset.chat); return; } } // TEST: Nachrichten (aus dem Chat geöffnet: einfach zurück in den Chat)
   if (e.target.closest("[data-close]")) { frOv.hidden = true; frCur = ""; return; }
   const li = e.target.closest("li[data-id]"); if (li) { openShelf(li.dataset.id); return; }
   const tb = e.target.closest("[data-tab]");
@@ -7137,10 +7141,10 @@ function chatBadges() {
   const n = chatTotal(), tab = $("#tab-seen");
   let dot = tab.querySelector(".cdot"); if (!dot) { dot = document.createElement("i"); dot.className = "cdot"; dot.setAttribute("aria-hidden", "true"); tab.append(dot); }
   dot.hidden = !n;
-  { const pc = $("#pfChat"); pc.hidden = !friends.length; pc.classList.toggle("solo", $("#pfEdit").hidden); const e = pc.querySelector("em"); e.textContent = n; e.hidden = !n; }
-  const chip = $("#pfFr"); if (chip && false) { let e = chip.querySelector(".cbdg"); if (!e) { e = document.createElement("em"); e.className = "cbdg"; chip.append(e); } e.textContent = n; e.hidden = !n; }
+  { const pc = $("#pfChat"); pc.hidden = true; }
+  const chip = $("#pfFr"); if (chip) { let e = chip.querySelector(".cbdg"); if (!e) { e = document.createElement("em"); e.className = "cbdg"; chip.append(e); } e.textContent = n; e.hidden = !n; }
   document.querySelectorAll("[data-chat]").forEach(b => { const e = b.querySelector("em"); if (e) { const k = chatUnread(b.dataset.chat); e.textContent = k; e.hidden = !k; } });
-  document.querySelectorAll(".fl-it[data-uid]").forEach(r => { const uid = r.dataset.uid, m = chatLast(uid), s = r.querySelector(".fl-msg"); if (!s) return; s.textContent = chatPrev(m); s.classList.toggle("nu", !!chatUnread(uid)); const w = r.querySelector(".fl-when"); if (w) w.textContent = m ? chatWhen(m.at) : ""; });
+  document.querySelectorAll(".fl-it[data-uid]").forEach(r => { const uid = r.dataset.uid, m = chatLast(uid), s = r.querySelector(".fl-msg"); if (!s) return; s.textContent = chatPrev(m); s.classList.toggle("nu", !!chatUnread(uid)); const w = r.querySelector(".fl-when"); if (w) w.textContent = m ? chatWhen(m.at) : ""; const fn = r.querySelector(".fl-n"); if (fn) { const k = chatUnread(uid); fn.textContent = k; fn.hidden = !k; } });
 }
 // Oberfläche (einmal anlegen)
 var chatOv = null, chatPick = null, chatFit = () => {};
@@ -7148,7 +7152,7 @@ function chatBuild() {
   if (chatOv) return;
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
-    <div class="ch-hd"><button type="button" class="ch-bk" data-close aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ch-av" id="chatAv"></span><div class="ch-who"><b id="chatName"></b><small>Nachrichten zu euren Tipps</small></div></div>
+    <div class="ch-hd"><button type="button" class="ch-bk" data-close aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ch-pf" id="chatPf" aria-label="Profil ansehen"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b><small>Profil ansehen ›</small></span></button></div>
     <div class="ch-ms" id="chatMs"></div>
     <div class="ch-in"><button type="button" class="ch-add" id="chatAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Anime</button><input type="text" id="chatIn" maxlength="500" placeholder="Nachricht …" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button type="button" class="ch-go" id="chatGo" disabled aria-label="Senden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>`;
@@ -7163,6 +7167,7 @@ function chatBuild() {
   $("#chatAdd").addEventListener("click", () => { $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; });
   chatOv.addEventListener("click", e => {
     if (e.target.closest("[data-close]")) { chatClose(); return; }
+    if (e.target.closest("#chatPf")) { frOv.style.zIndex = 46; frListOv.classList.add("under"); frShow(chatUid); return; }
     const o = e.target.closest("[data-open]"); if (o) { shelfOv.style.zIndex = 46; openShelf(o.dataset.open); }
   });
   chatPick.addEventListener("click", e => {
@@ -7215,7 +7220,7 @@ function chatOpen(uid) {
 }
 function chatClose() {
   if (!chatOv) return;
-  chatOv.hidden = true; chatUid = ""; shelfOv.style.zIndex = ""; if (chatPick) chatPick.hidden = true;
+  chatOv.hidden = true; chatUid = ""; shelfOv.style.zIndex = ""; frOv.style.zIndex = ""; if (chatPick) chatPick.hidden = true;
   $("#chatIn").blur(); chatBadges(); frSig = ""; if (!frListOv.hidden) frRender();
 }
 function chatSend(t, x, id) {
