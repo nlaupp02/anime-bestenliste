@@ -3,7 +3,10 @@
 name: News aktualisieren
 on:
   schedule:
-    - cron: "17 3 * * *" # täglich 03:17 Uhr Weltzeit (in Deutschland 04:17 bzw. 05:17 Uhr)
+    # 3 Startzeiten am Tag (03:17, 10:17, 16:17 Uhr Weltzeit = in Deutschland 04:17, 11:17, 17:17 Uhr im Winter):
+    # GitHub verschiebt geplante Läufe oft um viele Stunden oder lässt einen ausfallen. Ohne Änderung wird nichts gespeichert.
+    # Zusätzlich startet die tägliche Uhrzeiten-Prüfung (Claude, 19:31 Uhr) den Lauf selbst, falls er an dem Tag noch fehlt.
+    - cron: "17 3,10,16 * * *"
   workflow_dispatch:
 permissions:
   contents: write
