@@ -1726,7 +1726,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V410</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V411</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4157,7 +4157,8 @@ function renderNews() {
   // Schalter und Anzahl stehen oben in der Leiste (wie Suche und „520 Titel“ in den anderen Reitern)
   $("#newsSeg").innerHTML = `<button type="button" class="nw-sw" role="switch" aria-checked="${mode === "mine"}" data-nm="${mode === "mine" ? "all" : "mine"}"><span>Nur meine Titel</span><i aria-hidden="true"></i></button>`;
   $("#status").textContent = (all.length === 1 ? "1 Neuigkeit" : `${all.length} Neuigkeiten`) + " · Stand " + new Date(air.t * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
-  const sig = JSON.stringify([air.t, prisc, isoDay(new Date()), mode, mine.length, every.length, all.map(x => [x.it.id, x.at, coverOf(x.it)])]);
+  // V411: Alles, was die Zeilen zeigen, steckt in der Kennung – nur bei echten Änderungen wird neu gebaut (sonst blitzen die Cover)
+  const sig = JSON.stringify([air.t, prisc, isoDay(new Date()), mode, mine.length, every.length, all.map(x => [x.it.id, x.at, coverOf(x.it), x.kind, x.ep, x.tm ? 1 : 0, x.first ? 1 : 0, x.own ? 1 : 0, x.d ? 1 : 0, x.kind === "ep" ? 0 : soonText(x)])]);
   if (sig === newsSig) return; newsSig = sig;
   const th = it => { const u = coverOf(it); return `<span class="th">${u ? `<img${coverAttrs(u, "58px")} alt="" loading="lazy" decoding="async" draggable="false" data-cv="rm">` : ""}</span>`; };
   const st = it => `<span class="stamp ${tier(it.mine)}" title="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></span>`; // V386: Wertung rechts wie bei „Gemerkt“
@@ -4173,10 +4174,14 @@ function renderNews() {
   if (open.length) h += `<h3 class="nw-h">Angekündigt</h3>` + open.slice(0, 12).map(rowSoon).join("");
   if (!big && !week.length && !soon.length) h += `<p class="nw-empty">${mode === "mine" ? (saved.size + seen.size ? "Zu deinen gemerkten und gesehenen Titeln gibt es gerade nichts Neues." : "Hier erscheinen Neuigkeiten zu Titeln, die du gemerkt oder als gesehen markiert hast.") : "Gerade läuft keine neue Staffel von Titeln aus der Liste."}</p>`;
   // V407: Erklärtext unten komplett entfernt (in jeder Zeile steht schon „Untertitel“)
+  // V411: Schon geladene Cover-Bilder werden in den neuen Zeilen weiterverwendet, statt neu zu laden – so blitzt nichts
+  const keepImg = new Map(), kOf = im => im.getAttribute("src") + "|" + (im.getAttribute("sizes") || "") + "|" + (im.dataset.cv || "");
+  box.querySelectorAll("img").forEach(im => { if (im.complete && im.naturalWidth && !keepImg.has(kOf(im))) keepImg.set(kOf(im), im); });
   box.innerHTML = h;
+  if (keepImg.size) box.querySelectorAll("img").forEach(im => { const k = kOf(im), o = keepImg.get(k); if (o) { keepImg.delete(k); im.replaceWith(o); } });
 }
 function v369Refresh() {
-  newsSig = ""; if (state.view === "news") renderNews();
+  if (state.view === "news") renderNews(); // V411: ohne Zurücksetzen – die Kennung erkennt neue Daten selbst
   renderDayTip(); updNewsDot();
 }
 const IT369 = new Map(items.map(it => [it.id, it]));
