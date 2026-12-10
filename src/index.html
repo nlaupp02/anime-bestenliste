@@ -1800,7 +1800,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Chat-Test 2</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Chat-Test 3</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -3509,6 +3509,7 @@ function kbHold(on) {
   const y = SC.scrollTop;
   SC.classList.toggle("kb", on); document.querySelectorAll(".ov").forEach(o => o.classList.toggle("kb", on));
   window.scrollTo(0, on ? 0 : OFF); SC.scrollTop = y;
+  if (chatOv && !chatOv.hidden) chatFit(); // Chat gleich mitschieben, nicht erst ein Bild später
 }
 const kbLater = () => { clearTimeout(kbBack); kbBack = setTimeout(() => { if (!isField(document.activeElement)) requestAnimationFrame(() => { kbHold(false); keepDoc(); }); }, 400); };
 if (SAFARI_PHONE) {
@@ -7179,9 +7180,17 @@ function chatBuild() {
   $("#cpQ").addEventListener("input", chatPickRender);
   // iPhone-Tastatur: das Fenster folgt dem sichtbaren Bereich, damit das Eingabefeld über der Tastatur bleibt
   const vv = window.visualViewport;
-  chatFit = () => { if (chatOv.hidden) return; const c = chatOv.firstElementChild; c.style.height = (vv ? vv.height : innerHeight) + "px"; c.style.transform = vv && vv.offsetTop ? `translateY(${vv.offsetTop}px)` : ""; chatScroll(); };
+  // Oben genau am sichtbaren Bereich: In Safari und im Claude-Fenster steht die Seite intern 200px weit „gerollt“ (OFF),
+  // das Fenster beginnt aber ganz oben auf der Seite. Ohne Ausgleich lag der Kopf des Chats unsichtbar darüber und unten blieb Platz frei.
+  let fitSig = "";
+  chatFit = () => {
+    if (chatOv.hidden) return;
+    const c = chatOv.firstElementChild, h = Math.round(vv ? vv.height : innerHeight), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
+    const sig = h + "|" + t; if (sig === fitSig && c.style.height) return; fitSig = sig;
+    c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
+  };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); }
-  addEventListener("resize", chatFit);
+  addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true });
 }
 function chatPickRender() {
   const q = qFold($("#cpQ").value || "");
@@ -7214,7 +7223,7 @@ function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
   chatBuild(); chatUid = uid;
   const c = chatConv(uid); c.rMe = chatNow(); chatSave();
-  chatOv.hidden = false; chatFit();
+  chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; chatFit();
   $("#chatIn").value = ""; $("#chatGo").disabled = true;
   chatRender(); chatBadges();
 }
