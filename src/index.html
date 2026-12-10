@@ -1706,7 +1706,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V400</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V401</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5488,6 +5488,10 @@ async function acctSyncRun() {
       if (mine && !acct.dirty) applyMarks(new Set(rSeen), new Set(rSaved));
       else applyMarks(merge3(seen, rSeen, base.seen), merge3(saved, rSaved, base.saved));
     }
+    // V401: Entfernte, gesehene Titel (GONE) aus dem Konto immer auch hier zeigen. In der App kann man sie nicht abwählen,
+    // also gilt für sie der Stand im Konto – auch wenn sich dort sonst nichts geändert hat oder hier etwas geändert wurde
+    const gBack = rSeen.filter(id => goneIds.has(id) && !seen.has(id));
+    if (gBack.length) applyMarks(new Set([...seen, ...gBack]), new Set(saved));
     const outSeen = [...new Set([...seen, ...keepS])], outSaved = [...saved, ...keepM];
     let ver = r && r.ver;
     if (!r || !same(rSeen, new Set(outSeen)) || !same(rSaved, new Set(outSaved))) {
@@ -5820,9 +5824,9 @@ async function frLoad(force) {
 function frStat(f) {
   const s = new Set(f.seen), list = byMine.filter(it => s.has(it.id) && (!prisc || isRom(it)));
   // Entfernte Titel zählen mit, werden aber nicht gezeigt oder empfohlen
-  const n = list.length + goneItems.filter(it => s.has(it.id) && (!prisc || isRom(it))).length;
+  const all = list.concat(goneItems.filter(it => s.has(it.id) && (!prisc || isRom(it)))), n = all.length;
   const R = ranks(), r = R[rankIdx(n)];
-  return { list, n, kj: r[1], rank: r[3], rt: r[4] };
+  return { list, all, n, kj: r[1], rank: r[3], rt: r[4] }; // all: mit entfernten (für Stunden und Lieblingsgenre)
 }
 const frFace = f => f.av ? (avKeep(f.av), avImg(f.av)) : `<span class="avr fr-l">${esc(([...f.name][0] || "?").toUpperCase())}</span>`;
 function frTick(me) {
@@ -6137,8 +6141,8 @@ function frShow(uid) {
   // Neuer Freund geöffnet: mit „Nur … gesehen“ starten (oder der ersten Liste, in der etwas steht)
   if (frCur !== uid || !frTab) frTab = forMe.length || !both.length ? "new" : "both";
   frCur = uid;
-  const hrs = Math.round(st.list.reduce((a, it) => a + minutesOf(it), 0) / 60);
-  const fav = favTop(st.list)[0];
+  const hrs = Math.round(st.all.reduce((a, it) => a + minutesOf(it), 0) / 60);
+  const fav = favTop(st.all)[0];
   const lists = { new: forMe, both }, show = lists[frTab], nm = esc(f.name);
   const none = { new: st.n ? `Du hast schon alles gesehen, was ${nm} gesehen hat 🎉` : `${nm} hat noch nichts als gesehen markiert.`, both: "Ihr habt noch nichts Gleiches gesehen." }[frTab];
   const tab = (k, t, al) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${frTab === k}" aria-label="${al}: ${lists[k].length}"><span>${t}</span><em>${lists[k].length}</em></button>`;
