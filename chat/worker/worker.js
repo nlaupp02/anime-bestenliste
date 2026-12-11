@@ -1,0 +1,288 @@
+// Anime-Chat: kleiner Cloudflare-Dienst, der nur verschlüsselte Pakete weiterreicht und aufbewahrt.
+// Er kennt keine Namen und keine Inhalte:
+//  - Ein Gespräch ist ein „Raum“ mit einer zufällig aussehenden Nummer (43 Zeichen), die nur die zwei Handys ausrechnen können.
+//    Wer die Nummer nicht kennt, kommt nicht hinein. Für Räume gibt es keine Anmeldung, also auch keinen Namen am Paket.
+//  - Nachrichten und Fotos kommen schon verschlüsselt und auf feste Größen aufgefüllt an.
+//  - Nur für zwei Dinge wird die Firebase-Anmeldung geprüft: den öffentlichen Schlüssel eines Kontos ablegen
+//    und die mit der PIN gesicherte Schlüssel-Kopie (mit Sperre nach 10 falschen Versuchen).
+// Es wird nichts mitgeschrieben (keine Logs).
+
+const VER = 1;
+const MAX_MSG = 65536;                 // größtes Nachrichten-Paket (Bytes)
+const MAX_BLOB = 60 * 1048576;         // größtes Foto/Datei-Paket
+const MAX_ROOM_MSGS = 200000;          // Pakete je Raum
+const MAX_ROOM_DAY = 30 * 1048576;     // Nachrichten-Bytes je Raum und Tag
+const MAX_ROOM_BLOB = 3 * 1073741824;  // Fotos und Dateien je Raum (3 GB)
+const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und Tag
+const DAY_BLOB = 600 * 1048576;        // hochgeladene Bytes je Internet-Anschluss und Tag
+const PIN_TRIES = 10, PIN_LOCK = 24 * 3600 * 1000;
+const CHUNK = 1048576;                 // Fotos liegen in Stücken von 1 MB
+const RE_ROOM = /^[A-Za-z0-9_-]{43}$/, RE_ID = /^[A-Za-z0-9_-]{16,32}$/, RE_UID = /^[A-Za-z0-9:_-]{1,128}$/;
+
+const cors = (req, env) => {
+  const o = req.headers.get("origin") || "", allow = (env.ORIGINS || "*").split(",").map(s => s.trim());
+  const ok = allow.includes("*") || allow.includes(o) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+  return { "access-control-allow-origin": ok ? (allow.includes("*") ? "*" : o) : "null", "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,x-eph", "access-control-max-age": "86400", "vary": "origin", "cache-control": "no-store", "x-content-type-options": "nosniff" };
+};
+const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", ...h } });
+const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64u = s => unb64(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+const day = () => Math.floor(Date.now() / 864e5);
+const sha = async t => b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))).replace(/[+/=]/g, "").slice(0, 32);
+
+// ---- Firebase-Anmeldung prüfen (nur für Schlüssel und PIN-Sicherung) ----
+let jwks = null, jwksAt = 0;
+async function fbKeys(env) {
+  if (env.FB_JWKS_JSON) return JSON.parse(env.FB_JWKS_JSON).keys; // nur für die Tests
+  if (jwks && Date.now() - jwksAt < 3600e3) return jwks;
+  const r = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
+  if (!r.ok) throw new Error("jwks");
+  jwks = (await r.json()).keys; jwksAt = Date.now(); return jwks;
+}
+async function fbUser(req, env) {
+  const m = /^Bearer ([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(req.headers.get("authorization") || "");
+  if (!m) return null;
+  try {
+    const dec = s => JSON.parse(new TextDecoder().decode(b64u(s))), h = dec(m[1]), c = dec(m[2]), now = Date.now() / 1000;
+    if (h.alg !== "RS256" || !h.kid) return null;
+    if (c.aud !== env.FB_PROJECT || c.iss !== "https://securetoken.google.com/" + env.FB_PROJECT) return null;
+    if (!(c.exp > now) || !(c.iat <= now + 300) || !c.sub || typeof c.sub !== "string" || !RE_UID.test(c.sub)) return null;
+    const k = (await fbKeys(env)).find(x => x.kid === h.kid); if (!k) return null;
+    const key = await crypto.subtle.importKey("jwk", { kty: k.kty, n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(m[3]), new TextEncoder().encode(m[1] + "." + m[2]));
+    return ok ? c.sub : null;
+  } catch (e) { return null; }
+}
+
+export default {
+  async fetch(req, env) {
+    const H = cors(req, env);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: H });
+    const wrap = r => { if (r.status === 101) return r; const h = new Headers(r.headers); for (const k in H) h.set(k, H[k]); return new Response(r.body, { status: r.status, headers: h }); };
+    try { return wrap(await route(req, env)); } catch (e) { return wrap(json({ err: "server" }, 500)); }
+  }
+};
+
+async function route(req, env) {
+  const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean), M = req.method;
+  if (p[0] !== "v" + VER) return json({ err: "not found" }, 404);
+  if (p[1] === "ping") return json({ ok: true, v: VER });
+  // ---- Räume: ohne Anmeldung, die Raum-Nummer ist der Schlüssel zur Tür ----
+  if (p[1] === "r" && RE_ROOM.test(p[2] || "")) {
+    const room = env.ROOM.get(env.ROOM.idFromName(p[2])), ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
+    if (p[3] === "b") {
+      if (!RE_ID.test(p[4] || "")) return json({ err: "id" }, 400);
+      const key = "r/" + p[2] + "/" + p[4], files = env.BLOBS ? null : env.FILES.get(env.FILES.idFromName(key));
+      const count = d => room.fetch("https://do/blob?d=" + d + "&ip=" + ip, { method: "POST" });
+      if (M === "GET") {
+        if (files) return files.fetch("https://do/");
+        const o = await env.BLOBS.get(key);
+        return o ? new Response(o.body, { headers: { "content-type": "application/octet-stream", "content-length": String(o.size) } }) : json({ err: "gone" }, 404);
+      }
+      if (M === "DELETE") {
+        let n = 0;
+        if (files) n = (await (await files.fetch("https://do/", { method: "DELETE" })).json()).size || 0;
+        else { const o = await env.BLOBS.head(key); if (o) { n = o.size; await env.BLOBS.delete(key); } }
+        if (n) await count(-n);
+        return json({ ok: true });
+      }
+      if (M === "PUT") {
+        const n = +(req.headers.get("content-length") || 0);
+        if (!n || n > MAX_BLOB) return json({ err: "size" }, 413);
+        if (files ? (await files.fetch("https://do/", { method: "HEAD" })).status === 200 : await env.BLOBS.head(key)) return json({ err: "exists" }, 409);
+        const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=blob&n=" + n + "&max=" + DAY_BLOB);
+        if (q.status !== 200) return json({ err: "quota" }, 429);
+        const a = await count(n);
+        if (a.status !== 200) return json({ err: a.status === 429 ? "quota" : "full" }, a.status);
+        let ok = false;
+        try {
+          if (files) ok = (await files.fetch("https://do/?n=" + n, { method: "PUT", body: req.body })).status === 200;
+          else { const o = await env.BLOBS.put(key, req.body); ok = !!o && o.size === n; if (o && !ok) await env.BLOBS.delete(key); }
+        } catch (e) { ok = false; }
+        if (!ok) { await count(-n); return json({ err: "size" }, 400); }
+        return json({ ok: true });
+      }
+      return json({ err: "method" }, 405);
+    }
+    if (p[3] === "ws" || p[3] === "m") { const h = new Headers(req.headers); h.set("x-ip", ip); return room.fetch(new Request("https://do/" + p[3] + u.search, { method: M, headers: h, body: M === "POST" ? req.body : undefined })); }
+    return json({ err: "not found" }, 404);
+  }
+  // ---- öffentlicher Schlüssel eines Kontos ----
+  if (p[1] === "key" && M === "GET" && RE_UID.test(p[2] || "")) return env.USER.get(env.USER.idFromName(p[2])).fetch("https://do/key");
+  // ---- ab hier nur mit Firebase-Anmeldung ----
+  if (p[1] === "key" || p[1] === "bk") {
+    const uid = await fbUser(req, env); if (!uid) return json({ err: "auth" }, 401);
+    return env.USER.get(env.USER.idFromName(uid)).fetch(new Request("https://do/" + p[1] + (p[2] ? "/" + p[2] : ""), { method: M, headers: { "content-type": "application/json" }, body: M === "GET" ? undefined : await req.text() }));
+  }
+  return json({ err: "not found" }, 404);
+}
+
+// ===== Ein Raum: Liste verschlüsselter Pakete + Live-Verbindung =====
+// Live-Verbindung, vom Handy:   [0 = speichern | 1 = nur weiterreichen][4 Bytes Marke][Paket]
+// Live-Verbindung, zum Handy:   [0][8 Bytes Nummer][Paket]  oder  Bestätigung [1][4 Bytes Marke][8 Bytes Nummer][Fehler: 0 = keiner]
+export class Room {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS m (s INTEGER PRIMARY KEY AUTOINCREMENT, d BLOB NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)");
+    try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); } catch (e) {} // hält die Verbindung wach, ohne den Raum zu wecken
+  }
+  meta(k) { const r = this.sql.exec("SELECT v FROM meta WHERE k = ?", k).toArray(); return r.length ? r[0].v : 0; }
+  setMeta(k, v) { this.sql.exec("INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, v); }
+  // Neuer Raum: zählt gegen das Tages-Limit des Anschlusses (sonst könnte jemand beliebig viele Räume anlegen)
+  async fresh(ip) {
+    if (this.meta("on")) return true;
+    const q = await this.env.QUOTA.get(this.env.QUOTA.idFromName(ip)).fetch("https://do/use?k=room&n=1&max=" + DAY_ROOMS);
+    if (q.status !== 200) return false;
+    this.setMeta("on", 1); return true;
+  }
+  async store(data, eph, ip, from) {
+    const len = data.byteLength;
+    if (!len || len > MAX_MSG) return { err: "size", st: 413, code: 1 };
+    if (!(await this.fresh(ip))) return { err: "quota", st: 429, code: 2 };
+    let seq = 0;
+    if (!eph) {
+      if (this.meta("n") >= MAX_ROOM_MSGS) return { err: "full", st: 507, code: 3 };
+      const today = day(); let used = this.meta("dd") === today ? this.meta("db") : 0;
+      if (used + len > MAX_ROOM_DAY) return { err: "quota", st: 429, code: 2 };
+      seq = this.sql.exec("INSERT INTO m (d) VALUES (?) RETURNING s", data).one().s;
+      this.setMeta("n", this.meta("n") + 1);
+      if (this.meta("dd") !== today) this.setMeta("dd", today);
+      this.setMeta("db", used + len);
+    }
+    const f = new Uint8Array(9 + len); new DataView(f.buffer).setFloat64(1, seq); f.set(new Uint8Array(data), 9);
+    for (const ws of this.ctx.getWebSockets()) { if (ws !== from) { try { ws.send(f); } catch (e) {} } }
+    return { seq };
+  }
+  async fetch(req) {
+    const u = new URL(req.url), ip = req.headers.get("x-ip") || u.searchParams.get("ip") || "x";
+    if (u.pathname === "/ws") {
+      if (req.headers.get("upgrade") !== "websocket") return json({ err: "upgrade" }, 426);
+      if (this.ctx.getWebSockets().length >= 8) return json({ err: "busy" }, 429);
+      const pair = new WebSocketPair(); this.ctx.acceptWebSocket(pair[1]); pair[1].serializeAttachment({ ip });
+      return new Response(null, { status: 101, webSocket: pair[0] });
+    }
+    if (u.pathname === "/m" && req.method === "POST") {
+      const r = await this.store(await req.arrayBuffer(), req.headers.get("x-eph") === "1", ip, null);
+      return r.err ? json({ err: r.err }, r.st) : json({ seq: r.seq });
+    }
+    if (u.pathname === "/m" && req.method === "GET") {
+      const after = Math.max(0, +u.searchParams.get("after") || 0), lim = Math.min(200, Math.max(1, +u.searchParams.get("limit") || 200));
+      const rows = this.sql.exec("SELECT s, d FROM m WHERE s > ? ORDER BY s LIMIT ?", after, lim + 1).toArray();
+      return json({ items: rows.slice(0, lim).map(r => ({ s: r.s, d: b64(r.d) })), more: rows.length > lim });
+    }
+    if (u.pathname === "/m" && req.method === "DELETE") { // aufräumen: alles bis zu einer Nummer oder ein einzelnes Paket entfernen
+      const upto = +u.searchParams.get("upto") || 0, one = +u.searchParams.get("s") || 0;
+      if (upto > 0) this.sql.exec("DELETE FROM m WHERE s <= ?", upto); else if (one > 0) this.sql.exec("DELETE FROM m WHERE s = ?", one); else return json({ err: "bad" }, 400);
+      this.setMeta("n", this.sql.exec("SELECT COUNT(*) AS c FROM m").one().c);
+      return json({ ok: true });
+    }
+    if (u.pathname === "/blob" && req.method === "POST") { // Platz für Fotos/Dateien im Raum mitzählen
+      const d = +u.searchParams.get("d") || 0, cur = this.meta("b");
+      if (d > 0) { if (!(await this.fresh(ip))) return json({ err: "quota" }, 429); if (cur + d > MAX_ROOM_BLOB) return json({ err: "full" }, 507); }
+      this.setMeta("b", Math.max(0, cur + d)); return json({ ok: true });
+    }
+    return json({ err: "not found" }, 404);
+  }
+  async webSocketMessage(ws, msg) {
+    if (typeof msg === "string") { if (msg === "ping") ws.send("pong"); return; }
+    const a = new Uint8Array(msg); if (a.length < 6) return;
+    const at = ws.deserializeAttachment() || {};
+    const r = await this.store(a.slice(5).buffer, a[0] === 1, at.ip || "x", ws);
+    const ack = new Uint8Array(14); ack[0] = 1; ack.set(a.subarray(1, 5), 1); new DataView(ack.buffer).setFloat64(5, r.err ? -1 : r.seq); ack[13] = r.err ? r.code : 0;
+    try { ws.send(ack); } catch (e) {}
+  }
+  webSocketClose(ws) { try { ws.close(); } catch (e) {} }
+  webSocketError() {}
+}
+
+// ===== Ein Foto oder eine Datei: verschlüsselt, in Stücken von 1 MB (wird nur genutzt, wenn kein R2-Speicher angeschlossen ist) =====
+export class Files {
+  constructor(ctx) { this.ctx = ctx; this.sql = ctx.storage.sql; }
+  init() { this.sql.exec("CREATE TABLE IF NOT EXISTS c (i INTEGER PRIMARY KEY, d BLOB NOT NULL)"); this.sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)"); }
+  size() { const r = this.sql.exec("SELECT v FROM meta WHERE k = 'size'").toArray(); return r.length ? r[0].v : 0; }
+  async fetch(req) {
+    this.init();
+    const M = req.method, size = this.size();
+    if (M === "HEAD") return new Response(null, { status: size ? 200 : 404 });
+    if (M === "GET") {
+      if (!size) return json({ err: "gone" }, 404);
+      const { readable, writable } = new FixedLengthStream(size), w = writable.getWriter(), sql = this.sql; // feste Länge, damit das Handy den Fortschritt zeigen kann
+      this.ctx.waitUntil((async () => {
+        try { for (let i = 0; ; i++) { const r = sql.exec("SELECT d FROM c WHERE i = ?", i).toArray(); if (!r.length) break; await w.write(new Uint8Array(r[0].d)); } await w.close(); }
+        catch (e) { try { await w.abort(e); } catch (_) {} }
+      })());
+      return new Response(readable, { headers: { "content-type": "application/octet-stream" } });
+    }
+    if (M === "DELETE") { await this.ctx.storage.deleteAll(); return json({ ok: true, size }); }
+    if (M === "PUT") {
+      if (size) return json({ err: "exists" }, 409);
+      const want = +new URL(req.url).searchParams.get("n") || 0, rd = req.body.getReader();
+      let buf = new Uint8Array(CHUNK), fill = 0, i = 0, total = 0, bad = false;
+      const flush = () => { if (fill) { this.sql.exec("INSERT INTO c (i, d) VALUES (?, ?)", i++, buf.slice(0, fill).buffer); fill = 0; } };
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        total += value.byteLength; if (total > want) { bad = true; break; }
+        for (let o = 0; o < value.byteLength;) { const n = Math.min(CHUNK - fill, value.byteLength - o); buf.set(value.subarray(o, o + n), fill); fill += n; o += n; if (fill === CHUNK) flush(); }
+      }
+      flush();
+      if (bad || total !== want) { await this.ctx.storage.deleteAll(); return json({ err: "size" }, 400); }
+      this.sql.exec("INSERT INTO meta (k, v) VALUES ('size', ?)", total);
+      return json({ ok: true });
+    }
+    return json({ err: "method" }, 405);
+  }
+}
+
+// ===== Ein Konto: öffentlicher Schlüssel und die mit der PIN gesicherte Schlüssel-Kopie =====
+export class User {
+  constructor(ctx) { this.ctx = ctx; this.sql = ctx.storage.sql; this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"); }
+  get(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray(); return r.length ? JSON.parse(r[0].v) : null; }
+  set(k, v) { this.sql.exec("INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, JSON.stringify(v)); }
+  async fetch(req) {
+    const u = new URL(req.url), M = req.method; let body = null;
+    if (M !== "GET") { try { body = JSON.parse(await req.text() || "{}"); } catch (e) { return json({ err: "json" }, 400); } }
+    const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max && /^[A-Za-z0-9+/=_-]+$/.test(v);
+    if (u.pathname === "/key") {
+      if (M === "GET") { const k = this.get("key"); return k ? json(k) : json({ err: "none" }, 404); }
+      if (M === "PUT") { if (!str(body.pub, 200) || (body.pq != null && !str(body.pq, 4000))) return json({ err: "pub" }, 400); const k = { pub: body.pub, t: Date.now() }; if (body.pq) k.pq = body.pq; this.set("key", k); return json({ ok: true }); }
+    }
+    if (u.pathname === "/bk") {
+      const bk = this.get("bk"), st = this.get("try") || { n: 0, lock: 0 };
+      if (M === "GET") return json({ exists: !!bk, salt: bk ? bk.salt : null, it: bk ? bk.it : 0, left: Math.max(0, PIN_TRIES - st.n), wait: Math.max(0, st.lock - Date.now()) });
+      if (M === "PUT") { // neu anlegen oder ersetzen: vom Gerät, das den Schlüssel schon hat (PIN ändern)
+        if (!str(body.auth, 64) || !str(body.blob, 90000) || !str(body.salt, 64) || !(body.it >= 100000 && body.it <= 20000000)) return json({ err: "bad" }, 400);
+        this.set("bk", { auth: body.auth, blob: body.blob, salt: body.salt, it: Math.floor(body.it), t: Date.now() }); this.set("try", { n: 0, lock: 0 }); return json({ ok: true });
+      }
+      if (M === "DELETE") { this.sql.exec("DELETE FROM kv WHERE k IN ('bk', 'try')"); return json({ ok: true }); }
+    }
+    if (u.pathname === "/bk/open" && M === "POST") { // auf einem neuen Gerät: PIN prüfen, höchstens 10 Versuche
+      const bk = this.get("bk"), st = this.get("try") || { n: 0, lock: 0 };
+      if (!bk) return json({ err: "none" }, 404);
+      if (st.lock > Date.now()) return json({ err: "locked", wait: st.lock - Date.now() }, 429);
+      if (st.lock && st.lock <= Date.now()) { st.n = 0; st.lock = 0; }
+      const a = String(body.auth || ""), b = bk.auth; let diff = a.length ^ b.length;
+      for (let i = 0; i < b.length; i++) diff |= (a.charCodeAt(i % Math.max(1, a.length)) || 0) ^ b.charCodeAt(i); // ohne Abkürzung vergleichen
+      if (diff === 0) { this.set("try", { n: 0, lock: 0 }); return json({ blob: bk.blob }); }
+      st.n++; if (st.n >= PIN_TRIES) st.lock = Date.now() + PIN_LOCK;
+      this.set("try", st);
+      return json({ err: "pin", left: Math.max(0, PIN_TRIES - st.n), wait: Math.max(0, st.lock - Date.now()) }, 403);
+    }
+    return json({ err: "not found" }, 404);
+  }
+}
+
+// ===== Tages-Limits je Internet-Anschluss (nur ein Zähler, die Adresse selbst wird nicht gespeichert) =====
+export class Quota {
+  constructor(ctx) { this.ctx = ctx; }
+  async fetch(req) {
+    const u = new URL(req.url), k = u.searchParams.get("k"), n = +u.searchParams.get("n") || 0, max = +u.searchParams.get("max") || 0;
+    const cur = (await this.ctx.storage.get(k)) || 0;
+    if (cur + n > max) return json({ err: "quota" }, 429);
+    await this.ctx.storage.put(k, cur + n);
+    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 26 * 3600e3); // räumt sich nach einem Tag selbst weg
+    return json({ ok: true });
+  }
+  async alarm() { await this.ctx.storage.deleteAll(); }
+}

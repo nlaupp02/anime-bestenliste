@@ -1,0 +1,16 @@
+{
+  "name": "anime-chat",
+  "version": "1.0.0",
+  "description": "Anime-Chat: Cloudflare-Dienst und Verschlüsselung auf dem Gerät",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "miniflare": "^4.20260730.0"
+  },
+  "private": true
+}
