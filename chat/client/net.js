@@ -5,7 +5,7 @@ var chatWin = 300;
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {
-  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0;
+  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0;
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
   const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
@@ -23,7 +23,12 @@ var chatNet = (() => {
   async function convs() { for (const f of chatFriends()) if (!chatDB.c[f.uid]) { const c = await chatBlobs.getRaw("c:" + S.uid + ":" + f.uid); if (c && Array.isArray(c.m) && !chatDB.c[f.uid]) chatDB.c[f.uid] = c; } }
 
   // ---- Start: Gespräche laden, eigenen Schlüssel prüfen ----
-  function boot() { if (!CHAT_REAL) return Promise.resolve(); if (state === "on") return rooms(); return booting || (booting = start().catch(() => {}).finally(() => { booting = null; })); }
+  function boot() {
+    if (!CHAT_REAL) return Promise.resolve();
+    if (state === "on") return rooms();
+    if (booting) return booting.then(() => { if (state === "on") return rooms(); }); // läuft schon: danach neue Freunde nachziehen
+    return booting = start().catch(() => {}).finally(() => { booting = null; });
+  }
   async function start() {
     const a = await who(); if (!a) { state = "off"; return; }
     state = "boot"; clearTimeout(waitT);
@@ -31,7 +36,8 @@ var chatNet = (() => {
     if (!chatDB || chatDB.uid !== a.uid) { chatDB = { v: 2, uid: a.uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + a.uid); if (Array.isArray(q)) chatDB.q = q; }
     await convs(); chatBadges();
     try { await keys(a); } catch (e) { state = S.id && S.ok ? "on" : "wait"; } // ohne Netz: mit dem bekannten Schlüssel weiterarbeiten
-    if (state === "wait") { waitT = setTimeout(() => { if (state === "wait") boot(); }, 8000); return; }
+    if (state === "wait") { waitN = Math.min(waitN + 1, 5); waitT = setTimeout(() => { if (state === "wait") boot(); }, [8e3, 8e3, 2e4, 6e4, 12e4, 3e5][waitN]); return; } // Dienst nicht erreichbar: in größer werdenden Abständen wieder versuchen
+    waitN = 0;
     if (state === "on") { await rooms(); flush(); }
   }
   async function putKey(id) { const r = await authed("/key", "PUT", { pub: id.pub }); if (r.status !== 200) throw new Error("key"); }
@@ -286,7 +292,7 @@ var chatNet = (() => {
   // ---- App im Hintergrund / wieder da / abgemeldet ----
   function sleep() { persist(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
   function wake() {
-    if (state !== "on") { boot(); return; }
+    if (state !== "on") { waitN = 0; clearTimeout(waitT); if (state === "wait") state = "off"; boot(); return; }
     rooms().then(flush);
     if (chatUid && isOpen(chatUid)) { const c = chatConv(chatUid); c.rMe = chatNow(); read(chatUid); touch(chatUid); chatBadges(); }
   }
