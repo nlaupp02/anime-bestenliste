@@ -1281,6 +1281,49 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 #snow i { position: absolute; top: -12px; border-radius: 50%; background: radial-gradient(circle, #fff 0 45%, rgba(255, 255, 255, 0) 72%); animation: snowFall linear infinite; will-change: transform; }
 @keyframes snowFall { from { transform: translate3d(0, -20px, 0); } 50% { transform: translate3d(var(--dx), 50vh, 0); } to { transform: translate3d(0, 105vh, 0); } }
 @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+/* ===== V414 Test 4: Leiste mit Chats, Suche nur bei „Alle“, Gemerkt im Profil ===== */
+/* Aktiver Reiter: ausgemaltes Symbol */
+.app .tabs button[aria-selected="true"] .ti :is(path, circle, rect) { fill: currentColor; }
+.app #tab-all[aria-selected="true"] .ti path { fill: none; stroke-width: 2.8; }
+#n-saved { display: none !important; }
+#tab-chats { position: relative; }
+#tab-chats .cb { position: absolute; top: 1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #E5534B; color: #fff; font-size: 11px; font-weight: 800; font-style: normal; display: grid; place-items: center; box-shadow: 0 0 0 2px rgba(34, 37, 52, .94); }
+#tab-chats .cb[hidden] { display: none; }
+/* Suche und Filter gibt es nur bei „Alle“ (News hat an der Stelle seinen Schalter) */
+.top:not([data-v="all"]) + .bar .searchrow, .top:not([data-v="all"]) + .bar .panel, .top:not([data-v="all"]) + .bar #reset { display: none; }
+.top[data-v="genres"] + .bar .status, .top[data-v="seen"] + .bar .status, .top[data-v="chats"] + .bar .status { display: none; }
+/* Gemerkt (aus dem Profil geöffnet): zurück zum Profil */
+.vback { display: inline-flex; align-items: center; gap: 1px; border: 0; background: none; padding: 4px 8px 4px 0; margin: 0 0 2px -5px; color: var(--gold); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vback[hidden] { display: none; } .vback svg { width: 22px; height: 22px; }
+/* Profil: Gemerkt als Reihe zum Wischen, darunter Gesehen */
+.pf-sh { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 12px; }
+.pf-sh[hidden], .pfsv[hidden] { display: none; }
+.pf-sh b { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--gold); }
+.pf-sh b i { font-style: normal; color: var(--muted); letter-spacing: 0; margin-left: 7px; font-size: 13px; font-weight: 700; }
+.pf-sh button { border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 0 6px 14px; margin: -6px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pfsv .pf-sh { margin-top: 24px; }
+.shelf.pf-row { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; margin: 0 -16px; padding: 8px 16px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.shelf.pf-row[hidden] { display: none; } .shelf.pf-row::-webkit-scrollbar { display: none; }
+.shelf.pf-row li { flex: none; width: 104px; }
+.pf-none { color: var(--muted); font-size: 14px; margin: 0; }
+/* Reiter Chats: Liste der Gespräche */
+.chats[hidden] { display: none; }
+.cl-r { display: flex; align-items: center; gap: 13px; padding: 9px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cl-r:active { opacity: .75; }
+.cl-av { border: 0; background: none; padding: 0; flex: none; width: 56px; height: 56px; border-radius: 50%; cursor: pointer; }
+.cl-av .avr { width: 56px; height: 56px; }
+.cl-av .avr.fr-l { display: grid; place-items: center; font-size: 22px; font-weight: 800; }
+.cl-x { flex: 1; min-width: 0; }
+.cl-x b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-x > span { display: block; color: var(--muted); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-r.nu .cl-x > span { color: var(--ink); font-weight: 600; }
+.cl-rt { display: grid; justify-items: end; gap: 6px; flex: none; }
+.cl-rt small { color: var(--muted); font-size: 13px; } .cl-r.nu .cl-rt small { color: var(--gold); font-weight: 700; }
+.cl-rt em { font-style: normal; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--gold); color: #1A1406; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.cl-go { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; background: var(--chip); border: 1px solid var(--line); font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+.cl-sub { margin: 18px 0 2px; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.cl-none { color: var(--muted); text-align: center; padding: 26px 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; margin: 4px 0 0; }
+.cl-add { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 46px; margin: 18px 0 0; border-radius: 12px; border: 1px dashed var(--line); background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 /* ===== Nachrichten mit Freunden (TEST) ===== */
 .chat-ov { z-index: 44; padding: 0; display: block; place-items: initial; background: var(--paper); }
 .chat { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--paper); } /* Höhe = sichtbarer Bereich (per JS), das Fenster selbst reicht wie alle Fenster über den Rand */
@@ -1799,8 +1842,9 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-go" id="ibSave">Speichern</button>
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
+    <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Chat-Test 3</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Test 4</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -1812,7 +1856,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" role="tab" data-view="all" id="tab-all"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></svg><span class="tl">Alle</span> <span class="n" id="n-all">140</span></button>
       <button type="button" role="tab" data-view="genres" id="tab-genres"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="tl">Genres</span></button>
       <button type="button" role="tab" data-view="news" id="tab-news"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="nd" id="newsDot" hidden></i><span class="tl">News</span></button>
-      <button type="button" role="tab" data-view="saved" id="tab-saved"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="tl">Gemerkt</span> <span class="n" id="n-saved">0</span></button>
+      <button type="button" role="tab" data-view="chats" id="tab-chats"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c4.8 0 8.5 3.3 8.5 7.6s-3.7 7.6-8.5 7.6c-1.1 0-2.2-.2-3.2-.5L4.3 20l1.2-3.8c-1.3-1.3-2-3-2-4.8 0-4.3 3.7-7.6 8.5-7.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i class="cb" id="chatTabN" aria-hidden="true" hidden></i><span class="tl">Chats</span><span class="n" id="n-saved" hidden>0</span></button>
       <button type="button" role="tab" data-view="seen" id="tab-seen"><svg class="ti" id="tabUser" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ti pfi" id="tabFace" aria-hidden="true" hidden></span><span class="tl">Profil</span> <span class="n" id="n-seen">0</span></button>
     </div>
     <div class="row searchrow">
@@ -1860,11 +1904,14 @@ html:not(.app) .dt { max-width: 560px; }
       <div class="ach-test" id="achTest" hidden><small>🧪 Nur im Artifact: zum Ausprobieren</small><div><button type="button" data-t="ban">Erfolg-Banner</button><button type="button" data-t="info">Alte Erfolge</button><button type="button" data-t="rank">Rang-Fenster</button><button type="button" data-t="all">Alle freischalten</button><button type="button" data-t="friend">Freund (Beispiel)</button><button type="button" data-t="tip">Tipp bekommen (Beispiel)</button><button type="button" data-t="tipSend">Tipp schicken (Beispiel)</button><button type="button" data-t="chat">💬 Chat (Beispiel)</button><button type="button" data-t="chatReset">Chat zurücksetzen</button><button type="button" data-t="prisc">Priscilla an/aus</button><button type="button" data-t="reset">Zurücksetzen</button></div></div>
       <button type="button" class="pf-fr" id="pfFr" hidden></button>
     </section>
+    <section class="pfsv" id="pfSaved" hidden aria-label="Gemerkt"><div class="pf-sh"><b>GEMERKT<i id="pfSvN"></i></b><button type="button" id="pfSvAll">Alle ›</button></div><ul class="shelf pf-row" id="pfSvRow"></ul><p class="pf-none" id="pfSvNone" hidden>Noch nichts gemerkt. Tippe bei einem Anime auf das Lesezeichen.</p></section>
+    <div class="pf-sh" id="pfSeenH" hidden><b>GESEHEN<i id="pfSeenN"></i></b></div>
     <p class="favg" id="favg" hidden></p>
     <div class="gbar" id="gbar" hidden><button type="button" class="gback" id="gback">← Alle Genres</button><h3 id="gtitle"></h3></div>
     <div class="tiles" id="tiles" hidden></div>
     <section class="dt" id="dayTip" hidden aria-label="Tipp des Tages"><div class="dt-body" id="dtBody"></div></section>
     <section class="news" id="news" hidden aria-label="News"></section>
+    <section class="chats" id="chats" hidden aria-label="Chats"></section>
     <section class="tp-wrap" id="tipRow" hidden aria-label="Tipps von Freunden"></section>
     <ol class="grid" id="list"></ol>
     <ul class="shelf" id="shelf" hidden></ul>
@@ -3213,7 +3260,7 @@ const MAIN_G = {"Yatagarasu": "Fantasy", "Raven of the Inner Palace": "Mystery",
 let neuView = false; // eigene Ansicht „Neu in der Liste“ (nur im Reiter Alle, wird nicht gespeichert)
 const byNew = [...items].sort((a, b) => (REL[b.key] || "").localeCompare(REL[a.key] || "") || b.mine - a.mine);
 // In „Gesehen“ gibt es kein Sortieren (im Regal sieht man kein Datum): dort immer nach Wertung
-const effSort = () => state.view === "seen" ? "mine" : state.sort;
+const effSort = () => state.view === "all" ? state.sort : "mine"; // V414: Sortieren, Suche und Filter gelten nur bei „Alle“
 const sorted = () => effSort() === "neu" ? byNew : byMine;
 byMine.forEach((it, i) => it.rank = i + 1);
 // Platz innerhalb jedes Genres
@@ -3604,8 +3651,8 @@ const scrollMem = {};
 let tabToken = 0, tabPending = false;
 const memKey = () => state.view === "genres" ? "genres:" + (state.g2 || "") : state.view;
 const isAppMode = () => document.documentElement.classList.contains("app");
-document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
-  const v = b.dataset.view;
+// V414: auch „Alle ›“ bei Gemerkt im Profil und „‹ Profil“ wechseln so die Ansicht
+function goView(v) {
   if (user && Date.now() - (tipAt || 0) > 60000) tipLoad();
   // Beim Reiterwechsel klappt das Filter-Feld zu, die Filter selbst bleiben aktiv
   if (v !== state.view) { $("#panel").hidden = true; $("#filterBtn").setAttribute("aria-expanded", "false"); }
@@ -3630,7 +3677,10 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   }
   state.view = v; if (v === "genres") state.g2 = ""; neuView = false;
   sync(); render();
-}));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => goView(b.dataset.view)));
+$("#pfSvAll").addEventListener("click", () => goView("saved"));
+$("#vBack").addEventListener("click", () => goView("seen"));
 const toMain = () => { const t = document.querySelector("main").getBoundingClientRect().top; if (t < 0) jumpTo(getY() + t); };
 $("#tiles").addEventListener("click", e => {
   const t = e.target.closest(".tile"); if (!t) return;
@@ -3651,7 +3701,7 @@ function sync() {
   document.querySelectorAll(".seg button[data-type]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.type === state.type)));
   document.querySelectorAll(".seg button[data-sort]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.sort === state.sort)));
   ["onlyDe", "hideSeen"].forEach(k => $("#" + k).setAttribute("aria-pressed", String(state[k])));
-  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
+  { const tv = state.view === "saved" ? "seen" : state.view; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === tv))); } // V414: Gemerkt gehört zum Profil
   if (typeof placeLens === "function") placeLens();
   $("#hideSeen").hidden = state.view === "seen";
   $("#sortRow").hidden = state.view === "seen";
@@ -3749,17 +3799,17 @@ function qOk(it) {
   return qTest(it);
 }
 function filtered() {
-  const inGenre = state.view === "genres";
+  const inGenre = state.view === "genres", fx = state.view === "all"; // V414: Suche und Filter gelten nur bei „Alle“
   return (neuView ? byAddedOf(sorted()) : sorted()).filter(it =>
     (neuView || effSort() !== "neu" || isNeu(it)) &&
     (!neuView || isFresh(it)) &&
     (!inGenre || inSel(it)) &&
-    (!state.type || it.type === state.type) &&
-    (!state.onlyDe || it.dub === "de") &&
-    (!state.hideSeen || state.view === "seen" || !seen.has(it.id)) &&
+    (!fx || !state.type || it.type === state.type) &&
+    (!fx || !state.onlyDe || it.dub === "de") &&
+    (!fx || !state.hideSeen || !seen.has(it.id)) &&
     (state.view !== "saved" || saved.has(it.id)) &&
     (state.view !== "seen" || seen.has(it.id)) &&
-    qOk(it) &&
+    (!fx || qOk(it)) &&
     (!prisc || isRom(it))
   );
 }
@@ -3770,7 +3820,7 @@ function status(n) {
   const nSaved = cnt(saved), nSeen = cnt(seen);
   $("#n-all").textContent = prisc ? items.filter(isRom).length : topList.length; $("#n-saved").textContent = nSaved; $("#n-seen").textContent = nSeen;
   $("#n-saved").classList.toggle("zero", !nSaved); $("#n-seen").classList.toggle("zero", !nSeen);
-  const active = state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]);
+  const active = state.view === "all" && !!(state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]));
   // Gemerkt: dazu die Zeit, die alle gezeigten Titel zusammen dauern
   let hrs = "";
   if (state.view === "saved" && n > 0 && cardEls) {
@@ -3809,13 +3859,7 @@ const FEATURED = (() => {
   return out;
 })();
 // Kacheln zählen nur Titel, die zu den eingestellten Filtern und der Suche passen (wie die Liste beim Öffnen)
-const passes = it =>
-  (state.sort !== "neu" || isNeu(it)) &&
-  (!state.type || it.type === state.type) &&
-  (!state.onlyDe || it.dub === "de") &&
-  (!state.hideSeen || !seen.has(it.id)) &&
-  qOk(it) &&
-  (!prisc || isRom(it));
+const passes = it => !prisc || isRom(it); // V414: Kacheln zählen alle Titel (Suche und Filter gibt es nur bei „Alle“)
 // Genres ohne passenden Titel werden ausgeblendet, die Zahl oben zählt nur die sichtbaren
 let tileCount = GENRES.length;
 // Kurztitel für die Kacheln: „Frieren – Nach dem Ende der Reise“ → „Frieren“ (zu kurze Reste wie „86“ bleiben lang)
@@ -3864,7 +3908,8 @@ function headFor() {
   top.classList.toggle("sub", sub);
   top.classList.toggle("nopick", sub);
   top.dataset.v = state.view;
-  $("#vtText").textContent = { genres: "Genres", saved: "Gemerkt", seen: "Profil", news: "News" }[state.view] || "";
+  $("#vtText").textContent = { genres: "Genres", saved: "Gemerkt", seen: "Profil", news: "News", chats: "Chats" }[state.view] || "";
+  $("#vBack").hidden = state.view !== "saved";
   // Konto-Knopf: in der App auf jedem Reiter oben rechts – bei Alle in der Stand-Zeile, sonst neben dem großen Titel
   const ab = document.getElementById("acct"), host = sub && document.documentElement.classList.contains("app") ? $("#vtitle") : top.querySelector(".eyebrow");
   if (ab && ab.parentNode !== host) host === top.querySelector(".eyebrow") ? host.prepend(ab) : host.append(ab);
@@ -4591,11 +4636,11 @@ function placeCards(list) {
   for (let i = els.length - 1; i >= 0; i--) if (!keep[i]) L.insertBefore(els[i], i + 1 < els.length ? els[i + 1] : null);
 }
 function render() {
-  if (state.view !== "seen") { $("#shelf").hidden = true; $("#favg").hidden = true; }
+  if (state.view !== "seen") { $("#shelf").hidden = true; $("#favg").hidden = true; $("#pfSaved").hidden = true; $("#pfSeenH").hidden = true; }
   if (state.view !== "saved") $("#cmp").hidden = true;
   headFor();
   renderProg();
-  arrowOff = (state.view === "genres" && !state.g2) || ((state.view === "saved" || state.view === "seen") && !filtered().length);
+  arrowOff = state.view === "chats" || (state.view === "genres" && !state.g2) || ((state.view === "saved" || state.view === "seen") && !filtered().length);
   requestAnimationFrame(onScroll);
   if (!cardEls) { buildCards(); applyCovers(); setTimeout(loadCovers, 1200); setTimeout(frCards, 0); } // Freunde in den Kacheln (aus dem Speicher, sofort)
   requestAnimationFrame(() => { if (window.fitAll) window.fitAll(); });
@@ -4605,8 +4650,17 @@ function render() {
   $("#news").hidden = !newsView; $("#newsSeg").hidden = !newsView;
   if (newsView) {
     $("#tiles").hidden = true; $("#gbar").hidden = true; $("#list").hidden = true; $("#empty").hidden = true;
+    $("#chats").hidden = true;
     status(-1); renderNews(); tipRow();
     store(KEY_NEWSDAY, isoDay(new Date())); updNewsDot(); airRefresh();
+    return;
+  }
+  // V414: Reiter Chats
+  const chatsView = state.view === "chats";
+  $("#chats").hidden = !chatsView;
+  if (chatsView) {
+    $("#tiles").hidden = true; $("#gbar").hidden = true; $("#list").hidden = true; $("#empty").hidden = true;
+    status(-1); if (typeof chatsRender === "function" && typeof chatLast === "function") chatsRender(); tipRow();
     return;
   }
   const tilesView = state.view === "genres" && !state.g2;
@@ -4624,7 +4678,7 @@ function render() {
   const list = filtered(), show = new Set(list.map(it => it.id)), gName = state.view === "genres" ? state.g2 : "";
   if (state.view !== "seen") placeCards(list);
   byMine.forEach(it => {
-    const el = cardEls.get(it.id), on = show.has(it.id);
+    const el = cardEls.get(it.id), on = show.has(it.id) || (el === shelfEl && state.view === "seen" && saved.has(it.id)); // V414: gemerkter Titel, im Profil aus der Reihe geöffnet
     if (el.hidden === on) el.hidden = !on;
     if (on) { const gr = (prisc ? it.grR : it.gr) || {}; const r = effSort() === "neu" && relText(it) ? relText(it) : gName && gr[gName] ? `Platz ${gr[gName]}` : prisc && gr.Romance ? `Platz ${gr.Romance}` : `Platz ${it.rank}`; if (el._rank.dataset.r !== r) { const isP = r.startsWith("Platz "); el._rank.dataset.r = r; el._rank.innerHTML = isP ? `<i>Platz </i>${r.slice(6)}` : esc(r); el._rank.classList.toggle("rel", !isP); } }
   });
@@ -4638,7 +4692,7 @@ function render() {
     : "Kein Titel passt zu diesen Filtern. Setz einzelne Filter zurück oder leere die Suche.";
   e.dataset.ic = /gemerkt/.test(e.textContent) ? "saved" : /gesehen markiert/.test(e.textContent) ? "seen" : "find";
   // Den gesuchten Titel gibt es in der ganzen Liste nicht: sagen, warum, und direkt auf Crunchyroll suchen lassen
-  if (state.q && !list.length && (qOk(items[0]), qMode === "none")) {
+  if (state.view === "all" && state.q && !list.length && (qOk(items[0]), qMode === "none")) {
     const raw = $("#q").value.trim();
     e.dataset.ic = "find";
     e.innerHTML = `<b class="eq-t">„${esc(raw)}“ ist nicht in der Liste</b>Entweder unter 7 Punkten oder nicht auf Crunchyroll DE.<br><a class="eq-a eq-app" href="crunchyroll://">${ICON.out}<span>In der Crunchyroll-App suchen</span></a><a class="eq-a eq-web" href="https://www.crunchyroll.com/de/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Crunchyroll suchen</span></a>`;
@@ -4692,11 +4746,23 @@ function shelfLi(it, li, eager) {
   if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u, SHELF_SIZES)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="keep">`;
   return li;
 }
-const goneSeen = () => state.view !== "seen" || state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
+const goneSeen = () => state.view !== "seen" ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
 function renderShelf(list) {
   const on = state.view === "seen";
   // Außerhalb von Gesehen nur ausblenden: die Cover bleiben stehen, so ist das Regal beim Zurückwechseln sofort da
-  if (!on) { shelfList = []; $("#shelf").hidden = true; $("#favg").hidden = true; $("#goneBox").hidden = true; return; }
+  if (!on) { shelfList = []; $("#shelf").hidden = true; $("#favg").hidden = true; $("#goneBox").hidden = true; $("#pfSaved").hidden = true; $("#pfSeenH").hidden = true; return; }
+  // V414: Gemerkt als Reihe zum Wischen über Gesehen (Cover bleiben stehen wie im Regal)
+  {
+    const sv = byMine.filter(it => saved.has(it.id) && (!prisc || isRom(it))), row = $("#pfSvRow");
+    const haveS = new Map([...row.children].map(li => [li.dataset.id, li])), wantS = new Set(sv.map(it => it.id));
+    haveS.forEach((li, id) => { if (!wantS.has(id)) li.remove(); });
+    let pv = null;
+    sv.forEach((it, i) => { const li = shelfLi(it, haveS.get(it.id), i < 4); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
+    const mins = sv.reduce((a, it) => a + minutesOf(it), 0);
+    $("#pfSvN").textContent = sv.length ? `${sv.length}${mins ? ` · ${Math.max(1, Math.round(mins / 60))} Std.` : ""}` : "";
+    $("#pfSvAll").hidden = !sv.length; row.hidden = !sv.length; $("#pfSvNone").hidden = !!sv.length; $("#pfSaved").hidden = false;
+    $("#pfSeenH").hidden = !(list.length + goneSeen().length); $("#pfSeenN").textContent = list.length + goneSeen().length;
+  }
   // V399: entfernte, aber gesehene Titel unten in eigenem Bereich (nicht antippbar, nur bei leerer Suche und ohne Filter)
   const gl = goneSeen(), gb = $("#goneBox"), gsig = gl.map(it => it.id).join();
   gb.hidden = !gl.length;
@@ -4837,6 +4903,8 @@ function closeShelf() {
   if (tipBack) { tipBack = false; setTimeout(() => tipResume(0), 280); } // aus „Neuer Tipp“ geöffnet: nächster Tipp
 }
 $("#shelf").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
+$("#pfSvRow").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
+$("#pfSvRow").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
 $("#goneShelf").addEventListener("click", e => { const li = e.target.closest("li[data-gone]"); if (li) openGone(li.dataset.gone); });
 $("#goneShelf").addEventListener("keydown", e => { const li = e.target.closest("li[data-gone]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openGone(li.dataset.gone); } });
 $("#shelf").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
@@ -5456,7 +5524,7 @@ const saveSession = () => {
 };
 const resume = (() => {
   if (!SC) return null;
-  try { const r = JSON.parse(sessionStorage.getItem(SESSION) || "null"); return r && ["all", "genres", "news", "saved", "seen"].includes(r.view) ? r : null; } catch (e) { return null; }
+  try { const r = JSON.parse(sessionStorage.getItem(SESSION) || "null"); return r && ["all", "genres", "news", "saved", "seen", "chats"].includes(r.view) ? r : null; } catch (e) { return null; }
 })();
 if (resume) {
   state.view = resume.view;
@@ -5966,7 +6034,7 @@ function frRender() {
   chip.classList.toggle("none", !n);
   chip.innerHTML = n ? `<span class="pf-stack" aria-hidden="true">${friends.slice(0, 3).map(frFace).join("")}</span>${n} ${n === 1 ? "Freund" : "Freunde"}` : "+ Freunde";
   chip.setAttribute("aria-label", n ? `${n} ${n === 1 ? "Freund" : "Freunde"} anzeigen` : "Freunde hinzufügen");
-  const chatMode = CHAT_DEMO === true; // TEST 2: eine Liste für Freunde und Gespräche, neuestes Gespräch oben
+  const chatMode = false; // V414 Test 4: Gespräche stehen im Reiter Chats, die Freundesliste zeigt wieder nur die Freunde
   const frL = chatMode ? friends.slice().sort((a, b) => ((chatLast(b.uid) || {}).at || 0) - ((chatLast(a.uid) || {}).at || 0)) : friends;
   $("#frList").innerHTML = frL.map(f => { const st = frStat(f), both = st.list.filter(it => seen.has(it.id)).length;
     return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-r"><span class="fl-when"></span><em class="fl-n" hidden></em></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
@@ -6310,7 +6378,6 @@ frListOv.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) { frListOv.hidden = true; delete frListOv.dataset.mode; frSig = ""; return; }
   if (e.target.closest("#frListAdd")) { frOpenAdd(); return; }
   const ch = e.target.closest("[data-chat]"); if (ch) { chatOpen(ch.dataset.chat); return; } // TEST: Nachrichten
-  if (CHAT_DEMO === true) { const r = e.target.closest(".fl-it[data-uid]"); if (r && !e.target.closest(".fr-av")) { chatOpen(r.dataset.uid); return; } } // TEST 2: Zeile = Chat, Bild = Profil
   const b = e.target.closest("[data-uid]");
   if (b && friends.some(f => f.uid === b.dataset.uid)) { frListOv.classList.add("under"); frOv.classList.add("from-list"); frShow(b.dataset.uid); }
 });
@@ -7139,14 +7206,31 @@ var chatPrev = m => !m ? "" : (m.from === "me" ? "Du: " : "") + (m.t === "tip" ?
 // Rote Punkte: Reiter „Profil“, Freunde-Knopf, Liste und Profil des Freundes
 function chatBadges() {
   if (!CHAT_DEMO) return;
-  const n = chatTotal(), tab = $("#tab-seen");
-  let dot = tab.querySelector(".cdot"); if (!dot) { dot = document.createElement("i"); dot.className = "cdot"; dot.setAttribute("aria-hidden", "true"); tab.append(dot); }
-  dot.hidden = !n;
-  { const pc = $("#pfChat"); pc.hidden = true; }
-  const chip = $("#pfFr"); if (chip) { let e = chip.querySelector(".cbdg"); if (!e) { e = document.createElement("em"); e.className = "cbdg"; chip.append(e); } e.textContent = n; e.hidden = !n; }
-  document.querySelectorAll("[data-chat]").forEach(b => { const e = b.querySelector("em"); if (e) { const k = chatUnread(b.dataset.chat); e.textContent = k; e.hidden = !k; } });
-  document.querySelectorAll(".fl-it[data-uid]").forEach(r => { const uid = r.dataset.uid, m = chatLast(uid), s = r.querySelector(".fl-msg"); if (!s) return; s.textContent = chatPrev(m); s.classList.toggle("nu", !!chatUnread(uid)); const w = r.querySelector(".fl-when"); if (w) w.textContent = m ? chatWhen(m.at) : ""; const fn = r.querySelector(".fl-n"); if (fn) { const k = chatUnread(uid); fn.textContent = k; fn.hidden = !k; } });
+  const n = chatTotal(), e = $("#chatTabN");
+  if (e) { e.textContent = n; e.hidden = !n; }
+  const dot = $("#tab-seen .cdot"); if (dot) dot.remove();
+  const cb = $("#pfFr .cbdg"); if (cb) cb.remove();
+  $("#pfChat").hidden = true;
+  document.querySelectorAll("[data-chat] > em").forEach(x => { const k = chatUnread(x.parentNode.dataset.chat); x.textContent = k; x.hidden = !k; });
+  if (state.view === "chats") chatsRender();
 }
+// Reiter Chats: neueste Gespräche oben, darunter Freunde ohne Gespräch
+var chatsSig = "";
+function chatsRender() {
+  const box = $("#chats"); if (!box) return;
+  const fs = chatFriends().slice().sort((a, b) => ((chatLast(b.uid) || {}).at || 0) - ((chatLast(a.uid) || {}).at || 0));
+  const withC = fs.filter(f => chatLast(f.uid)), noC = fs.filter(f => !chatLast(f.uid));
+  const row = f => { const m = chatLast(f.uid), u = chatUnread(f.uid), st = frStat(f);
+    return `<div class="cl-r${u ? " nu" : ""}" data-chat="${esc(f.uid)}" role="button" tabindex="0"><button type="button" class="cl-av" data-pf="${esc(f.uid)}" aria-label="Profil von ${esc(f.name)}">${frFace(f)}</button><span class="cl-x"><b>${esc(f.name)}</b><span>${m ? esc(chatPrev(m)) : `${esc(st.rank)} · ${st.n} gesehen`}</span></span>${m ? `<span class="cl-rt"><small>${esc(chatWhen(m.at))}</small>${u ? `<em>${u}</em>` : ""}</span>` : `<span class="cl-go">Schreiben</span>`}</div>`; };
+  const html = (fs.length ? withC.map(row).join("") + (noC.length ? `<p class="cl-sub">${withC.length ? "Noch kein Chat" : "Deine Freunde"}</p>` + noC.map(row).join("") : "") : `<p class="cl-none">Noch keine Freunde. Füg welche hinzu, dann könnt ihr euch hier schreiben.</p>`)
+    + `<button type="button" class="cl-add" id="chatsAdd">＋ Freund hinzufügen</button>`;
+  if (html !== chatsSig) { chatsSig = html; box.innerHTML = html; }
+}
+$("#chats").addEventListener("click", e => {
+  if (e.target.closest("#chatsAdd")) { frOpenAdd(); return; }
+  const pf = e.target.closest("[data-pf]"); if (pf) { frShow(pf.dataset.pf); return; }
+  const r = e.target.closest("[data-chat]"); if (r) chatOpen(r.dataset.chat);
+});
 // Oberfläche (einmal anlegen)
 var chatOv = null, chatPick = null, chatFit = () => {};
 function chatBuild() {
@@ -7267,6 +7351,7 @@ function chatDemoSetup() {
 }
 function chatDemoReset() { chatTimers.forEach(clearTimeout); chatTimers = []; chatTyping = ""; chatDB = chatSeed(); chatSave(); chatBadges(); if (chatOv && !chatOv.hidden) chatRender(); frSig = ""; if (!frListOv.hidden) frRender(); }
 if (CHAT_DEMO) { chatDemoSetup(); setTimeout(chatBadges, 0); }
+if (state.view === "chats") chatsRender();
 </script>
 <script>
 // Start des großen Skripts (steht oben als Text bereit). In der Home-Bildschirm-App läuft es erst, wenn das Startbild
