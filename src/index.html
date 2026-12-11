@@ -22,6 +22,8 @@
 <meta property="og:image:height" content="180">
 <meta property="og:image:alt" content="Goldener Wertungs-Stempel 9,0 von 10">
 <meta name="twitter:card" content="summary">
+<!-- V417: Suchmaschinen sollen die App nicht aufnehmen – sie ist nur für Leute mit dem Link. Die Vorschau beim Teilen (WhatsApp) bleibt, die kommt aus den og:-Angaben oben -->
+<meta name="robots" content="noindex, nofollow">
 <title>Die besten Animes auf Crunchyroll</title>
 <!-- Mit den Cover-Servern schon beim Start verbinden: die ersten Cover kommen schneller -->
 <link rel="preconnect" href="https://s4.anilist.co">
@@ -2049,7 +2051,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V417</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V419</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4300,14 +4302,21 @@ function crAt(at, mid) {
   }
   return 0;
 }
-// Nächster Termin eines Titels: { kind: "ep" (Folge mit Zeitpunkt) | "soon" (Staffel angekündigt), at, ep, first, own, y, mo, d, mid }
+// V418: Termine von AniList, die nur Platzhalter sind (nicht angekündigt). AniList-ID → [Zeitpunkt in news.json (Sekunden), Jahr, Monat oder 0].
+// Solange news.json genau diesen Zeitpunkt nennt, zeigt die App nur „Folge N kommt Monat/Jahr“. Nennt AniList einen anderen Termin, gilt wieder dieser.
+const AIR_HOLD = {
+  21: [1798985760, 2027, 0] // One Piece: AniList sagt Folge 1181 am 3.1.2027, angekündigt ist nur „2027“ (Fuji TV zeigt am 3.1. Neujahrsprogramm), Stand 11.12.2026
+};
+// Nächster Termin eines Titels: { kind: "ep" (Folge mit Zeitpunkt) | "soon" (Staffel angekündigt, bei AIR_HOLD mit ep), at, ep, first, own, y, mo, d, mid }
 function airOf(it) {
   const ids = (air.w || WATCH)[it.key]; if (!ids) return null;
   const now = Date.now(); let best = null;
   for (const raw of ids) {
     const a = air.m[Math.abs(raw)]; if (!a) continue;
     const [st, at, ep, y, mo, d] = a; let x = null;
-    if (at && at * 1000 > now - 36 * 3600e3) { const cr = crAt(at * 1000, Math.abs(raw)); x = { it, kind: "ep", at: cr || at * 1000, tm: !!cr, ep, first: ep === 1, own: raw < 0, mid: Math.abs(raw) }; }
+    const hold = AIR_HOLD[Math.abs(raw)];
+    if (hold && at === hold[0]) x = { it, kind: "soon", at: new Date(hold[1], (hold[2] || 12) - 1, hold[2] ? 28 : 31, 23).getTime(), y: hold[1], mo: hold[2], d: 0, ep, own: raw < 0, mid: Math.abs(raw) };
+    else if (at && at * 1000 > now - 36 * 3600e3) { const cr = crAt(at * 1000, Math.abs(raw)); x = { it, kind: "ep", at: cr || at * 1000, tm: !!cr, ep, first: ep === 1, own: raw < 0, mid: Math.abs(raw) }; }
     else if (st === 2) {
       const t = y ? new Date(y, (mo || 12) - 1, d || (mo ? 28 : 31), 23).getTime() : Infinity;
       if (t > now - 2 * DAY_MS) x = { it, kind: "soon", at: t, y, mo, d, own: raw < 0, mid: Math.abs(raw) }; // Termin schon vorbei: Daten veraltet, nichts zeigen
@@ -4340,6 +4349,7 @@ function dayLabel(t) {
   return d === 0 ? "Heute" : d === 1 ? "Morgen" : d === -1 ? "Gestern" : fmtDeDate.format(new Date(t));
 }
 function soonText(x) {
+  if (x.ep) return `Folge ${x.ep} kommt ${x.mo ? `im ${MON_DE[x.mo - 1]} ` : ""}${x.y}`; // V418: Termin nur ungefähr bekannt (AIR_HOLD)
   if (x.d) return "startet am " + new Date(x.y, x.mo - 1, x.d).toLocaleDateString("de-DE", x.y !== new Date().getFullYear() ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
   return x.mo ? `startet im ${MON_DE[x.mo - 1]} ${x.y}` : x.y ? `startet ${x.y}` : "ist angekündigt";
 }
@@ -4357,6 +4367,7 @@ function dtDress(el, it) {
     const p = document.createElement("p"); p.className = "nxl";
     p.innerHTML = V_CLOCK + "<span>" + (x.kind === "ep"
       ? (x.at <= Date.now() ? `Neue Folge: <b>${dtWhen(x.at, x.tm)}</b> · <span class="nw1">Folge ${x.ep}</span>` : `${x.first ? (x.own ? "Start" : "Neue Staffel") : "Nächste Folge"}: <b>${dtWhen(x.at, x.tm)}</b> · <span class="nw1">Folge ${x.ep}</span>`)
+      : x.ep ? `Nächste Folge: <b>${x.mo ? MON_DE[x.mo - 1] + " " : ""}${x.y}</b> · <span class="nw1">Folge ${x.ep}</span>`
       : `${x.own ? "Der Anime" : "Neue Staffel"} <b>${soonText(x)}</b>`) + "</span>";
     foot.before(p);
   }
