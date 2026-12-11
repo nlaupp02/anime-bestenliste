@@ -1,0 +1,39 @@
+# Anime-Chat: Einstellungen für den Cloudflare-Dienst
+name = "anime-chat"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Nichts mitschreiben
+[observability]
+enabled = false
+
+[vars]
+FB_PROJECT = "anime-bestenliste"
+ORIGINS = "https://nlaupp02.github.io"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[durable_objects.bindings]]
+name = "USER"
+class_name = "User"
+
+[[durable_objects.bindings]]
+name = "QUOTA"
+class_name = "Quota"
+
+[[durable_objects.bindings]]
+name = "FILES"
+class_name = "Files"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room", "User", "Quota", "Files"]
+
+# Später möglich (mehr Platz für Fotos, 10 GB statt 5 GB): R2-Speicher anschließen.
+# Dann diese drei Zeilen ohne das # davor:
+# [[r2_buckets]]
+# binding = "BLOBS"
+# bucket_name = "anime-chat"
