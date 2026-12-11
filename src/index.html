@@ -1328,6 +1328,76 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .cl-sub { margin: 18px 0 2px; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 .cl-none { color: var(--muted); text-align: center; padding: 26px 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; margin: 4px 0 0; }
 /* ===== Nachrichten mit Freunden (TEST 5): Chat im Signal-Stil, in den Farben der App ===== */
+/* ===== V414 Test 8: flüssige Übergänge (wie in WhatsApp), Start-Screen mit PIN, Info ===== */
+.chat { z-index: 1; }
+.ch-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.chat-ov.sl { background: none; }
+.chat-ov.sl .chat { will-change: transform; box-shadow: -14px 0 44px rgba(0, 0, 0, .5); }
+.chat-ov.out { pointer-events: none; }
+#tab-chats .cb:not([hidden]) { animation: cbPop .32s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes cbPop { from { transform: scale(.3); opacity: 0; } }
+.ch-e2e { align-self: center; margin: 2px 0 10px; }
+.ch-e2e button, .cl-e2e { display: inline-flex; gap: 7px; align-items: center; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .10); background: rgba(40, 43, 60, .86); color: var(--muted); font: inherit; font-size: 12.8px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+.ch-e2e svg, .cl-e2e svg { width: 15px; height: 15px; color: var(--ok); flex: none; }
+.ch-e2e b, .cl-e2e b { color: var(--ink); font-weight: 700; }
+.cl-e2e { display: flex; width: max-content; max-width: 100%; margin: 22px auto 0; background: var(--chip); }
+/* Start-Screen und Info liegen als Ebene im Chat-Fenster (folgt so auch der Tastatur) */
+.su { position: absolute; inset: 0; z-index: 9; background: var(--cbg); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 8px) 24px calc(env(safe-area-inset-bottom, 0px) + 18px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.su[hidden] { display: none; }
+.su.in { animation: suIn .28s cubic-bezier(.22, .9, .28, 1); }
+@keyframes suIn { from { opacity: 0; transform: translateY(18px); } }
+.su > * { flex: none; }
+.su-hd { position: relative; height: 44px; display: grid; place-items: center; font-size: 17px; font-weight: 700; margin: 0 -12px; }
+.su-hd .ch-bk { position: absolute; left: 0; top: 0; }
+.su-ring { align-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 22px 0 18px; color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); }
+.su-ring svg { width: 30px; height: 30px; }
+.su-h { margin: 0; font-family: var(--f-body); font-weight: 800; font-size: clamp(20px, 6.4vw, 25px); line-height: 1.18; text-align: center; letter-spacing: -.01em; text-wrap: balance; }
+.su-sub { margin: 8px 4px 0; text-align: center; color: var(--muted); font-size: 15.5px; line-height: 1.4; text-wrap: balance; }
+.su-ls { margin-top: 22px; border-top: 1px solid var(--line); }
+.su-li { display: flex; gap: 13px; align-items: flex-start; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+.su-li > i { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.su-li > i svg { width: 14px; height: 14px; }
+.su-li b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+.su-li span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+.su-pin { margin-top: auto; padding-top: 22px; }
+.su-lb { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); margin: 0 4px 8px; }
+.su-fld { display: block; width: 100%; height: 56px; margin: 0; border-radius: 28px; background: #1A1D2A; border: 1.5px solid var(--line); color: var(--ink); font: inherit; font-size: 17px; text-align: center; padding: 0 22px; outline: 0; -webkit-appearance: none; appearance: none; caret-color: var(--gold); transition: border-color .15s, box-shadow .15s; }
+.su-fld.has { font-size: 24px; letter-spacing: .3em; -webkit-text-security: disc; }
+.su-fld::placeholder { color: #7E8497; opacity: 1; }
+.su-fld:focus { border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 15%, transparent); }
+.su-fld.err { border-color: var(--hanko); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hanko) 15%, transparent); animation: suShake .34s; }
+@keyframes suShake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 90% { transform: translateX(2px); } }
+.su-hint { margin: 10px 6px 0; text-align: center; font-size: 13.2px; line-height: 1.4; color: var(--muted); }
+.su-hint.err { color: var(--hanko); font-weight: 600; }
+.su-alt { display: block; margin: 8px auto 0; border: 0; background: none; color: var(--gold); font: inherit; font-weight: 700; font-size: 15.5px; padding: 8px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.su-alt[hidden] { display: none; }
+.su-go { display: block; width: 100%; margin: 8px 0 0; height: 54px; border-radius: 27px; border: 0; background: var(--gold); color: var(--on-gold); font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+.su-go:disabled { background: #242838; color: #8E93A6; cursor: default; }
+.su-go:not(:disabled):active { filter: brightness(1.08); }
+/* Beim Tippen (und beim zweiten Schritt) rückt alles zusammen, damit Feld und Knopf über der Tastatur bleiben */
+.su.typ .su-ring, .su.typ .su-ls, .su.two .su-ring, .su.two .su-ls { display: none; }
+.su.typ .su-h, .su.two .su-h { margin-top: 24px; font-size: clamp(19px, 5.9vw, 23px); }
+.su.typ .su-pin, .su.two .su-pin { margin-top: 0; }
+.chat.kbd .su.typ .su-h { margin-top: 12px; }
+.chat.kbd .su.typ .su-pin { padding-top: 16px; }
+/* kleine iPhones und Safari: ohne das runde Schloss, auf den ganz kleinen ohne die zweite Zeile der Punkte */
+.chat.hs .su:not(.typ):not(.two) .su-ring { display: none; }
+.chat.hs .su:not(.typ):not(.two) .su-h { margin-top: 18px; }
+.chat.hs .su-ls { margin-top: 16px; } .chat.hs .su-li { padding: 10px 2px; }
+.chat.hxs .su:not(.info) .su-li span { display: none; }
+.chat.hxs .su-pin { padding-top: 14px; }
+.chat.hxs .su-li { padding: 8px 2px; } .chat.hxs .su-sub { font-size: 14.5px; margin-top: 6px; } .chat.hxs .su-hint { font-size: 12.4px; margin-top: 8px; } .chat.hxs .su-alt { margin-top: 4px; padding: 6px 10px; } .chat.hxs .su-go { margin-top: 4px; height: 50px; }
+/* Info: Schalter und „PIN ändern“ */
+.su-set { margin-top: 22px; border-radius: 18px; background: #161927; border: 1px solid rgba(255, 255, 255, .07); overflow: hidden; }
+.su-set > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.su-set > button:first-child { border-top: 0; }
+.su-set > button em { font-style: normal; color: var(--muted); font-size: 20px; }
+.su-sw i { position: relative; flex: none; width: 48px; height: 29px; border-radius: 15px; background: #3A3F52; transition: background .2s; }
+.su-sw i::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); transition: transform .2s cubic-bezier(.3, 1.3, .5, 1); }
+.su-sw[aria-checked="true"] i { background: var(--ok); }
+.su-sw[aria-checked="true"] i::after { transform: translateX(19px); }
+.su-note { margin: 9px 6px 0; font-size: 12.8px; line-height: 1.4; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .su.in, .su-fld.err, #tab-chats .cb:not([hidden]) { animation: none; } }
 .chat-ov { --cbg: #0B0D16; --glass: rgba(40, 43, 60, .86); z-index: 44; padding: 0; display: block; place-items: initial; background: var(--cbg); }
 html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .chat { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--cbg); overflow: hidden; } /* Höhe = sichtbarer Bereich (per JS), das Fenster selbst reicht wie alle Fenster über den Rand */
@@ -1989,7 +2059,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Test 7</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Test 8</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2050,7 +2120,7 @@ html:not(.app) .dt { max-width: 560px; }
       <div class="pfh-login" id="pfLogin" hidden><p>Melde dich an, dann ist deine Liste auf allen Geräten.</p><button type="button" id="pfLoginBtn">Anmelden</button></div>
       <div class="pfh-stats"><div><b id="pfSeen">0</b><small id="pfSeenL">Gesehen</small></div><div><b id="pfHrs">0</b><small id="pfHrsL">Stunden</small></div><div><b id="pfFav">–</b><small id="pfFavL">Lieblingsgenre</small></div></div>
       <button type="button" class="ach-strip" id="achStrip" hidden></button>
-      <div class="ach-test" id="achTest" hidden><small>🧪 Nur im Artifact: zum Ausprobieren</small><div><button type="button" data-t="ban">Erfolg-Banner</button><button type="button" data-t="info">Alte Erfolge</button><button type="button" data-t="rank">Rang-Fenster</button><button type="button" data-t="all">Alle freischalten</button><button type="button" data-t="friend">Freund (Beispiel)</button><button type="button" data-t="tip">Tipp bekommen (Beispiel)</button><button type="button" data-t="tipSend">Tipp schicken (Beispiel)</button><button type="button" data-t="chat">💬 Chat (Beispiel)</button><button type="button" data-t="chatReset">Chat zurücksetzen</button><button type="button" data-t="prisc">Priscilla an/aus</button><button type="button" data-t="reset">Zurücksetzen</button></div></div>
+      <div class="ach-test" id="achTest" hidden><small>🧪 Nur im Artifact: zum Ausprobieren</small><div><button type="button" data-t="ban">Erfolg-Banner</button><button type="button" data-t="info">Alte Erfolge</button><button type="button" data-t="rank">Rang-Fenster</button><button type="button" data-t="all">Alle freischalten</button><button type="button" data-t="friend">Freund (Beispiel)</button><button type="button" data-t="tip">Tipp bekommen (Beispiel)</button><button type="button" data-t="tipSend">Tipp schicken (Beispiel)</button><button type="button" data-t="chat">💬 Chat (Beispiel)</button><button type="button" data-t="chatReset">Chat + PIN zurücksetzen</button><button type="button" data-t="prisc">Priscilla an/aus</button><button type="button" data-t="reset">Zurücksetzen</button></div></div>
       <button type="button" class="pf-fr" id="pfFr" hidden></button>
     </section>
     <section class="pfsv" id="pfSaved" hidden aria-label="Gemerkt"><div class="pf-sh"><b>GEMERKT<i id="pfSvN"></i></b><button type="button" id="pfSvAll">Alle ›</button></div><ul class="shelf pf-row" id="pfSvRow"></ul><p class="pf-none" id="pfSvNone" hidden>Noch nichts gemerkt. Tippe bei einem Anime auf das Lesezeichen.</p></section>
@@ -3802,6 +3872,10 @@ const memKey = () => state.view === "genres" ? "genres:" + (state.g2 || "") : st
 const isAppMode = () => document.documentElement.classList.contains("app");
 // V414: auch „Alle ›“ bei Gemerkt im Profil und „‹ Profil“ wechseln so die Ansicht
 function goView(v) {
+  const prev = state.view; goView0(v);
+  if (v === "chats" && state.view === "chats" && typeof chatGate === "function") chatGate(prev === "saved" ? "seen" : prev); // V414 Test 8: erstes Mal → Start-Screen mit PIN
+}
+function goView0(v) {
   if (user && Date.now() - (tipAt || 0) > 60000) tipLoad();
   // Beim Reiterwechsel klappt das Filter-Feld zu, die Filter selbst bleiben aktiv
   if (v !== state.view) { $("#panel").hidden = true; $("#filterBtn").setAttribute("aria-expanded", "false"); }
@@ -7102,7 +7176,7 @@ var ACHM = (() => {
         ach: ["start", "films", "tears", "action", "comedy", "friend", "adventure", "mystery", "prisc"], achP: ["p_first", "p_five", "p_film", "p_laugh"] };
       friends.push(demo); frShow("demo"); friends = friends.filter(f => f.uid !== "demo");
     } else if (t === "chat") { chatOpen("d-pia"); return;
-    } else if (t === "chatReset") { chatDemoReset(); toast("Chat-Beispiel zurückgesetzt"); return;
+    } else if (t === "chatReset") { chatDemoReset(); chatPinClear(); toast("Chat-Beispiel und PIN zurückgesetzt"); return;
     } else if (t === "tip") {
       // Beispiel: so kommt ein Tipp von einem Freund an (zwei Tipps, nichts davon wird gespeichert; nur „Merken“ merkt wirklich)
       const fr = friends[0] || { uid: "demo", name: "Max Beispiel", av: "akaza", seen: [], ach: [], achP: [] };
@@ -7407,7 +7481,7 @@ var chatMediaWord = im => { const n = im.length, v = im.filter(x => x.v).length;
 var chatBody = (m, quote) => !m ? "" : m.del ? "Nachricht gelöscht" : m.t === "tip" ? (!quote && m.x ? m.x : "Tipp: " + shortT((items.find(i => i.id === m.id) || { title: "" }).title)) : m.t === "img" ? (m.x ? (m.im.every(x => x.v) ? "🎥 " : "📷 ") + m.x : chatMediaWord(m.im)) : m.t === "file" ? "📄 " + ((m.f || {}).n || "Datei") : m.x;
 var chatPrev = m => chatBody(m);
 // Gesendet (ein Kreis), zugestellt (zwei Kreise), gelesen (zwei gefüllte Kreise)
-var chatStat = (c, m) => m.at <= (c.rThem || 0) ? 2 : m.at <= (c.dThem || 0) ? 1 : 0;
+var chatStat = (c, m) => m.at <= (c.rThem || 0) ? (chatPf.rr ? 2 : 1) : m.at <= (c.dThem || 0) ? 1 : 0; // Lesebestätigungen aus: höchstens „angekommen“
 var chatMark = st => `<svg class="ch-ck" viewBox="0 0 22 14" aria-label="${["Gesendet", "Zugestellt", "Gelesen"][st]}">` + (st === 2
   ? '<circle cx="7" cy="7" r="5.6" fill="currentColor"/><circle cx="15" cy="7" r="5.6" fill="currentColor" stroke="var(--ck, #000)" stroke-width="1.2"/><path d="M12.4 7.2l1.8 1.8 3.2-3.7" fill="none" stroke="var(--ck, #000)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
   : (st === 1 ? '<circle cx="7" cy="7" r="5.3" fill="none" stroke="currentColor" stroke-width="1.3"/>' : "") + `<circle cx="15" cy="7" r="5.3" fill="${st === 1 ? "var(--ck, none)" : "none"}" stroke="currentColor" stroke-width="1.3"/><path d="M12.4 7.2l1.8 1.8 3.2-3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`) + "</svg>";
@@ -7435,9 +7509,16 @@ function chatsRender() {
   const html = !all.length ? `<p class="cl-none">Noch keine Freunde. Tippe oben auf „Freund“, dann könnt ihr euch hier schreiben.</p>`
     : !fs.length ? `<p class="cl-none">Kein Freund passt zu „${esc(chatsQ.trim())}“.</p>`
     : withC.map(row).join("") + (noC.length ? `<p class="cl-sub">${withC.length ? "Noch kein Chat" : "Deine Freunde"}</p>` + noC.map(row).join("") : "");
-  if (html !== chatsSig) { chatsSig = html; box.innerHTML = html; }
+  const all2 = html + `<button type="button" class="cl-e2e" data-e2e aria-label="Ende-zu-Ende verschlüsselt. Info anzeigen">${CHAT_LOCK}<span><b>Ende-zu-Ende verschlüsselt</b> · Info</span></button>`;
+  if (all2 === chatsSig) return;
+  // Reihenfolge ändert sich (neue Nachricht): die Zeilen gleiten an ihren neuen Platz
+  const move = state.view === "chats" && !box.hidden && !chatNoMo() && box.firstElementChild;
+  const old = move ? new Map([...box.querySelectorAll(".cl-r")].map(r => [r.dataset.chat, r.getBoundingClientRect().top])) : null;
+  chatsSig = all2; box.innerHTML = all2;
+  if (old) box.querySelectorAll(".cl-r").forEach(r => { const o = old.get(r.dataset.chat); if (o == null || !r.animate) return; const dy = o - r.getBoundingClientRect().top; if (Math.abs(dy) > 2) r.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.9,.28,1)" }); });
 }
 $("#chats").addEventListener("click", e => {
+  if (e.target.closest("[data-e2e]")) { chatSuOpen("info"); return; }
   const pf = e.target.closest("[data-pf]"); if (pf) { frShow(pf.dataset.pf); return; }
   const r = e.target.closest("[data-chat]"); if (r) chatOpen(r.dataset.chat);
 });
@@ -7486,7 +7567,8 @@ function chatBuild() {
       <div class="vw-cap" id="vwCap"></div>
     </div>
     <div class="ch-mn" id="chatMn" hidden><div class="mn-bg"></div><div class="mn-em" id="mnEm"></div><div class="mn-ac" id="mnAc"></div></div>
-  </div>`;
+    <div class="su" id="chatSu" hidden></div>
+  </div><div class="ch-dim"></div>`;
   document.body.append(chatOv);
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
   chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card" role="dialog" aria-modal="true" aria-label="Anime schicken"><div class="cp-hd"><b>Anime schicken</b><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="cpQ" placeholder="Titel suchen" autocomplete="off" aria-label="Titel suchen"><div class="cp-list" id="cpList"></div></div>`;
@@ -7546,6 +7628,7 @@ function chatBuild() {
   $("#cpQ").addEventListener("input", chatPickRender);
   // Nachrichten: tippen (Foto groß, Datei öffnen, Zitat anspringen, Tipp öffnen)
   ms.addEventListener("click", e => {
+    if (e.target.closest("[data-e2e]")) { chatSuOpen("info"); return; }
     if (Date.now() - chatSup < 500) return;
     const row = e.target.closest(".ch-m"), k = row && row.dataset.k;
     const q = e.target.closest("[data-goto]"); if (q) { chatGoto(q.dataset.goto); return; }
@@ -7569,6 +7652,7 @@ function chatBuild() {
   };
   ms.addEventListener("touchstart", e => {
     if (e.touches.length !== 1) { tpEnd(false); return; }
+    if (e.touches[0].clientX <= 24) return; // vom linken Rand wischt man zurück
     const bub = e.target.closest(".ch-b"), row = bub && bub.closest(".ch-m"); if (!row || row.classList.contains("ty") || bub.classList.contains("del")) return;
     const t = e.touches[0];
     tp = { k: row.dataset.k, row, bub, x: t.clientX, y: t.clientY, mode: "", dx: 0 };
@@ -7586,6 +7670,51 @@ function chatBuild() {
   $("#pvMain").addEventListener("scroll", e => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== chatPvI && chatPvL[i]) { chatPvI = i; chatPvMark(); } }, { passive: true });
   let vwT = 0;
   $("#vwMain").addEventListener("scroll", e => { const el = e.currentTarget; clearTimeout(vwT); vwT = setTimeout(() => { if (chatVwK) chatVwSet(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }, 90); }, { passive: true });
+  // Vom linken Rand nach rechts wischen = zurück (das Fenster folgt dem Finger, wie in WhatsApp)
+  let eg = null;
+  const egBusy = () => !$("#chatMn").hidden || !$("#chatPv").hidden || !$("#chatVw").hidden || !$("#chatSu").hidden || (chatPick && !chatPick.hidden) || chatOv.classList.contains("out") || !chatUid;
+  chatOv.addEventListener("touchstart", e => {
+    eg = null; if (e.touches.length !== 1 || egBusy()) return;
+    const t = e.touches[0]; if (t.clientX > 24) return;
+    eg = { x: t.clientX, y: t.clientY, on: false, dx: 0, lx: t.clientX, lt: e.timeStamp, v: 0 };
+  }, { passive: true });
+  chatOv.addEventListener("touchmove", e => {
+    if (!eg) return; const t = e.touches[0], dx = t.clientX - eg.x, dy = t.clientY - eg.y, c = chatOv.firstElementChild, d = chatOv.querySelector(".ch-dim");
+    if (!eg.on) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { eg = null; return; }
+      eg.on = true; clearTimeout(chatAnimT); chatOv.classList.add("sl"); c.style.transition = "none"; d.style.transition = "none"; chatAttSet(false);
+    }
+    if (e.cancelable) e.preventDefault();
+    eg.v = (t.clientX - eg.lx) / Math.max(1, e.timeStamp - eg.lt); eg.lx = t.clientX; eg.lt = e.timeStamp;
+    eg.dx = Math.max(0, dx - 8); c.style.transform = `translate3d(${eg.dx}px,0,0)`; d.style.opacity = (.45 * (1 - Math.min(1, eg.dx / innerWidth))).toFixed(3);
+  }, { passive: false });
+  const egEnd = ok => {
+    if (!eg) return; const g = eg; eg = null; if (!g.on) return;
+    chatSup = Date.now();
+    if (ok && (g.dx > innerWidth * .33 || g.v > .5)) { chatClose(); return; }
+    const c = chatOv.firstElementChild, d = chatOv.querySelector(".ch-dim");
+    c.style.transition = "transform 220ms cubic-bezier(.22,.9,.28,1)"; d.style.transition = "opacity 220ms linear"; c.style.transform = "translate3d(0,0,0)"; d.style.opacity = ".45";
+    clearTimeout(chatAnimT); chatAnimT = setTimeout(() => { c.style.transition = ""; d.style.transition = ""; c.style.transform = ""; d.style.opacity = ""; chatOv.classList.remove("sl"); }, 260);
+  };
+  chatOv.addEventListener("touchend", () => egEnd(true), { passive: true });
+  chatOv.addEventListener("touchcancel", () => egEnd(false), { passive: true });
+  // Start-Screen, Info, PIN
+  const su = $("#chatSu");
+  su.addEventListener("pointerdown", e => { if (e.target.closest("#suGo, #suAlt")) e.preventDefault(); }); // die Tastatur bleibt offen
+  su.addEventListener("click", e => {
+    const t = e.target;
+    if (t.closest("[data-sux]")) { chatSuBack(); return; }
+    if (t.closest("#suGo")) { chatSuNext(); return; }
+    if (t.closest("#suAlt")) { chatSu.alpha = !chatSu.alpha; const i = $("#suPin"); i.value = ""; chatSuStep(); i.blur(); chatSuFocus(); return; }
+    const pr = t.closest("[data-pref]");
+    if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
+    if (t.closest("[data-supin]")) { chatSu.mode = "pin"; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); chatSuFocus(); }
+  });
+  su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
+  su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
+  su.addEventListener("focusin", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); su.classList.add("typ"); setTimeout(() => { const g = $("#suGo"); if (g && document.activeElement === $("#suPin")) g.scrollIntoView({ block: "nearest" }); }, 380); });
+  su.addEventListener("focusout", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); chatSuT = setTimeout(() => { const i = $("#suPin"); if (i && document.activeElement !== i && !i.value && chatSu.step === 1 && chatSu.mode === "setup") su.classList.remove("typ"); }, 350); });
   // iPhone-Tastatur: das Fenster folgt dem sichtbaren Bereich, damit das Eingabefeld über der Tastatur bleibt.
   // Oben genau am sichtbaren Bereich: In Safari und im Claude-Fenster steht die Seite intern 200px weit „gerollt“ (OFF),
   // das Fenster beginnt aber ganz oben auf der Seite. Ohne Ausgleich lag der Kopf des Chats unsichtbar darüber und unten blieb Platz frei.
@@ -7595,6 +7724,7 @@ function chatBuild() {
     if (chatOv.hidden) return;
     const c = chatOv.firstElementChild, h = Math.round(vv ? vv.height : innerHeight), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     c.classList.toggle("kbd", !!vv && innerHeight - vv.height > 120);
+    c.classList.toggle("hs", h < 760); c.classList.toggle("hxs", h < 650);
     const sig = h + "|" + t; if (sig === fitSig && c.style.height) return; fitSig = sig;
     c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
   };
@@ -7654,16 +7784,17 @@ function chatMsgHTML(m, f) {
 function chatRender(bottom) {
   if (!chatOv || chatOv.hidden) return;
   const f = chatF(); if (!f) return;
-  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; $("#chatSub").hidden = chatTyping !== chatUid;
+  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; $("#chatSub").hidden = !(chatPf.ty && chatTyping === chatUid);
   const c = chatConv(chatUid), box = $("#chatMs"), stick = bottom || chatNear(), want = [];
   const grp = (a, b) => !!a && !!b && a.from === b.from && !a.del && !b.del && Math.abs(a.at - b.at) < 120e3 && deDay(a.at) === deDay(b.at);
   let lastDay = -1;
+  want.push({ key: "e2e", cls: "ch-e2e", html: `<button type="button" data-e2e aria-label="Ende-zu-Ende verschlüsselt. Info anzeigen">${CHAT_LOCK}<span><b>Ende-zu-Ende verschlüsselt</b> · Info</span></button>` });
   c.m.forEach((m, i) => {
     const html = chatMsgHTML(m, f); if (!html) return;
     const d = deDay(m.at); if (d !== lastDay) { want.push({ key: "day" + d, cls: "ch-day", html: esc(chatDay(m.at)) }); lastDay = d; }
     want.push({ key: m.k, cls: `ch-m ${m.from === "me" ? "r" : "l"}${grp(c.m[i - 1], m) ? " gp" : ""}${grp(m, c.m[i + 1]) ? " gn" : ""}${!m.del && m.rx && Object.values(m.rx).some(Boolean) ? " hasrx" : ""}`, html });
   });
-  if (chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
+  if (chatPf.ty && chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
   if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `Schreib ${esc(f.name)} etwas, schick ein Foto oder mit ＋ einen Anime-Tipp.` });
   const have = new Map([...box.children].map(el => [el.dataset.k, el])), first = !box.childElementCount;
   let prev = null;
@@ -7690,20 +7821,139 @@ function chatMarks() {
   const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m]));
   $("#chatMs").querySelectorAll(".ch-st").forEach(e => { const row = e.closest(".ch-m"), m = row && by.get(row.dataset.k); if (!m) return; const s = String(chatStat(c, m)); if (e.dataset.s !== s) { e.dataset.s = s; e.innerHTML = chatMark(+s); } });
 }
+// Fenster schiebt sich von rechts herein und wieder hinaus; dahinter wird es kurz dunkler
+var chatAnimT = 0, chatNoMo = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+function chatSlide(open, done) {
+  const c = chatOv.firstElementChild, d = chatOv.querySelector(".ch-dim"), ms = open ? 340 : 270;
+  clearTimeout(chatAnimT);
+  const end = () => { c.style.transition = ""; d.style.transition = ""; c.style.transform = ""; d.style.opacity = ""; chatOv.classList.remove("sl"); if (done) done(); };
+  if (chatNoMo()) { end(); return; }
+  chatOv.classList.add("sl");
+  if (open) { c.style.transition = "none"; d.style.transition = "none"; c.style.transform = "translate3d(100%,0,0)"; d.style.opacity = "0"; void c.offsetWidth; }
+  c.style.transition = `transform ${ms}ms cubic-bezier(.22,.9,.28,1)`; d.style.transition = `opacity ${ms}ms linear`;
+  c.style.transform = open ? "translate3d(0,0,0)" : "translate3d(100%,0,0)"; d.style.opacity = open ? ".45" : "0";
+  chatAnimT = setTimeout(end, ms + 40);
+}
 function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
+  if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = uid; chatSuPrev = state.view === "chats" ? "all" : state.view; chatSuOpen("setup"); return; } // erst die PIN
   chatBuild(); chatUid = uid; chatDraft = { re: "", file: null };
   const c = chatConv(uid); c.rMe = chatNow(); chatSave();
+  const was = chatOv.hidden || chatOv.classList.contains("out"), su = $("#chatSu"); su.hidden = true; su.innerHTML = ""; chatSu.mode = ""; // „out“: schließt gerade noch → neu hereinschieben
+  chatOv.classList.remove("out", "solo");
   chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; chatFit();
   chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose();
   $("#chatMs").innerHTML = ""; $("#chatIn").value = ""; chatGrow(); chatDraftRender();
   chatRender(true); chatBadges();
+  if (was) chatSlide(true);
 }
-function chatClose() {
+function chatClose(now) {
   if (!chatOv) return;
   chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false);
-  chatOv.hidden = true; chatUid = ""; shelfOv.style.zIndex = ""; frOv.style.zIndex = ""; if (chatPick) chatPick.hidden = true;
-  $("#chatIn").blur(); chatBadges(); frSig = ""; if (!frListOv.hidden) frRender();
+  const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
+  $("#chatIn").blur();
+  const was = !chatOv.hidden, c = chatOv.firstElementChild;
+  const fin = () => { chatOv.hidden = true; chatOv.classList.remove("out", "solo"); shelfOv.style.zIndex = ""; frOv.style.zIndex = ""; if (chatPick) chatPick.hidden = true; };
+  chatUid = "";
+  if (was && now !== true) { chatOv.classList.add("out"); chatSlide(false, fin); }
+  else { clearTimeout(chatAnimT); c.style.transition = ""; c.style.transform = ""; chatOv.classList.remove("sl"); fin(); }
+  chatBadges(); frSig = ""; if (!frListOv.hidden) frRender();
+}
+// ===== Start-Screen (beim ersten Öffnen von Chats), Info und PIN =====
+// Im Test wird nur gemerkt, DASS eine PIN festgelegt ist (und ob mit Buchstaben) – die PIN selbst wird nirgends gespeichert.
+var KEY_CPIN = "cr-top100-chatpin", KEY_CPREF = "cr-top100-chatprefs";
+var chatPinSet = () => { const p = load(KEY_CPIN, null); return !!(p && p.v === 1); };
+var chatPinClear = () => { try { localStorage.removeItem(KEY_CPIN); } catch (e) {} };
+var chatPf = Object.assign({ rr: true, ty: true }, load(KEY_CPREF, null) || {});
+var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
+var CHAT_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// Reiter Chats ohne PIN: Start-Screen zeigen. „Zurück“ ohne PIN führt zum Reiter davor.
+function chatGate(prev) {
+  if (!CHAT_DEMO || chatPinSet()) return true;
+  chatSuPrev = prev && prev !== "chats" ? prev : "all";
+  chatSuOpen("setup");
+  return false;
+}
+function chatSuOpen(mode) {
+  chatBuild();
+  const el = $("#chatSu"), solo = chatOv.hidden;
+  if (solo) { chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose(); chatOv.classList.remove("out"); chatOv.classList.add("solo"); chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; }
+  chatSu = { mode, step: 1, alpha: false, first: "", solo: solo || chatOv.classList.contains("solo") };
+  el.hidden = false; el.scrollTop = 0; chatSuRender(); chatFit();
+  el.classList.remove("in");
+  if (solo) chatSlide(true); else { void el.offsetWidth; el.classList.add("in"); }
+}
+function chatSuRender() {
+  const el = $("#chatSu"), s = chatSu, I = CHAT_IC;
+  const hd = `<div class="su-hd"><button type="button" class="ch-bk gl" data-sux aria-label="Zurück">${I.back}</button><b>Sichere Chats</b></div>`;
+  const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
+  const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos können nur du und dein Freund lesen.</p><div class="su-ls">${li("Verschlüsselt auf deinem iPhone", "Noch bevor etwas gesendet wird.")}${li("AES-256", "Der Standard, den auch Banken einsetzen.")}${li("Kein Zugriff für Dritte", "Auf dem Server liegen nur verschlüsselte Daten. Auch wir können sie nicht lesen.")}</div>`;
+  if (s.mode === "info") {
+    const sw = (k, t) => `<button type="button" class="su-sw" role="switch" aria-checked="${chatPf[k]}" data-pref="${k}"><span>${t}</span><i aria-hidden="true"></i></button>`;
+    el.className = "su info";
+    el.innerHTML = hd + about + `<div class="su-set">${sw("rr", "Lesebestätigungen")}${sw("ty", "Tipp-Anzeige")}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div><p class="su-note">Schaltest du Lesebestätigungen oder die Tipp-Anzeige aus, siehst du sie auch bei anderen nicht.</p>`;
+    return;
+  }
+  const ch = s.mode === "pin";
+  el.className = "su" + (ch ? " typ" : "");
+  el.innerHTML = hd + (ch ? `<h3 class="su-h" id="suH"></h3><p class="su-sub" id="suSub"></p>` : about)
+    + `<div class="su-pin"><div class="su-lb" id="suLb"></div><input class="su-fld" id="suPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="PIN eingeben" aria-label="Chat-PIN" aria-describedby="suHint"><p class="su-hint" id="suHint" aria-live="polite"></p><button type="button" class="su-alt" id="suAlt"></button><button type="button" class="su-go" id="suGo" disabled></button></div>`;
+  chatSuStep();
+}
+// Texte und Tastatur passend zum Schritt (das Feld bleibt dasselbe, damit die Tastatur offen bleibt)
+function chatSuStep(err) {
+  const s = chatSu, two = s.step === 2, ch = s.mode === "pin", inp = $("#suPin"), el = $("#chatSu"); if (!inp) return;
+  el.classList.toggle("two", two);
+  $("#suH").textContent = two ? "PIN wiederholen" : ch ? "Neue Chat-PIN" : "Ende-zu-Ende verschlüsselt";
+  $("#suSub").textContent = two ? "Zur Sicherheit noch einmal eingeben." : ch ? "Du kannst deine PIN ändern, solange deine Chats auf diesem Handy sind." : "Nachrichten und Fotos können nur du und dein Freund lesen.";
+  $("#suLb").textContent = two ? "CHAT-PIN WIEDERHOLEN" : ch ? "NEUE CHAT-PIN" : "CHAT-PIN FESTLEGEN";
+  inp.setAttribute("inputmode", s.alpha ? "text" : "numeric"); if (s.alpha) inp.removeAttribute("pattern"); else inp.setAttribute("pattern", "[0-9]*");
+  inp.setAttribute("enterkeyhint", two ? "done" : "next");
+  const hint = $("#suHint"); hint.classList.toggle("err", !!err);
+  hint.textContent = err || (two ? "Gib dieselbe PIN noch einmal ein." : `Mindestens 6 ${s.alpha ? "Zeichen: Buchstaben und Ziffern" : "Ziffern"}. Mit der PIN stellst du deine Chats auf einem neuen Gerät wieder her. Sie lässt sich nicht zurücksetzen.`);
+  const alt = $("#suAlt"); alt.hidden = two; alt.textContent = s.alpha ? "PIN nur mit Ziffern erstellen" : "PIN mit Buchstaben erstellen";
+  $("#suGo").textContent = two ? (ch ? "PIN ändern" : "Fertig") : "Weiter";
+  chatSuUpd(); if (err) inp.classList.add("err");
+}
+function chatSuUpd() {
+  const inp = $("#suPin"); if (!inp) return;
+  if (!chatSu.alpha) { const v = inp.value.replace(/\D+/g, ""); if (v !== inp.value) inp.value = v; }
+  inp.classList.toggle("has", !!inp.value); inp.classList.remove("err");
+  $("#suGo").disabled = inp.value.length < 6;
+}
+var chatSuFocus = () => { const i = $("#suPin"); if (i) { try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } } };
+// zu leicht: lauter gleiche Zeichen oder eine Reihe wie 123456 / 654321
+var chatPinWeak = p => /^(.)\1+$/.test(p) || "0123456789012345678901234567890".includes(p) || "9876543210987654321098765432109".includes(p);
+function chatSuNext() {
+  const s = chatSu, inp = $("#suPin"); if (!inp) return; const v = inp.value;
+  if (v.length < 6) return;
+  if (s.step === 1) {
+    if (chatPinWeak(v)) { chatSuStep("Zu leicht zu erraten. Bitte keine Reihe wie 123456 oder 111111."); return; }
+    s.first = v; s.step = 2; inp.value = ""; chatSuStep(); chatSuFocus(); return;
+  }
+  if (v !== s.first) { s.step = 1; s.first = ""; inp.value = ""; chatSuStep("Die beiden PINs stimmen nicht überein. Bitte noch einmal."); chatSuFocus(); return; }
+  store(KEY_CPIN, { v: 1, a: s.alpha ? 1 : 0, at: Date.now() }); s.first = ""; inp.value = ""; inp.blur();
+  if (s.mode === "pin") { toast("PIN geändert"); s.mode = "info"; s.step = 1; chatSuRender(); return; }
+  toast("Deine Chats sind jetzt gesichert");
+  const after = chatSuAfter; chatSuAfter = "";
+  chatSuClose(true);
+  if (after) setTimeout(() => chatOpen(after), 330);
+}
+function chatSuBack() {
+  const s = chatSu;
+  if (s.mode !== "info" && s.step === 2) { s.step = 1; s.first = ""; $("#suPin").value = ""; chatSuStep(); return; }
+  if (s.mode === "pin") { const i = $("#suPin"); if (i) i.blur(); s.mode = "info"; s.step = 1; s.first = ""; chatSuRender(); return; }
+  chatSuClose(false);
+}
+function chatSuClose(done) {
+  const el = $("#chatSu"); if (!el || el.hidden) return;
+  const i = $("#suPin"); if (i) i.blur(); clearTimeout(chatSuT);
+  const solo = chatSu.solo; chatSu.mode = ""; chatSu.first = "";
+  if (!solo) { el.hidden = true; el.innerHTML = ""; return; }
+  if (!done && !chatPinSet()) { chatSuAfter = ""; if (state.view === "chats") goView(chatSuPrev || "all"); } // ohne PIN kein Reiter Chats
+  chatOv.classList.add("out");
+  chatSlide(false, () => { el.hidden = true; el.innerHTML = ""; chatOv.hidden = true; chatOv.classList.remove("out", "solo"); });
 }
 // Über dem Eingabefeld: „Antwort an …“ und eine angehängte Datei
 function chatDraftRender() {
@@ -7971,7 +8221,7 @@ function chatDemoReset() {
   frSig = ""; if (!frListOv.hidden) frRender();
 }
 if (CHAT_DEMO) { chatDemoSetup(); setTimeout(chatBadges, 0); }
-if (state.view === "chats") chatsRender();
+if (state.view === "chats") { chatsRender(); if (CHAT_DEMO && !chatPinSet()) setTimeout(() => chatGate("all"), 400); }
 </script>
 <script>
 // Start des großen Skripts (steht oben als Text bereit). In der Home-Bildschirm-App läuft es erst, wenn das Startbild
