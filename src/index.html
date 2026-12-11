@@ -2051,7 +2051,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V419</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V420</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4255,50 +4255,45 @@ async function airRefresh() {
     else { air.c = now; }
   } catch (e) {} finally { airBusy = false; }
 }
-// V398: Crunchyroll-Zeiten der laufenden Staffeln (mit Untertiteln), von Hand gepflegt, jede Saison neu:
-// AniList-ID → [Wochentag und Uhrzeit in Pacific Time (so nennt Crunchyroll sie), gültig bis]. Stand 11.12.2026.
-// Der Tag kommt weiter aus dem täglichen Lauf (Ausstrahlung in Japan). Genommen wird der erste passende Termin ab der Ausstrahlung.
-// Die Zeiten hängen an der Ausstrahlung in Japan: Mit Beginn und Ende der US-Sommerzeit verschiebt sich die PT-Uhrzeit um 1 Stunde (Einträge gelten deshalb höchstens bis zum nächsten Wechsel).
+// V398/V420: Crunchyroll-Zeiten der laufenden Staffeln (mit Untertiteln), von Hand gepflegt (tägliche Prüfung), jede Saison neu:
+// AniList-ID → ["Wochentag HH:MM UTC", gültig bis]. Wochentag englisch (Mon … Sun), Uhrzeit in Weltzeit (UTC). Stand 11.12.2026.
+// V420: Weltzeit statt Pacific Time. Crunchyroll richtet sich nach der Ausstrahlung in Japan (dort keine Zeitumstellung): In UTC bleibt die Zeit
+// das ganze Jahr gleich, in Pacific Time und in deutscher Zeit verschiebt sie sich mit der Sommerzeit. Einträge ohne „UTC“ werden nicht genutzt.
+// Der Tag kommt aus dem täglichen Lauf (Ausstrahlung in Japan). Genommen wird der erste passende Termin ab der Ausstrahlung minus 1 Stunde (höchstens 12 Stunden danach).
 // Passt der Wochentag nicht (Folge verschoben), ist die Angabe abgelaufen oder fehlt sie: nur der Tag, keine Uhrzeit.
 const CR_TIME = {
-  235: ["Sat 04:30", "2027-03-31"], // Detektiv Conan, Stand 10.12.2026
-  178868: ["Wed 07:15", "2027-03-13"], // Magic Knight Rayearth (2026), Stand 11.12.2026
-  180894: ["Sat 05:00", "2027-01-10"], // Romelia War Chronicle, Stand 11.12.2026
-  185756: ["Sun 07:00", "2027-01-10"], // As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Stand 11.12.2026
-  186541: ["Sun 06:00", "2027-01-10"], // Reborn as a Space Mercenary, Stand 11.12.2026
-  187402: ["Sat 05:00", "2027-01-10"], // A Tale of the Secret Saint, Stand 11.12.2026
-  191788: ["Sun 01:00", "2027-01-10"], // Aoashi, Stand 11.12.2026
-  195516: ["Fri 07:00", "2027-01-10"], // Die Tagebücher der Apothekerin, Stand 11.12.2026
-  195571: ["Sat 01:30", "2027-01-10"], // The Vermilion Mask, Stand 11.12.2026
-  195604: ["Sat 07:00", "2027-01-10"], // Black Clover, Stand 11.12.2026
-  198727: ["Tue 08:30", "2027-01-10"], // Chitose Is in the Ramune Bottle, Stand 11.12.2026
-  200455: ["Sun 06:30", "2027-01-10"], // Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé, Stand 11.12.2026
-  203490: ["Fri 08:30", "2027-01-10"], // Please Excuse My Younger Brothers, Stand 11.12.2026
-  204011: ["Mon 06:30", "2027-01-25"], // PSYREN, Stand 11.12.2026
-  204389: ["Sat 05:30", "2027-01-10"], // A Wild Last Boss Appeared!, Stand 11.12.2026
-  204650: ["Fri 08:00", "2027-01-10"], // TOUGEN ANKI, Stand 11.12.2026
-  205909: ["Fri 08:00", "2027-01-10"], // Firefly Wedding, Stand 11.12.2026
-  207191: ["Mon 04:30", "2027-01-10"], // Hello, I am a Witch and my Crush Wants me to Make a Love Potion!, Stand 11.12.2026
-  209463: ["Sun 08:00", "2027-01-10"], // From Far Away, Stand 11.12.2026
-  209502: ["Tue 05:30", "2027-01-10"], // The Cold Sato-san is Only Sweet to Me, Stand 11.12.2026
-  212888: ["Sun 06:30", "2027-01-10"], // Overgeared, Stand 11.12.2026
-  213658: ["Sun 01:00", "2027-01-10"], // Ace of the Diamond, Stand 11.12.2026
-  206814: ["Sun 08:00", "2027-01-10"] // Dragon Ball Super: Beerus (auch bei Dragon Ball DAIMA), Stand 11.12.2026
+  235: ["Sat 12:30 UTC", "2027-03-27"], // Detektiv Conan (Crunchyroll DE; Zeit evtl. an die deutsche Uhr gebunden, deshalb nur bis vor der Sommerzeit), Stand 11.12.2026
+  180894: ["Sat 13:00 UTC", "2027-01-10"], // Romelia War Chronicle, Stand 11.12.2026
+  185756: ["Sun 15:00 UTC", "2027-01-10"], // As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Stand 11.12.2026
+  186541: ["Sun 14:00 UTC", "2027-01-10"], // Reborn as a Space Mercenary, Stand 11.12.2026
+  187402: ["Sat 13:00 UTC", "2027-01-10"], // A Tale of the Secret Saint, Stand 11.12.2026
+  191788: ["Sun 09:00 UTC", "2027-01-10"], // Aoashi, Stand 11.12.2026
+  195516: ["Fri 15:00 UTC", "2027-01-10"], // Die Tagebücher der Apothekerin, Stand 11.12.2026
+  195571: ["Sat 09:30 UTC", "2027-01-10"], // The Vermilion Mask, Stand 11.12.2026
+  195604: ["Sat 15:00 UTC", "2027-01-10"], // Black Clover, Stand 11.12.2026
+  198727: ["Tue 16:30 UTC", "2027-01-10"], // Chitose Is in the Ramune Bottle, Stand 11.12.2026
+  200455: ["Sun 14:30 UTC", "2027-01-10"], // Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé, Stand 11.12.2026
+  203490: ["Fri 16:30 UTC", "2027-01-10"], // Please Excuse My Younger Brothers, Stand 11.12.2026
+  204011: ["Mon 14:30 UTC", "2027-01-25"], // PSYREN, Stand 11.12.2026
+  204389: ["Sat 13:30 UTC", "2027-01-10"], // A Wild Last Boss Appeared!, Stand 11.12.2026
+  204650: ["Fri 16:00 UTC", "2027-01-10"], // TOUGEN ANKI, Stand 11.12.2026
+  205909: ["Fri 16:00 UTC", "2027-01-10"], // Firefly Wedding, Stand 11.12.2026
+  206814: ["Sun 16:00 UTC", "2027-01-10"], // Dragon Ball Super: Beerus (auch bei Dragon Ball DAIMA), Stand 11.12.2026
+  207191: ["Mon 12:30 UTC", "2027-01-10"], // Hello, I am a Witch and my Crush Wants me to Make a Love Potion!, Stand 11.12.2026
+  209463: ["Sun 16:00 UTC", "2027-01-10"], // From Far Away, Stand 11.12.2026
+  209502: ["Tue 13:30 UTC", "2027-01-10"], // The Cold Sato-san is Only Sweet to Me, Stand 11.12.2026
+  212888: ["Sun 14:30 UTC", "2027-01-10"], // Overgeared, Stand 11.12.2026
+  213658: ["Sun 09:00 UTC", "2027-01-10"], // Ace of the Diamond, Stand 11.12.2026
+  178868: ["Wed 15:15 UTC", "2026-12-16"] // Magic Knight Rayearth (2026), Teil 1 endete am 9.12., Teil 2 ab 6.1.2027: Zeit erst eintragen, wenn bestätigt, Stand 11.12.2026
 };
-const fmtLA = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
-const laParts = t => { const p = {}; fmtLA.formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
-// Uhrzeit in Los Angeles (Sommer- und Winterzeit dort) → Zeitpunkt
-function laTime(y, mo, d, h, mi) {
-  const want = Date.UTC(y, mo - 1, d, h, mi); let t = want;
-  for (let i = 0; i < 2; i++) { const p = laParts(t); t += want - Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute); }
-  return t;
-}
+const WD_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 function crAt(at, mid) {
   const c = CR_TIME[mid]; if (!c || at > Date.parse(c[1] + "T00:00:00Z")) return 0;
-  const [wd, hhmm] = c[0].split(" "), [h, mi] = hhmm.split(":").map(Number), base = at - 3600e3, p = laParts(base);
+  const [wd, hhmm, tz] = c[0].split(" "); if (tz !== "UTC" || !hhmm) return 0;
+  const [h, mi] = hhmm.split(":").map(Number), base = at - 3600e3, d = new Date(base);
   for (let k = 0; k < 3; k++) {
-    const t = laTime(+p.year, +p.month, +p.day + k, h, mi);
-    if (t >= base) return laParts(t).weekday === wd && t - at < 12 * 3600e3 ? t : 0;
+    const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + k, h, mi);
+    if (t >= base) return WD_EN[new Date(t).getUTCDay()] === wd && t - at < 12 * 3600e3 ? t : 0;
   }
   return 0;
 }
