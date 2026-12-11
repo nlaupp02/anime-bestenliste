@@ -33,9 +33,9 @@ const sha = async t => b64(await crypto.subtle.digest("SHA-256", new TextEncoder
 
 // ---- Firebase-Anmeldung prüfen (nur für Schlüssel und PIN-Sicherung) ----
 let jwks = null, jwksAt = 0;
-async function fbKeys(env) {
+async function fbKeys(env, fresh) {
   if (env.FB_JWKS_JSON) return JSON.parse(env.FB_JWKS_JSON).keys; // nur für die Tests
-  if (jwks && Date.now() - jwksAt < 3600e3) return jwks;
+  if (jwks && Date.now() - jwksAt < (fresh ? 60e3 : 3600e3)) return jwks; // Google wechselt die Schlüssel ab und zu: bei unbekannter Kennung neu holen (höchstens einmal pro Minute)
   const r = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
   if (!r.ok) throw new Error("jwks");
   jwks = (await r.json()).keys; jwksAt = Date.now(); return jwks;
@@ -48,7 +48,7 @@ async function fbUser(req, env) {
     if (h.alg !== "RS256" || !h.kid) return null;
     if (c.aud !== env.FB_PROJECT || c.iss !== "https://securetoken.google.com/" + env.FB_PROJECT) return null;
     if (!(c.exp > now) || !(c.iat <= now + 300) || !c.sub || typeof c.sub !== "string" || !RE_UID.test(c.sub)) return null;
-    const k = (await fbKeys(env)).find(x => x.kid === h.kid); if (!k) return null;
+    const k = (await fbKeys(env)).find(x => x.kid === h.kid) || (await fbKeys(env, true)).find(x => x.kid === h.kid); if (!k) return null;
     const key = await crypto.subtle.importKey("jwk", { kty: k.kty, n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(m[3]), new TextEncoder().encode(m[1] + "." + m[2]));
     return ok ? c.sub : null;
@@ -168,7 +168,7 @@ export class Room {
       return r.err ? json({ err: r.err }, r.st) : json({ seq: r.seq });
     }
     if (u.pathname === "/m" && req.method === "GET") {
-      const after = Math.max(0, +u.searchParams.get("after") || 0), lim = Math.min(200, Math.max(1, +u.searchParams.get("limit") || 200));
+      const after = Math.max(0, +u.searchParams.get("after") || 0), lim = Math.min(500, Math.max(1, +u.searchParams.get("limit") || 200));
       const rows = this.sql.exec("SELECT s, d FROM m WHERE s > ? ORDER BY s LIMIT ?", after, lim + 1).toArray();
       return json({ items: rows.slice(0, lim).map(r => ({ s: r.s, d: b64(r.d) })), more: rows.length > lim });
     }

@@ -1,0 +1,305 @@
+// ===== Echter Chat: Abgleich mit dem eigenen Dienst (Cloudflare). Alles, was das Gerät verlässt, ist vorher verschlüsselt (E2E). =====
+// Diese Datei wird von chat/tools/inline.py in src/index.html eingesetzt (zwischen den Marken „chat-net“).
+var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel liegt beim Dienst, bk: PIN-Sicherung angelegt, peers: { uid: { pub, t } } }
+var chatWin = 300;
+var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
+var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
+var chatNet = (() => {
+  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0;
+  const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
+  const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
+  const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
+  const who = async () => CHAT_TEST ? { uid: CHAT_TEST.uid, token: CHAT_TEST.token } : user ? { uid: user.uid, token: await user.getIdToken() } : null;
+  const api = (path, o) => fetch(base() + "/v1" + path, o);
+  const authed = async (path, method, body) => { const a = await who(); if (!a) throw new Error("auth"); return api(path, { method: method || "GET", headers: { authorization: "Bearer " + a.token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); };
+  const saveS = () => store(KEY_CNET, S);
+  const run = (uid, fn) => { const p = (chain.get(uid) || Promise.resolve()).then(fn).catch(() => {}); chain.set(uid, p); return p; }; // pro Freund streng nacheinander
+  const visible = () => document.visibilityState === "visible";
+  const isOpen = uid => chatUid === uid && !!chatOv && !chatOv.hidden;
+
+  // ---- auf dem Gerät sichern (Gespräche liegen in der Datenbank des Browsers, nicht im kleinen Seitenspeicher) ----
+  function touch(uid) { if (!S) return; if (uid) dirty.add(uid); clearTimeout(saveT); saveT = setTimeout(persist, 400); }
+  function persist() { clearTimeout(saveT); if (!S || !chatDB) return; dirty.forEach(u => { if (chatDB.c[u]) chatBlobs.putRaw("c:" + S.uid + ":" + u, chatDB.c[u]); }); dirty.clear(); chatBlobs.putRaw("q:" + S.uid, chatDB.q || []); }
+  async function convs() { for (const f of chatFriends()) if (!chatDB.c[f.uid]) { const c = await chatBlobs.getRaw("c:" + S.uid + ":" + f.uid); if (c && Array.isArray(c.m) && !chatDB.c[f.uid]) chatDB.c[f.uid] = c; } }
+
+  // ---- Start: Gespräche laden, eigenen Schlüssel prüfen ----
+  function boot() { if (!CHAT_REAL) return Promise.resolve(); if (state === "on") return rooms(); return booting || (booting = start().catch(() => {}).finally(() => { booting = null; })); }
+  async function start() {
+    const a = await who(); if (!a) { state = "off"; return; }
+    state = "boot"; clearTimeout(waitT);
+    S = load(KEY_CNET, null); if (!S || S.uid !== a.uid) S = { uid: a.uid, id: null, ok: 0, bk: 0, peers: {} };
+    if (!chatDB || chatDB.uid !== a.uid) { chatDB = { v: 2, uid: a.uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + a.uid); if (Array.isArray(q)) chatDB.q = q; }
+    await convs(); chatBadges();
+    try { await keys(a); } catch (e) { state = S.id && S.ok ? "on" : "wait"; } // ohne Netz: mit dem bekannten Schlüssel weiterarbeiten
+    if (state === "wait") { waitT = setTimeout(() => { if (state === "wait") boot(); }, 8000); return; }
+    if (state === "on") { await rooms(); flush(); }
+  }
+  async function putKey(id) { const r = await authed("/key", "PUT", { pub: id.pub }); if (r.status !== 200) throw new Error("key"); }
+  async function keys(a) {
+    const r = await api("/key/" + encodeURIComponent(a.uid)); if (r.status !== 200 && r.status !== 404) throw new Error("net");
+    const srv = r.status === 200 ? (await r.json()).pub : "";
+    if (S.id && srv === S.id.pub) { S.ok = 1; saveS(); state = "on"; return; }
+    if (S.id && !srv) { await putKey(S.id); S.ok = 1; saveS(); state = "on"; return; }
+    const b = await authed("/bk"); if (b.status !== 200) throw new Error("net");
+    if ((await b.json()).exists) { S.id = null; S.ok = 0; S.bk = 0; saveS(); state = "pin"; return; }   // Sicherung da: hier nur noch die PIN eingeben
+    if (!srv) { const id = await E2E.newIdentity(); await putKey(id); S.id = { priv: id.priv, pub: id.pub }; S.ok = 1; S.bk = 0; saveS(); state = "on"; return; } // allererstes Gerät: Schlüssel still anlegen, damit Freunde schon schreiben können
+    state = "setup"; // ein anderes Gerät hat einen Schlüssel, aber keine PIN-Sicherung: hier beim ersten Chat neu einrichten
+  }
+
+  // ---- Freunde: Schlüssel holen, Raum ausrechnen ----
+  async function peerKey(uid, force) {
+    const p = S.peers[uid], now = Date.now();
+    if (p && p.pub && !force && now - p.t < 6 * 3600e3) return p.pub;
+    if (p && !p.pub && !force && now - p.t < 60e3) return "";            // Freund hat noch keinen Schlüssel: höchstens einmal pro Minute nachsehen
+    try {
+      const r = await api("/key/" + encodeURIComponent(uid));
+      if (r.status === 200) { const pub = (await r.json()).pub; if (await E2E.okPub(pub)) { const was = p && p.pub; S.peers[uid] = { pub, t: now }; saveS(); if (was && was !== pub) changed(uid); return pub; } }
+      else if (r.status === 404 && !(p && p.pub)) { S.peers[uid] = { pub: "", t: now }; saveS(); }
+    } catch (e) {}
+    return p ? p.pub : "";
+  }
+  function changed(uid) { // der Freund hat einen neuen Schlüssel: neuer Raum, eine graue Zeile im Chat
+    const c = chatConv(uid); c.m.push({ k: E2E.id(), from: "sys", t: "sys", x: "key", at: chatNow() }); c.sq = 0; delete c.mk;
+    pairs.delete(uid); const ws = socks.get(uid); if (ws) { socks.delete(uid); try { ws.close(); } catch (e) {} }
+    touch(uid); if (isOpen(uid)) chatRender(); setTimeout(rooms, 0);
+  }
+  async function pairOf(uid, force) {
+    if (!S || !S.id) return null;
+    const pub = await peerKey(uid, force); if (!pub) return null;
+    const have = pairs.get(uid); if (have && have.peer === pub) return have;
+    try { const p = await E2E.pair(S.id, pub); pairs.set(uid, p); return p; } catch (e) { return null; }
+  }
+  // Freund ohne bekannten Schlüssel: gleich noch einmal nachsehen (höchstens alle 5 Sekunden), dann Raum öffnen und Wartendes senden
+  const asked = new Map();
+  function ensure(uid) {
+    if (state !== "on" || pairs.get(uid) || Date.now() - (asked.get(uid) || 0) < 5000) return; asked.set(uid, Date.now());
+    pairOf(uid, true).then(p => { if (p) { sock(uid); run(uid, () => pullNew(uid)); flushSoon(0); } });
+  }
+  setInterval(() => { if (state === "on" && visible()) chatFriends().forEach(f => ensure(f.uid)); }, 60000);
+  async function rooms() {
+    if (state !== "on" || !chatDB) return;
+    await convs();
+    for (const f of chatFriends()) { const p = await pairOf(f.uid); if (!p) continue; sock(f.uid); run(f.uid, () => pullNew(f.uid)); }
+    chatBadges();
+  }
+
+  // ---- Empfangen ----
+  async function pullNew(uid) {
+    const p = await pairOf(uid); if (!p) return;
+    const c = chatConv(uid), fresh = !c.sq && !c.m.length; let n = 0, neu = 0;
+    for (;;) {
+      let j; try { const r = await api("/r/" + p.room + "/m?after=" + (c.sq || 0) + "&limit=500"); if (r.status !== 200) break; j = await r.json(); } catch (e) { break; }
+      for (const it of j.items) { neu += await take(uid, p, E2E.ub64(it.d), it.s); n++; }
+      if (!j.more || !j.items.length) break;
+    }
+    if (n) done(uid, neu, fresh, false);
+  }
+  async function take(uid, p, packet, seq) { // ein Paket öffnen und anwenden; 1 = neue Nachricht des Freundes
+    const c = chatConv(uid); if (seq && seq <= (c.sq || 0)) return 0;
+    let ev = null; try { ev = await E2E.open(p, packet); } catch (e) {}
+    const r = ev ? apply(uid, p, ev, seq) : 0;
+    if (seq) c.sq = seq;
+    return r;
+  }
+  function apply(uid, p, ev, seq) {
+    const c = chatConv(uid), mine = !!ev.mine, from = mine ? "me" : uid, now = chatNow(), find = k => typeof k === "string" ? c.m.find(x => x.k === k) : null;
+    if (ev.t === "m") {
+      if (!OKID.test(ev.i || "")) return 0;
+      const old = find(ev.i);
+      if (old) { if (seq && old.from === from) { old.sq = seq; delete old.q; } return 0; } // eigenes Echo oder doppelt
+      const ts = +ev.ts || now, kind = ["txt", "tip", "img", "file"].includes(ev.k) ? ev.k : "txt";
+      const m = { k: ev.i, from, t: kind, x: String(ev.x == null ? "" : ev.x).slice(0, 4000), at: Math.min(ts, now) }; if (ts > now) m.ts = ts; if (seq) m.sq = seq;
+      if (ev.re && OKID.test(ev.re.k || "")) { m.re = { k: ev.re.k, from: ev.re.f === p.me ? "me" : uid, x: String(ev.re.x || "").slice(0, 140) }; if (OKID.test(ev.re.ik || "")) m.re.im = { k: ev.re.ik }; }
+      if (kind === "tip") { if (typeof ev.id === "string" && items.some(i => i.id === ev.id)) m.id = ev.id; else { m.t = "txt"; if (!m.x) m.x = "Anime-Tipp (in dieser Version der App noch nicht bekannt)"; } }
+      if (kind === "img") {
+        m.im = (Array.isArray(ev.im) ? ev.im.slice(0, 10) : []).filter(x => x && OKID.test(x.b || "") && OKKEY.test(x.kk || "")).map(x => {
+          const o = { k: x.b, rk: x.kk, w: Math.max(1, +x.w || 4), h: Math.max(1, +x.h || 3), s: +x.s || 0, ty: IMG.test(x.ty || "") ? x.ty : "image/jpeg" };
+          if (OKID.test(x.p || "") && OKKEY.test(x.pk || "")) { o.p = x.p; o.rp = x.pk; }
+          if (typeof x.n === "string") o.n = x.n.slice(0, 80); return o; });
+        if (!m.im.length) { m.t = "txt"; delete m.im; }
+      }
+      if (kind === "file") { const x = ev.fl; if (x && OKID.test(x.b || "") && OKKEY.test(x.kk || "")) m.f = { k: x.b, rk: x.kk, n: String(x.n || "Datei").slice(0, 80), s: +x.s || 0, ty: String(x.ty || "").slice(0, 80) }; else m.t = "txt"; }
+      if (m.t === "txt" && !m.x) return 0;
+      c.m.push(m); if (!mine && chatTyping === uid) chatTyping = "";
+      return mine ? 0 : 1;
+    }
+    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from]; } return 0; }
+    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
+    if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
+    if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
+    if (ev.t === "ty") { if (!mine && !seq) { chatTyping = uid; clearTimeout(tyT); tyT = setTimeout(() => { if (chatTyping === uid) { chatTyping = ""; if (isOpen(uid)) chatRender(); } }, 5000); } return 0; }
+    return 0;
+  }
+  // nach neuen Paketen: Haken setzen, zeichnen, sichern
+  function done(uid, neu, fresh, live) {
+    const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
+    if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
+    if (neu) {
+      mark(uid, "dl");
+      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); }
+      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) toast(`💬 ${f.name}: ${chatBody(m).replace(/\s+/g, " ").slice(0, 90)}`); }
+    }
+    touch(uid);
+    if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
+    chatListUpd();
+  }
+  // „angekommen“ (dl) immer, „gelesen“ (rd) nur mit eingeschalteten Lesebestätigungen. Der vorige Haken wird beim Dienst wieder entfernt.
+  function mark(uid, kind) {
+    if (kind === "rd" && !chatPf.rr) return;
+    const c = chatConv(uid); let at = 0; for (const m of c.m) if (m.from === uid) at = Math.max(at, m.ts || m.at);
+    c.mk = c.mk || {}; const mk = c.mk[kind] || (c.mk[kind] = {});
+    if (!at || at <= (mk.at || 0)) return;
+    mk.at = at;
+    const old = chatDB.q.find(x => x.u === uid && x.mk === kind); if (old) old.e.at = at; else chatDB.q.push({ u: uid, e: { i: E2E.id(), t: kind, at }, mk: kind });
+    flushSoon();
+  }
+  function read(uid) { if (state !== "on") return; ensure(uid); mark(uid, "dl"); mark(uid, "rd"); }
+
+  // ---- Live-Verbindung je Freund ----
+  function sock(uid) {
+    if (state !== "on" || socks.has(uid) || !visible()) return; const p = pairs.get(uid); if (!p) return;
+    let ws; try { ws = new WebSocket(base().replace(/^http/, "ws") + "/v1/r/" + p.room + "/ws"); } catch (e) { return; }
+    ws.binaryType = "arraybuffer"; socks.set(uid, ws);
+    ws.onopen = () => { retry.delete(uid); run(uid, () => pullNew(uid)); };  // nachholen, was zwischen Abholen und Verbinden kam
+    ws.onmessage = e => {
+      if (typeof e.data === "string") return; const a = new Uint8Array(e.data); if (a[0] !== 0 || a.length < 10) return;
+      const seq = new DataView(a.buffer, a.byteOffset).getFloat64(1), pk = a.slice(9);
+      run(uid, async () => { const pp = pairs.get(uid); if (!pp || pp.room !== p.room) return; const n = await take(uid, pp, pk, seq); if (seq) done(uid, n, false, true); else if (isOpen(uid)) chatRender(); });
+    };
+    ws.onclose = () => { if (socks.get(uid) !== ws) return; socks.delete(uid); const n = Math.min((retry.get(uid) || 0) + 1, 6); retry.set(uid, n); setTimeout(() => sock(uid), [1e3, 2e3, 5e3, 1e4, 2e4, 4e4, 6e4][n]); };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+  setInterval(() => socks.forEach(ws => { if (ws.readyState === 1) { try { ws.send("ping"); } catch (e) {} } }), 25000);
+  function typing(uid) { // „schreibt …“: höchstens alle 3 Sekunden, wird nicht gespeichert
+    const now = Date.now(), ws = socks.get(uid), p = pairs.get(uid); if (now - tyAt < 3000 || !ws || ws.readyState !== 1 || !p) return; tyAt = now;
+    E2E.seal(p, { i: E2E.id(), t: "ty" }).then(pk => { const f = new Uint8Array(5 + pk.length); f[0] = 1; f.set(pk, 5); try { ws.send(f); } catch (e) {} }).catch(() => {});
+  }
+
+  // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
+  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid); ensure(uid); flushSoon(0); }
+  function ev(uid, e, rm) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); }
+  const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
+  const evOf = (m, p) => {
+    const e = { i: m.k, t: "m", k: m.t, ts: m.at, x: m.x };
+    if (m.re) { e.re = { k: m.re.k, f: m.re.from === "me" ? p.me : 1 - p.me, x: m.re.x }; if (m.re.im && m.re.im.k) e.re.ik = m.re.im.k; }
+    if (m.id != null) e.id = m.id;
+    if (m.im) e.im = m.im.map(x => ({ b: x.k, kk: x.rk, w: x.w, h: x.h, s: x.s, n: x.n, ty: x.ty, p: x.p, pk: x.rp }));
+    if (m.f) e.fl = { b: m.f.k, kk: m.f.rk, n: m.f.n, s: m.f.s, ty: m.f.ty };
+    return e;
+  };
+  async function uploads(p, m) { // Fotos und Dateien zuerst verschlüsselt hochladen
+    const L = []; (m.im || []).forEach(x => { if (x.rk && !x.up) L.push([x, "k", "rk", "up"]); if (x.p && x.rp && !x.upp) L.push([x, "p", "rp", "upp"]); }); if (m.f && m.f.rk && !m.f.up) L.push([m.f, "k", "rk", "up"]);
+    for (const [o, kf, rf, flag] of L) {
+      const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad";
+      let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
+      try { const r = await api("/r/" + p.room + "/b/" + o[kf], { method: "PUT", body: data }); if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net"; } catch (e) { return "net"; }
+    }
+    return "";
+  }
+  async function flush() {
+    if (flushing || state !== "on" || !chatDB) return; flushing = true; let fail = false;
+    try {
+      const skip = new Set();
+      for (;;) {
+        const it = chatDB.q.find(x => !skip.has(x.u)); if (!it) break;
+        const p = await pairOf(it.u); if (!p) { skip.add(it.u); continue; }      // Freund hat den Chat noch nicht eingerichtet: wartet
+        const c = chatConv(it.u), drop = () => { const i = chatDB.q.indexOf(it); if (i >= 0) chatDB.q.splice(i, 1); };
+        const bad = m => { drop(); if (m) { delete m.q; m.fail = 1; toast("Eine Nachricht konnte nicht gesendet werden."); } touch(it.u); if (isOpen(it.u)) chatMarks(); };
+        if (it.del) { // beim Dienst entfernen (gelöschte Nachricht samt Fotos): bleibt im Postausgang, bis es wirklich geklappt hat
+          try {
+            const gone = async path => { const r = await api(path, { method: "DELETE" }); if (r.status === 429 || r.status >= 500) throw new Error("net"); };
+            if (it.rm.s) await gone("/r/" + p.room + "/m?s=" + it.rm.s);
+            for (const b of it.rm.b || []) await gone("/r/" + p.room + "/b/" + b);
+          } catch (x) { fail = true; break; }
+          drop(); touch(it.u); continue;
+        }
+        let e = it.e, m = null;
+        if (it.m) {
+          m = c.m.find(x => x.k === it.m); if (!m || m.del || !m.q) { drop(); continue; }
+          const up = await uploads(p, m); if (up === "net") { fail = true; break; } if (up === "bad") { bad(m); continue; }
+          e = evOf(m, p);
+        }
+        let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }
+        let seq = 0;
+        try {
+          const r = await api("/r/" + p.room + "/m", { method: "POST", body: pk });
+          if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
+        } catch (x) { fail = true; break; }
+        drop();
+        if (m) { delete m.q; m.sq = seq; }
+        if (it.mk && c.mk && c.mk[it.mk]) { const mk = c.mk[it.mk]; if (mk.s) api("/r/" + p.room + "/m?s=" + mk.s, { method: "DELETE" }).catch(() => {}); mk.s = seq; }
+        if (it.rm) chatDB.q.push({ u: it.u, del: 1, rm: it.rm });
+        touch(it.u); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
+      }
+      if (skip.size) { skip.forEach(ensure); if (!fail) flushSoon(20000); }  // wartet auf einen Freund ohne Schlüssel: später wieder versuchen
+    } finally { flushing = false; }
+    if (fail) { flushN = Math.min(flushN + 1, 6); flushSoon([2e3, 2e3, 5e3, 1e4, 2e4, 4e4, 6e4][flushN]); } else flushN = 0;
+  }
+
+  // ---- Fotos und Dateien des Freundes: holen, öffnen, auf dem Gerät ablegen ----
+  function pull(k) {
+    if (!S || !chatDB || state !== "on" || !OKID.test(k || "")) return Promise.resolve(null);
+    if (pulls.has(k)) return pulls.get(k);
+    let ref = null;
+    for (const uid in chatDB.c) { for (const m of chatDB.c[uid].m) { if (m.q) continue; for (const x of m.im || []) { if (x.k === k && x.rk) ref = { uid, key: x.rk, ty: x.ty }; else if (x.p === k && x.rp) ref = { uid, key: x.rp, ty: "image/jpeg" }; } if (m.f && m.f.k === k && m.f.rk) ref = { uid, key: m.f.rk, ty: FILE.test(m.f.ty || "") ? m.f.ty : "application/octet-stream" }; if (ref) break; } if (ref) break; }
+    if (!ref) return Promise.resolve(null);
+    const job = (async () => {
+      try {
+        const p = await pairOf(ref.uid); if (!p) return null;
+        const r = await api("/r/" + p.room + "/b/" + k); if (r.status !== 200) return null;
+        const blob = new Blob([await E2E.openBlob(ref.key, await r.arrayBuffer())], { type: ref.ty || "application/octet-stream" });
+        await chatBlobs.put(k, blob); return blob;
+      } catch (e) { return null; } finally { pulls.delete(k); }
+    })();
+    pulls.set(k, job); return job;
+  }
+
+  // ---- PIN: Sicherung anlegen, auf neuem Gerät wiederherstellen, ändern ----
+  async function pinSetup(pin) {
+    try {
+      if (!S) return { err: "net" };
+      if (state !== "on" || !S.id) { const id = await E2E.newIdentity(); await putKey(id); S.id = { priv: id.priv, pub: id.pub }; S.ok = 1; S.bk = 0; saveS(); pairs.clear(); state = "on"; }
+      const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" };
+      S.bk = 1; saveS(); rooms().then(flush); return {};
+    } catch (e) { return { err: "net" }; }
+  }
+  async function pinRestore(pin) {
+    try {
+      if (!S) return { err: "net" };
+      const b = await authed("/bk"); if (b.status !== 200) return { err: "net" };
+      const st = await b.json(); if (!st.exists) return { err: "net" };
+      if (st.wait > 0) return { err: "locked", wait: st.wait };
+      const k = await E2E.pinKeys(pin, st.salt, st.it), r = await authed("/bk/open", "POST", { auth: k.auth });
+      if (r.status === 403) { const j = await r.json(); return { err: "pin", left: j.left, wait: j.wait }; }
+      if (r.status === 429) { const j = await r.json(); return { err: "locked", wait: j.wait }; }
+      if (r.status !== 200) return { err: "net" };
+      const id = await E2E.backupOpen((await r.json()).blob, pin, st.salt, st.it);
+      await putKey(id);                                                    // das Verzeichnis passt danach sicher zur Sicherung
+      S.id = { priv: id.priv, pub: id.pub }; S.ok = 1; S.bk = 1; saveS(); pairs.clear(); state = "on"; rooms().then(flush); return {};
+    } catch (e) { return { err: "net" }; }
+  }
+  async function pinChange(pin) {
+    try { if (!S || !S.id) return { err: "net" }; const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" }; S.bk = 1; saveS(); return {}; } catch (e) { return { err: "net" }; }
+  }
+
+  // ---- App im Hintergrund / wieder da / abgemeldet ----
+  function sleep() { persist(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
+  function wake() {
+    if (state !== "on") { boot(); return; }
+    rooms().then(flush);
+    if (chatUid && isOpen(chatUid)) { const c = chatConv(chatUid); c.rMe = chatNow(); read(chatUid); touch(chatUid); chatBadges(); }
+  }
+  function stop(wipe) {
+    clearTimeout(saveT); clearTimeout(flushT); clearTimeout(waitT);
+    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); } else persist();
+    socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
+    pairs.clear(); dirty.clear(); S = null; chatDB = null; state = "off";
+  }
+  // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
+  const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
+  const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
+  const ready = uid => !!pairs.get(uid);
+
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, get state() { return state; } };
+})();

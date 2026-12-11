@@ -6,7 +6,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/e2e.test.mjs test/worker.test.mjs"
   },
   "license": "ISC",
   "devDependencies": {

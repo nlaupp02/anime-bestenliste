@@ -75,13 +75,16 @@ const E2E = (() => {
     const n = new DataView(plain.buffer, plain.byteOffset).getUint32(0);
     if (n > plain.length - 4) throw new Error("e2e: Paket beschädigt");
     const obj = JSON.parse(td.decode(plain.subarray(4, 4 + n)));
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("e2e: Paket beschädigt");
     obj.mine = obj.f === p.me; return obj;
   }
 
   // ---- Fotos und Dateien: eigener Zufalls-Schlüssel je Datei, der Schlüssel reist in der Nachricht mit ----
   const blobSize = n => { const need = n + 4 + 12 + TAG, step = need <= 1048576 ? 65536 : 262144; return Math.ceil(need / step) * step; };
-  async function sealBlob(bytes) {
-    const data = u8(bytes), size = blobSize(data.length), key = rnd(32), iv = rnd(12);
+  // useKey: ein vorher festgelegter Schlüssel (damit ein unterbrochener Upload später mit demselben Schlüssel weitergehen kann)
+  async function sealBlob(bytes, useKey) {
+    const data = u8(bytes), size = blobSize(data.length), key = useKey ? ub64u(useKey) : rnd(32), iv = rnd(12);
+    if (key.length !== 32) throw new Error("e2e: Schlüssel ungültig");
     const plain = new Uint8Array(size - 12 - TAG); new DataView(plain.buffer).setUint32(0, data.length); plain.set(data, 4);
     return { key: b64u(key), data: cat(iv, u8(await S.encrypt({ name: "AES-GCM", iv }, await aes(key, ["encrypt"]), plain))) };
   }
