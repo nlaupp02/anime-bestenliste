@@ -1387,6 +1387,31 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .chat.hxs .su:not(.info) .su-li span { display: none; }
 .chat.hxs .su-pin { padding-top: 14px; }
 .chat.hxs .su-li { padding: 8px 2px; } .chat.hxs .su-sub { font-size: 14.5px; margin-top: 6px; } .chat.hxs .su-hint { font-size: 12.4px; margin-top: 8px; } .chat.hxs .su-alt { margin-top: 4px; padding: 6px 10px; } .chat.hxs .su-go { margin-top: 4px; height: 50px; }
+/* V414 Test 9: Links, Linie „Neue Nachrichten“, Entwurf in der Liste, Chat-Info */
+.ch-a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.ch-b.l .ch-a { color: var(--gold); }
+.ch-new { align-self: stretch; display: flex; align-items: center; gap: 10px; margin: 12px 2px 8px; color: var(--gold); font-size: 12.5px; font-weight: 700; }
+.ch-new::before, .ch-new::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--gold) 38%, transparent); }
+.cl-dr { font-style: normal; font-weight: 700; color: var(--hanko); }
+.ci-av { align-self: center; margin-top: 18px; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px var(--gold); }
+.ci-av .avr { width: 104px; height: 104px; display: block; border-radius: 50%; }
+.ci-av .avr.fr-l { display: grid; place-items: center; font-size: 40px; font-weight: 800; }
+.su-h.ci-n { margin-top: 14px; font-size: 26px; }
+.ci-rk b { color: var(--gold); font-weight: 700; }
+.ci-pf { align-self: center; margin-top: 16px; height: 44px; padding: 0 20px; border-radius: 22px; background: var(--chip); border: 1px solid var(--line); color: var(--ink); display: flex; gap: 8px; align-items: center; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-pf svg { width: 19px; height: 19px; }
+.su-set + .su-set { margin-top: 14px; }
+.su-set > button > svg { width: 21px; height: 21px; color: var(--muted); flex: none; }
+.su-set > button > span:first-of-type { flex: 1; min-width: 0; }
+.su-set > button small { color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.su-set > button:disabled { opacity: .6; cursor: default; }
+.su-set > button.ci-red, .su-set > button.ci-red > svg { color: var(--hanko); }
+.ci-th { display: flex; gap: 4px; flex: none; }
+.ci-th img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; background: var(--chip); display: block; }
+.ci-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin: 14px -24px 0; }
+.ci-ph { aspect-ratio: 1; padding: 0; border: 0; background: var(--chip); overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chat.hs .ci-av { width: 84px; height: 84px; margin-top: 10px; } .chat.hs .ci-av .avr { width: 84px; height: 84px; }
 /* Info: Schalter und „PIN ändern“ */
 .su-set { margin-top: 22px; border-radius: 18px; background: #161927; border: 1px solid rgba(255, 255, 255, .07); overflow: hidden; }
 .su-set > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2059,7 +2084,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Test 8</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V414 Test 9</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7505,7 +7530,7 @@ function chatsRender() {
   const withC = fs.filter(f => chatLast(f.uid)), noC = fs.filter(f => !chatLast(f.uid));
   const row = f => { const m = chatLast(f.uid), u = chatUnread(f.uid), st = frStat(f), c = chatLoad().c[f.uid];
     const ck = m && !u && m.from === "me" && !m.del ? `<i class="cl-ck">${chatMark(chatStat(c, m))}</i>` : "";
-    return `<div class="cl-r${u ? " nu" : ""}" data-chat="${esc(f.uid)}" role="button" tabindex="0"><button type="button" class="cl-av" data-pf="${esc(f.uid)}" aria-label="Profil von ${esc(f.name)}">${frFace(f)}</button><span class="cl-x"><b>${esc(f.name)}</b><span>${ck}${m ? esc(chatPrev(m)) : `${esc(st.rank)} · ${st.n} gesehen`}</span></span>${m ? `<span class="cl-rt"><small class="cl-when" data-at="${m.at}">${esc(chatWhen(m.at))}</small>${u ? `<em>${u}</em>` : ""}</span>` : `<span class="cl-go">Schreiben</span>`}</div>`; };
+    return `<div class="cl-r${u ? " nu" : ""}" data-chat="${esc(f.uid)}" role="button" tabindex="0"><button type="button" class="cl-av" data-pf="${esc(f.uid)}" aria-label="Profil von ${esc(f.name)}">${frFace(f)}</button><span class="cl-x"><b>${esc(f.name)}</b><span>${!u && c && c.dr ? `<i class="cl-dr">Entwurf:</i> ${esc(c.dr.replace(/\s+/g, " ").slice(0, 80))}` : ck + (m ? esc(chatPrev(m)) : `${esc(st.rank)} · ${st.n} gesehen`)}</span></span>${m ? `<span class="cl-rt"><small class="cl-when" data-at="${m.at}">${esc(chatWhen(m.at))}</small>${u ? `<em>${u}</em>` : ""}</span>` : `<span class="cl-go">Schreiben</span>`}</div>`; };
   const html = !all.length ? `<p class="cl-none">Noch keine Freunde. Tippe oben auf „Freund“, dann könnt ihr euch hier schreiben.</p>`
     : !fs.length ? `<p class="cl-none">Kein Freund passt zu „${esc(chatsQ.trim())}“.</p>`
     : withC.map(row).join("") + (noC.length ? `<p class="cl-sub">${withC.length ? "Noch kein Chat" : "Deine Freunde"}</p>` + noC.map(row).join("") : "");
@@ -7541,7 +7566,7 @@ function chatBuild() {
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
     <div class="ch-ms" id="chatMs"></div>
-    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Profil ansehen"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b><small id="chatSub" hidden>schreibt …</small></span>${I.prof}</button></div>
+    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b><small id="chatSub" hidden>schreibt …</small></span>${I.prof}</button></div>
     <div class="ch-in">
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
@@ -7574,7 +7599,7 @@ function chatBuild() {
   chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card" role="dialog" aria-modal="true" aria-label="Anime schicken"><div class="cp-hd"><b>Anime schicken</b><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="cpQ" placeholder="Titel suchen" autocomplete="off" aria-label="Titel suchen"><div class="cp-list" id="cpList"></div></div>`;
   document.body.append(chatPick);
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
-  inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); });
+  inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); });
   inp.addEventListener("focus", () => chatAttSet(false));
   // Am PC schickt die Eingabetaste ab, am Handy macht sie wie in Messengern eine neue Zeile
   inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(hover: hover) and (pointer: fine)").matches) { e.preventDefault(); chatSubmit(); } });
@@ -7606,7 +7631,7 @@ function chatBuild() {
   chatOv.addEventListener("click", e => {
     const t = e.target;
     if (t.closest("[data-close]")) { chatClose(); return; }
-    if (t.closest("#chatPf")) { frOv.style.zIndex = 46; frListOv.classList.add("under"); frShow(chatUid); return; }
+    if (t.closest("#chatPf")) { chatTextSave(); $("#chatIn").blur(); chatSuOpen("ci"); return; }
     if (t.closest("#chatDn")) { chatScroll(); return; }
     if (t.closest("#chatAdd")) { chatAttSet($("#chatAtt").hidden); return; }
     const at = t.closest("#chatAtt [data-att]");
@@ -7709,7 +7734,17 @@ function chatBuild() {
     if (t.closest("#suAlt")) { chatSu.alpha = !chatSu.alpha; const i = $("#suPin"); i.value = ""; chatSuStep(); i.blur(); chatSuFocus(); return; }
     const pr = t.closest("[data-pref]");
     if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
-    if (t.closest("[data-supin]")) { chatSu.mode = "pin"; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); chatSuFocus(); }
+    if (t.closest("[data-supin]")) { chatSuGo("pin"); chatSuFocus(); return; }
+    if (t.closest("[data-cipf]")) { frOv.style.zIndex = 46; frListOv.classList.add("under"); frShow(chatUid); return; }
+    if (t.closest("[data-cipics]")) { chatSuGo("pics"); return; }
+    if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
+    const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
+    const cl = t.closest("[data-ciclr]");
+    if (cl) { // zweimal tippen, damit nichts aus Versehen weg ist
+      if (cl.dataset.sure) { chatClear(); return; }
+      cl.dataset.sure = "1"; cl.querySelector("span").textContent = "Wirklich leeren? Noch einmal tippen";
+      setTimeout(() => { if (cl.isConnected) { delete cl.dataset.sure; cl.querySelector("span").textContent = "Chat leeren"; } }, 4000);
+    }
   });
   su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
   su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
@@ -7758,6 +7793,8 @@ function chatImgs(root) {
     chatBlobs.load(k).then(u2 => { if (u2) img.src = u2; else { const b = img.closest(".ch-im"); if (b) b.classList.add("gone"); } });
   });
 }
+// Links in Nachrichten antippbar (nur http, https und www.), alles andere bleibt reiner Text
+var chatTxt = x => esc(x).replace(/\b((?:https?:\/\/|www\.)[^\s<>"']*[^\s<>"'.,;:!?)\]»“])/gi, u => /&quot;|&#|&lt;|&gt;/.test(u) ? u : `<a class="ch-a" href="${/^www\./i.test(u) ? "https://" + u : u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
 function chatMsgHTML(m, f) {
   const I = CHAT_IC, mine = m.from === "me", r = mine ? "r" : "l";
   const meta = `<span class="ch-t"><time data-at="${m.at}"></time>${mine && !m.del ? `<i class="ch-st"></i>` : ""}</span>`;
@@ -7766,7 +7803,7 @@ function chatMsgHTML(m, f) {
   const rx = rxs.length ? `<button type="button" class="ch-rx" aria-label="Reaktionen">${uq.join("")}${rxs.length > 1 && uq.length === 1 ? " " + rxs.length : ""}</button>` : "";
   let q = "";
   if (m.re) q = `<div class="ch-q" role="button" tabindex="0" data-goto="${esc(m.re.k)}"><span><b>${m.re.from === "me" ? "Du" : esc(f.name)}</b><small>${esc(m.re.x)}</small></span>${m.re.im && chatImTag(m.re.im) ? `<img${chatImTag(m.re.im)} alt="">` : ""}</div>`;
-  const txt = m.x ? `<span class="ch-x">${esc(m.x)}</span>` : "";
+  const txt = m.x ? `<span class="ch-x">${chatTxt(m.x)}</span>` : "";
   if (m.t === "img") {
     const n = m.im.length;
     const g = `<div class="ch-g n${Math.min(n, 4)}"${n === 1 ? ` style="--ar:${Math.max(.62, Math.min(1.9, (m.im[0].w || 4) / (m.im[0].h || 3))).toFixed(3)}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d ? `<em>${chatDur(x.d)}</em>` : ""}` : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
@@ -7792,6 +7829,7 @@ function chatRender(bottom) {
   c.m.forEach((m, i) => {
     const html = chatMsgHTML(m, f); if (!html) return;
     const d = deDay(m.at); if (d !== lastDay) { want.push({ key: "day" + d, cls: "ch-day", html: esc(chatDay(m.at)) }); lastDay = d; }
+    if (chatNewK && m.k === chatNewK) want.push({ key: "new", cls: "ch-new", html: `<span>${chatNewN === 1 ? "1 neue Nachricht" : chatNewN + " neue Nachrichten"}</span>` });
     want.push({ key: m.k, cls: `ch-m ${m.from === "me" ? "r" : "l"}${grp(c.m[i - 1], m) ? " gp" : ""}${grp(m, c.m[i + 1]) ? " gn" : ""}${!m.del && m.rx && Object.values(m.rx).some(Boolean) ? " hasrx" : ""}`, html });
   });
   if (chatPf.ty && chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
@@ -7821,6 +7859,15 @@ function chatMarks() {
   const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m]));
   $("#chatMs").querySelectorAll(".ch-st").forEach(e => { const row = e.closest(".ch-m"), m = row && by.get(row.dataset.k); if (!m) return; const s = String(chatStat(c, m)); if (e.dataset.s !== s) { e.dataset.s = s; e.innerHTML = chatMark(+s); } });
 }
+// Angefangene Nachricht pro Chat merken (steht beim nächsten Öffnen wieder im Feld, in der Liste als „Entwurf“)
+var chatNewK = "", chatNewN = 0, chatDrT = 0;
+function chatTextSave() {
+  clearTimeout(chatDrT); if (!chatUid || !chatOv) return;
+  const c = chatConv(chatUid), v = $("#chatIn").value.trim().slice(0, 2000);
+  if ((c.dr || "") === v) return;
+  if (v) c.dr = v; else delete c.dr;
+  chatSave();
+}
 // Fenster schiebt sich von rechts herein und wieder hinaus; dahinter wird es kurz dunkler
 var chatAnimT = 0, chatNoMo = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 function chatSlide(open, done) {
@@ -7838,17 +7885,21 @@ function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
   if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = uid; chatSuPrev = state.view === "chats" ? "all" : state.view; chatSuOpen("setup"); return; } // erst die PIN
   chatBuild(); chatUid = uid; chatDraft = { re: "", file: null };
-  const c = chatConv(uid); c.rMe = chatNow(); chatSave();
+  const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.at > c.rMe && !x.del);
+  chatNewK = neu.length ? neu[0].k : ""; chatNewN = neu.length; // Linie „Neue Nachrichten“ vor der ersten ungelesenen
+  c.rMe = chatNow(); chatSave();
   const was = chatOv.hidden || chatOv.classList.contains("out"), su = $("#chatSu"); su.hidden = true; su.innerHTML = ""; chatSu.mode = ""; // „out“: schließt gerade noch → neu hereinschieben
   chatOv.classList.remove("out", "solo");
   chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; chatFit();
   chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose();
-  $("#chatMs").innerHTML = ""; $("#chatIn").value = ""; chatGrow(); chatDraftRender();
+  $("#chatMs").innerHTML = ""; $("#chatIn").value = c.dr || ""; chatGrow(); chatGoUpd(); chatDraftRender(); // angefangene Nachricht steht wieder da
   chatRender(true); chatBadges();
+  { const nw = $("#chatMs .ch-new"), ms = $("#chatMs"); if (nw) { const y = nw.offsetTop - Math.round(ms.clientHeight * .3); if (y < ms.scrollTop) ms.scrollTop = Math.max(0, y); } } // viele neue: bei der Linie anfangen
   if (was) chatSlide(true);
 }
 function chatClose(now) {
   if (!chatOv) return;
+  chatTextSave(); chatNewK = "";
   chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false);
   const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
   $("#chatIn").blur();
@@ -7865,7 +7916,7 @@ var KEY_CPIN = "cr-top100-chatpin", KEY_CPREF = "cr-top100-chatprefs";
 var chatPinSet = () => { const p = load(KEY_CPIN, null); return !!(p && p.v === 1); };
 var chatPinClear = () => { try { localStorage.removeItem(KEY_CPIN); } catch (e) {} };
 var chatPf = Object.assign({ rr: true, ty: true }, load(KEY_CPREF, null) || {});
-var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
+var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false, st: [] }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
 var CHAT_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
 var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 // Reiter Chats ohne PIN: Start-Screen zeigen. „Zurück“ ohne PIN führt zum Reiter davor.
@@ -7879,14 +7930,32 @@ function chatSuOpen(mode) {
   chatBuild();
   const el = $("#chatSu"), solo = chatOv.hidden;
   if (solo) { chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose(); chatOv.classList.remove("out"); chatOv.classList.add("solo"); chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; }
-  chatSu = { mode, step: 1, alpha: false, first: "", solo: solo || chatOv.classList.contains("solo") };
+  chatSu = { mode, step: 1, alpha: false, first: "", solo: solo || chatOv.classList.contains("solo"), st: [] };
   el.hidden = false; el.scrollTop = 0; chatSuRender(); chatFit();
   el.classList.remove("in");
   if (solo) chatSlide(true); else { void el.offsetWidth; el.classList.add("in"); }
 }
 function chatSuRender() {
   const el = $("#chatSu"), s = chatSu, I = CHAT_IC;
-  const hd = `<div class="su-hd"><button type="button" class="ch-bk gl" data-sux aria-label="Zurück">${I.back}</button><b>Sichere Chats</b></div>`;
+  const hdT = t => `<div class="su-hd"><button type="button" class="ch-bk gl" data-sux aria-label="Zurück">${I.back}</button><b>${t}</b></div>`, hd = hdT("Sichere Chats");
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  // Chat-Info (Tipp auf den Namen im Chat) und die Fotos aus dem Chat
+  if (s.mode === "ci" || s.mode === "pics") {
+    const f = chatF(); if (!f) { el.hidden = true; el.innerHTML = ""; s.mode = ""; return; }
+    const pics = chatPics(chatConv(chatUid));
+    if (s.mode === "pics") {
+      el.className = "su pics";
+      el.innerHTML = hdT("Fotos") + (pics.length ? `<div class="ci-grid">${pics.map(p => `<button type="button" class="ci-ph" data-cik="${esc(p.k)}" data-cii="${p.i}" aria-label="Foto ansehen"><img${chatImTag(p.x)} alt="" draggable="false"></button>`).join("")}</div>` : `<p class="su-note" style="text-align:center;margin-top:40px">Noch keine Fotos in diesem Chat.</p>`);
+      chatImgs(el); return;
+    }
+    const st = frStat(f);
+    el.className = "su ci";
+    el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
+      <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
+      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button></div>
+      <div class="su-set"><button type="button" class="ci-red" data-ciclr>${ic('<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.400L17 7M10.500 11v5M13.500 11v5"/>')}<span>Chat leeren</span></button></div>`;
+    chatImgs(el); return;
+  }
   const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
   const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos können nur du und dein Freund lesen.</p><div class="su-ls">${li("Verschlüsselt auf deinem iPhone", "Noch bevor etwas gesendet wird.")}${li("AES-256", "Der Standard, den auch Banken einsetzen.")}${li("Kein Zugriff für Dritte", "Auf dem Server liegen nur verschlüsselte Daten. Auch wir können sie nicht lesen.")}</div>`;
   if (s.mode === "info") {
@@ -7934,17 +8003,30 @@ function chatSuNext() {
   }
   if (v !== s.first) { s.step = 1; s.first = ""; inp.value = ""; chatSuStep("Die beiden PINs stimmen nicht überein. Bitte noch einmal."); chatSuFocus(); return; }
   store(KEY_CPIN, { v: 1, a: s.alpha ? 1 : 0, at: Date.now() }); s.first = ""; inp.value = ""; inp.blur();
-  if (s.mode === "pin") { toast("PIN geändert"); s.mode = "info"; s.step = 1; chatSuRender(); return; }
+  if (s.mode === "pin") { toast("PIN geändert"); chatSuPop(); return; }
   toast("Deine Chats sind jetzt gesichert");
   const after = chatSuAfter; chatSuAfter = "";
   chatSuClose(true);
   if (after) setTimeout(() => chatOpen(after), 330);
 }
+// innerhalb des Fensters weiter (Chat-Info → Verschlüsselung → PIN ändern) und wieder zurück
+function chatSuGo(mode) { const i = $("#suPin"); if (i) i.blur(); chatSu.st.push(chatSu.mode); chatSu.mode = mode; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; }
+function chatSuPop() { const i = $("#suPin"); if (i) i.blur(); chatSu.mode = chatSu.st.pop() || "info"; chatSu.step = 1; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; }
 function chatSuBack() {
   const s = chatSu;
-  if (s.mode !== "info" && s.step === 2) { s.step = 1; s.first = ""; $("#suPin").value = ""; chatSuStep(); return; }
-  if (s.mode === "pin") { const i = $("#suPin"); if (i) i.blur(); s.mode = "info"; s.step = 1; s.first = ""; chatSuRender(); return; }
+  if ((s.mode === "setup" || s.mode === "pin") && s.step === 2) { s.step = 1; s.first = ""; $("#suPin").value = ""; chatSuStep(); return; }
+  if (s.st.length) { chatSuPop(); return; }
   chatSuClose(false);
+}
+// alle Fotos eines Chats (neueste zuletzt)
+var chatPics = c => c.m.filter(m => m.t === "img" && !m.del).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x })).filter(p => !p.x.v && chatImTag(p.x)));
+// Chat leeren: alle Nachrichten und Fotos dieses Chats von diesem Gerät entfernen
+function chatClear() {
+  if (!chatUid) return;
+  const c = chatConv(chatUid); c.m.forEach(chatDrop); c.m = []; delete c.dr; chatNewK = "";
+  chatSave(); $("#chatIn").value = ""; chatGrow(); chatGoUpd();
+  const el = $("#chatSu"); el.hidden = true; el.innerHTML = ""; chatSu.mode = ""; chatSu.st = [];
+  chatRender(true); chatListUpd(); toast("Chat geleert");
 }
 function chatSuClose(done) {
   const el = $("#chatSu"); if (!el || el.hidden) return;
@@ -7986,7 +8068,7 @@ function chatSend(t, x, extra) {
   const q = chatDraft.re && c.m.find(y => y.k === chatDraft.re);
   if (q && !q.del) { m.re = { k: q.k, from: q.from, x: chatBody(q, true).slice(0, 140) }; if (q.t === "img" && q.im[0] && chatImTag(q.im[0])) m.re.im = q.im[0].u ? { u: q.im[0].u } : { k: q.im[0].p || q.im[0].k }; }
   chatDraft.re = ""; chatDraftRender();
-  c.m.push(m); c.rMe = chatNow();
+  c.m.push(m); c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT);
   if (c.m.length > 300) c.m.splice(0, c.m.length - 300).forEach(chatDrop);
   chatSave(); chatRender(true); chatListUpd();
   if (CHAT_DEMO) chatDemoReply(uid, m);
