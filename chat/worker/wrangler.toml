@@ -3,6 +3,8 @@ name = "anime-chat"
 main = "worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = true
+# Im Cloudflare-Fenster eingetragene Werte (z. B. der Schlüssel für die GIF-Suche) bleiben bei jedem neuen Stand erhalten
+keep_vars = true
 preview_urls = false
 
 # Nichts mitschreiben
