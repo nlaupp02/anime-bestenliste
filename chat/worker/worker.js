@@ -247,8 +247,8 @@ function gifKlipy(it) {
   let full = at("gif", "md"); if (!full || full.s > GIF_SEND) full = at("gif", "sm") || full || best(["gif"], ["hd", "xs"]); if (!full) return null;
   const pv = best(["webp", "gif", "jpg"], ["sm", "xs", "md"]) || full;
   const out = { id: String(it.slug || it.id || "").slice(0, 64), t: String(it.title || "").slice(0, 80), p: pv.url, pw: gifNum(pv.w, 100), ph: gifNum(pv.h, 100), u: full.url, w: gifNum(full.w, 200), h: gifNum(full.h, 200), s: full.s };
-  // Dasselbe als bewegtes WebP: gleiche Schärfe bei einem Bruchteil der Größe. Die kleinste der beiden großen Fassungen; ist auch die zu groß, die kleine.
-  let an = [at("webp", "hd"), at("webp", "md")].filter(f => f && f.s > 0).sort((x, y) => x.s - y.s)[0] || null; if (!an || an.s > GIF_SEND) an = at("webp", "sm") || an;
+  // Dasselbe als bewegtes WebP: gleiche Schärfe bei einem Bruchteil der Größe. Die kleinste der beiden großen Fassungen; sind beide zu groß, die kleine.
+  let an = [at("webp", "hd"), at("webp", "md")].filter(f => f && f.s > 0 && f.s <= GIF_SEND).sort((x, y) => x.s - y.s)[0] || null; if (!an && size(full) === "sm") an = at("webp", "sm"); // nur wenn auch das GIF schon die kleine Fassung ist
   if (an) { out.a = an.url; out.aw = gifNum(an.w, 200); out.ah = gifNum(an.h, 200); out.as = an.s; }
   const still = best(["jpg"], ["sm", "md", "xs"]); if (still && fmt(still) === "jpg") out.j = still.url; // stehendes Bild für den schnellen ersten Aufbau der Liste
   return out;

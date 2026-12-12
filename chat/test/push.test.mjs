@@ -68,6 +68,17 @@ test("Mitteilung: nur an die andere Seite, verschlüsselt für genau dieses Ger�
   assert.equal((await call(`/v1/r/${R}/p/${dev}`, { method: "PUT", headers: J, body: JSON.stringify(sub) })).status, 200);
   assert.equal((await call(`/v1/r/${R}/p/${dev}`, { method: "DELETE" })).status, 200);
   await send(crypto.randomBytes(256), { "x-push": "1", "x-side": "0" }); await new Promise(r => setTimeout(r, 400)); assert.equal(got.length, 3);
+  // stumm: bis zum genannten Zeitpunkt bekommt dieses Gerät für diesen Chat keine Mitteilung – danach wieder
+  const put = b => call(`/v1/r/${R}/p/${dev}`, { method: "PUT", headers: J, body: JSON.stringify(b) }), quiet = async n => { await send(crypto.randomBytes(256), { "x-push": "1", "x-side": "0" }); await new Promise(r => setTimeout(r, 400)); assert.equal(got.length, n); };
+  assert.equal((await put({ ...sub, mu: Date.now() + 3600e3 })).status, 200); await quiet(3);            // eine Stunde stumm
+  assert.equal((await put({ ...sub, mu: 8640000000000000 })).status, 200); await quiet(3);                // „immer“
+  assert.equal((await put({ ...sub, mu: Date.now() - 1000 })).status, 200);                               // abgelaufen
+  await send(crypto.randomBytes(256), { "x-push": "1", "x-side": "0" }); assert.equal(await waitGot(4), 4);
+  assert.equal((await put({ ...sub, mu: "quatsch" })).status, 200);                                       // Unsinn zählt als „nicht stumm“
+  await send(crypto.randomBytes(256), { "x-push": "1", "x-side": "0" }); assert.equal(await waitGot(5), 5);
+  assert.equal((await put({ ...sub, mu: Date.now() + 3600e3 })).status, 200); assert.equal((await put(sub)).status, 200); // Stumm wieder aus
+  await send(crypto.randomBytes(256), { "x-push": "1", "x-side": "0" }); assert.equal(await waitGot(6), 6);
+  const last = await openPush(got[5].body); assert.equal(last.r, R); assert.equal(JSON.stringify(got[5].headers || {}).includes("mu"), false);
 });
 
 test("Hintergrund-Dienst der App: öffnet die Nachricht auf dem Gerät und zeigt Name und Text", async () => {

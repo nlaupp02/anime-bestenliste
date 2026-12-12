@@ -1465,7 +1465,10 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-av { width: 36px; height: 36px; flex: none; display: block; }
 .ch-av .avr { width: 36px; height: 36px; }
 .ch-av .avr.fr-l { display: grid; place-items: center; font-size: 16px; font-weight: 800; }
-.ch-who { min-width: 0; display: block; }
+.ch-who { min-width: 0; display: flex; align-items: center; gap: 5px; }
+.ch-who b { min-width: 0; }
+.ch-mu { flex: none; color: var(--muted); display: grid; } .ch-mu[hidden] { display: none; } .ch-mu svg { width: 15px; height: 15px; }
+.fl-mu { display: inline-block; vertical-align: -2px; margin-left: 5px; color: var(--muted); } .fl-mu svg { width: 14px; height: 14px; display: block; }
 .ch-who b { display: block; font-size: 16.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ch-pf > svg { width: 16px; height: 16px; opacity: .7; flex: none; }
 /* Nachrichten */
@@ -1592,6 +1595,36 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .dr-it.ed > svg { width: 17px; height: 17px; flex: none; color: var(--gold); } .dr-it.ed .dr-x b { color: var(--ink); } /* „Nachricht bearbeiten“ über dem Eingabefeld */
 .chat.edm .ch-pl { transform: rotate(45deg); } /* beim Bearbeiten wird das ＋ zum ✕ (abbrechen) */
 .ch-ed { font-style: normal; }
+/* Fixierte Nachricht: Leiste unter dem Kopf (Tipp springt zur Nachricht, ✕ löst). Die Liste beginnt dann weiter unten. */
+.ch-pin { position: absolute; left: 12px; right: 12px; top: calc(var(--ctop) + 52px); z-index: 3; height: 46px; border-radius: 23px; display: flex; align-items: center; padding: 0 4px 0 14px; gap: 10px; }
+.ch-pin[hidden] { display: none; }
+.ch-pin > svg { width: 18px; height: 18px; flex: none; color: var(--gold); }
+.ch-pin > button[data-pingo] { flex: 1; min-width: 0; height: 100%; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: grid; align-content: center; line-height: 1.25; -webkit-tap-highlight-color: transparent; }
+.ch-pin b { font-size: 12.5px; } .ch-pin small { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-pin > button[data-pinx] { width: 38px; height: 38px; border-radius: 50%; border: 0; background: none; color: var(--muted); display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
+.ch-pin > button[data-pinx] svg { width: 15px; height: 15px; }
+.chat.pin .ch-ms { padding-top: calc(var(--ctop) + 114px); }
+.chat.pin::before { height: calc(var(--ctop) + 138px); }
+.chat.sel .ch-pin { display: none; }
+/* Suchen im Chat: Suchfeld statt Kopf, daneben älter / neuer / schließen */
+.ch-find { flex: 1; min-width: 0; height: 44px; border-radius: 22px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; }
+.ch-find[hidden], .ch-fb[hidden] { display: none; }
+.ch-find > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.ch-find input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); font: inherit; font-size: 16px; padding: 0; -webkit-appearance: none; appearance: none; }
+.ch-find input::placeholder { color: var(--muted); opacity: 1; }
+.ch-find input::-webkit-search-cancel-button { display: none; }
+.ch-find span { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ch-fb:disabled { opacity: .35; }
+.chat.find .ch-hd { gap: 6px; }
+.chat.find .ch-pf, .chat.find .ch-hd > .ch-bk[data-close] { display: none; }
+.ch-m.hit .ch-b { box-shadow: 0 0 0 2px var(--gold); }
+/* Chat-Info: runde Knöpfe „Stumm“ und „Suchen“ unter dem Profil */
+.ci-acts { display: flex; justify-content: center; gap: 26px; margin-top: 18px; }
+.ci-acts button { display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-acts button span { width: 58px; height: 46px; border-radius: 23px; background: var(--chip); border: 1px solid var(--line); display: grid; place-items: center; }
+.ci-acts button.on span { background: var(--gold); color: var(--on-gold); border-color: transparent; }
+.ci-acts svg { width: 22px; height: 22px; }
+.su-set > button.mu-on { color: var(--gold); }
 /* Auswahl (Löschen), wie bei Signal: oben links „Alle löschen“, in der Mitte der Name, rechts ✕. Zurück-Pfeil und Profil machen solange Platz. */
 .ch-all { order: -1; flex: none; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .ch-all[hidden] { display: none; }
@@ -1662,23 +1695,39 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-gifb svg { width: 25px; height: 25px; display: block; }
 .ch-gifb:active { opacity: .5; }
 .ch-gifb[hidden] { display: none; }
-.gf-card { height: min(76vh, 640px); }
+/* GIF-Suche wie bei Signal: Blatt von unten über die ganze Breite, ✕ links, Titel in der Mitte, Suchfeld mit Lupe, drei Spalten bis zum Rand */
+#chatGif { padding-left: 0; padding-right: 0; }
+.gf-card { position: relative; width: 100%; max-width: 520px; height: min(80vh, 680px); display: flex; flex-direction: column; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); animation: gfIn .3s cubic-bezier(.2, .85, .25, 1); }
+@keyframes gfIn { from { transform: translateY(28%); opacity: .4; } }
 /* Auf dem Handy: oben angesetzt und fast bildschirmhoch. So bleibt das Fenster stehen, wenn die Tastatur kommt – es wird nur unten kürzer (siehe chatGifFit) */
 .app #chatGif { align-items: start; }
 .app .gf-card { height: 100%; max-height: 100%; }
-.standalone .gf-card { margin-top: calc(env(safe-area-inset-top, 0px) + 24px); height: calc(100% - env(safe-area-inset-top, 0px) - 24px - env(safe-area-inset-bottom, 0px)); max-height: none; }
-.gf-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.gf-cols { display: flex; align-items: flex-start; gap: 6px; }
+.standalone #chatGif { padding: 0 0 200px; }
+.standalone .gf-card { margin-top: calc(env(safe-area-inset-top, 0px) + 10px); height: calc(100% - env(safe-area-inset-top, 0px) - 10px); max-height: none; border-radius: 26px 26px 0 0; box-shadow: none; }
+.gf-hd { flex: none; position: relative; height: 62px; display: grid; place-items: center; padding: 0 64px; }
+.gf-hd b { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.gf-x { position: absolute; left: 14px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gf-x svg { width: 19px; height: 19px; }
+.gf-sr { flex: none; margin: 2px 14px 12px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: var(--chip); display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.gf-sr svg { width: 19px; height: 19px; flex: none; color: var(--ink); }
+.gf-q { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; color: var(--ink); padding: 0; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.gf-q::placeholder { color: var(--muted); opacity: 1; }
+.gf-q::-webkit-search-cancel-button { display: none; }
+.gf-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 3px; }
+.gf-cols { display: flex; align-items: flex-start; gap: 3px; }
 .gf-col { flex: 1 1 0; min-width: 0; }
-.gf-it { display: block; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gf-it { position: relative; display: block; width: 100%; margin: 0 0 3px; padding: 0; border: 0; border-radius: 2px; overflow: hidden; background: var(--chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gf-it img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gf-it.ld { opacity: .45; }
+.gf-it.ld img { opacity: .4; }
+.gf-it.ld::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: gfSpin .7s linear infinite; }
+@keyframes gfSpin { to { transform: rotate(360deg); } }
 .gf-list .cp-none { margin: 40px 0; }
-.gf-more { display: block; width: 100%; margin: 4px 0 2px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
-.gf-by { margin: 0; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+.gf-wait { margin: 10px 0 14px; text-align: center; font-size: 13px; color: var(--muted); }
+.gf-by { flex: none; margin: 0; padding: 9px 0 calc(env(safe-area-inset-bottom, 0px) + 9px); text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+.gf-card.kb .gf-by { padding-bottom: 9px; }
 .cp-card { width: min(440px, 100%); max-height: 80vh; display: flex; flex-direction: column; gap: 10px; }
 .cp-hd { display: flex; align-items: center; justify-content: space-between; } .cp-hd b { font-size: 18px; }
-#cpQ, .gf-q { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); padding: 0 12px; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+#cpQ { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); padding: 0 12px; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 .cp-list { overflow-y: auto; overscroll-behavior: contain; display: grid; min-height: 0; }
 .cp-it { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; }
 .cp-it img, .cp-it .ph { width: 40px; height: 57px; border-radius: 6px; object-fit: cover; background: var(--chip); display: block; }
@@ -2164,7 +2213,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V429</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V430</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7598,6 +7647,11 @@ var CHAT_IC = (() => {
     save: s('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'), trash: s('<path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>'),
     del: s('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'),
     edit: s('<path d="M4.500 19.500l1-4.300L16.300 4.400a2.050 2.050 0 0 1 2.900 2.900L8.400 18.100z"/><path d="M14.300 6.400l2.900 2.900"/>'),
+    bell: s('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/>'),
+    belloff: s('<path d="M6 16.500V11a6 6 0 0 1 9.600-4.800M18 11.500v5l1.500 2h-13"/><path d="M10 20.500a2 2 0 0 0 4 0M4 4l16 16"/>'),
+    find: s('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'),
+    pin: s('<path d="M9 4h6l-.800 5.500 3.300 3.500H6.500l3.300-3.500z"/><path d="M12 13v7"/>'),
+    up: s('<path d="M6 14.500l6-6 6 6"/>', 2.2), dn: s('<path d="M6 9.500l6 6 6-6"/>', 2.2),
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
   };
 })();
@@ -7675,13 +7729,16 @@ function chatAppBadge(n) {
 function chatBadges() {
   if (!CHAT_ON) return;
   const n = chatTotal(), tab = $("#tab-seen");
-  chatAppBadge(n);
+  chatAppBadge(chatFriends().reduce((a, f) => a + (chatMuted(f.uid) ? 0 : chatUnread(f.uid)), 0)); // stumme Chats zählen am App-Symbol nicht mit
   let dot = tab.querySelector(".cdot"); if (!dot) { dot = document.createElement("i"); dot.className = "cdot"; dot.setAttribute("aria-hidden", "true"); tab.append(dot); }
   dot.hidden = !n;
   $("#pfChat").hidden = true;
   const chip = $("#pfFr"); if (chip) { let e = chip.querySelector(".cbdg"); if (!e) { e = document.createElement("em"); e.className = "cbdg"; chip.append(e); } e.textContent = n; e.hidden = !n; }
   document.querySelectorAll("#frList .fl-it[data-uid]").forEach(r => {
-    const uid = r.dataset.uid, m = chatLast(uid), s = r.querySelector(".fl-msg"); if (!s) return;
+    const uid = r.dataset.uid, m = chatLast(uid), s = r.querySelector(".fl-msg");
+    const mu = chatMuted(uid), nb = r.querySelector("b"); let mi = r.querySelector(".fl-mu"); // stumm: durchgestrichene Glocke hinter dem Namen
+    if (mu && !mi && nb) { mi = document.createElement("i"); mi.className = "fl-mu"; mi.innerHTML = CHAT_IC.belloff; nb.append(mi); } else if (!mu && mi) mi.remove();
+    if (!s) return;
     const u = chatUnread(uid), c = chatLoad().c[uid], dr = !u && c && c.dr;
     const h = dr ? `<i class="cl-dr">Entwurf:</i> ${esc(dr.replace(/\s+/g, " ").slice(0, 80))}` : esc(chatPrev(m));
     if (s._h !== h) { s._h = h; s.innerHTML = h; } s.classList.toggle("nu", !!u);
@@ -7706,7 +7763,8 @@ function chatBuild() {
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
     <div class="ch-ms" id="chatMs"></div>
-    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button><button type="button" class="ch-all gl" id="chatAll" hidden>Alle löschen</button><b class="ch-seln" id="chatSelNm" hidden></b><button type="button" class="ch-bk gl ch-selx" id="chatSelX" hidden data-selx aria-label="Auswahl beenden">${I.x}</button></div>
+    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b><i class="ch-mu" id="chatMu" hidden>${I.belloff}</i></span>${I.prof}</button><div class="ch-find gl" id="chatFind" hidden>${I.find}<input type="search" id="chatFindIn" placeholder="Im Chat suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Im Chat suchen"><span id="chatFindN" aria-live="polite"></span></div><button type="button" class="ch-bk gl ch-fb" id="chatFindUp" hidden data-fnd="up" aria-label="Ältere Fundstelle">${I.up}</button><button type="button" class="ch-bk gl ch-fb" id="chatFindDn" hidden data-fnd="dn" aria-label="Neuere Fundstelle">${I.dn}</button><button type="button" class="ch-bk gl ch-fb ch-selx" id="chatFindX" hidden data-fnd="x" aria-label="Suche beenden">${I.x}</button><button type="button" class="ch-all gl" id="chatAll" hidden>Alle löschen</button><b class="ch-seln" id="chatSelNm" hidden></b><button type="button" class="ch-bk gl ch-selx" id="chatSelX" hidden data-selx aria-label="Auswahl beenden">${I.x}</button></div>
+    <div class="ch-pin gl" id="chatPin" hidden>${I.pin}<button type="button" data-pingo aria-label="Zur fixierten Nachricht"><b id="chatPinW"></b><small id="chatPinT"></small></button><button type="button" data-pinx aria-label="Fixierung lösen">${I.x}</button></div>
     <div class="ch-in">
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
@@ -7738,9 +7796,12 @@ function chatBuild() {
   </div><div class="ch-dim"></div>`;
   document.body.append(chatOv);
   { const g = document.createElement("div"); g.className = "ov chat-pick"; g.id = "chatGif"; g.hidden = true;
-    g.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card gf-card" role="dialog" aria-modal="true" aria-label="GIF schicken"><div class="cp-hd"><b>GIF schicken</b><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="gfQ" class="gf-q" placeholder="GIFs suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="GIFs suchen"><div class="gf-list" id="gfList"></div><p class="gf-by" id="gfBy"></p></div>`;
+    g.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card" role="dialog" aria-modal="true" aria-labelledby="gfT"><div class="gf-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><b id="gfT">GIF-Suche</b></div><label class="gf-sr">${I.find}<input type="search" id="gfQ" class="gf-q" placeholder="Suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="GIFs suchen"></label><div class="gf-list" id="gfList"></div><p class="gf-by" id="gfBy"></p></div>`;
     document.body.append(g);
-    g.addEventListener("click", e => { const t = e.target; if (t.closest("[data-close]")) { chatGifClose(); return; } if (t.closest("[data-gmore]")) { chatGifLoad(chatGifSt.q, chatGifSt.page + 1); return; } const it = t.closest("[data-gi]"); if (it) chatGifPick(+it.dataset.gi); });
+    g.addEventListener("click", e => { const t = e.target; if (t.closest("[data-close]")) { chatGifClose(); return; } const it = t.closest("[data-gi]"); if (it) chatGifPick(+it.dataset.gi); });
+    const gl = g.querySelector("#gfList");
+    gl.addEventListener("scroll", chatGifMore, { passive: true }); // weiter unten lädt die nächste Seite von selbst nach
+    if (typeof IntersectionObserver === "function") chatGifSt.io = new IntersectionObserver(es => { es.forEach(e => { const i = +e.target.dataset.gi; if (e.isIntersecting) chatGifSt.vis.add(i); else chatGifSt.vis.delete(i); }); chatGifAnim(); }, { root: gl, rootMargin: "80px 0px" });
     let gT = 0; const q = g.querySelector("#gfQ");
     q.addEventListener("input", () => { clearTimeout(gT); gT = setTimeout(() => chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1), 450); });
     q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(gT); q.blur(); chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1); } });
@@ -7752,6 +7813,8 @@ function chatBuild() {
   inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
   $("#chatMs").addEventListener("click", e => { if (!e.target.closest("[data-older]")) return; const ms = $("#chatMs"), h = ms.scrollHeight; chatWin += 300; chatRender(); ms.scrollTop += ms.scrollHeight - h; }); // ältere dazu, die Stelle bleibt stehen
   inp.addEventListener("focus", () => chatAttSet(false));
+  $("#chatFindIn").addEventListener("input", () => { clearTimeout(chatFindT); chatFindT = setTimeout(chatFindRun, 180); });
+  $("#chatFindIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(chatFindT); chatFindRun(); e.target.blur(); } });
   // App auf dem Home-Bildschirm: Der Tipp ins Eingabefeld wird selbst ausgeführt, mit „Seite nicht schieben“. Sonst rückt das iPhone
   // die ganze Seite hoch, um das Feld zu zeigen – der Chat sprang dabei erst nach unten und fuhr dann mit der Tastatur wieder hoch.
   // Ohne dieses Schieben bleibt oben alles stehen, und Leiste und Nachrichten fahren mit der Tastatur mit (siehe chatGlide).
@@ -7825,12 +7888,15 @@ function chatBuild() {
     if (t.closest("[data-close]")) { chatClose(); return; }
     if (t.closest("#chatPf")) { chatTextSave(); $("#chatIn").blur(); chatSuOpen("ci"); return; }
     if (t.closest("#chatGifB")) { chatGifOpen(); return; }
+    const fb = t.closest("[data-fnd]"); if (fb) { const st = chatFindSt; if (fb.dataset.fnd === "x") chatFindClose(); else if (st && st.hits.length) { st.i = Math.max(0, Math.min(st.hits.length - 1, st.i + (fb.dataset.fnd === "up" ? 1 : -1))); chatFindGo(); } return; }
+    if (t.closest("[data-pingo]")) { const k = chatConv(chatUid).pin, c = chatConv(chatUid), idx = c.m.findIndex(m => m.k === k); if (idx >= 0 && c.m.length - idx > chatWin) { chatWin = c.m.length - idx + 20; chatRender(); } if (k) chatGoto(k); return; }
+    if (t.closest("[data-pinx]")) { chatFixSet(""); return; }
     if (t.closest("#chatDn")) { chatScroll(); return; }
     if (t.closest("#chatAdd")) { if (chatEdK) { chatEdEnd(); return; } chatAttSet($("#chatAtt").hidden); return; } // beim Bearbeiten ist das ＋ ein ✕
     const at = t.closest("#chatAtt [data-att]");
     if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; } else if (at.dataset.att === "gif") { chatAttSet(false); chatGifOpen(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
     const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "ed") { chatEdEnd(); return; } if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
-    if (t.closest("[data-pvx]")) { chatPvClose(); return; }
+    if (t.closest("[data-pvx]")) { const q = chatPvGif; chatPvClose(); if (q != null) chatGifOpen(q); return; }
     if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
     const pi = t.closest("[data-pvi]"); if (pi) { chatPvGo(+pi.dataset.pvi); return; }
     if (t.closest("#pvGo")) { chatPvSend(); return; }
@@ -7935,6 +8001,9 @@ function chatBuild() {
     if (t.closest("#suBellNo")) { chatSuFin(); return; }
     if (t.closest("[data-cipf]")) { chatOv.style.zIndex = 39; frListOv.classList.add("under"); frShow(chatUid); return; } // der Chat rückt so lange eine Ebene nach hinten: Profil, Titel, Erfolge und Rückfragen liegen wie sonst darüber
     if (t.closest("[data-cipics]")) { chatSuGo("pics"); return; }
+    if (t.closest("[data-cimute]")) { chatSuGo("mute"); return; }
+    if (t.closest("[data-cifind]")) { chatSuClose(true); chatFindOpen(); return; }
+    const mu = t.closest("[data-mu]"); if (mu) { chatMute(+mu.dataset.mu); chatSuBack(); return; }
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
@@ -8004,7 +8073,7 @@ function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endg
 // Der Stand wird in jedem Bild selbst gesetzt. Als fertige Animation des Browsers verschwand die Leiste am iPhone zu Beginn für zwei Bilder.
 function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
-  const g = { els: [], end: null, raf: 0, t0: performance.now() - (ahead || 0) }, N = KB_CURVE.length - 1;
+  const g = { els: [], end: null, raf: 0, f: 0, t0: performance.now() - (ahead || 0) }, N = KB_CURVE.length - 1;
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
     if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; g.end = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
@@ -8014,7 +8083,7 @@ function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
   chatGl = g; inEl.parentElement.classList.add("gl");
   const step = now => {
     if (chatGl !== g) return;
-    const f = Math.max(0, (now - g.t0) * .06), i = Math.floor(f); // Bilder seit dem Start (60 je Sekunde)
+    const f = g.f = Math.max(g.f, (now - g.t0) * .06), i = Math.floor(f); // Bilder seit dem Start (60 je Sekunde). Nie zurück: die Zeitmarke eines Bildes kann ein paar Millisekunden vor dem Start liegen
     if (i >= N) { chatGlideStop(); return; }
     const p = KB_CURVE[i] + (KB_CURVE[i + 1] - KB_CURVE[i]) * (f - i);
     g.els.forEach(x => { x[0].style.transform = "translate3d(0," + (x[1] * (1 - p)).toFixed(2) + "px,0)"; });
@@ -8073,7 +8142,7 @@ function chatMsgHTML(m, f) {
 function chatRender(bottom) {
   if (!chatOv || chatOv.hidden) return;
   const f = chatF(); if (!f) return;
-  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; // „schreibt …“ steht nicht mehr im Kopf, nur noch als drei Punkte unten im Chat
+  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; chatMuUpd(); // „schreibt …“ steht nicht mehr im Kopf, nur noch als drei Punkte unten im Chat
   const c = chatConv(chatUid), box = $("#chatMs"), stick = bottom || chatNear(), want = [];
   const grp = (a, b) => !!a && !!b && a.from === b.from && !a.del && !b.del && Math.abs(a.at - b.at) < 120e3 && deDay(a.at) === deDay(b.at);
   let lastDay = -1;
@@ -8105,7 +8174,8 @@ function chatRender(bottom) {
     prev = el;
   });
   have.forEach(el => el.remove());
-  chatImgs(box); chatTimes(); chatMarks();
+  chatImgs(box); chatTimes(); chatMarks(); chatFixUpd(); chatMuUpd();
+  if (chatFindSt && chatFindSt.hits.length) { const hk = chatFindSt.hits[chatFindSt.i], he = [...box.children].find(x => x.dataset.k === hk); if (he) he.classList.add("hit"); }
   if (stick) chatScroll();
 }
 // Wie bei Signal: Stehen Nachrichten desselben Absenders mit gleicher Zeitangabe (und gleichem Haken) direkt untereinander,
@@ -8168,7 +8238,7 @@ function chatOpen(uid) {
 }
 function chatClose(now) {
   if (!chatOv) return;
-  chatEdEnd(); chatTextSave(); chatNewK = ""; chatSelEnd(); chatGifClose();
+  chatEdEnd(); chatFindClose(); chatTextSave(); chatNewK = ""; chatSelEnd(); chatGifClose();
   chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false);
   const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
   $("#chatIn").blur();
@@ -8214,8 +8284,16 @@ function chatSuRender() {
     el.className = "su ci";
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
+      <div class="ci-acts"><button type="button" data-cimute class="${chatMuted(chatUid) ? "on" : ""}"><span>${chatMuted(chatUid) ? CHAT_IC.belloff : CHAT_IC.bell}</span>${chatMuted(chatUid) ? "Stumm an" : "Stumm"}</button><button type="button" data-cifind><span>${CHAT_IC.find}</span>Suchen</button></div>
       <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div>`;
     chatImgs(el); return;
+  }
+  if (s.mode === "mute") { // Chat stummschalten: keine Mitteilung, keine Leiste, kein Ton – die Nachrichten kommen weiter an
+    const f = chatF(), on = chatMuted(chatUid), c = chatConv(chatUid), till = on ? (c.mu > chatNow() + 300 * 864e5 ? "immer" : "bis " + chatDay(c.mu).replace(/^Heute$/, "heute") + ", " + hm(c.mu)) : "";
+    el.className = "su ci";
+    el.innerHTML = hdT("Stumm") + `<p class="su-sub" style="margin-top:18px">${on ? `Dieser Chat ist stumm (${esc(till)}).` : `Von ${esc(f ? f.name : "diesem Chat")} kommen dann keine Mitteilungen, keine Leiste und kein Ton. Die Nachrichten kommen weiter an.`}</p>
+      <div class="su-set">${on ? `<button type="button" class="mu-on" data-mu="0"><span>Stumm aus</span></button>` : ""}${[["1 Stunde", 1], ["8 Stunden", 8], ["1 Tag", 24], ["1 Woche", 168], ["Immer", -1]].map(x => `<button type="button" data-mu="${x[1]}"><span>${x[0]}</span></button>`).join("")}</div>`;
+    return;
   }
   if (s.mode === "num") {
     const f = chatF(), n = f && CHAT_REAL ? chatNet.num(chatUid) : ""; if (!n) { chatSuPop(); return; }
@@ -8375,6 +8453,64 @@ function chatDraftRender() {
   box.innerHTML = h; box.hidden = !h; chatGoUpd();
   if (near) chatScroll();
 }
+// ---- Stumm: Chat für eine Zeit (oder immer) stummschalten. Keine Mitteilung (der Dienst lässt dieses Gerät aus), keine Leiste, kein Ton. Gilt auf diesem Gerät. ----
+var chatMuted = uid => { const c = uid && chatLoad().c[uid]; return !!c && (c.mu || 0) > chatNow(); };
+var chatMuUpd = () => { const e = $("#chatMu"); if (e && chatUid) e.hidden = !chatMuted(chatUid); }; // durchgestrichene Glocke neben dem Namen
+function chatMute(h) { // h: Stunden, -1 = immer, 0 = aus
+  if (!chatUid) return; const c = chatConv(chatUid);
+  if (h) c.mu = h < 0 ? 8640000000000000 : chatNow() + h * 3600e3; else delete c.mu;
+  chatSave(); chatBadges(); chatMuUpd(); if (CHAT_REAL) chatNet.pushRooms();
+  toast(!h ? "Stumm ist aus" : h < 0 ? "Stumm, bis du es wieder ausschaltest" : "Stumm für " + (h === 1 ? "1 Stunde" : h === 8 ? "8 Stunden" : h === 24 ? "1 Tag" : "1 Woche"));
+}
+// ---- Fixieren: eine Nachricht oben anheften (für beide sichtbar). Tipp auf die Leiste springt hin, ✕ löst. ----
+function chatFixSet(k) {
+  if (!chatUid) return; const c = chatConv(chatUid), ts = chatNow(), m = k && chatMsg(k);
+  if (m && !m.del) c.pin = k; else { delete c.pin; k = ""; }
+  c.pAt = ts; if (CHAT_REAL) chatNet.ev(chatUid, { t: "pn", r: k, ts });
+  chatSave(); chatFixUpd(); toast(k ? "Nachricht fixiert" : "Fixierung gelöst", null, 1600);
+}
+function chatFixUpd() {
+  const bar = $("#chatPin"); if (!bar || !chatUid) return;
+  const c = chatConv(chatUid), m = c.pin ? chatMsg(c.pin) : null, on = !!m && !m.del, f = chatF(), near = chatNear();
+  if (on) { $("#chatPinW").textContent = m.from === "me" ? "Du" : f ? f.name : ""; $("#chatPinT").textContent = chatBody(m, true); }
+  if (bar.hidden === on) { bar.hidden = !on; chatOv.firstElementChild.classList.toggle("pin", on); if (near) chatScroll(); }
+}
+// ---- Suchen im Chat: Suchfeld oben, Fundstellen von neu nach alt, mit ▲▼ durchgehen ----
+var chatFindSt = null, chatFindT = 0;
+var chatFindTxt = m => { const it = m.t === "tip" && m.id != null ? items.find(i => i.id === m.id) : null; return qFold((m.x || "") + " " + (m.f ? m.f.n : "") + " " + (it ? it.title : "")); };
+function chatFindOpen() {
+  if (!chatUid || !chatOv) return;
+  chatSelEnd(); chatEdEnd(); chatAttSet(false); chatMenuClose();
+  chatFindSt = { q: "", hits: [], i: 0 };
+  chatOv.firstElementChild.classList.add("find"); ["#chatFind", "#chatFindUp", "#chatFindDn", "#chatFindX"].forEach(x => { $(x).hidden = false; });
+  const inp = $("#chatFindIn"); inp.value = ""; chatFindShow(); inp.focus({ preventScroll: true });
+}
+function chatFindClose() {
+  if (!chatFindSt) return; chatFindSt = null; clearTimeout(chatFindT);
+  if (!chatOv) return;
+  chatOv.firstElementChild.classList.remove("find"); ["#chatFind", "#chatFindUp", "#chatFindDn", "#chatFindX"].forEach(x => { $(x).hidden = true; });
+  $("#chatFindIn").blur(); $("#chatMs").querySelectorAll(".ch-m.hit").forEach(el => el.classList.remove("hit"));
+}
+function chatFindRun() {
+  const st = chatFindSt; if (!st) return;
+  st.q = qFold($("#chatFindIn").value.trim()); st.i = 0;
+  st.hits = st.q ? chatConv(chatUid).m.filter(m => !m.del && chatFindTxt(m).includes(st.q)).map(m => m.k).reverse() : [];
+  chatFindShow(); if (st.hits.length) chatFindGo();
+}
+function chatFindShow() {
+  const st = chatFindSt; if (!st) return; const n = st.hits.length;
+  $("#chatFindN").textContent = n ? (st.i + 1) + " von " + n : st.q ? "Nichts" : "";
+  $("#chatFindUp").disabled = !n || st.i >= n - 1; $("#chatFindDn").disabled = !n || st.i <= 0;
+  if (!n) $("#chatMs").querySelectorAll(".ch-m.hit").forEach(el => el.classList.remove("hit"));
+}
+function chatFindGo() {
+  const st = chatFindSt; if (!st) return; const k = st.hits[st.i]; if (!k) return;
+  const c = chatConv(chatUid), idx = c.m.findIndex(m => m.k === k); if (idx < 0) return;
+  if (c.m.length - idx > chatWin) { chatWin = c.m.length - idx + 20; chatRender(); } // liegt weiter zurück als angezeigt: mehr anzeigen
+  const box = $("#chatMs"); box.querySelectorAll(".ch-m.hit").forEach(el => el.classList.remove("hit"));
+  const el = [...box.children].find(x => x.dataset.k === k); if (el) el.classList.add("hit");
+  chatGoto(k); chatFindShow();
+}
 // ---- Nachricht bearbeiten (wie bei Signal): eigene Textnachrichten, bis 24 Stunden nach dem Senden, höchstens zehnmal. Danach steht „Bearbeitet“ an der Nachricht. ----
 var chatEdK = "", chatEdPrev = "";
 var chatEdOk = m => !!m && m.from === "me" && m.t === "txt" && !m.del && !m.fail && chatNow() - m.at < 864e5 && (m.ed || 0) < 10;
@@ -8481,12 +8617,13 @@ function chatSend(t, x, extra) {
 // Fotos, Videos und Datei einer Nachricht vom Gerät entfernen
 function chatDrop(m) { (m.im || []).forEach(x => { if (x.k) chatBlobs.del(x.k); if (x.p) chatBlobs.del(x.p); }); if (m.f && m.f.k) chatBlobs.del(m.f.k); }
 // ---- GIF-Suche: Suchwort und Bilder laufen über den eigenen Dienst (der Anbieter sieht nicht, wer sucht). Gesendet wird das GIF wie ein Foto, also verschlüsselt. ----
-var chatGifSt = { q: "", page: 1, items: [], more: false, urls: [], busy: false, tok: 0, h: [0, 0] };
-function chatGifOpen() {
+var chatGifSt = { q: "", page: 1, items: [], more: false, urls: [], busy: false, tok: 0, h: [0, 0, 0], load: false, wait: 0, io: null, vis: new Set(), aq: 0 };
+function chatGifOpen(q) {
   if (!chatUid || !chatGifOn) return;
   chatAttSet(false); $("#chatIn").blur();
-  $("#gfQ").value = ""; $("#gfBy").textContent = "GIFS VON " + (chatGifBy === "giphy" ? "GIPHY" : "KLIPY");
-  $("#chatGif").hidden = false; chatGifFit(); chatGifLoad("", 1);
+  q = typeof q === "string" ? q : "";
+  $("#gfQ").value = q; $("#gfBy").textContent = "GIFS VON " + (chatGifBy === "giphy" ? "GIPHY" : "KLIPY");
+  $("#chatGif").hidden = false; chatGifFit(); chatGifLoad(q, 1);
 }
 // Mit Tastatur endet das Fenster über ihr (statt halb dahinter zu verschwinden). Oben bleibt es stehen.
 var chatGifFull = 0, chatGifW = 0;
@@ -8495,48 +8632,77 @@ function chatGifFit() {
   const c = g.querySelector(".gf-card"), vv = window.visualViewport; if (!vv) return;
   if (innerWidth !== chatGifW) { chatGifW = innerWidth; chatGifFull = 0; }
   chatGifFull = Math.max(chatGifFull, innerHeight, vv.height, navigator.standalone === true && innerWidth === screen.width ? screen.height : 0);
-  if (chatGifFull - vv.height <= 120) { if (c.style.maxHeight) c.style.maxHeight = ""; return; }
-  const mh = Math.max(220, Math.round(vv.offsetTop + vv.height - c.getBoundingClientRect().top - 10)) + "px";
+  const kb = chatGifFull - vv.height > 120; c.classList.toggle("kb", kb);
+  if (!kb) { if (c.style.maxHeight) c.style.maxHeight = ""; return; }
+  const mh = Math.max(220, Math.round(vv.offsetTop + vv.height - c.getBoundingClientRect().top)) + "px";
   if (c.style.maxHeight !== mh) c.style.maxHeight = mh;
 }
+function chatGifDrop() { const st = chatGifSt; st.urls.forEach(u => URL.revokeObjectURL(u)); st.urls = []; st.items = []; st.vis.clear(); st.aq = 0; if (st.io) st.io.disconnect(); }
 function chatGifClose() {
   const g = $("#chatGif"); if (!g || g.hidden) return;
-  g.hidden = true; g.querySelector(".gf-card").style.maxHeight = ""; chatGifSt.tok++; chatGifSt.urls.forEach(u => URL.revokeObjectURL(u)); chatGifSt.urls = []; chatGifSt.items = []; $("#gfList").innerHTML = ""; $("#gfQ").blur();
+  const c = g.querySelector(".gf-card"); g.hidden = true; c.style.maxHeight = ""; c.classList.remove("kb");
+  chatGifSt.tok++; chatGifSt.load = false; chatGifSt.busy = false; chatGifDrop(); $("#gfList").innerHTML = ""; $("#gfQ").blur();
 }
 async function chatGifLoad(q, page) {
-  const st = chatGifSt, box = $("#gfList"), first = page <= 1, tok = first ? ++st.tok : st.tok;
-  if (first) { st.urls.forEach(u => URL.revokeObjectURL(u)); st.urls = []; st.items = []; box.innerHTML = `<p class="cp-none">Suche …</p>`; box.scrollTop = 0; }
-  else { const m = box.querySelector(".gf-more"); if (m) { m.disabled = true; m.textContent = "Lädt …"; } }
+  const st = chatGifSt, box = $("#gfList"), first = page <= 1;
+  if (!first && st.load) return;
+  const tok = first ? ++st.tok : st.tok; st.load = true;
+  if (first) { chatGifDrop(); box.innerHTML = `<p class="cp-none">Suche …</p>`; box.scrollTop = 0; }
+  else box.insertAdjacentHTML("beforeend", `<p class="gf-wait">Lädt …</p>`);
   let r; try { r = await chatNet.gifFind(q, page); }
-  catch (e) { if (tok !== st.tok) return; if (first) box.innerHTML = `<p class="cp-none">GIFs sind gerade nicht erreichbar.</p>`; else { const m = box.querySelector(".gf-more"); if (m) { m.disabled = false; m.textContent = "Mehr laden"; } toast("Das hat nicht geklappt. Bitte noch einmal versuchen."); } return; }
+  catch (e) { if (tok !== st.tok) return; st.load = false; if (first) box.innerHTML = `<p class="cp-none">GIFs sind gerade nicht erreichbar.</p>`; else { const m = box.querySelector(".gf-wait"); if (m) m.remove(); st.wait = Date.now() + 4000; toast("Das hat nicht geklappt. Bitte noch einmal versuchen."); } return; }
   if (tok !== st.tok) return; // inzwischen neu gesucht oder geschlossen
-  st.q = q; st.page = page; st.more = r.more;
+  st.load = false; st.q = q; st.page = page;
   const from = st.items.length, add = r.items.filter(it => it && typeof it.p === "string" && typeof it.u === "string").slice(0, 50); st.items = st.items.concat(add);
+  st.more = r.more && add.length > 0 && st.items.length < 240;
   if (!st.items.length) { box.innerHTML = `<p class="cp-none">Nichts gefunden</p>`; return; }
-  if (first) { box.innerHTML = `<div class="gf-cols"><div class="gf-col"></div><div class="gf-col"></div></div>`; st.h = [0, 0]; } else { const m = box.querySelector(".gf-more"); if (m) m.remove(); }
-  const cols = box.querySelectorAll(".gf-col"); // zwei Spalten: jedes Bild kommt in die gerade kürzere
-  add.forEach((it, i) => { const w = Math.max(1, +it.pw || 1), h = Math.max(1, +it.ph || 1), c = st.h[0] <= st.h[1] ? 0 : 1; st.h[c] += Math.min(3, h / w) + .04;
-    cols[c].insertAdjacentHTML("beforeend", `<button type="button" class="gf-it" data-gi="${from + i}" style="aspect-ratio:${w}/${Math.min(h, w * 3)}" aria-label="${esc(String(it.t || "GIF"))}"></button>`); });
-  if (st.more && add.length) box.insertAdjacentHTML("beforeend", `<button type="button" class="gf-more" data-gmore>Mehr laden</button>`);
-  let next = from; // Vorschau-Bilder holen, höchstens 6 gleichzeitig
-  const run = async () => { while (next < st.items.length && tok === st.tok) { const i = next++; try { const b = await chatNet.gifFile(st.items[i].p); if (tok !== st.tok) return; const u = URL.createObjectURL(b); st.urls.push(u); const el = box.querySelector(`[data-gi="${i}"]`); if (el) el.innerHTML = `<img src="${u}" alt="" draggable="false">`; } catch (e) {} } };
+  if (first) { box.innerHTML = `<div class="gf-cols"><div class="gf-col"></div><div class="gf-col"></div><div class="gf-col"></div></div>`; st.h = [0, 0, 0]; } else { const m = box.querySelector(".gf-wait"); if (m) m.remove(); }
+  const cols = box.querySelectorAll(".gf-col"); // drei Spalten: jedes Bild kommt in die gerade kürzeste
+  add.forEach((it, i) => { const w = Math.max(1, +it.pw || 1), h = Math.max(1, +it.ph || 1), c = st.h.indexOf(Math.min(...st.h)); st.h[c] += Math.min(3, h / w) + .03;
+    cols[c].insertAdjacentHTML("beforeend", `<button type="button" class="gf-it" data-gi="${from + i}" style="aspect-ratio:${w}/${Math.min(h, w * 3)}" aria-label="${esc(String(it.t || "GIF"))}"></button>`);
+    if (st.io) st.io.observe(cols[c].lastElementChild); });
+  // Zuerst das stehende Bild (wenige Kilobyte, die Liste steht sofort), die Bewegung kommt für das nach, was gerade zu sehen ist. Höchstens 6 gleichzeitig.
+  let next = from;
+  const run = async () => { while (next < st.items.length && tok === st.tok) { const i = next++, it = st.items[i], still = !!(it.j && st.io);
+    try { const b = await chatNet.gifFile(still ? it.j : it.p); if (tok !== st.tok) return; const u = URL.createObjectURL(b); st.urls.push(u); const el = box.querySelector(`[data-gi="${i}"]`); if (el) el.innerHTML = `<img src="${u}" alt="" draggable="false">`; if (still) { it.still = 1; chatGifAnim(); } else it.an = 2; } catch (e) {} } };
   for (let k = 0; k < 6; k++) run();
+  chatGifMore();
 }
+// Bewegte Vorschau für das, was gerade zu sehen ist (höchstens 3 gleichzeitig)
+function chatGifAnim() {
+  const st = chatGifSt, box = $("#gfList");
+  while (st.aq < 3) {
+    let i = -1; for (const v of st.vis) { const it = st.items[v]; if (it && it.still && !it.an) { i = v; break; } } if (i < 0) return;
+    const it = st.items[i], tok = st.tok; it.an = 1; st.aq++;
+    chatNet.gifFile(it.p).then(b => { if (tok !== st.tok) return; const u = URL.createObjectURL(b); st.urls.push(u); const im = box.querySelector(`[data-gi="${i}"] img`); if (!im) return;
+      const t = new Image(); t.onload = () => { if (tok === st.tok) { im.src = u; it.an = 2; } }; t.src = u; }, () => { it.an = 0; it.still = 0; }) // misslungen: nicht endlos neu versuchen
+      .then(() => { if (tok === st.tok) { st.aq = Math.max(0, st.aq - 1); chatGifAnim(); } });
+  }
+}
+// Nächste Seite, sobald das Ende der Liste näher kommt
+function chatGifMore() {
+  const st = chatGifSt, box = $("#gfList"); if (!box || !st.more || st.load || Date.now() < st.wait || $("#chatGif").hidden) return;
+  if (box.scrollTop + box.clientHeight > box.scrollHeight - Math.max(300, box.clientHeight * .8)) chatGifLoad(st.q, st.page + 1); // weniger als ein Bildschirm bis zum Ende
+}
+var chatPvGif = null; // Vorschau kam aus der GIF-Suche: „zurück“ führt wieder dorthin (mit demselben Suchwort)
 async function chatGifPick(i) {
   const st = chatGifSt, it = st.items[i]; if (!it || st.busy || !chatUid) return; st.busy = true;
-  const el = $(`#gfList [data-gi="${i}"]`); if (el) el.classList.add("ld");
-  try {
-    const b = await chatNet.gifFile(it.u);
-    const f = new File([b], "gif-" + (String(it.id || "bild").replace(/[^\w-]/g, "").slice(0, 40) || "bild") + ".gif", { type: b.type || "image/gif" });
-    chatGifClose(); await chatPhotos([f]); // wie ein Foto: Vorschau mit Bildunterschrift, dann senden
-  } catch (e) { toast("Das GIF konnte nicht geladen werden."); if (el) el.classList.remove("ld"); }
-  st.busy = false;
+  const el = $(`#gfList [data-gi="${i}"]`), tok = st.tok; if (el) el.classList.add("ld");
+  // Bewegtes WebP ist bei gleicher Schärfe viel kleiner als das GIF; klappt das nicht, das GIF
+  let b = null, err = null;
+  for (const src of [it.a, it.u]) { if (b || typeof src !== "string") continue; try { b = await chatNet.gifFile(src); } catch (e) { err = e; } if (tok !== st.tok) return; }
+  st.busy = false; if (!chatUid) return;
+  if (!b) { if (el) el.classList.remove("ld"); const c = err && err.st; toast(navigator.onLine === false ? "Keine Verbindung. Bitte noch einmal versuchen." : c === 413 ? "Dieses GIF ist zu groß." : c === 429 ? "Für heute wurden zu viele GIFs geladen." : "Das GIF konnte nicht geladen werden. Bitte noch einmal versuchen."); return; }
+  const webp = /webp/.test(b.type), f = new File([b], "gif-" + (String(it.id || "bild").replace(/[^\w-]/g, "").slice(0, 40) || "bild") + (webp ? ".webp" : ".gif"), { type: b.type || "image/gif" });
+  try { f.anim = true; } catch (e) {}
+  const q = st.q; chatGifClose(); await chatPhotos([f]); // wie ein Foto: Vorschau mit Bildunterschrift, dann senden
+  if (chatPvL.length === 1 && !$("#chatPv").hidden) { chatPvGif = q; chatPvShow(0); }
 }
 // ---- Nachrichten auswählen und löschen (wie in WhatsApp): Menü „Löschen“ → weitere antippen → Papierkorb → „Für alle“ oder „Für mich“ ----
 var chatSel = null, chatShAt = 0;
 function chatSelStart(k) {
   if (!chatUid || !chatOv) return;
-  chatEdEnd(); chatSel = new Set(k ? [k] : []); chatAttSet(false); $("#chatIn").blur();
+  chatEdEnd(); chatFindClose(); chatSel = new Set(k ? [k] : []); chatAttSet(false); $("#chatIn").blur();
   chatOv.firstElementChild.classList.add("sel"); $("#chatSel").hidden = false; $("#chatSh").hidden = true; chatSelUpd();
 }
 function chatSelEnd() {
@@ -8607,6 +8773,7 @@ function chatMenu(k) {
   if (chatEdOk(m)) acts.push(["ed", "Bearbeiten", I.edit]);
   if (m.x) acts.push(["cp", "Kopieren", I.copy]);
   if (m.t === "img" || m.t === "file") acts.push(["sv", "Sichern", I.save]);
+  acts.push(chatConv(chatUid).pin === k ? ["unpin", "Lösen", I.pin] : ["pin", "Fixieren", I.pin]);
   acts.push(["del", "Löschen", I.trash]); // eigene und fremde Nachrichten: danach lassen sich weitere auswählen
   $("#mnEm").innerHTML = CHAT_EMO.map(e => `<button type="button" data-emo="${e}"${e === my ? ' class="on"' : ""} aria-label="Mit ${e} reagieren">${e}</button>`).join("");
   $("#mnAc").innerHTML = acts.map(a => `<button type="button" data-mna="${a[0]}"${a[0] === "del" ? ' class="dg"' : ""}><span>${a[1]}</span>${a[2]}</button>`).join("");
@@ -8627,6 +8794,8 @@ function chatMenuAct(a) {
   chatMenuClose();
   if (a === "re") chatReply(k);
   else if (a === "ed") chatEdStart(k);
+  else if (a === "pin") chatFixSet(k);
+  else if (a === "unpin") chatFixSet("");
   else if (a === "cp") chatCopy(m.x);
   else if (a === "sv") chatSaveMsg(m);
 }
@@ -8680,7 +8849,7 @@ function chatMediaPrep(file) {
       v.src = u; try { v.load(); } catch (e) {}
     } else {
       const im = new Image();
-      im.onload = async () => { const W = im.naturalWidth, H = im.naturalHeight; let pv = null; if (file.type !== "image/gif" && (Math.max(W, H) > 1280 || file.size > 4e5)) { try { pv = await chatThumb(im, W, H); } catch (e) {} } done({ w: W, h: H, pv }); }; // GIFs ohne stehende Vorschau: sie laufen dann auch in der Blase
+      im.onload = async () => { const W = im.naturalWidth, H = im.naturalHeight; let pv = null; const anim = file.type === "image/gif" || file.anim === true; if (!anim && (Math.max(W, H) > 1280 || file.size > 4e5)) { try { pv = await chatThumb(im, W, H); } catch (e) {} } done({ w: W, h: H, pv, anim }); }; // GIFs (auch als bewegtes WebP aus der GIF-Suche) ohne stehende Vorschau: sie laufen dann auch in der Blase
       im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); };
       im.src = u;
     }
@@ -8709,6 +8878,10 @@ function chatPvShow(i) {
   $("#pvTo").textContent = "an " + f.name;
   $("#pvMain").innerHTML = chatPvL.map(p => `<div class="pv-pg">${p.u ? `<img src="${p.u}" alt="" draggable="false">` : ""}${p.v ? `<span class="pl">${CHAT_IC.play}</span>` : ""}</div>`).join("");
   $("#pvTh").innerHTML = (chatPvL.length > 1 ? chatPvL.map((p, k) => `<button type="button" data-pvi="${k}" aria-label="${p.v ? "Video" : "Foto"} ${k + 1}">${p.u ? `<img src="${p.u}" alt="">` : ""}</button>`).join("") : "") + (chatPvL.length < 10 ? `<label for="chatFP" role="button" tabindex="0" class="pv-add" aria-label="Weitere hinzufügen">+</label>` : "");
+  if (chatPvL.length !== 1) chatPvGif = null;
+  const gif = chatPvGif != null, xb = pv.querySelector("[data-pvx]"); xb.innerHTML = gif ? CHAT_IC.back : CHAT_IC.x; xb.setAttribute("aria-label", gif ? "Zurück zur GIF-Suche" : "Abbrechen"); // aus der GIF-Suche: Pfeil zurück statt ✕, kein „weitere hinzufügen“
+  if (gif) { const ad = $("#pvTh .pv-add"); if (ad) ad.remove(); }
+  $("#pvCap").placeholder = gif ? "Nachricht" : "Bildunterschrift …";
   $("#pvDel").hidden = chatPvL.length < 2;
   if (pv.hidden) { $("#pvCap").value = $("#chatIn").value.replace(/\s+/g, " ").trim().slice(0, 500); $("#chatIn").blur(); chatAttSet(false); pv.hidden = false; }
   chatPvGo(i, true);
@@ -8717,11 +8890,11 @@ function chatPvGo(i, now) { const el = $("#pvMain"); chatPvI = Math.max(0, Math.
 function chatPvMark() {
   const p = chatPvL[chatPvI];
   $("#pvTh").querySelectorAll("[data-pvi]").forEach((b, k) => b.classList.toggle("on", k === chatPvI));
-  $("#pvInfo").textContent = p ? `${p.v ? "Video im Original" : p.blob && p.blob.type === "image/gif" ? "GIF" : "Foto im Original"} · ${p.v ? (p.d ? chatDur(p.d) + " · " : "") : `${p.w} × ${p.h} · `}${chatSize(p.s)}` : "";
+  $("#pvInfo").textContent = p ? `${p.v ? "Video im Original" : p.anim || (p.blob && p.blob.type === "image/gif") ? "GIF" : "Foto im Original"} · ${p.v ? (p.d ? chatDur(p.d) + " · " : "") : `${p.w} × ${p.h} · `}${chatSize(p.s)}` : "";
 }
 function chatPvClose() {
   const pv = $("#chatPv"); if (!pv) return;
-  chatPvL.forEach(p => { if (p.u) URL.revokeObjectURL(p.u); }); chatPvL = []; chatPvI = 0;
+  chatPvL.forEach(p => { if (p.u) URL.revokeObjectURL(p.u); }); chatPvL = []; chatPvI = 0; chatPvGif = null;
   if (pv.hidden) return;
   pv.hidden = true; $("#pvMain").innerHTML = ""; $("#pvTh").innerHTML = ""; $("#pvCap").blur();
 }
@@ -8737,7 +8910,7 @@ function chatPvSend() {
     if (p.n) o.n = p.n.slice(0, 80);
     return o;
   });
-  chatPvL = []; chatPvI = 0; $("#chatPv").hidden = true; $("#pvMain").innerHTML = ""; $("#pvTh").innerHTML = ""; $("#pvCap").blur();
+  chatPvL = []; chatPvI = 0; chatPvGif = null; $("#chatPv").hidden = true; $("#pvMain").innerHTML = ""; $("#pvTh").innerHTML = ""; $("#pvCap").blur();
   $("#chatIn").value = ""; chatGrow(); chatGoUpd();
   chatSend("img", cap, { im });
 }
@@ -8795,7 +8968,7 @@ function chatDemoReply(uid, m) {
     const c = chatConv(uid), r = { k: "r" + chatNow().toString(36) + chatRnd(), from: uid, t: "txt", x: pick(A[m.t] || A.txt), at: chatNow() };
     c.m.push(r);
     if (chatUid === uid) { c.rMe = chatNow(); const near = chatNear(); chatSave(); chatRender(); chatSnd("in"); if (!near) { const dn = $("#chatDn"); dn.hidden = false; dn.querySelector("i").hidden = false; } }
-    else { chatSave(); chatBan(f, chatBody(r)); }
+    else { chatSave(); if (!chatMuted(uid)) chatBan(f, chatBody(r)); }
     chatBadges();
   });
 }
@@ -8962,6 +9135,10 @@ var chatNet = (() => {
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
       if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
       return 0; }
+    if (ev.t === "pn") { // fixiert oder gelöst (gilt für beide Seiten): die neueste Angabe zählt
+      const ts = Math.min(+ev.ts || now, now + 6e5);
+      if (ts > (c.pAt || 0)) { c.pAt = ts; const m = find(ev.r); if (m && !m.del) c.pin = m.k; else delete c.pin; }
+      return 0; }
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
@@ -8974,12 +9151,12 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
-    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible())) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
-      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
-      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); }
+      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
+      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); } // stumm: keine Leiste, kein Ton
     }
     touch(uid);
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
@@ -9156,8 +9333,9 @@ var chatNet = (() => {
     for (const f of chatFriends()) {
       const p = pairs.get(f.uid); if (!p) continue;
       chatBlobs.putRaw("p:" + p.room, { uid: f.uid, name: f.name, mk: p.mk, me: p.me }); // damit der Hintergrund-Dienst Name und Text zeigen kann (bleibt auf dem Gerät)
-      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5) continue;
-      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me }) }); if (r.status === 200) P.rooms[p.room] = Date.now(); } catch (e) {}
+      const mu = chatMuted(f.uid) ? chatConv(f.uid).mu : 0; P.mu = P.mu || {}; // stummgeschaltet: der Dienst schickt diesem Gerät bis dahin keine Mitteilung für diesen Chat
+      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5 && (P.mu[p.room] || 0) === mu) continue;
+      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me, mu }) }); if (r.status === 200) { P.rooms[p.room] = Date.now(); P.mu[p.room] = mu; } } catch (e) {}
     }
     // Räume, die es nicht mehr gibt (neuer Schlüssel, Freund entfernt): dort abmelden und die Angaben vom Gerät nehmen
     const now = new Set(); pairs.forEach(p => now.add(p.room));
@@ -9195,13 +9373,13 @@ var chatNet = (() => {
     return gifSt = { on: !!j.on, by: String(j.by || ""), t: Date.now() };
   }
   async function gifFind(q, page) { const r = await authed("/gif?q=" + encodeURIComponent(q || "") + "&page=" + (page || 1)); if (r.status !== 200) throw new Error("gif"); const j = await r.json(); return { items: Array.isArray(j.items) ? j.items : [], more: !!j.more }; }
-  async function gifFile(u) { const r = await authed("/gif/f?u=" + encodeURIComponent(u)); if (r.status !== 200) throw new Error("gif"); return r.blob(); }
+  async function gifFile(u) { const r = await authed("/gif/f?u=" + encodeURIComponent(u)); if (r.status !== 200) { const e = new Error("gif"); e.st = r.status; throw e; } return r.blob(); }
   // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
   const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, gifOk, gifFind, gifFile, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {

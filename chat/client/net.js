@@ -160,6 +160,10 @@ var chatNet = (() => {
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
       if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
       return 0; }
+    if (ev.t === "pn") { // fixiert oder gelöst (gilt für beide Seiten): die neueste Angabe zählt
+      const ts = Math.min(+ev.ts || now, now + 6e5);
+      if (ts > (c.pAt || 0)) { c.pAt = ts; const m = find(ev.r); if (m && !m.del) c.pin = m.k; else delete c.pin; }
+      return 0; }
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
@@ -172,12 +176,12 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
-    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible())) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
-      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
-      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); }
+      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
+      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); } // stumm: keine Leiste, kein Ton
     }
     touch(uid);
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
@@ -354,8 +358,9 @@ var chatNet = (() => {
     for (const f of chatFriends()) {
       const p = pairs.get(f.uid); if (!p) continue;
       chatBlobs.putRaw("p:" + p.room, { uid: f.uid, name: f.name, mk: p.mk, me: p.me }); // damit der Hintergrund-Dienst Name und Text zeigen kann (bleibt auf dem Gerät)
-      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5) continue;
-      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me }) }); if (r.status === 200) P.rooms[p.room] = Date.now(); } catch (e) {}
+      const mu = chatMuted(f.uid) ? chatConv(f.uid).mu : 0; P.mu = P.mu || {}; // stummgeschaltet: der Dienst schickt diesem Gerät bis dahin keine Mitteilung für diesen Chat
+      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5 && (P.mu[p.room] || 0) === mu) continue;
+      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me, mu }) }); if (r.status === 200) { P.rooms[p.room] = Date.now(); P.mu[p.room] = mu; } } catch (e) {}
     }
     // Räume, die es nicht mehr gibt (neuer Schlüssel, Freund entfernt): dort abmelden und die Angaben vom Gerät nehmen
     const now = new Set(); pairs.forEach(p => now.add(p.room));
@@ -393,11 +398,11 @@ var chatNet = (() => {
     return gifSt = { on: !!j.on, by: String(j.by || ""), t: Date.now() };
   }
   async function gifFind(q, page) { const r = await authed("/gif?q=" + encodeURIComponent(q || "") + "&page=" + (page || 1)); if (r.status !== 200) throw new Error("gif"); const j = await r.json(); return { items: Array.isArray(j.items) ? j.items : [], more: !!j.more }; }
-  async function gifFile(u) { const r = await authed("/gif/f?u=" + encodeURIComponent(u)); if (r.status !== 200) throw new Error("gif"); return r.blob(); }
+  async function gifFile(u) { const r = await authed("/gif/f?u=" + encodeURIComponent(u)); if (r.status !== 200) { const e = new Error("gif"); e.st = r.status; throw e; } return r.blob(); }
   // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
   const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, gifOk, gifFind, gifFile, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, get state() { return state; } };
 })();
