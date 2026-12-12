@@ -2214,7 +2214,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V431</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V432</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7802,6 +7802,9 @@ function chatBuild() {
     g.addEventListener("click", e => { const t = e.target; if (t.closest("[data-close]")) { chatGifClose(); return; } const it = t.closest("[data-gi]"); if (it) chatGifPick(+it.dataset.gi); });
     const gl = g.querySelector("#gfList");
     gl.addEventListener("scroll", chatGifMore, { passive: true }); // weiter unten lädt die nächste Seite von selbst nach
+    // Statusleiste schwarz, solange ein schwarzes Fenster offen ist (siehe chatTopUpd)
+    const mo = new MutationObserver(chatTopUpd), hid = { attributes: true, attributeFilter: ["hidden"] };
+    [g, chatOv, chatOv.querySelector("#chatPv"), chatOv.querySelector("#chatVw")].forEach(el => { if (el) mo.observe(el, hid); });
     if (typeof IntersectionObserver === "function") chatGifSt.io = new IntersectionObserver(es => { es.forEach(e => { const i = +e.target.dataset.gi; if (e.isIntersecting) chatGifSt.vis.add(i); else chatGifSt.vis.delete(i); }); chatGifAnim(); }, { root: gl, rootMargin: "80px 0px" });
     let gT = 0; const q = g.querySelector("#gfQ");
     q.addEventListener("input", () => { clearTimeout(gT); gT = setTimeout(() => chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1), 450); });
@@ -8690,6 +8693,17 @@ function chatGifAnim() {
 function chatGifMore() {
   const st = chatGifSt, box = $("#gfList"); if (!box || !st.more || st.load || Date.now() < st.wait || $("#chatGif").hidden) return;
   if (box.scrollTop + box.clientHeight > box.scrollHeight - Math.max(300, box.clientHeight * .8)) chatGifLoad(st.q, st.page + 1); // weniger als ein Bildschirm bis zum Ende
+}
+// Den Streifen oben (Statusleiste) färbt das iPhone nach der Farbe der Seite ein, mit weichem Übergang. Solange ein schwarzes Fenster offen ist
+// (GIF-Suche, Vorschau vor dem Senden, Foto groß), ist die Seite deshalb auch schwarz – sonst bleibt oben ein dunkelblauer, verschwommener Streifen stehen.
+var chatTopOn = false;
+function chatTopUpd() {
+  const sh = s => { const e = chatOv && chatOv.querySelector(s); return !!e && !e.hidden; }, g = document.getElementById("chatGif");
+  const on = !!chatOv && !chatOv.hidden && ((!!g && !g.hidden) || sh("#chatPv") || sh("#chatVw"));
+  if (on === chatTopOn) return; chatTopOn = on;
+  const m = document.querySelector('meta[name="theme-color"]'), bg = on ? "#000" : "";
+  if (m) m.content = on ? "#000000" : prisc ? "#1C1019" : "#11131F";
+  document.documentElement.style.backgroundColor = bg; document.body.style.backgroundColor = bg;
 }
 var chatPvGif = null; // Vorschau kam aus der GIF-Suche: „zurück“ führt wieder dorthin (mit demselben Suchwort)
 async function chatGifPick(i) {
