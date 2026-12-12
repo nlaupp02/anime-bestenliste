@@ -1817,12 +1817,12 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .cp-sp > div { min-width: 0; }
 .cp-sp b { display: block; margin: 4px 0 8px; font-family: var(--f-display); font-weight: 400; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
 .cp-sd.kb .cp-sp img { width: 48px; }
-.cp-sd.kb .cp-lb2, .cp-sd.kb .cp-qc { display: none; }
-.cp-lb2 { margin: 18px 2px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.cp-qc { display: flex; flex-wrap: wrap; gap: 8px; }
-.cp-qc button { height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--line); background: var(--chip); color: #D6D9E6; font: inherit; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cp-qc button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 700; }
-.cp-in { display: block; width: 100%; height: 46px; margin-top: 12px; padding: 0 16px; border-radius: 23px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
+/* V439: wenig Höhe – kleineres Cover, damit der Senden-Knopf sichtbar bleibt */
+.cp-sd.sm .cp-sp img { width: 56px; }
+.cp-sd.sm .cp-sp b { margin: 2px 0 6px; font-size: 18px; }
+.cp-sd.sm .cp-in { margin-top: 14px; }
+.cp-sd.sm .cp-go.wide { margin-top: 12px; }
+.cp-in { display: block; width: 100%; height: 46px; margin-top: 18px; padding: 0 16px; border-radius: 23px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
 .cp-in:focus { border-color: var(--muted); }
 .cp-in::placeholder { color: var(--muted); opacity: 1; }
 .cp-go.wide { display: flex; width: 100%; align-self: stretch; height: 52px; margin-top: 16px; border-radius: 26px; font-size: 16px; }
@@ -2320,7 +2320,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V438</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V439</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7947,7 +7947,7 @@ function chatBuild() {
     q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(gT); q.blur(); chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1); } });
   }
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
-  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div><div class="cp-sd" id="cpSd" hidden><div class="cp-sdb" data-cpx></div><div class="cp-sdc" role="dialog" aria-modal="true" aria-labelledby="cpSdT"><i class="cp-hdl" aria-hidden="true"></i><div class="cp-sp"><img id="cpSdC" alt="" draggable="false"><div><span class="lb" id="cpSdL"></span><b id="cpSdT"></b><div class="m"><span class="stamp" id="cpSdS"></span><span id="cpSdG"></span></div></div></div><p class="cp-lb2">Nachricht dazu</p><div class="cp-qc" id="cpQc"></div><input type="text" id="cpSdI" class="cp-in" placeholder="Eigene Nachricht (optional)" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Nachricht dazu"><button type="button" class="cp-go wide" id="cpSdGo" data-cpsend>${I.send}<span>Senden</span></button></div></div>`;
+  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div><div class="cp-sd" id="cpSd" hidden><div class="cp-sdb" data-cpx></div><div class="cp-sdc" role="dialog" aria-modal="true" aria-labelledby="cpSdT"><i class="cp-hdl" aria-hidden="true"></i><div class="cp-sp"><img id="cpSdC" alt="" draggable="false"><div><span class="lb" id="cpSdL"></span><b id="cpSdT"></b><div class="m"><span class="stamp" id="cpSdS"></span><span id="cpSdG"></span></div></div></div><input type="text" id="cpSdI" class="cp-in" placeholder="Nachricht dazu" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Nachricht dazu"><button type="button" class="cp-go wide" id="cpSdGo" data-cpsend>${I.send}<span>Senden</span></button></div></div>`;
   document.body.append(chatPick);
   new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
@@ -8056,14 +8056,12 @@ function chatBuild() {
   chatPick.addEventListener("click", e => {
     if (e.target.closest("[data-cpx]")) { cpSdClose(); return; }
     if (e.target.closest("[data-cpsend]")) { cpSdSend(); return; }
-    const qb = e.target.closest("#cpQc button"); if (qb) { const on = qb.getAttribute("aria-pressed") !== "true"; $("#cpQc").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === qb && on))); $("#cpSdI").value = on ? qb.textContent : ""; return; }
     if (e.target.closest("[data-close]")) { cpSdClose(); $("#cpQ").blur(); chatPick.hidden = true; return; }
     const b = e.target.closest("[data-pick]"); if (!b || !$("#cpSd").hidden) return;
     cpSdOpen(b.dataset.pick);
   });
   $("#cpQ").addEventListener("input", () => { chatPickRender(); $("#cpList").scrollTop = 0; });
   $("#cpQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-  $("#cpSdI").addEventListener("input", () => $("#cpQc").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === $("#cpSdI").value))));
   $("#cpSdI").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); cpSdSend(); } });
   // Nachrichten: tippen (Foto groß, Datei öffnen, Zitat anspringen, Tipp öffnen)
   ms.addEventListener("click", e => {
@@ -8246,8 +8244,8 @@ function chatPickRender() {
   let n = 0; gs.forEach(g => { if (n >= 4) return; const L = rest.filter(it => it.genres.includes(g)).slice(0, 15); if (L.length >= 3) { h += rowH(esc(g), L); n++; } });
   box.classList.add("rw"); box.innerHTML = h || `<p class="cp-none">${fn} kennt schon alles oder hat es von dir. Such oben nach einem Titel.</p>`;
 }
-// Vor dem Senden: großes Cover, fertige Nachrichten zum Antippen oder eigene Nachricht
-var CP_Q = ["Musst du sehen!", "Das Ende ist krass", "Passt perfekt zu dir", "Schauen wir zusammen?"], cpSdId = "", cpSdAt = 0;
+// Vor dem Senden: großes Cover, dazu auf Wunsch eine eigene Nachricht (V439: ohne fertige Nachrichten)
+var cpSdId = "", cpSdAt = 0;
 function cpSdOpen(id) {
   const it = items.find(x => x.id === id), f = chatF(); if (!it || !f) return;
   const fn0 = f.name.trim().split(/\s+/)[0], u = coverOf(it), c = $("#cpSdC");
@@ -8255,7 +8253,6 @@ function cpSdOpen(id) {
   if (u) { c.src = u; c.hidden = false; } else { c.removeAttribute("src"); c.hidden = true; }
   $("#cpSdL").textContent = "Tipp an " + fn0; $("#cpSdT").textContent = shortT(it.title); $("#cpSdG").textContent = it.genres.slice(0, 2).join(" · ");
   const sp = $("#cpSdS"); sp.className = "stamp " + tier(it.mine); sp.textContent = fmt(it.mine);
-  $("#cpQc").innerHTML = CP_Q.map(x => `<button type="button" aria-pressed="false">${esc(x)}</button>`).join("");
   const ci = $("#chatIn"), x = ci.value.replace(/\s+/g, " ").trim().slice(0, 500), inp = $("#cpSdI"); inp.value = x;
   $("#cpSdGo").lastChild.textContent = "An " + fn0 + " senden";
   $("#cpQ").blur(); $("#cpSd").hidden = false; cpSdFit();
@@ -8274,6 +8271,8 @@ function cpSdFit() { // mit Tastatur sitzt das Blatt über ihr
   chatGifFull = Math.max(chatGifFull, innerHeight, vv.height);
   s.style.setProperty("--kb", off + "px"); s.style.setProperty("--vh", Math.round(vv.height) + "px");
   s.classList.toggle("kb", chatGifFull - vv.height > 120);
+  const c = s.querySelector(".cp-sdc"); s.classList.remove("sm"); // V439: passt das Blatt nicht ganz, wird es kompakt
+  if (!s.classList.contains("kb") && c.scrollHeight > c.clientHeight + 1) s.classList.add("sm");
 }
 var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // ---- Leiste und Nachrichten fahren mit der Tastatur mit, statt zu springen (nur in der App auf dem Home-Bildschirm) ----
