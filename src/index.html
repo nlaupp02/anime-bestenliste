@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#11131F">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Animes">
 <!-- App: Statusleiste durchsichtig, die Liste läuft unter der Uhr durch (wie bei iPhone-Apps) -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1306,7 +1307,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .cl-e2e { display: flex; width: max-content; max-width: 100%; margin: 14px auto 2px; background: var(--chip); }
 .cl-e2e[hidden] { display: none; }
 /* Start-Screen und Info liegen als Ebene im Chat-Fenster (folgt so auch der Tastatur) */
-.su { position: absolute; inset: 0; z-index: 9; background: var(--cbg); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 8px) 24px calc(env(safe-area-inset-bottom, 0px) + 18px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.su { position: absolute; inset: 0; z-index: 9; background: var(--cbg); display: flex; flex-direction: column; padding: var(--ctop) 24px calc(env(safe-area-inset-bottom, 0px) + 18px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .su[hidden] { display: none; }
 .su.in { animation: suIn .28s cubic-bezier(.22, .9, .28, 1); }
 @keyframes suIn { from { opacity: 0; transform: translateY(18px); } }
@@ -1397,14 +1398,18 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su-note { margin: 9px 6px 0; font-size: 12.8px; line-height: 1.4; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .su.in, .su-fld.err, .cbdg:not([hidden]) { animation: none; } }
 html.prisc .chat-ov { --cbg: #150C13; --glass: rgba(62, 40, 55, .88); }
+/* Oberer Abstand im Chat. Als App vom Home-Bildschirm zeichnet das iPhone den Bereich unter der Uhr selbst unscharf (reicht etwa 30px weiter nach unten,
+   lässt sich von der Seite aus nicht abschalten). Die obere Reihe beginnt deshalb wie der Kopf der Liste 36px unter der Statusleiste, sonst wirkt sie verschwommen. */
+.chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 8px); }
+.standalone .chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 36px); }
 .chat-ov { --cbg: #0B0D16; --glass: rgba(40, 43, 60, .86); z-index: 44; padding: 0; display: block; place-items: initial; background: var(--cbg); }
 html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .chat { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--cbg); overflow: hidden; } /* Höhe = sichtbarer Bereich (per JS), das Fenster selbst reicht wie alle Fenster über den Rand */
-.chat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top, 0px) + 92px); background: linear-gradient(to bottom, var(--cbg) 42%, transparent); z-index: 2; pointer-events: none; }
+.chat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ctop) + 84px); background: linear-gradient(to bottom, var(--cbg) 42%, transparent); z-index: 2; pointer-events: none; }
 .chat .gl { background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .10); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); color: var(--ink); -webkit-tap-highlight-color: transparent; }
 .chat .gl:active { filter: brightness(1.25); }
 /* Kopf: schwebende Glas-Knöpfe */
-.ch-hd { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; gap: 8px; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 0; pointer-events: none; }
+.ch-hd { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; gap: 8px; align-items: center; padding: var(--ctop) 12px 0; pointer-events: none; }
 .ch-hd > * { pointer-events: auto; }
 .ch-bk { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
 .ch-bk svg { width: 22px; height: 22px; margin-left: -2px; }
@@ -1418,7 +1423,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-who small[hidden] { display: none; }
 .ch-pf > svg { width: 16px; height: 16px; opacity: .7; flex: none; }
 /* Nachrichten */
-.ch-ms { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 68px) 12px 6px; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ch-ms { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--ctop) + 60px) 12px 6px; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .ch-ms::before { content: ""; flex: 1 1 auto; } /* wenige Nachrichten stehen unten am Eingabefeld */
 .ch-ms > * { flex: none; }
 .su-fg { color: var(--muted); margin-top: 0; }
@@ -1545,7 +1550,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 /* Fotos vor dem Senden und Foto groß */
 .ch-pv, .ch-vw { position: absolute; inset: 0; z-index: 10; background: #000; color: #fff; display: flex; flex-direction: column; animation: ovIn .16s ease-out; }
 .ch-pv[hidden], .ch-vw[hidden] { display: none; }
-.pv-top { display: flex; align-items: center; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px; flex: none; }
+.pv-top { display: flex; align-items: center; gap: 8px; padding: var(--ctop) 12px 8px; flex: none; }
 .pv-b { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; display: grid; place-items: center; padding: 0; flex: none; cursor: pointer; }
 .pv-b svg { width: 18px; height: 18px; } .pv-b[hidden] { display: none; }
 .pv-to { font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .15); padding: 8px 13px; border-radius: 999px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -2068,7 +2073,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V421</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V422</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2201,6 +2206,7 @@ html:not(.app) .dt { max-width: 560px; }
     <div class="fl" id="frList"></div>
     <p class="fl-none" id="frListNone" hidden></p>
     <button type="button" class="cl-e2e" id="frE2e" data-e2e hidden aria-label="Ende-zu-Ende verschlüsselt. Info anzeigen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span><b>Ende-zu-Ende verschlüsselt</b> · Info</span></button>
+    <button type="button" class="cl-e2e" id="frBell" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/></svg><span>Mitteilungen einschalten</span></button>
     <button type="button" class="ov-btn main" id="frListAdd">+ Freund hinzufügen</button>
   </div>
 </div>
@@ -6264,6 +6270,7 @@ function frRender() {
     return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-chat" role="button" aria-label="Chat mit ${esc(f.name)}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.3 6.5L4.5 19.5l1.3-3.9A7.5 7.5 0 1 1 20 11.5z"/></svg><em class="fl-n" hidden></em></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
   }).join("");
   $("#frE2e").hidden = true; // die Info-Zeile unter der Liste gibt es nicht mehr (die Info steht im Chat unter dem Namen → Verschlüsselung)
+  chatBellUpd();
   const m = $("#frListNone");
   m.textContent = frErrSt === "rules" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln."
     : !n ? "Noch keine Freunde. Füg welche hinzu und vergleicht, was ihr gesehen habt." : "";
@@ -7835,6 +7842,7 @@ function chatBuild() {
     const pr = t.closest("[data-pref]");
     if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
     if (t.closest("[data-supin]")) { chatSuGo("pin"); chatSuFocus(); return; }
+    if (t.closest("[data-supush]")) { chatBellTap().then(() => { if (chatSu.mode === "info") chatSuRender(); }); return; }
     if (t.closest("[data-cipf]")) { chatOv.style.zIndex = 39; frListOv.classList.add("under"); frShow(chatUid); return; } // der Chat rückt so lange eine Ebene nach hinten: Profil, Titel, Erfolge und Rückfragen liegen wie sonst darüber
     if (t.closest("[data-cipics]")) { chatSuGo("pics"); return; }
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
@@ -8065,7 +8073,7 @@ function chatSuRender() {
   const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos sehen nur du und dein Freund.</p><div class="su-ls">${li("Ohne Handynummer", "Kein Adressbuch nötig. Nur dein Konto hier.")}${li("AES-256 verschlüsselt", "Schon auf deinem Handy, bevor etwas gesendet wird.")}${li("Kein Zugriff für Dritte", "Auch der Server kann nichts lesen und kennt keine Namen.")}</div>`;
   if (s.mode === "info") {
     el.className = "su info";
-    el.innerHTML = hd + about + `<div class="su-set"><button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
+    el.innerHTML = hd + about + `<div class="su-set">${CHAT_REAL && chatNet.pushState() !== "none" ? `<button type="button" data-supush><span>Mitteilungen</span><small>${chatNet.pushState() === "on" ? "An" : "Aus"}</small></button>` : ""}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
     return;
   }
   const ch = s.mode === "pin" || s.mode === "restore";
@@ -8122,6 +8130,21 @@ function chatSuNext() {
   const after = chatSuAfter; chatSuAfter = "";
   chatSuClose(true);
   if (after) setTimeout(() => chatOpen(after), 330);
+}
+// Glocke: Mitteilungen ein- und ausschalten. Die Pille unter der Freundesliste zeigt sich nur, solange sie aus sind.
+function chatBellUpd() {
+  const b = $("#frBell"); if (!b) return;
+  const st = CHAT_REAL ? chatNet.pushState() : "none", app = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  b.hidden = !(CHAT_REAL && friends.length && (st === "off" || st === "denied" || (st === "none" && app)));
+}
+async function chatBellTap() {
+  const st = chatNet.pushState();
+  if (st === "on") { await chatNet.pushOff(); toast("Mitteilungen sind aus"); chatBellUpd(); return; }
+  if (st === "none") { toast("Geht hier noch nicht: App vom Home-Bildschirm löschen und neu hinzufügen.", null, 6000); return; }
+  if (st === "denied") { toast("Mitteilungen sind in den iPhone-Einstellungen für diese App aus.", null, 5000); return; }
+  const r = await chatNet.pushOn();
+  toast(r === "on" ? "Mitteilungen sind an" : r === "denied" ? "Mitteilungen sind in den iPhone-Einstellungen für diese App aus." : "Mitteilungen wurden nicht eingeschaltet.");
+  chatBellUpd();
 }
 // Echter Chat: PIN beim Dienst sichern, prüfen oder ändern – der Knopf wartet so lange
 async function chatSuNet(fn, okMsg) {
@@ -8424,6 +8447,7 @@ function chatDemoReply(uid, m) {
 // ===== Echter Chat: Abgleich mit dem eigenen Dienst (Cloudflare). Alles, was das Gerät verlässt, ist vorher verschlüsselt (E2E). =====
 // Diese Datei wird von chat/tools/inline.py in src/index.html eingesetzt (zwischen den Marken „chat-net“).
 var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel liegt beim Dienst, bk: PIN-Sicherung angelegt, peers: { uid: { pub, t } } }
+var KEY_CPUSH = "cr-top100-chatpush"; // { on, id: Kennung dieses Geräts, ep: Adresse beim Mitteilungs-Dienst, rooms: { Raum: wann angemeldet } }
 var chatWin = 300;
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
@@ -8509,7 +8533,7 @@ var chatNet = (() => {
     if (state !== "on" || !chatDB) return;
     await convs();
     for (const f of chatFriends()) { const p = await pairOf(f.uid); if (!p) continue; sock(f.uid); run(f.uid, () => pullNew(f.uid)); }
-    chatBadges();
+    chatBadges(); pushRooms();
   }
 
   // ---- Empfangen ----
@@ -8588,7 +8612,7 @@ var chatNet = (() => {
   // ---- Live-Verbindung je Freund ----
   function sock(uid) {
     if (state !== "on" || socks.has(uid) || !visible()) return; const p = pairs.get(uid); if (!p) return;
-    let ws; try { ws = new WebSocket(base().replace(/^http/, "ws") + "/v1/r/" + p.room + "/ws"); } catch (e) { return; }
+    let ws; try { ws = new WebSocket(base().replace(/^http/, "ws") + "/v1/r/" + p.room + "/ws?side=" + p.me); } catch (e) { return; } // „side“: damit der Dienst weiß, dass diese Seite gerade offen ist (dann keine Mitteilung)
     ws.binaryType = "arraybuffer"; socks.set(uid, ws);
     ws.onopen = () => { retry.delete(uid); run(uid, () => pullNew(uid)); };  // nachholen, was zwischen Abholen und Verbinden kam
     ws.onmessage = e => {
@@ -8652,7 +8676,7 @@ var chatNet = (() => {
         let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }
         let seq = 0;
         try {
-          const r = await api("/r/" + p.room + "/m", { method: "POST", body: pk });
+          const r = await api("/r/" + p.room + "/m", m ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten lösen eine Mitteilung aus
           if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
         } catch (x) { fail = true; break; }
         drop();
@@ -8712,6 +8736,48 @@ var chatNet = (() => {
     try { if (!S || !S.id) return { err: "net" }; const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" }; S.bk = 1; saveS(); return {}; } catch (e) { return { err: "net" }; }
   }
 
+  // ---- Mitteilungen (nur in der App auf dem Home-Bildschirm): dieses Gerät meldet sich in jedem Raum an ----
+  let P = load(KEY_CPUSH, null) || { on: 0, id: "", ep: "", rooms: {} };
+  const saveP = () => store(KEY_CPUSH, P), pushTest = () => CHAT_TEST && CHAT_TEST.push;
+  const pushCan = () => !!pushTest() || ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
+  const pushState = () => !pushCan() ? "none" : pushTest() ? (P.on ? "on" : "off") : Notification.permission === "denied" ? "denied" : P.on && Notification.permission === "granted" ? "on" : "off";
+  async function pushSub() {
+    if (pushTest()) return pushTest();
+    const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { const k = await (await api("/push/key")).json(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: E2E.ub64u(k.key) }); }
+    return sub.toJSON();
+  }
+  async function pushOn() { // direkt aus einem Tipp heraus aufrufen: das iPhone fragt dann nach der Erlaubnis
+    if (!pushCan()) return "none";
+    try {
+      if (!pushTest() && (await Notification.requestPermission()) !== "granted") return Notification.permission === "denied" ? "denied" : "off";
+      const j = await pushSub(); if (!j || !j.endpoint) return "off";
+      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); return "on";
+    } catch (e) { return "off"; }
+  }
+  async function pushRooms() {
+    if (state !== "on" || pushState() !== "on") return;
+    let j; try { j = await pushSub(); } catch (e) { return; } if (!j || !j.endpoint || !j.keys) return;
+    if (P.ep !== j.endpoint) P.rooms = {};
+    for (const f of chatFriends()) {
+      const p = pairs.get(f.uid); if (!p) continue;
+      chatBlobs.putRaw("p:" + p.room, { uid: f.uid, name: f.name, mk: p.mk, me: p.me }); // damit der Hintergrund-Dienst Name und Text zeigen kann (bleibt auf dem Gerät)
+      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5) continue;
+      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me }) }); if (r.status === 200) P.rooms[p.room] = Date.now(); } catch (e) {}
+    }
+    // Räume, die es nicht mehr gibt (neuer Schlüssel, Freund entfernt): dort abmelden und die Angaben vom Gerät nehmen
+    const now = new Set(); pairs.forEach(p => now.add(p.room));
+    Object.keys(P.rooms).forEach(r => { if (!now.has(r)) { delete P.rooms[r]; api("/r/" + r + "/p/" + P.id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); } });
+    P.ep = j.endpoint; saveP();
+  }
+  async function pushOff() {
+    const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
+    rooms.forEach(r => { if (id) api("/r/" + r + "/p/" + id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); });
+    if (pushTest()) return;
+    try { const reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+  }
+
   // PIN vergessen: neu anfangen. Der alte Schlüssel gilt hier nicht mehr; beim Festlegen der neuen PIN entsteht ein neuer.
   function fresh() { if (!S) return; S.id = null; S.ok = 0; S.bk = 0; saveS(); pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); state = "setup"; }
 
@@ -8724,7 +8790,7 @@ var chatNet = (() => {
   }
   function stop(wipe) {
     clearTimeout(saveT); clearTimeout(flushT); clearTimeout(waitT);
-    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); } else persist();
+    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); if (P.on) pushOff(); } else persist();
     socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
     pairs.clear(); dirty.clear(); S = null; chatDB = null; state = "off";
   }
@@ -8733,7 +8799,7 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
@@ -8754,6 +8820,11 @@ function chatDemoReset() {
 }
 if (CHAT_DEMO) { chatDemoSetup(); setTimeout(chatBadges, 0); }
 if (CHAT_REAL) {
+  $("#frBell").addEventListener("click", () => chatBellTap());
+  // Tipp auf eine Mitteilung: den Chat mit diesem Freund öffnen
+  const chatFromNote = uid => { let n = 0; const go = () => { if (chatNet.state === "on" && friends.some(f => f.uid === uid)) chatOpen(uid); else if (n++ < 40) setTimeout(go, 250); }; go(); };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && typeof e.data.chat === "string") chatFromNote(e.data.chat); });
+  { const m = /^#chat=(.+)$/.exec(location.hash); if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} chatFromNote(decodeURIComponent(m[1])); } }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") chatNet.wake(); else chatNet.sleep(); });
   window.addEventListener("online", () => chatNet.wake()); window.addEventListener("pagehide", () => chatNet.sleep());
   if (CHAT_TEST) { (CHAT_TEST.friends || []).forEach(f => friends.push(f)); chatNet.boot(); }

@@ -17,16 +17,19 @@ const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und 
 const DAY_BLOB = 600 * 1048576;        // hochgeladene Bytes je Internet-Anschluss und Tag
 const PIN_TRIES = 10, PIN_LOCK = 24 * 3600 * 1000;
 const CHUNK = 1048576;                 // Fotos liegen in Stücken von 1 MB
+const MAX_SUBS = 6;                    // Geräte mit Mitteilungen je Raum
+const PUSH_HOSTS = /^https:\/\/([a-z0-9-]+\.)+(push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)\/|^https:\/\/fcm\.googleapis\.com\//; // nur echte Mitteilungs-Dienste (Apple, Google, Mozilla, Microsoft)
 const RE_ROOM = /^[A-Za-z0-9_-]{43}$/, RE_ID = /^[A-Za-z0-9_-]{16,32}$/, RE_UID = /^[A-Za-z0-9:_-]{1,128}$/;
 
 const cors = (req, env) => {
   const o = req.headers.get("origin") || "", allow = (env.ORIGINS || "*").split(",").map(s => s.trim());
   const ok = allow.includes("*") || allow.includes(o) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
-  return { "access-control-allow-origin": ok ? (allow.includes("*") ? "*" : o) : "null", "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,x-eph", "access-control-max-age": "86400", "vary": "origin", "cache-control": "no-store", "x-content-type-options": "nosniff" };
+  return { "access-control-allow-origin": ok ? (allow.includes("*") ? "*" : o) : "null", "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,x-eph,x-push,x-side", "access-control-max-age": "86400", "vary": "origin", "cache-control": "no-store", "x-content-type-options": "nosniff" };
 };
 const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", ...h } });
 const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const ub = u => b64(u).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); // Base64 für Adressen (ohne + / =)
 const b64u = s => unb64(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
 const day = () => Math.floor(Date.now() / 864e5);
 const sha = async t => b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))).replace(/[+/=]/g, "").slice(0, 32);
@@ -68,6 +71,7 @@ async function route(req, env) {
   const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean), M = req.method;
   if (p[0] !== "v" + VER) return json({ err: "not found" }, 404);
   if (p[1] === "ping") return json({ ok: true, v: VER });
+  if (p[1] === "push" && p[2] === "key" && M === "GET") return env.PUSH.get(env.PUSH.idFromName("v1")).fetch("https://do/key"); // öffentlicher Schlüssel für Mitteilungen
   // ---- Räume: ohne Anmeldung, die Raum-Nummer ist der Schlüssel zur Tür ----
   if (p[1] === "r" && RE_ROOM.test(p[2] || "")) {
     const room = env.ROOM.get(env.ROOM.idFromName(p[2])), ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
@@ -105,7 +109,8 @@ async function route(req, env) {
       }
       return json({ err: "method" }, 405);
     }
-    if (p[3] === "ws" || p[3] === "m") { const h = new Headers(req.headers); h.set("x-ip", ip); return room.fetch(new Request("https://do/" + p[3] + u.search, { method: M, headers: h, body: M === "POST" ? req.body : undefined })); }
+    if (p[3] === "p" && RE_ID.test(p[4] || "") && (M === "PUT" || M === "DELETE")) return room.fetch(new Request("https://do/p/" + p[4] + "?ip=" + ip, { method: M, headers: { "content-type": "application/json" }, body: M === "PUT" ? await req.text() : undefined })); // Gerät für Mitteilungen an- oder abmelden
+    if (p[3] === "ws" || p[3] === "m") { const h = new Headers(req.headers); h.set("x-ip", ip); h.set("x-room", p[2]); return room.fetch(new Request("https://do/" + p[3] + u.search, { method: M, headers: h, body: M === "POST" ? req.body : undefined })); }
     return json({ err: "not found" }, 404);
   }
   // ---- öffentlicher Schlüssel eines Kontos ----
@@ -126,6 +131,7 @@ export class Room {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS m (s INTEGER PRIMARY KEY AUTOINCREMENT, d BLOB NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS p (id TEXT PRIMARY KEY, side INTEGER NOT NULL, sub TEXT NOT NULL, t INTEGER NOT NULL)"); // Geräte, die eine Mitteilung bekommen sollen
     try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); } catch (e) {} // hält die Verbindung wach, ohne den Raum zu wecken
   }
   meta(k) { const r = this.sql.exec("SELECT v FROM meta WHERE k = ?", k).toArray(); return r.length ? r[0].v : 0; }
@@ -137,7 +143,17 @@ export class Room {
     if (q.status !== 200) return false;
     this.setMeta("on", 1); return true;
   }
-  async store(data, eph, ip, from) {
+  // Mitteilung an die Geräte der anderen Seite – nur wenn dort gerade keine App offen ist. Der Inhalt bleibt das verschlüsselte Paket.
+  async notify(toSide, data, room) {
+    for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment() || {}; if (a.side === toSide) return; }
+    const subs = this.sql.exec("SELECT id, sub FROM p WHERE side = ?", toSide).toArray(); if (!subs.length) return;
+    const payload = JSON.stringify(data.byteLength <= 2048 ? { r: room, d: b64(data) } : { r: room });
+    const push = this.env.PUSH.get(this.env.PUSH.idFromName("v1"));
+    for (const s of subs) {
+      try { const r = await push.fetch("https://do/send", { method: "POST", body: JSON.stringify({ sub: JSON.parse(s.sub), payload }) }); const st = (await r.json()).status; if (st === 404 || st === 410) this.sql.exec("DELETE FROM p WHERE id = ?", s.id); } catch (e) {}
+    }
+  }
+  async store(data, eph, ip, from, push, side, room) {
     const len = data.byteLength;
     if (!len || len > MAX_MSG) return { err: "size", st: 413, code: 1 };
     if (!(await this.fresh(ip))) return { err: "quota", st: 429, code: 2 };
@@ -153,6 +169,7 @@ export class Room {
     }
     const f = new Uint8Array(9 + len); new DataView(f.buffer).setFloat64(1, seq); f.set(new Uint8Array(data), 9);
     for (const ws of this.ctx.getWebSockets()) { if (ws !== from) { try { ws.send(f); } catch (e) {} } }
+    if (!eph && push && (side === 0 || side === 1) && room) this.ctx.waitUntil(this.notify(1 - side, data, room));
     return { seq };
   }
   async fetch(req) {
@@ -160,11 +177,12 @@ export class Room {
     if (u.pathname === "/ws") {
       if (req.headers.get("upgrade") !== "websocket") return json({ err: "upgrade" }, 426);
       if (this.ctx.getWebSockets().length >= 8) return json({ err: "busy" }, 429);
-      const pair = new WebSocketPair(); this.ctx.acceptWebSocket(pair[1]); pair[1].serializeAttachment({ ip });
+      const sd = u.searchParams.get("side"), pair = new WebSocketPair(); this.ctx.acceptWebSocket(pair[1]); pair[1].serializeAttachment({ ip, side: sd === "0" ? 0 : sd === "1" ? 1 : -1 });
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
     if (u.pathname === "/m" && req.method === "POST") {
-      const r = await this.store(await req.arrayBuffer(), req.headers.get("x-eph") === "1", ip, null);
+      const sd = req.headers.get("x-side");
+      const r = await this.store(await req.arrayBuffer(), req.headers.get("x-eph") === "1", ip, null, req.headers.get("x-push") === "1", sd === "0" ? 0 : sd === "1" ? 1 : -1, req.headers.get("x-room") || "");
       return r.err ? json({ err: r.err }, r.st) : json({ seq: r.seq });
     }
     if (u.pathname === "/m" && req.method === "GET") {
@@ -176,6 +194,18 @@ export class Room {
       const upto = +u.searchParams.get("upto") || 0, one = +u.searchParams.get("s") || 0;
       if (upto > 0) this.sql.exec("DELETE FROM m WHERE s <= ?", upto); else if (one > 0) this.sql.exec("DELETE FROM m WHERE s = ?", one); else return json({ err: "bad" }, 400);
       this.setMeta("n", this.sql.exec("SELECT COUNT(*) AS c FROM m").one().c);
+      return json({ ok: true });
+    }
+    if (u.pathname.startsWith("/p/")) { // Gerät für Mitteilungen an- oder abmelden
+      const id = u.pathname.slice(3); if (!RE_ID.test(id)) return json({ err: "id" }, 400);
+      if (req.method === "DELETE") { this.sql.exec("DELETE FROM p WHERE id = ?", id); return json({ ok: true }); }
+      let b; try { b = JSON.parse(await req.text() || "{}"); } catch (e) { return json({ err: "json" }, 400); }
+      const okHost = typeof b.endpoint === "string" && b.endpoint.length <= 800 && (PUSH_HOSTS.test(b.endpoint) || (this.env.PUSH_TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(b.endpoint)));
+      if (!okHost || !/^[A-Za-z0-9_-]{80,100}$/.test(b.p256dh || "") || !/^[A-Za-z0-9_-]{16,32}$/.test(b.auth || "") || (b.side !== 0 && b.side !== 1)) return json({ err: "bad" }, 400);
+      if (!(await this.fresh(ip))) return json({ err: "quota" }, 429);
+      const have = this.sql.exec("SELECT id FROM p ORDER BY t").toArray();
+      if (!have.some(x => x.id === id) && have.length >= MAX_SUBS) this.sql.exec("DELETE FROM p WHERE id = ?", have[0].id); // das älteste Gerät macht Platz
+      this.sql.exec("INSERT INTO p (id, side, sub, t) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET side = excluded.side, sub = excluded.sub, t = excluded.t", id, b.side, JSON.stringify({ endpoint: b.endpoint, p256dh: b.p256dh, auth: b.auth }), Date.now());
       return json({ ok: true });
     }
     if (u.pathname === "/blob" && req.method === "POST") { // Platz für Fotos/Dateien im Raum mitzählen
@@ -268,6 +298,49 @@ export class User {
       st.n++; if (st.n >= PIN_TRIES) st.lock = Date.now() + PIN_LOCK;
       this.set("try", st);
       return json({ err: "pin", left: Math.max(0, PIN_TRIES - st.n), wait: Math.max(0, st.lock - Date.now()) }, 403);
+    }
+    return json({ err: "not found" }, 404);
+  }
+}
+
+// ===== Mitteilungen verschicken (Web Push): eigenes Schlüsselpaar des Dienstes, Inhalt für das Gerät verschlüsselt (RFC 8291/8292) =====
+export class Push {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; this.jwt = new Map(); }
+  async vapid() {
+    if (this.v) return this.v;
+    let v = await this.ctx.storage.get("vapid");
+    if (!v) { const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]); v = { jwk: await crypto.subtle.exportKey("jwk", k.privateKey), pub: ub(await crypto.subtle.exportKey("raw", k.publicKey)) }; await this.ctx.storage.put("vapid", v); }
+    v.key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+    return this.v = v;
+  }
+  async token(aud) { // Ausweis des Dienstes gegenüber Apple/Google, 12 Stunden gültig
+    const now = Math.floor(Date.now() / 1000), c = this.jwt.get(aud); if (c && c.exp - now > 3600) return c.t;
+    const v = await this.vapid(), enc = o => ub(new TextEncoder().encode(JSON.stringify(o))), exp = now + 12 * 3600;
+    const head = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp, sub: this.env.PUSH_SUBJECT || "https://nlaupp02.github.io/anime-bestenliste/" });
+    const t = head + "." + ub(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, v.key, new TextEncoder().encode(head)));
+    this.jwt.set(aud, { t, exp }); return t;
+  }
+  async seal(sub, text) { // Inhalt so verschlüsseln, dass nur dieses Gerät ihn öffnen kann (aes128gcm)
+    const te = new TextEncoder(), ua = b64u(sub.p256dh), auth = b64u(sub.auth), salt = crypto.getRandomValues(new Uint8Array(16));
+    const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]), as = new Uint8Array(await crypto.subtle.exportKey("raw", eph.publicKey));
+    const secret = await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", ua, { name: "ECDH", namedCurve: "P-256" }, false, []) }, eph.privateKey, 256);
+    const hk = async (ikm, s, info, n) => new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt: s, info }, await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]), n * 8));
+    const cat = (...p) => { const o = new Uint8Array(p.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of p) { o.set(x, i); i += x.length; } return o; };
+    const ikm = await hk(secret, auth, cat(te.encode("WebPush: info\0"), ua, as), 32);
+    const cek = await hk(ikm, salt, te.encode("Content-Encoding: aes128gcm\0"), 16), nonce = await hk(ikm, salt, te.encode("Content-Encoding: nonce\0"), 12);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]), cat(te.encode(text), new Uint8Array([2]))));
+    return cat(salt, new Uint8Array([0, 0, 16, 0, 65]), as, ct);
+  }
+  async fetch(req) {
+    const u = new URL(req.url);
+    if (u.pathname === "/key") return json({ key: (await this.vapid()).pub });
+    if (u.pathname === "/send" && req.method === "POST") {
+      try {
+        const { sub, payload } = await req.json();
+        if (!(PUSH_HOSTS.test(sub.endpoint) || (this.env.PUSH_TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(sub.endpoint)))) return json({ status: 410 });
+        const v = await this.vapid(), r = await fetch(sub.endpoint, { method: "POST", redirect: "manual", headers: { authorization: "vapid t=" + await this.token(new URL(sub.endpoint).origin) + ", k=" + v.pub, "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "86400", urgency: "high" }, body: await this.seal(sub, String(payload).slice(0, 3400)) });
+        return json({ status: r.status });
+      } catch (e) { return json({ status: 0 }); }
     }
     return json({ err: "not found" }, 404);
   }

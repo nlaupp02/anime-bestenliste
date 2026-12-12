@@ -29,9 +29,17 @@ class_name = "Quota"
 name = "FILES"
 class_name = "Files"
 
+[[durable_objects.bindings]]
+name = "PUSH"
+class_name = "Push"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room", "User", "Quota", "Files"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Push"]
 
 # Später möglich (mehr Platz für Fotos, 10 GB statt 5 GB): R2-Speicher anschließen.
 # Dann diese drei Zeilen ohne das # davor:

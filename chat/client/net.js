@@ -1,6 +1,7 @@
 // ===== Echter Chat: Abgleich mit dem eigenen Dienst (Cloudflare). Alles, was das Gerät verlässt, ist vorher verschlüsselt (E2E). =====
 // Diese Datei wird von chat/tools/inline.py in src/index.html eingesetzt (zwischen den Marken „chat-net“).
 var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel liegt beim Dienst, bk: PIN-Sicherung angelegt, peers: { uid: { pub, t } } }
+var KEY_CPUSH = "cr-top100-chatpush"; // { on, id: Kennung dieses Geräts, ep: Adresse beim Mitteilungs-Dienst, rooms: { Raum: wann angemeldet } }
 var chatWin = 300;
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
@@ -86,7 +87,7 @@ var chatNet = (() => {
     if (state !== "on" || !chatDB) return;
     await convs();
     for (const f of chatFriends()) { const p = await pairOf(f.uid); if (!p) continue; sock(f.uid); run(f.uid, () => pullNew(f.uid)); }
-    chatBadges();
+    chatBadges(); pushRooms();
   }
 
   // ---- Empfangen ----
@@ -165,7 +166,7 @@ var chatNet = (() => {
   // ---- Live-Verbindung je Freund ----
   function sock(uid) {
     if (state !== "on" || socks.has(uid) || !visible()) return; const p = pairs.get(uid); if (!p) return;
-    let ws; try { ws = new WebSocket(base().replace(/^http/, "ws") + "/v1/r/" + p.room + "/ws"); } catch (e) { return; }
+    let ws; try { ws = new WebSocket(base().replace(/^http/, "ws") + "/v1/r/" + p.room + "/ws?side=" + p.me); } catch (e) { return; } // „side“: damit der Dienst weiß, dass diese Seite gerade offen ist (dann keine Mitteilung)
     ws.binaryType = "arraybuffer"; socks.set(uid, ws);
     ws.onopen = () => { retry.delete(uid); run(uid, () => pullNew(uid)); };  // nachholen, was zwischen Abholen und Verbinden kam
     ws.onmessage = e => {
@@ -229,7 +230,7 @@ var chatNet = (() => {
         let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }
         let seq = 0;
         try {
-          const r = await api("/r/" + p.room + "/m", { method: "POST", body: pk });
+          const r = await api("/r/" + p.room + "/m", m ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten lösen eine Mitteilung aus
           if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
         } catch (x) { fail = true; break; }
         drop();
@@ -289,6 +290,48 @@ var chatNet = (() => {
     try { if (!S || !S.id) return { err: "net" }; const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" }; S.bk = 1; saveS(); return {}; } catch (e) { return { err: "net" }; }
   }
 
+  // ---- Mitteilungen (nur in der App auf dem Home-Bildschirm): dieses Gerät meldet sich in jedem Raum an ----
+  let P = load(KEY_CPUSH, null) || { on: 0, id: "", ep: "", rooms: {} };
+  const saveP = () => store(KEY_CPUSH, P), pushTest = () => CHAT_TEST && CHAT_TEST.push;
+  const pushCan = () => !!pushTest() || ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
+  const pushState = () => !pushCan() ? "none" : pushTest() ? (P.on ? "on" : "off") : Notification.permission === "denied" ? "denied" : P.on && Notification.permission === "granted" ? "on" : "off";
+  async function pushSub() {
+    if (pushTest()) return pushTest();
+    const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { const k = await (await api("/push/key")).json(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: E2E.ub64u(k.key) }); }
+    return sub.toJSON();
+  }
+  async function pushOn() { // direkt aus einem Tipp heraus aufrufen: das iPhone fragt dann nach der Erlaubnis
+    if (!pushCan()) return "none";
+    try {
+      if (!pushTest() && (await Notification.requestPermission()) !== "granted") return Notification.permission === "denied" ? "denied" : "off";
+      const j = await pushSub(); if (!j || !j.endpoint) return "off";
+      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); return "on";
+    } catch (e) { return "off"; }
+  }
+  async function pushRooms() {
+    if (state !== "on" || pushState() !== "on") return;
+    let j; try { j = await pushSub(); } catch (e) { return; } if (!j || !j.endpoint || !j.keys) return;
+    if (P.ep !== j.endpoint) P.rooms = {};
+    for (const f of chatFriends()) {
+      const p = pairs.get(f.uid); if (!p) continue;
+      chatBlobs.putRaw("p:" + p.room, { uid: f.uid, name: f.name, mk: p.mk, me: p.me }); // damit der Hintergrund-Dienst Name und Text zeigen kann (bleibt auf dem Gerät)
+      if (P.rooms[p.room] && Date.now() - P.rooms[p.room] < 3 * 864e5) continue;
+      try { const r = await api("/r/" + p.room + "/p/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, side: p.me }) }); if (r.status === 200) P.rooms[p.room] = Date.now(); } catch (e) {}
+    }
+    // Räume, die es nicht mehr gibt (neuer Schlüssel, Freund entfernt): dort abmelden und die Angaben vom Gerät nehmen
+    const now = new Set(); pairs.forEach(p => now.add(p.room));
+    Object.keys(P.rooms).forEach(r => { if (!now.has(r)) { delete P.rooms[r]; api("/r/" + r + "/p/" + P.id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); } });
+    P.ep = j.endpoint; saveP();
+  }
+  async function pushOff() {
+    const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
+    rooms.forEach(r => { if (id) api("/r/" + r + "/p/" + id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); });
+    if (pushTest()) return;
+    try { const reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+  }
+
   // PIN vergessen: neu anfangen. Der alte Schlüssel gilt hier nicht mehr; beim Festlegen der neuen PIN entsteht ein neuer.
   function fresh() { if (!S) return; S.id = null; S.ok = 0; S.bk = 0; saveS(); pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); state = "setup"; }
 
@@ -301,7 +344,7 @@ var chatNet = (() => {
   }
   function stop(wipe) {
     clearTimeout(saveT); clearTimeout(flushT); clearTimeout(waitT);
-    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); } else persist();
+    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); if (P.on) pushOff(); } else persist();
     socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
     pairs.clear(); dirty.clear(); S = null; chatDB = null; state = "off";
   }
@@ -310,5 +353,5 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, get state() { return state; } };
 })();
