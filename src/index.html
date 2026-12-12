@@ -1743,14 +1743,14 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-gifb[hidden] { display: none; }
 /* Blätter beginnen als App erst ein Stück unter der Statusleiste: Das iPhone zeichnet dort oben einen weichen, verschwommenen Übergang, der sonst die obere Kante des Blatts unscharf macht. */
 /* GIF-Suche wie bei Signal: Blatt von unten über die ganze Breite, ✕ links, Titel in der Mitte, Suchfeld mit Lupe, drei Spalten bis zum Rand */
-#chatGif { padding-left: 0; padding-right: 0; }
-#chatGif > .ov-bg { background: #000; }
+#chatGif, #chatPick { padding-left: 0; padding-right: 0; }
+#chatGif > .ov-bg, #chatPick > .ov-bg { background: #000; }
 .gf-card { position: relative; width: 100%; max-width: 520px; height: min(80vh, 680px); display: flex; flex-direction: column; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); animation: gfIn .3s cubic-bezier(.2, .85, .25, 1); }
 @keyframes gfIn { from { transform: translateY(28%); opacity: .4; } }
 /* Auf dem Handy: oben angesetzt und fast bildschirmhoch. So bleibt das Fenster stehen, wenn die Tastatur kommt – es wird nur unten kürzer (siehe chatGifFit) */
-.app #chatGif { align-items: start; }
+.app #chatGif, .app #chatPick { align-items: start; }
 .app .gf-card { height: 100%; max-height: none; } /* die genaue Höhe setzt chatGifFit */
-.standalone #chatGif { padding: 0 0 200px; }
+.standalone #chatGif, .standalone #chatPick { padding: 0 0 200px; }
 .standalone .gf-card { margin-top: calc(env(safe-area-inset-top, 0px) + 36px); height: calc(100% - env(safe-area-inset-top, 0px) - 36px); max-height: none; border-radius: 26px 26px 0 0; box-shadow: none; }
 .gf-hd { flex: none; position: relative; height: 62px; display: grid; place-items: center; padding: 0 64px; }
 .gf-hd b { font-size: 17px; font-weight: 700; white-space: nowrap; }
@@ -1773,20 +1773,26 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .gf-wait { margin: 10px 0 14px; text-align: center; font-size: 13px; color: var(--muted); }
 .gf-by { flex: none; margin: 0; padding: 9px 0 calc(env(safe-area-inset-bottom, 0px) + 9px); text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 .gf-card.kb .gf-by { padding-bottom: 9px; }
-.cp-card { width: min(440px, 100%); max-height: 80vh; display: flex; flex-direction: column; gap: 10px; }
-.cp-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .cp-hd b { font-size: 18px; }
-.cp-ht { min-width: 0; } .cp-ht b { display: block; } .cp-ht small { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-ht small:empty { display: none; }
-.cp-sec { margin: 12px 2px 2px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.cp-sec:first-child { margin-top: 2px; }
-.cp-it .stamp { width: 44px; height: 44px; font-size: 15px; border-width: 2px; }
+/* V437: „Anime empfehlen“ als Blatt wie die GIF-Suche: ✕ links, Titel und „an …“ in der Mitte, Suche mit Lupe, Liste über die ganze Breite (nur nach oben und unten zu schieben) */
+.cp-hd { height: 64px; }
+.cp-ht { min-width: 0; max-width: 100%; text-align: center; line-height: 1.2; }
+.cp-ht b { display: block; font-size: 17px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-ht small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-ht small:empty { display: none; }
+.cp-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+.gf-card.kb .cp-list { padding-bottom: 12px; }
+.cp-sec { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 18px 8px; background: var(--sheet); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-it { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-width: 0; margin: 0; padding: 9px 18px 9px 16px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-it::after { content: ""; position: absolute; left: 74px; right: 0; bottom: 0; height: 1px; background: var(--line); }
+.cp-it:last-child::after, .cp-it:has(+ .cp-sec)::after { display: none; }
+.cp-it:active { background: rgba(255, 255, 255, .05); }
+.cp-it img, .cp-it .ph { width: 44px; height: 63px; border-radius: 8px; object-fit: cover; background: var(--chip); display: block; }
+.cp-it > span:nth-child(2) { min-width: 0; }
+.cp-it b { display: block; font-size: 16px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-it small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-it small.nt { display: flex; align-items: center; gap: 4px; } .cp-it small.nt svg { width: 13px; height: 13px; flex: none; }
+.cp-it .stamp { width: 42px; height: 42px; font-size: 14.5px; border-width: 2px; }
 .cp-it.dim img, .cp-it.dim .ph, .cp-it.dim b, .cp-it.dim .stamp { opacity: .5; }
-.cp-it small.nt { display: flex; align-items: center; gap: 4px; color: var(--muted); } .cp-it small.nt svg { width: 13px; height: 13px; flex: none; }
-#cpQ { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); padding: 0 12px; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
-.cp-list { overflow-y: auto; overscroll-behavior: contain; display: grid; min-height: 0; }
-.cp-it { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; }
-.cp-it img, .cp-it .ph { width: 40px; height: 57px; border-radius: 6px; object-fit: cover; background: var(--chip); display: block; }
-.cp-it b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-it small { color: var(--muted); font-size: 12.5px; }
-.cp-none { color: var(--muted); text-align: center; }
+.cp-none { color: var(--muted); text-align: center; margin: 40px 16px; }
 /* Profil: rote Zahl am Knopf „Freunde“, kleiner Punkt am Reiter; Freundesliste mit letzter Nachricht */
 #tab-seen { position: relative; }
 #tab-seen .cdot { position: absolute; top: 4px; left: calc(50% + 9px); width: 9px; height: 9px; border-radius: 50%; background: #E5534B; box-shadow: 0 0 0 2px rgba(34, 37, 52, .94); }
@@ -2267,7 +2273,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V436</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V437</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7894,8 +7900,9 @@ function chatBuild() {
     q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(gT); q.blur(); chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1); } });
   }
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
-  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="cp-hd"><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="cpQ" placeholder="Titel suchen" autocomplete="off" aria-label="Titel suchen"><div class="cp-list" id="cpList"></div></div>`;
+  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div>`;
   document.body.append(chatPick);
+  new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
   inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
   $("#chatMs").addEventListener("click", e => { if (!e.target.closest("[data-older]")) return; const ms = $("#chatMs"), h = ms.scrollHeight; chatWin += 300; chatRender(); ms.scrollTop += ms.scrollHeight - h; }); // ältere dazu, die Stelle bleibt stehen
@@ -7990,7 +7997,7 @@ function chatBuild() {
     if (t.closest("#chatDn")) { chatScroll(); return; }
     if (t.closest("#chatAdd")) { if (chatEdK) { chatEdEnd(); return; } chatAttSet($("#chatAtt").hidden); return; } // beim Bearbeiten ist das ＋ ein ✕
     const at = t.closest("#chatAtt [data-att]");
-    if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
+    if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#chatIn").blur(); $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; $("#cpList").scrollTop = 0; chatGifFit(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
     const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "ed") { chatEdEnd(); return; } if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
     if (t.closest("[data-pvx]")) { const q = chatPvGif; chatPvClose(); if (q != null) chatGifOpen(q); return; }
     if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
@@ -8000,12 +8007,13 @@ function chatBuild() {
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
   });
   chatPick.addEventListener("click", e => {
-    if (e.target.closest("[data-close]")) { chatPick.hidden = true; return; }
+    if (e.target.closest("[data-close]")) { $("#cpQ").blur(); chatPick.hidden = true; return; }
     const b = e.target.closest("[data-pick]"); if (!b) return;
     const x = inp.value.replace(/\s+/g, " ").trim().slice(0, 500); inp.value = ""; chatGrow(); chatGoUpd();
-    chatPick.hidden = true; chatSend("tip", x, { id: b.dataset.pick });
+    $("#cpQ").blur(); chatPick.hidden = true; chatSend("tip", x, { id: b.dataset.pick });
   });
-  $("#cpQ").addEventListener("input", chatPickRender);
+  $("#cpQ").addEventListener("input", () => { chatPickRender(); $("#cpList").scrollTop = 0; });
+  $("#cpQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
   // Nachrichten: tippen (Foto groß, Datei öffnen, Zitat anspringen, Tipp öffnen)
   ms.addEventListener("click", e => {
     if (Date.now() - chatSup < 500) return;
@@ -8841,8 +8849,9 @@ function chatGifOpen(q) {
 }
 // Mit Tastatur endet das Fenster über ihr (statt halb dahinter zu verschwinden). Oben bleibt es stehen.
 var chatGifFull = 0, chatGifW = 0;
-function chatGifFit() {
-  const g = $("#chatGif"); if (!g || g.hidden) return;
+function chatGifFit() { chatShFit($("#chatGif")); chatShFit(chatPick); } // GIF-Suche und „Anime empfehlen“ (gleiches Blatt)
+function chatShFit(g) {
+  if (!g || g.hidden) return;
   const c = g.querySelector(".gf-card"), vv = window.visualViewport; if (!vv) return;
   if (innerWidth !== chatGifW) { chatGifW = innerWidth; chatGifFull = 0; }
   chatGifFull = Math.max(chatGifFull, innerHeight, vv.height, navigator.standalone === true && innerWidth === screen.width ? screen.height : 0);
@@ -8909,7 +8918,7 @@ function chatGifMore() {
 var chatTopOn = false;
 function chatTopUpd() {
   const sh = s => { const e = chatOv && chatOv.querySelector(s); return !!e && !e.hidden; }, g = document.getElementById("chatGif");
-  const on = !!chatOv && !chatOv.hidden && ((!!g && !g.hidden) || sh("#chatPv") || sh("#chatVw") || sh("#chatFxL"));
+  const on = !!chatOv && !chatOv.hidden && ((!!g && !g.hidden) || (!!chatPick && !chatPick.hidden) || sh("#chatPv") || sh("#chatVw") || sh("#chatFxL"));
   if (on === chatTopOn) return; chatTopOn = on;
   const m = document.querySelector('meta[name="theme-color"]'), bg = on ? "#000" : "";
   if (m) m.content = on ? "#000000" : prisc ? "#1C1019" : "#11131F";
