@@ -6,7 +6,7 @@ var chatWin = 300;
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {
-  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0;
+  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0, rxNote = null;
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
   const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
@@ -121,6 +121,7 @@ var chatNet = (() => {
       if (!j.more || !j.items.length) break;
     }
     if (n) done(uid, neu, fresh, false);
+    rxNote = null; // nachgeholte Reaktionen (App war zu) zeigen keine Leiste
   }
   async function take(uid, p, packet, seq) { // ein Paket öffnen und anwenden; 1 = neue Nachricht des Freundes
     const c = chatConv(uid); if (seq && seq <= (c.sq || 0)) return 0;
@@ -151,7 +152,9 @@ var chatNet = (() => {
       c.m.push(m); if (!mine && chatTyping === uid) chatTyping = "";
       return mine ? 0 : 1;
     }
-    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from]; } return 0; }
+    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; const had = m.rx[from]; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from];
+      if (!mine && seq && m.from === "me" && m.rx[from] && m.rx[from] !== had) rxNote = { uid, x: chatRxText(m.rx[from], chatBody(m, true)) }; } // der Freund hat auf eine eigene Nachricht reagiert: oben anzeigen (siehe done)
+      return 0; }
     if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
     if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
@@ -169,6 +172,7 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible())) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
@@ -213,7 +217,7 @@ var chatNet = (() => {
 
   // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
   function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid); ensure(uid); flushSoon(0); }
-  function ev(uid, e, rm) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); }
+  function ev(uid, e, rm, pn) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; if (pn) it.pn = 1; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); } // pn: löst beim Freund eine Mitteilung aus (Reaktion auf seine Nachricht)
   const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
   const evOf = (m, p) => {
     const e = { i: m.k, t: "m", k: m.t, ts: m.at, x: m.x };
@@ -259,7 +263,7 @@ var chatNet = (() => {
         let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }
         let seq = 0;
         try {
-          const r = await api("/r/" + p.room + "/m", m ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten lösen eine Mitteilung aus
+          const r = await api("/r/" + p.room + "/m", m || it.pn ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten (und Reaktionen auf Nachrichten des Freundes) lösen eine Mitteilung aus
           if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
         } catch (x) { fail = true; break; }
         drop();

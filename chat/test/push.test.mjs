@@ -92,4 +92,10 @@ test("Hintergrund-Dienst der App: öffnet die Nachricht auf dem Gerät und zeigt
   // Zahl am App-Symbol: jede Mitteilung zählt eins weiter, vom Stand, den die App abgelegt hat
   assert.deepEqual(badges, [1, 2, 3, 4, 5, 6, 7]); assert.equal(store.get("badge"), 7);
   store.set("badge", 2); await push({ r: pL.room }); assert.equal(badges[badges.length - 1], 3); assert.equal(store.get("badge"), 3);
+  // Reaktion des Freundes auf eine eigene Nachricht: eigene Mitteilung (ersetzt keine ungelesene Nachricht), die Zahl am Symbol bleibt
+  const b0 = badges.length;
+  n = await push({ r: pL.room, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "❤️", q: "Wir treffen uns um 9" })).toString("base64") });
+  assert.equal(n.t, "Nico"); assert.equal(n.body, "Hat mit ❤️ reagiert: „Wir treffen uns um 9“"); assert.equal(n.tag, "chat-nico-rx"); assert.equal(badges.length, b0);
+  n = await push({ r: pL.room, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "😂" })).toString("base64") }); assert.equal(n.body, "Hat mit 😂 reagiert");
+  n = await push({ r: pL.room, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "x".repeat(40), q: "y" })).toString("base64") }); assert.equal(n.body, "Neue Nachricht"); // zu langes „Emoji“: wird nicht als Reaktion angezeigt
 });

@@ -1450,7 +1450,6 @@ html.prisc .chat-ov { --cbg: #150C13; --glass: rgba(62, 40, 55, .88); }
 .sh-rows small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .sh-cc { margin-top: 10px; padding: 14px; text-align: center; border-radius: 16px; background: rgba(255, 255, 255, .07); font-size: 16px; font-weight: 600; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .ch-sh .sh-card { animation: none; } }
-#chatAsk { z-index: 47; } /* Rückfrage „Chat leeren?“ liegt über dem Chat */
 .chat-ov { --cbg: #0B0D16; --glass: rgba(40, 43, 60, .86); z-index: 44; padding: 0; display: block; place-items: initial; background: var(--cbg); }
 html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .chat { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--cbg); overflow: hidden; } /* Höhe = sichtbarer Bereich (per JS), das Fenster selbst reicht wie alle Fenster über den Rand */
@@ -1470,6 +1469,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-who b { display: block; font-size: 16.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ch-pf > svg { width: 16px; height: 16px; opacity: .7; flex: none; }
 /* Nachrichten */
+.standalone .ch-in, .standalone .ch-ms { will-change: transform; } /* eigene Ebenen von Anfang an: beim Start der Fahrt muss das iPhone nichts neu aufbauen */
 .chat.gl { overflow: visible; } /* Leiste und Nachrichten fahren mit der Tastatur mit: in dieser Zeit dürfen sie unten über den (schon verkleinerten) Chat hinausragen */
 .ch-ms { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--ctop) + 60px) 12px 6px; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .ch-ms::before { content: ""; flex: 1 1 auto; } /* wenige Nachrichten stehen unten am Eingabefeld */
@@ -1592,10 +1592,15 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .dr-it.ed > svg { width: 17px; height: 17px; flex: none; color: var(--gold); } .dr-it.ed .dr-x b { color: var(--ink); } /* „Nachricht bearbeiten“ über dem Eingabefeld */
 .chat.edm .ch-pl { transform: rotate(45deg); } /* beim Bearbeiten wird das ＋ zum ✕ (abbrechen) */
 .ch-ed { font-style: normal; }
-/* Auswahl (Löschen): oben rechts „Alle löschen“, das Profil macht solange Platz */
-.ch-all { margin-left: auto; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
+/* Auswahl (Löschen), wie bei Signal: oben links „Alle löschen“, in der Mitte der Name, rechts ✕. Zurück-Pfeil und Profil machen solange Platz. */
+.ch-all { order: -1; flex: none; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .ch-all[hidden] { display: none; }
-.chat.sel .ch-pf { display: none; }
+.chat.sel .ch-pf, .chat.sel .ch-hd > .ch-bk[data-close] { display: none; }
+.ch-seln { flex: 1; min-width: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 76px; } /* der Abstand rechts gleicht den breiteren Knopf links aus: der Name steht in der Bildschirmmitte */
+.ch-seln[hidden], .ch-selx[hidden] { display: none; }
+.ch-selx svg { width: 17px; height: 17px; margin: 0; }
+@media (max-width: 379px) { .ch-seln { padding-right: 0; } }
+.sel-sp { width: 47px; flex: none; }
 .dr-x b { display: block; font-size: 13px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dr-it.fl .dr-x b { color: var(--ink); font-size: 14px; }
 .dr-x small { display: block; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2159,7 +2164,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V428</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V429</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2332,14 +2337,6 @@ html:not(.app) .dt { max-width: 560px; }
     <b id="frAskTitle">Als Freund entfernen?</b>
     <p id="frAskText">Ihr seht dann nicht mehr, was der andere gesehen hat. Mit dem Code könnt ihr euch jederzeit wieder hinzufügen.</p>
     <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="frAskOk">Entfernen</button></div>
-  </div>
-</div>
-<div class="ov" id="chatAsk" hidden>
-  <div class="ov-bg" data-close></div>
-  <div class="ov-card ask" role="alertdialog" aria-modal="true" aria-labelledby="chatAskTitle" aria-describedby="chatAskText">
-    <b id="chatAskTitle">Alle Nachrichten löschen?</b>
-    <p id="chatAskText">Alle Nachrichten und Fotos verschwinden bei dir.</p>
-    <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="chatAskOk">Alle löschen</button></div>
   </div>
 </div>
 <div class="ov" id="outAsk" hidden>
@@ -7709,12 +7706,12 @@ function chatBuild() {
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
     <div class="ch-ms" id="chatMs"></div>
-    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button><button type="button" class="ch-all gl" id="chatAll" hidden>Alle löschen</button></div>
+    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button><button type="button" class="ch-all gl" id="chatAll" hidden>Alle löschen</button><b class="ch-seln" id="chatSelNm" hidden></b><button type="button" class="ch-bk gl ch-selx" id="chatSelX" hidden data-selx aria-label="Auswahl beenden">${I.x}</button></div>
     <div class="ch-in">
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
       <div class="ch-ln"><button type="button" class="ch-pl gl" id="chatAdd" aria-label="Anhängen" aria-expanded="false">${I.plus}</button><div class="ch-fld gl"><textarea id="chatIn" rows="1" maxlength="2000" placeholder="Nachricht" aria-label="Nachricht" autocomplete="off"></textarea><div class="ch-ics" id="chatIcs"><button type="button" class="ch-gifb" id="chatGifB" hidden aria-label="GIF suchen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12.6V8a4.2 4.2 0 0 0-4.2-4.2H8A4.2 4.2 0 0 0 3.8 8v8A4.2 4.2 0 0 0 8 20.2h4.6z"/><path d="M12.6 20.2v-3.4a4.2 4.2 0 0 1 4.2-4.2h3.4"/></svg></button><label for="chatFC" class="ch-gifb" id="chatCamB" role="button" tabindex="0" aria-label="Kamera">${I.cam}</label></div></div><button type="button" class="ch-go" id="chatGo" hidden aria-label="Senden">${I.send}</button></div>
-      <div class="ch-sel gl" id="chatSel" hidden><button type="button" data-sel="del" aria-label="Ausgewählte Nachrichten löschen" disabled>${I.trash}</button><b id="chatSelN" aria-live="polite"></b><button type="button" data-sel="x">Abbrechen</button></div>
+      <div class="ch-sel gl" id="chatSel" hidden><button type="button" data-sel="del" aria-label="Ausgewählte Nachrichten löschen" disabled>${I.trash}</button><b id="chatSelN" aria-live="polite"></b><span class="sel-sp" aria-hidden="true"></span></div>
     </div>
     <div class="ch-att" id="chatAtt" hidden>
       <label for="chatFP" role="button" tabindex="0" data-att="photos"><span>${I.photo}</span>Fotos</label>
@@ -7736,7 +7733,7 @@ function chatBuild() {
       <div class="vw-cap" id="vwCap"></div>
     </div>
     <div class="ch-mn" id="chatMn" hidden><div class="mn-bg"></div><div class="mn-em" id="mnEm"></div><div class="mn-ac" id="mnAc"></div></div>
-    <div class="ch-sh" id="chatSh" hidden><div class="sh-bg" data-shx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><div class="sh-rows"><button type="button" data-sh="all">Für alle löschen<small></small></button><button type="button" data-sh="me">Für mich löschen<small></small></button></div><button type="button" class="sh-cc" data-shx>Abbrechen</button></div></div>
+    <div class="ch-sh" id="chatSh" hidden><div class="sh-bg" data-shx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><div class="sh-rows"><button type="button" data-sh="all">Für alle löschen<small></small></button><button type="button" data-sh="me">Für mich löschen<small></small></button><button type="button" data-sh="clr" hidden>Alle Nachrichten löschen<small></small></button></div><button type="button" class="sh-cc" data-shx>Abbrechen</button></div></div>
     <div class="su" id="chatSu" hidden></div>
   </div><div class="ch-dim"></div>`;
   document.body.append(chatOv);
@@ -7767,6 +7764,11 @@ function chatBuild() {
       if (!ok || !e.cancelable) return;
       e.preventDefault(); inp.focus({ preventScroll: true });
       try { const n = inp.value.length; inp.setSelectionRange(n, n); } catch (x) {}
+      const kh = load(KEY_KBH, null), c = chatOv.firstElementChild;
+      if (document.activeElement === inp && kh && kh.w === innerWidth && kh.k > 150 && fullH - kh.k > 200 && !c.classList.contains("kbd")) {
+        chatKbPre = { h: fullH - kh.k, until: Date.now() + 500 }; chatFit();
+        setTimeout(() => { if (chatKbPre) { chatKbPre = null; chatFit(); } }, 520); // kam keine Tastatur (z. B. mit angeschlossener Tastatur): zurück
+      }
     }, { passive: false });
   }
   // Am PC schickt die Eingabetaste ab, am Handy macht sie wie in Messengern eine neue Zeile
@@ -7803,7 +7805,7 @@ function chatBuild() {
     if (t.closest("[data-older]")) return; // ältere Nachrichten nachladen geht weiter
     e.stopPropagation();
     if (t.closest("#chatSh")) { if (t.closest("[data-shx]")) { $("#chatSh").hidden = true; return; } const b = t.closest("[data-sh]"); if (b && Date.now() - chatShAt > 500) chatSelDo(b.dataset.sh); return; } // ein versehentlicher Doppel-Tipp zählt nicht
-    if (t.closest("[data-close]")) { chatSelEnd(); return; } // der Zurück-Pfeil beendet zuerst die Auswahl
+    if (t.closest("[data-close]") || t.closest("[data-selx]")) { chatSelEnd(); return; } // ✕ oben (oder der Zurück-Pfeil) beendet die Auswahl
     if (t.closest("#chatAll")) { chatAllAsk(); return; }
     const sb = t.closest("[data-sel]"); if (sb) { if (sb.dataset.sel === "x") chatSelEnd(); else chatSelAsk(); return; }
     const row = t.closest("#chatMs .ch-m"); if (row && row.dataset.k && !row.classList.contains("ty")) chatSelTap(row.dataset.k);
@@ -7937,11 +7939,6 @@ function chatBuild() {
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
   });
-  $("#chatAsk").addEventListener("click", e => {
-    const ask = $("#chatAsk");
-    if (e.target.closest("[data-close]")) { ask.hidden = true; return; }
-    if (e.target.closest("#chatAskOk")) { if (Date.now() - +ask.dataset.at < 700) return; ask.hidden = true; chatClear(); } // ein versehentlicher Doppel-Tipp zählt nicht
-  });
   su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
   su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
   su.addEventListener("focusin", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); su.classList.add("typ"); setTimeout(() => { const g = $("#suGo"); if (g && document.activeElement === $("#suPin")) g.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 380); });
@@ -7954,17 +7951,22 @@ function chatBuild() {
   let fitSig = "", fullH = 0, fullW = 0;
   chatFit = () => {
     if (chatOv.hidden) return;
-    const vh = vv ? vv.height : innerHeight;
+    let vh = vv ? vv.height : innerHeight;
     // Volle Höhe ohne Tastatur merken. Neuere iPhones verkleinern mit der Tastatur auch innerHeight – dann war die Tastatur nicht mehr zu erkennen
     // und unter dem Eingabefeld blieb der Abstand für den unteren Bildschirmrand stehen (Lücke zwischen Feld und Tastatur).
     if (innerWidth !== fullW) { fullW = innerWidth; fullH = 0; } // gedreht: neu messen
     fullH = Math.max(fullH, innerHeight, vh, navigator.standalone === true && innerWidth === screen.width ? screen.height : 0);
+    // Tipp ins Eingabefeld (App): Die Tastatur kommt gleich. Mit der gemerkten Höhe fährt die Leiste schon jetzt los, statt erst nach der Meldung des iPhones –
+    // sonst verdeckte die Tastatur das Feld für einen Moment. Kommt die echte Höhe, gilt sie.
+    let pre = false;
+    if (chatKbPre) { if (fullH - vh > 120 || Date.now() > chatKbPre.until) chatKbPre = null; else { vh = chatKbPre.h; pre = true; } }
     const c = chatOv.firstElementChild, h = Math.round(vh), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     // Tastatur kommt oder geht, und das iPhone hat die Seite dabei nicht verschoben (oben gleich geblieben): Leiste und Nachrichten fahren mit.
     // Dafür vorher merken, wo sie stehen (eine laufende Fahrt zählt mit) – nachher geht es von dort an den neuen Platz.
     // Ändert sich während einer Fahrt noch etwas (zweite Meldung des iPhones), geht es von der Stelle weiter, an der gerade alles steht.
     const kb = fullH - vh > 120, sig = h + "|" + t, same = sig === fitSig && !!c.style.height;
-    const glide = !same && chatGlideOk && (kb !== c.classList.contains("kbd") || chatGlideA.length > 0) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
+    if (kb && !pre && chatGlideOk) { const k = Math.round(fullH - vh), o = load(KEY_KBH, null); if (!o || o.w !== innerWidth || Math.abs(o.k - k) > 1) store(KEY_KBH, { w: innerWidth, k }); } // Höhe der Tastatur merken (für den Start beim nächsten Tipp ins Feld)
+    const glide = !same && chatGlideOk && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
     let gIn = null, gMs = null, gLast = null, y0 = 0, a0 = 0, near0 = false;
     if (glide) { gIn = c.querySelector(".ch-in"); gMs = c.querySelector(".ch-ms"); gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top; near0 = chatNear(); a0 = gLast ? gLast.getBoundingClientRect().bottom : 0; }
     if (!same) chatGlideStop();
@@ -7973,7 +7975,7 @@ function chatBuild() {
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     if (same) return; fitSig = sig;
     c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
-    if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0);
+    if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, kb && !pre ? 25 : 0); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
   addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true }); addEventListener("resize", chatGifFit);
@@ -7991,29 +7993,34 @@ function chatPickRender() {
 // ---- Leiste und Nachrichten fahren mit der Tastatur mit, statt zu springen (nur in der App auf dem Home-Bildschirm) ----
 // Die Kurve ist an der iPhone-Tastatur gemessen: ein Wert je Bild (1/60 s), 0 = alter Platz, 1 = neuer Platz. Sie startet schnell und läuft weich aus.
 var KB_CURVE = [.032, .147, .286, .422, .546, .652, .735, .803, .855, .892, .921, .943, .959, .971, .978, .984, .989, .992, .994, .996, .998, .999, 1];
-var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof Element.prototype.animate === "function";
-var chatVisAt = 0, chatGlideA = [], chatGlideEnd = null;
+var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof requestAnimationFrame === "function";
+var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
 function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endgültigen Platz
-  const A = chatGlideA, f = chatGlideEnd; chatGlideA = []; chatGlideEnd = null;
-  A.forEach(a => { try { a.cancel(); } catch (e) {} }); if (f) f();
-  if (A.length && chatOv) chatOv.firstElementChild.classList.remove("gl");
+  const g = chatGl; if (!g) return; chatGl = null;
+  cancelAnimationFrame(g.raf); g.els.forEach(x => { x[0].style.transform = ""; }); if (g.end) g.end();
+  if (chatOv) chatOv.firstElementChild.classList.remove("gl");
 }
-// dyIn / dyMs: so weit standen Leiste und Nachrichten vorher tiefer (+) oder höher (–) als jetzt
-function chatGlide(inEl, ms, dyIn, dyMs) {
+// dyIn / dyMs: so weit standen Leiste und Nachrichten vorher tiefer (+) oder höher (–) als jetzt. ahead: die Tastatur ist schon unterwegs (Millisekunden Vorsprung).
+// Der Stand wird in jedem Bild selbst gesetzt. Als fertige Animation des Browsers verschwand die Leiste am iPhone zu Beginn für zwei Bilder.
+function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
-  const dur = (KB_CURVE.length - 1) * 1000 / 60, frames = dy => KB_CURVE.map(p => ({ transform: "translate3d(0," + (dy * (1 - p)).toFixed(2) + "px,0)" }));
-  // sofort loslaufen (nicht erst mit dem nächsten Bild): die Tastatur ist zu diesem Zeitpunkt schon unterwegs
-  const run = (el, dy) => { let a = null; try { a = el.animate(frames(dy), { duration: dur, easing: "linear" }); const t = document.timeline && document.timeline.currentTime; if (typeof t === "number") a.startTime = t; } catch (e) {} if (a) chatGlideA.push(a); return a; };
+  const g = { els: [], end: null, raf: 0, t0: performance.now() - (ahead || 0) }, N = KB_CURVE.length - 1;
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
-    if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; chatGlideEnd = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
-    run(ms, dyMs);
+    if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; g.end = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
+    g.els.push([ms, dyMs]);
   }
-  if (Math.abs(dyIn) >= 2) run(inEl, dyIn);
-  const A = chatGlideA, last = A[A.length - 1];
-  if (!last) { chatGlideStop(); return; }
-  inEl.parentElement.classList.add("gl");
-  last.onfinish = () => { if (chatGlideA === A) chatGlideStop(); };
+  if (Math.abs(dyIn) >= 2) g.els.push([inEl, dyIn]);
+  chatGl = g; inEl.parentElement.classList.add("gl");
+  const step = now => {
+    if (chatGl !== g) return;
+    const f = Math.max(0, (now - g.t0) * .06), i = Math.floor(f); // Bilder seit dem Start (60 je Sekunde)
+    if (i >= N) { chatGlideStop(); return; }
+    const p = KB_CURVE[i] + (KB_CURVE[i + 1] - KB_CURVE[i]) * (f - i);
+    g.els.forEach(x => { x[0].style.transform = "translate3d(0," + (x[1] * (1 - p)).toFixed(2) + "px,0)"; });
+    g.raf = requestAnimationFrame(step);
+  };
+  step(performance.now()); // der erste Stand steht im selben Bild wie der Umbau: nichts springt, nichts verschwindet
 }
 var chatNear = () => { const b = $("#chatMs"); return !b || b.scrollHeight - b.scrollTop - b.clientHeight < 90; };
 var chatScroll = () => { const b = $("#chatMs"); if (!b) return; b.scrollTop = b.scrollHeight; const dn = $("#chatDn"); if (dn) { dn.hidden = true; dn.querySelector("i").hidden = true; } };
@@ -8329,12 +8336,14 @@ function chatSuBack() {
 }
 // alle Fotos eines Chats (neueste zuletzt)
 var chatPics = c => c.m.filter(m => m.t === "img" && !m.del).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x })).filter(p => !p.x.v && chatImTag(p.x)));
-// „Alle löschen“ (oben rechts in der Auswahl): fragt erst nach, an anderer Stelle als der Knopf – ein versehentlicher Doppel-Tipp löscht nichts
+// „Alle löschen“ (oben links in der Auswahl): fragt in einem Blatt von unten nach, wie bei Signal – an anderer Stelle als der Knopf, ein versehentlicher Doppel-Tipp löscht nichts
 function chatAllAsk() {
-  const f = chatF(), nm = f ? f.name : "deinem Freund", ask = $("#chatAsk");
-  $("#chatAskTitle").textContent = "Alle Nachrichten löschen?";
-  $("#chatAskText").textContent = `Alle Nachrichten und Fotos dieses Chats verschwinden bei dir. Bei ${nm} bleiben sie.`;
-  ask.dataset.at = Date.now(); ask.hidden = false;
+  if (!chatSel) return;
+  const f = chatF(), nm = f ? f.name : "deinem Freund", sh = $("#chatSh");
+  $("#shT").textContent = "Alle Nachrichten in diesem Chat löschen?";
+  sh.querySelector("[data-sh=all]").hidden = true; sh.querySelector("[data-sh=me]").hidden = true;
+  const C = sh.querySelector("[data-sh=clr]"); C.hidden = false; C.querySelector("small").textContent = `Bei ${nm} bleiben sie stehen`;
+  chatShAt = Date.now(); sh.hidden = false;
 }
 // Alle Nachrichten und Fotos dieses Chats von diesem Gerät entfernen
 function chatClear() {
@@ -8533,7 +8542,7 @@ function chatSelStart(k) {
 function chatSelEnd() {
   if (!chatSel) return; chatSel = null;
   if (!chatOv) return;
-  chatOv.firstElementChild.classList.remove("sel"); $("#chatSel").hidden = true; $("#chatSh").hidden = true; $("#chatAll").hidden = true;
+  chatOv.firstElementChild.classList.remove("sel"); $("#chatSel").hidden = true; $("#chatSh").hidden = true; $("#chatAll").hidden = true; $("#chatSelNm").hidden = true; $("#chatSelX").hidden = true;
   $("#chatMs").querySelectorAll(".ch-m.on").forEach(el => el.classList.remove("on"));
 }
 function chatSelUpd() {
@@ -8541,7 +8550,7 @@ function chatSelUpd() {
   const have = new Set(chatConv(chatUid).m.map(m => m.k));
   [...chatSel].forEach(k => { if (!have.has(k)) chatSel.delete(k); }); // inzwischen nicht mehr da
   $("#chatMs").querySelectorAll(".ch-m").forEach(el => el.classList.toggle("on", chatSel.has(el.dataset.k)));
-  $("#chatAll").hidden = !have.size;
+  $("#chatAll").hidden = !have.size; const f0 = chatF(); $("#chatSelNm").textContent = f0 ? f0.name : ""; $("#chatSelNm").hidden = false; $("#chatSelX").hidden = false;
   const n = chatSel.size; $("#chatSelN").textContent = n ? `${n} ausgewählt` : "Nachrichten antippen"; $("#chatSel [data-sel=del]").disabled = !n;
 }
 function chatSelTap(k) { if (!chatSel || !chatMsg(k)) return; if (chatSel.has(k)) chatSel.delete(k); else chatSel.add(k); chatSelUpd(); }
@@ -8549,7 +8558,7 @@ function chatSelAsk() {
   if (!chatSel) return; chatSelUpd(); if (!chatSel.size) return;
   const f = chatF(), nm = f ? f.name : "deinem Freund", n = chatSel.size, L = [...chatSel].map(chatMsg);
   $("#shT").textContent = n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
-  const A = $("#chatSh [data-sh=all]"), M = $("#chatSh [data-sh=me]");
+  const A = $("#chatSh [data-sh=all]"), M = $("#chatSh [data-sh=me]"); $("#chatSh [data-sh=clr]").hidden = true; M.hidden = false;
   A.hidden = !L.every(m => m.from === "me" && !m.del); // „Für alle“ geht nur bei eigenen Nachrichten
   A.querySelector("small").textContent = `Verschwindet auch bei ${nm}`;
   M.querySelector("small").textContent = `Bei ${nm} bleibt ${n === 1 ? "sie" : "alles"} stehen`;
@@ -8557,6 +8566,7 @@ function chatSelAsk() {
 }
 function chatSelDo(how) {
   if (!chatSel || !chatUid) return;
+  if (how === "clr") { chatClear(); return; }
   const ks = [...chatSel].filter(k => chatMsg(k)), n = ks.length; chatSelEnd(); if (!n) return;
   if (how === "all") ks.forEach(k => chatDelete(k, true)); else chatDeleteMe(ks);
   chatSave(); chatRender(); chatListUpd();
@@ -8578,10 +8588,12 @@ function chatDelete(k, quiet) {
   if (chatDraft.re === k) { chatDraft.re = ""; chatDraftRender(); }
   if (!quiet) { chatSave(); chatRender(); chatListUpd(); }
 }
+// Text für Leiste und Mitteilung, wenn der Freund auf eine eigene Nachricht reagiert
+var chatRxText = (emo, x) => "Hat mit " + emo + " reagiert" + (x ? ": „" + String(x).replace(/\s+/g, " ").slice(0, 60) + "“" : "");
 function chatReact(k, emo) {
   const m = chatMsg(k); if (!m || m.del) return;
   m.rx = m.rx || {}; if (m.rx.me === emo) delete m.rx.me; else m.rx.me = emo;
-  if (CHAT_REAL) chatNet.ev(chatUid, { t: "rx", r: k, e: m.rx.me || "" });
+  if (CHAT_REAL) { const e = { t: "rx", r: k, e: m.rx.me || "" }, pn = !!m.rx.me && m.from !== "me"; if (pn) e.q = chatBody(m, true).slice(0, 60); chatNet.ev(chatUid, e, null, pn); } // Reaktion auf eine Nachricht des Freundes: er bekommt eine Mitteilung
   chatSave(); chatRender();
 }
 // Lange gedrückt: Reaktionen über der Blase, Aktionen darunter – die Blase selbst bleibt hell
@@ -8796,7 +8808,7 @@ var chatWin = 300;
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {
-  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0;
+  let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0, rxNote = null;
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
   const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
@@ -8911,6 +8923,7 @@ var chatNet = (() => {
       if (!j.more || !j.items.length) break;
     }
     if (n) done(uid, neu, fresh, false);
+    rxNote = null; // nachgeholte Reaktionen (App war zu) zeigen keine Leiste
   }
   async function take(uid, p, packet, seq) { // ein Paket öffnen und anwenden; 1 = neue Nachricht des Freundes
     const c = chatConv(uid); if (seq && seq <= (c.sq || 0)) return 0;
@@ -8941,7 +8954,9 @@ var chatNet = (() => {
       c.m.push(m); if (!mine && chatTyping === uid) chatTyping = "";
       return mine ? 0 : 1;
     }
-    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from]; } return 0; }
+    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; const had = m.rx[from]; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from];
+      if (!mine && seq && m.from === "me" && m.rx[from] && m.rx[from] !== had) rxNote = { uid, x: chatRxText(m.rx[from], chatBody(m, true)) }; } // der Freund hat auf eine eigene Nachricht reagiert: oben anzeigen (siehe done)
+      return 0; }
     if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
     if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
@@ -8959,6 +8974,7 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible())) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
@@ -9003,7 +9019,7 @@ var chatNet = (() => {
 
   // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
   function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid); ensure(uid); flushSoon(0); }
-  function ev(uid, e, rm) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); }
+  function ev(uid, e, rm, pn) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; if (pn) it.pn = 1; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); } // pn: löst beim Freund eine Mitteilung aus (Reaktion auf seine Nachricht)
   const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
   const evOf = (m, p) => {
     const e = { i: m.k, t: "m", k: m.t, ts: m.at, x: m.x };
@@ -9049,7 +9065,7 @@ var chatNet = (() => {
         let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }
         let seq = 0;
         try {
-          const r = await api("/r/" + p.room + "/m", m ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten lösen eine Mitteilung aus
+          const r = await api("/r/" + p.room + "/m", m || it.pn ? { method: "POST", body: pk, headers: { "x-push": "1", "x-side": String(p.me) } } : { method: "POST", body: pk }); // nur echte Nachrichten (und Reaktionen auf Nachrichten des Freundes) lösen eine Mitteilung aus
           if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
         } catch (x) { fail = true; break; }
         drop();
