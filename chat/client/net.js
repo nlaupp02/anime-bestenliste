@@ -55,7 +55,7 @@ var chatNet = (() => {
   // ---- Freunde: Schlüssel holen, Raum ausrechnen ----
   async function peerKey(uid, force) {
     const p = S.peers[uid], now = Date.now();
-    if (p && p.pub && !force && now - p.t < 6 * 3600e3) return p.pub;
+    if (p && p.pub && !force && now - p.t < 5 * 60e3) return p.pub;                // alle 5 Minuten nachsehen, ob der Freund neu angefangen hat (neuer Schlüssel)
     if (p && !p.pub && !force && now - p.t < 60e3) return "";            // Freund hat noch keinen Schlüssel: höchstens einmal pro Minute nachsehen
     try {
       const r = await api("/key/" + encodeURIComponent(uid));
@@ -289,6 +289,9 @@ var chatNet = (() => {
     try { if (!S || !S.id) return { err: "net" }; const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" }; S.bk = 1; saveS(); return {}; } catch (e) { return { err: "net" }; }
   }
 
+  // PIN vergessen: neu anfangen. Der alte Schlüssel gilt hier nicht mehr; beim Festlegen der neuen PIN entsteht ein neuer.
+  function fresh() { if (!S) return; S.id = null; S.ok = 0; S.bk = 0; saveS(); pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); state = "setup"; }
+
   // ---- App im Hintergrund / wieder da / abgemeldet ----
   function sleep() { persist(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
   function wake() {
@@ -307,5 +310,5 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, get state() { return state; } };
 })();

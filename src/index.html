@@ -1033,6 +1033,9 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 .fr-cp:focus, .fr-cp:focus-visible { outline: none; }
 /* Kopiert: kein grauer Blitz, nur der Haken statt Kopier-Symbol und der Code kurz grün */
 .fr-cp.ok b, .fr-cp.ok svg { color: var(--ok); }
+.fr-newc { display: block; margin: 0; padding: 6px 0 0; border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; text-align: left; }
+.fr-newc.sure { color: #F05A50; font-weight: 700; }
+.fr-newc:disabled { opacity: .5; }
 .fr-cp b { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-size: 15px; }
 .fr-cp svg { width: 15px; height: 15px; flex: none; }
 .fr-cp { white-space: nowrap; }
@@ -1310,6 +1313,12 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su > * { flex: none; }
 .su-hd { position: relative; height: 44px; display: grid; place-items: center; font-size: 17px; font-weight: 700; margin: 0 -12px; }
 .su-hd .ch-bk { position: absolute; left: 0; top: 0; }
+.su-hd b { font-weight: inherit; } /* nicht „noch fetter“ als der Kopf: sonst zeichnet das iPhone die Schrift künstlich nach und sie wirkt unscharf */
+.su.fw > :not(.su-hd) { animation: suFw .24s cubic-bezier(.22, .9, .28, 1); }
+.su.bk > :not(.su-hd) { animation: suBk .24s cubic-bezier(.22, .9, .28, 1); }
+@keyframes suFw { from { opacity: 0; transform: translateX(26px); } }
+@keyframes suBk { from { opacity: 0; transform: translateX(-26px); } }
+@media (prefers-reduced-motion: reduce) { .su.fw > *, .su.bk > * { animation: none !important; } }
 .su-ring { align-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 22px 0 18px; color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); }
 .su-ring svg { width: 30px; height: 30px; }
 .su-h { margin: 0; font-family: var(--f-body); font-weight: 800; font-size: clamp(20px, 6.4vw, 25px); line-height: 1.18; text-align: center; letter-spacing: -.01em; text-wrap: balance; }
@@ -1320,7 +1329,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su-li > i svg { width: 14px; height: 14px; }
 .su-li b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.25; }
 .su-li span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
-.su-pin { margin-top: auto; padding-top: 22px; }
+.su-pin { margin-top: 0; padding-top: 22px; transition: padding .26s ease; }
 .su-lb { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); margin: 0 4px 8px; }
 .su-fld { display: block; width: 100%; height: 56px; margin: 0; border-radius: 28px; background: var(--sheet); border: 1.5px solid var(--line); color: var(--ink); font: inherit; font-size: 17px; text-align: center; padding: 0 22px; outline: 0; -webkit-appearance: none; appearance: none; caret-color: var(--gold); transition: border-color .15s, box-shadow .15s; }
 .su-fld.has { font-size: 24px; letter-spacing: .3em; -webkit-text-security: disc; }
@@ -1336,11 +1345,14 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su-go:disabled { background: var(--chip); color: #8E93A6; cursor: default; }
 .su-go:not(:disabled):active { filter: brightness(1.08); }
 /* Beim Tippen (und beim zweiten Schritt) rückt alles zusammen, damit Feld und Knopf über der Tastatur bleiben */
-.su.typ .su-ring, .su.typ .su-ls, .su.two .su-ring, .su.two .su-ls { display: none; }
-.su.typ .su-h, .su.two .su-h { margin-top: 24px; font-size: clamp(19px, 5.9vw, 23px); }
-.su.typ .su-pin, .su.two .su-pin { margin-top: 0; }
-.chat.kbd .su.typ .su-h { margin-top: 12px; }
-.chat.kbd .su.typ .su-pin { padding-top: 16px; }
+.su-ring { overflow: hidden; transition: height .26s ease, margin .26s ease, opacity .18s ease, border-width .26s ease; }
+.su-ls { max-height: 340px; overflow: hidden; transition: max-height .26s ease, opacity .18s ease, margin .26s ease; }
+.su-h { transition: margin .26s ease, font-size .26s ease; }
+.su.typ .su-ring, .su.two .su-ring { height: 0; margin-top: 0; margin-bottom: 0; opacity: 0; border-width: 0; }
+.su.typ .su-ls, .su.two .su-ls { max-height: 0; margin-top: 0; opacity: 0; border-top-color: transparent; }
+.su.typ .su-h, .su.two .su-h { margin-top: 12px; font-size: clamp(19px, 5.9vw, 23px); }
+.su.typ .su-pin, .su.two .su-pin { padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .su-ring, .su-ls, .su-h { transition: none; } }
 /* kleine iPhones und Safari: ohne das runde Schloss, auf den ganz kleinen ohne die zweite Zeile der Punkte */
 .chat.hs .su:not(.typ):not(.two) .su-ring { display: none; }
 .chat.hs .su:not(.typ):not(.two) .su-h { margin-top: 18px; }
@@ -1409,6 +1421,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-ms { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 68px) 12px 6px; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .ch-ms::before { content: ""; flex: 1 1 auto; } /* wenige Nachrichten stehen unten am Eingabefeld */
 .ch-ms > * { flex: none; }
+.su-fg { color: var(--muted); margin-top: 0; }
 .ch-sys { align-self: center; max-width: 86%; margin: 12px 0 8px; padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); color: var(--muted); font-size: 12.5px; line-height: 1.35; text-align: center; }
 .ch-older { align-self: center; margin: 4px 0 10px; }
 .ch-older button { border: 0; border-radius: 99px; padding: 8px 14px; background: rgba(255, 255, 255, .08); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
@@ -1585,6 +1598,10 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .fl-it .fl-msg.nu { color: var(--ink); font-weight: 700; }
 .fl-it .fl-msg:empty { display: none; }
 .fl-when { font-size: 11.5px; color: var(--muted); }
+.fl-chat { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent); -webkit-tap-highlight-color: transparent; }
+.fl-chat svg { width: 21px; height: 21px; }
+.fl-chat:active { filter: brightness(1.3); }
+.fl-chat .fl-n { position: absolute; top: -6px; right: -5px; }
 .fl-r { display: grid; justify-items: end; gap: 5px; align-self: center; }
 .fl-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #E5534B; color: #fff; font-style: normal; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; }
 .fl-n[hidden] { display: none; }
@@ -2051,7 +2068,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V420</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V421</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2194,6 +2211,7 @@ html:not(.app) .dt { max-width: 560px; }
     <form class="fr-form" id="frForm" autocomplete="off"><input class="lg-in fr-in" id="frIn" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code deines Freundes" aria-label="Code deines Freundes"><button type="submit" class="ov-btn main" id="frGo">Hinzufügen</button></form>
     <p class="fr-err" id="frErr" role="alert" hidden></p>
     <div class="fr-mine"><button type="button" class="fr-cp" id="frCopy" aria-label="Code kopieren"><span class="fr-dc">Dein Code</span><b id="frMyCode">…</b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="fr-shr" id="frSend"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Schicken</button></div>
+    <button type="button" class="fr-newc" id="frNewCode">Neuer Code</button>
   </div>
 </div>
 <div class="ov" id="frOv" hidden>
@@ -6170,6 +6188,21 @@ async function myCode() {
   }
   throw new Error("code");
 }
+// Neuen Code erstellen: neuer Eintrag, im Profil vermerken, den alten Eintrag entfernen (gone = der alte ist wirklich weg)
+async function frCodeRenew() {
+  if (!(await fbUser())) throw new Error("auth");
+  const uid = user.uid, old = await myCode();
+  for (let t = 0; t < 6; t++) {
+    const c = [...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_AB[x % 32]).join("");
+    try { await fb.F.setDoc(fb.F.doc(fb.db, "codes", c), { uid }); }
+    catch (e) { if (e && e.code === "permission-denied" && t < 5) continue; throw e; }
+    await fb.F.setDoc(profRef(uid), { code: c }, { merge: true });
+    acct.code = c; saveAcct();
+    let gone = false; try { await fb.F.deleteDoc(fb.F.doc(fb.db, "codes", old)); gone = true; } catch (e) { /* Regel bei Firebase erlaubt das Entfernen noch nicht */ }
+    return { code: c, gone };
+  }
+  throw new Error("code");
+}
 // Freunde und ihre Profile holen (höchstens alle 30 Sekunden, außer erzwungen)
 async function frLoad(force) {
   if (frBusy) { if (force) { await frBusy; return frLoad(true); } return; }
@@ -6228,9 +6261,9 @@ function frRender() {
   const chatMode = CHAT_ON === true; // Test 11: der Chat liegt wieder versteckt hinter „Freunde“ im Profil – eine Liste für Freunde und Gespräche, neuestes oben
   const frL = chatMode ? friends.slice().sort((a, b) => ((chatLast(b.uid) || {}).at || 0) - ((chatLast(a.uid) || {}).at || 0)) : friends;
   $("#frList").innerHTML = frL.map(f => { const st = frStat(f), both = st.list.filter(it => seen.has(it.id)).length;
-    return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-r"><span class="fl-when"></span><em class="fl-n" hidden></em><i class="fl-ck"></i></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
+    return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-chat" role="button" aria-label="Chat mit ${esc(f.name)}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.3 6.5L4.5 19.5l1.3-3.9A7.5 7.5 0 1 1 20 11.5z"/></svg><em class="fl-n" hidden></em></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
   }).join("");
-  $("#frE2e").hidden = !(chatMode && n); // Info zur Verschlüsselung unter der Liste (nur wenn es Chats gibt)
+  $("#frE2e").hidden = true; // die Info-Zeile unter der Liste gibt es nicht mehr (die Info steht im Chat unter dem Namen → Verschlüsselung)
   const m = $("#frListNone");
   m.textContent = frErrSt === "rules" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln."
     : !n ? "Noch keine Freunde. Füg welche hinzu und vergleicht, was ihr gesehen habt." : "";
@@ -6571,7 +6604,7 @@ frListOv.addEventListener("click", e => {
   if (e.target.closest("#frListAdd")) { frOpenAdd(); return; }
   const ch = e.target.closest("[data-chat]"); if (ch) { chatOpen(ch.dataset.chat); return; } // TEST: Nachrichten
   if (e.target.closest("[data-e2e]")) { chatSuOpen("info"); return; } // Info zur Verschlüsselung, Schalter, PIN ändern
-  if (CHAT_ON === true) { const r = e.target.closest(".fl-it[data-uid]"); if (r && !e.target.closest(".fr-av")) { chatOpen(r.dataset.uid); return; } } // Zeile = Chat, Bild = Profil
+  if (CHAT_ON === true) { const c = e.target.closest(".fl-chat"); if (c) { chatOpen(c.closest(".fl-it").dataset.uid); return; } } // Sprechblase = Chat, Name und Bild = Profil
   const b = e.target.closest("[data-uid]");
   if (b && friends.some(f => f.uid === b.dataset.uid)) { frListOv.classList.add("under"); frOv.classList.add("from-list"); frShow(b.dataset.uid); }
 });
@@ -6606,6 +6639,17 @@ async function frOpenAdd() {
   catch (e) { c.textContent = "–"; frErr(e && e.code === "permission-denied" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln." : "Keine Verbindung. Versuch es gleich nochmal."); }
 }
 frAddOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) { frAddOv.hidden = true; document.activeElement && document.activeElement.blur && document.activeElement.blur(); } });
+// „Neuer Code“: zweimal tippen (wie „Chat leeren“). Danach gilt der alte Code nicht mehr, die Freunde bleiben.
+$("#frNewCode").addEventListener("click", async () => {
+  const b = $("#frNewCode");
+  if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Der alte Code gilt dann nicht mehr. Nochmal tippen"; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("sure"); b.textContent = "Neuer Code"; }, 4000); return; }
+  clearTimeout(b._t); b.classList.remove("sure"); b.textContent = "Neuer Code"; b.disabled = true;
+  try {
+    if (!FB_HOST) { $("#frMyCode").textContent = fmtCode([...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_AB[x % 32]).join("")); toast("Neuer Code. Der alte gilt nicht mehr."); return; } // ohne Konto (Artefakt): nur zum Ansehen
+    const r = await frCodeRenew(); $("#frMyCode").textContent = fmtCode(r.code); prepCodeCard(); toast(r.gone ? "Neuer Code. Der alte gilt nicht mehr." : "Neuer Code erstellt.");
+  } catch (e) { toast("Das hat nicht geklappt. Bitte noch einmal versuchen."); }
+  finally { b.disabled = false; }
+});
 $("#frCopy").addEventListener("click", async () => {
   if (!acct.code) return;
   const b = $("#frCopy"), ic = b.querySelector("svg");
@@ -6718,6 +6762,8 @@ $("#frForm").addEventListener("submit", async e => {
     if (!s.exists()) { frErr("Diesen Code gibt es nicht. Schau nochmal genau hin."); return; }
     const fid = s.data().uid;
     if (fid === me) { frErr("Das ist dein eigener Code."); return; }
+    // Hat der Freund inzwischen einen neuen Code erstellt, gilt dieser alte nicht mehr
+    try { const pr = await fb.F.getDoc(profRef(fid)), pc = pr.exists() && pr.data().code; if (typeof pc === "string" && /^[0-9A-Z]{8}$/.test(pc) && pc !== c) { frErr("Diesen Code gibt es nicht mehr."); return; } } catch (e) { /* Profil noch nicht lesbar: dann entscheidet die Code-Liste */ }
     if (friends.some(f => f.uid === fid)) { frErr("Ihr seid schon Freunde."); return; }
     await fb.F.setDoc(fb.F.doc(fb.db, "friends", me, "list", fid), { at: Date.now() });
     await fb.F.setDoc(fb.F.doc(fb.db, "friends", fid, "list", me), { at: Date.now() });
@@ -7783,7 +7829,9 @@ function chatBuild() {
     const t = e.target;
     if (t.closest("[data-sux]")) { chatSuBack(); return; }
     if (t.closest("#suGo")) { chatSuNext(); return; }
-    if (t.closest("#suAlt")) { chatSu.alpha = !chatSu.alpha; const i = $("#suPin"); i.value = ""; chatSuStep(); i.blur(); chatSuFocus(); return; }
+    if (t.closest("#suAlt")) { // Ziffern ↔ Buchstaben: das iPhone wechselt die Tastatur nur bei einem neuen Feld, deshalb wird das Feld ausgetauscht
+      chatSu.alpha = !chatSu.alpha; const old = $("#suPin"), neu = old.cloneNode(false); neu.value = ""; neu.classList.remove("has", "err"); old.replaceWith(neu); chatSuStep(); chatSuFocus(); return; }
+    if (t.closest("#suForgot")) { chatSuGo("setup"); chatSu.fresh = true; chatSuStep(); return; } // PIN vergessen: ohne alte Chats weiter – wirklich neu angefangen wird erst, wenn die neue PIN steht (bis dahin geht „zurück“)
     const pr = t.closest("[data-pref]");
     if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
     if (t.closest("[data-supin]")) { chatSuGo("pin"); chatSuFocus(); return; }
@@ -7801,7 +7849,8 @@ function chatBuild() {
   });
   su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
   su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
-  su.addEventListener("focusin", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); su.classList.add("typ"); setTimeout(() => { const g = $("#suGo"); if (g && document.activeElement === $("#suPin")) g.scrollIntoView({ block: "nearest" }); }, 380); });
+  su.addEventListener("focusin", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); su.classList.add("typ"); setTimeout(() => { const g = $("#suGo"); if (g && document.activeElement === $("#suPin")) g.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 380); });
+  su.addEventListener("pointerdown", e => { if (e.target.id === "suPin") su.classList.add("typ"); }); // schon beim Antippen zusammenklappen: dann liegt das Feld oben, bevor die Tastatur kommt (kein Springen)
   su.addEventListener("focusout", e => { if (e.target.id !== "suPin") return; clearTimeout(chatSuT); chatSuT = setTimeout(() => { const i = $("#suPin"); if (i && document.activeElement !== i && !i.value && chatSu.step === 1 && chatSu.mode === "setup") su.classList.remove("typ"); }, 350); });
   // iPhone-Tastatur: das Fenster folgt dem sichtbaren Bereich, damit das Eingabefeld über der Tastatur bleibt.
   // Oben genau am sichtbaren Bereich: In Safari und im Claude-Fenster steht die Seite intern 200px weit „gerollt“ (OFF),
@@ -7812,7 +7861,8 @@ function chatBuild() {
     if (chatOv.hidden) return;
     const c = chatOv.firstElementChild, h = Math.round(vv ? vv.height : innerHeight), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     c.classList.toggle("kbd", !!vv && innerHeight - vv.height > 120);
-    c.classList.toggle("hs", h < 760); c.classList.toggle("hxs", h < 650);
+    const full = Math.round(innerHeight); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
+    c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     const sig = h + "|" + t; if (sig === fitSig && c.style.height) return; fitSig = sig;
     c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
   };
@@ -7971,7 +8021,7 @@ function chatClose(now) {
 var KEY_CPIN = "cr-top100-chatpin", KEY_CPREF = "cr-top100-chatprefs";
 var chatPinSet = () => { const p = load(KEY_CPIN, null); return !!(p && p.v === 1); };
 var chatPinClear = () => { try { localStorage.removeItem(KEY_CPIN); } catch (e) {} };
-var chatPf = Object.assign({ rr: true, ty: true }, load(KEY_CPREF, null) || {});
+var chatPf = { rr: true, ty: true }; // Lesebestätigungen und „schreibt …“ sind immer an (die Schalter gibt es nicht mehr)
 var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false, st: [] }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
 var CHAT_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
 var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -8012,17 +8062,16 @@ function chatSuRender() {
     return;
   }
   const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
-  const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos können nur du und dein Freund lesen.</p><div class="su-ls">${li("Verschlüsselt auf deinem iPhone", "Noch bevor etwas gesendet wird.")}${li("AES-256", "Der Standard, den auch Banken einsetzen.")}${li("Kein Zugriff für Dritte", "Auf dem Server liegen nur verschlüsselte Daten. Auch wir können sie nicht lesen.")}</div>`;
+  const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos sehen nur du und dein Freund.</p><div class="su-ls">${li("Ohne Handynummer", "Kein Adressbuch nötig. Nur dein Konto hier.")}${li("AES-256 verschlüsselt", "Schon auf deinem Handy, bevor etwas gesendet wird.")}${li("Kein Zugriff für Dritte", "Auch der Server kann nichts lesen und kennt keine Namen.")}</div>`;
   if (s.mode === "info") {
-    const sw = (k, t) => `<button type="button" class="su-sw" role="switch" aria-checked="${chatPf[k]}" data-pref="${k}"><span>${t}</span><i aria-hidden="true"></i></button>`;
     el.className = "su info";
-    el.innerHTML = hd + about + `<div class="su-set">${sw("rr", "Lesebestätigungen")}${sw("ty", "Tipp-Anzeige")}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div><p class="su-note">Schaltest du Lesebestätigungen oder die Tipp-Anzeige aus, siehst du sie auch bei anderen nicht.</p>`;
+    el.innerHTML = hd + about + `<div class="su-set"><button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
     return;
   }
   const ch = s.mode === "pin" || s.mode === "restore";
   el.className = "su" + (ch ? " typ" : "");
   el.innerHTML = hd + (ch ? `<h3 class="su-h" id="suH"></h3><p class="su-sub" id="suSub"></p>` : about)
-    + `<div class="su-pin"><div class="su-lb" id="suLb"></div><input class="su-fld" id="suPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="PIN eingeben" aria-label="Chat-PIN" aria-describedby="suHint"><p class="su-hint" id="suHint" aria-live="polite"></p><button type="button" class="su-alt" id="suAlt"></button><button type="button" class="su-go" id="suGo" disabled></button></div>`;
+    + `<div class="su-pin"><div class="su-lb" id="suLb"></div><input class="su-fld" id="suPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="PIN eingeben" aria-label="Chat-PIN" aria-describedby="suHint"><p class="su-hint" id="suHint" aria-live="polite"></p><button type="button" class="su-alt" id="suAlt"></button>${s.mode === "restore" ? `<button type="button" class="su-alt su-fg" id="suForgot">PIN vergessen? Ohne alte Chats weiter</button>` : ""}<button type="button" class="su-go" id="suGo" disabled></button></div>`;
   chatSuStep();
 }
 // Texte und Tastatur passend zum Schritt (das Feld bleibt dasselbe, damit die Tastatur offen bleibt)
@@ -8038,12 +8087,12 @@ function chatSuStep(err) {
   }
   el.classList.toggle("two", two);
   $("#suH").textContent = two ? "PIN wiederholen" : ch ? "Neue Chat-PIN" : "Ende-zu-Ende verschlüsselt";
-  $("#suSub").textContent = two ? "Zur Sicherheit noch einmal eingeben." : ch ? "Du kannst deine PIN ändern, solange deine Chats auf diesem Handy sind." : "Nachrichten und Fotos können nur du und dein Freund lesen.";
-  $("#suLb").textContent = two ? "CHAT-PIN WIEDERHOLEN" : ch ? "NEUE CHAT-PIN" : "CHAT-PIN FESTLEGEN";
+  $("#suSub").textContent = two ? "Zur Sicherheit noch einmal eingeben." : ch ? "Du kannst deine PIN ändern, solange deine Chats auf diesem Handy sind." : "Nachrichten und Fotos sehen nur du und dein Freund.";
+  $("#suLb").textContent = two ? "CHAT-PIN WIEDERHOLEN" : ch ? "NEUE CHAT-PIN" : s.fresh ? "NEUE CHAT-PIN FESTLEGEN" : "CHAT-PIN FESTLEGEN";
   inp.setAttribute("inputmode", s.alpha ? "text" : "numeric"); if (s.alpha) inp.removeAttribute("pattern"); else inp.setAttribute("pattern", "[0-9]*");
   inp.setAttribute("enterkeyhint", two ? "done" : "next");
   const hint = $("#suHint"); hint.classList.toggle("err", !!err);
-  hint.textContent = err || (two ? "Gib dieselbe PIN noch einmal ein." : `Mindestens 6 ${s.alpha ? "Zeichen: Buchstaben und Ziffern" : "Ziffern"}. Mit der PIN stellst du deine Chats auf einem neuen Gerät wieder her. Sie lässt sich nicht zurücksetzen.`);
+  hint.textContent = err || (two ? "Gib dieselbe PIN noch einmal ein." : `Mindestens 6 ${s.alpha ? "Zeichen: Buchstaben und Ziffern" : "Ziffern"}. ${s.fresh ? "Deine alten Chats sind danach weg, deine Freunde bleiben." : "Mit der PIN stellst du deine Chats auf einem neuen Gerät wieder her. Sie lässt sich nicht zurücksetzen."}`);
   const alt = $("#suAlt"); alt.hidden = two; alt.textContent = s.alpha ? "PIN nur mit Ziffern erstellen" : "PIN mit Buchstaben erstellen";
   $("#suGo").textContent = two ? (ch ? "PIN ändern" : "Fertig") : "Weiter";
   chatSuUpd(); if (err) inp.classList.add("err");
@@ -8066,7 +8115,7 @@ function chatSuNext() {
     s.first = v; s.step = 2; inp.value = ""; chatSuStep(); chatSuFocus(); return;
   }
   if (v !== s.first) { s.step = 1; s.first = ""; inp.value = ""; chatSuStep("Die beiden PINs stimmen nicht überein. Bitte noch einmal."); chatSuFocus(); return; }
-  if (CHAT_REAL) { chatSuNet(() => s.mode === "pin" ? chatNet.pinChange(v) : chatNet.pinSetup(v), s.mode === "pin" ? "PIN geändert" : "Deine Chats sind jetzt gesichert"); return; }
+  if (CHAT_REAL) { chatSuNet(() => { if (s.mode === "pin") return chatNet.pinChange(v); if (s.fresh) chatNet.fresh(); return chatNet.pinSetup(v); }, s.mode === "pin" ? "PIN geändert" : "Deine Chats sind jetzt gesichert"); return; } // s.fresh: PIN vergessen → jetzt erst gilt der alte Schlüssel nicht mehr
   store(KEY_CPIN, { v: 1, a: s.alpha ? 1 : 0, at: Date.now() }); s.first = ""; inp.value = ""; inp.blur();
   if (s.mode === "pin") { toast("PIN geändert"); chatSuPop(); return; }
   toast("Deine Chats sind jetzt gesichert");
@@ -8089,8 +8138,8 @@ async function chatSuNet(fn, okMsg) {
   const after = chatSuAfter; chatSuAfter = ""; chatSuClose(true); if (after) setTimeout(() => chatOpen(after), 330);
 }
 // innerhalb des Fensters weiter (Chat-Info → Verschlüsselung → PIN ändern) und wieder zurück
-function chatSuGo(mode) { const i = $("#suPin"); if (i) i.blur(); chatSu.st.push(chatSu.mode); chatSu.mode = mode; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; }
-function chatSuPop() { const i = $("#suPin"); if (i) i.blur(); chatSu.mode = chatSu.st.pop() || "info"; chatSu.step = 1; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; }
+function chatSuGo(mode) { const i = $("#suPin"); if (i) i.blur(); chatSu.st.push(chatSu.mode); chatSu.mode = mode; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; $("#chatSu").classList.add("fw"); }
+function chatSuPop() { const i = $("#suPin"); if (i) i.blur(); chatSu.mode = chatSu.st.pop() || "info"; chatSu.step = 1; chatSu.first = ""; chatSu.fresh = false; chatSuRender(); $("#chatSu").scrollTop = 0; $("#chatSu").classList.add("bk"); }
 function chatSuBack() {
   const s = chatSu;
   if ((s.mode === "setup" || s.mode === "pin") && s.step === 2) { s.step = 1; s.first = ""; $("#suPin").value = ""; chatSuStep(); return; }
@@ -8429,7 +8478,7 @@ var chatNet = (() => {
   // ---- Freunde: Schlüssel holen, Raum ausrechnen ----
   async function peerKey(uid, force) {
     const p = S.peers[uid], now = Date.now();
-    if (p && p.pub && !force && now - p.t < 6 * 3600e3) return p.pub;
+    if (p && p.pub && !force && now - p.t < 5 * 60e3) return p.pub;                // alle 5 Minuten nachsehen, ob der Freund neu angefangen hat (neuer Schlüssel)
     if (p && !p.pub && !force && now - p.t < 60e3) return "";            // Freund hat noch keinen Schlüssel: höchstens einmal pro Minute nachsehen
     try {
       const r = await api("/key/" + encodeURIComponent(uid));
@@ -8663,6 +8712,9 @@ var chatNet = (() => {
     try { if (!S || !S.id) return { err: "net" }; const r = await authed("/bk", "PUT", await E2E.backupSeal(S.id, pin)); if (r.status !== 200) return { err: "net" }; S.bk = 1; saveS(); return {}; } catch (e) { return { err: "net" }; }
   }
 
+  // PIN vergessen: neu anfangen. Der alte Schlüssel gilt hier nicht mehr; beim Festlegen der neuen PIN entsteht ein neuer.
+  function fresh() { if (!S) return; S.id = null; S.ok = 0; S.bk = 0; saveS(); pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); state = "setup"; }
+
   // ---- App im Hintergrund / wieder da / abgemeldet ----
   function sleep() { persist(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
   function wake() {
@@ -8681,7 +8733,7 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
