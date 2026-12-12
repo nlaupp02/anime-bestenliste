@@ -156,6 +156,9 @@ var chatNet = (() => {
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
+    if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen
+      if (mine && Array.isArray(ev.r)) { const ks = new Set(ev.r.filter(x => typeof x === "string").slice(0, 100)), gone = c.m.filter(m => ks.has(m.k)); if (gone.length) { gone.forEach(chatDrop); c.m = c.m.filter(m => !ks.has(m.k)); } }
+      return 0; }
     if (ev.t === "ty") { if (!mine && !seq) { chatTyping = uid; clearTimeout(tyT); tyT = setTimeout(() => { if (chatTyping === uid) { chatTyping = ""; if (isOpen(uid)) chatRender(); } }, 5000); } return 0; }
     return 0;
   }
@@ -166,7 +169,7 @@ var chatNet = (() => {
     if (neu) {
       mark(uid, "dl");
       if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); }
-      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) toast(`💬 ${f.name}: ${chatBody(m).replace(/\s+/g, " ").slice(0, 90)}`); }
+      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); }
     }
     touch(uid);
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }

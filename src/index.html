@@ -1034,8 +1034,12 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 .fr-cp:focus, .fr-cp:focus-visible { outline: none; }
 /* Kopiert: kein grauer Blitz, nur der Haken statt Kopier-Symbol und der Code kurz grün */
 .fr-cp.ok b, .fr-cp.ok svg { color: var(--ok); }
-.fr-newc { display: block; margin: 0; padding: 6px 0 0; border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; text-align: left; }
-.fr-newc.sure { color: #F05A50; font-weight: 700; }
+/* „Neuer Code“: als Knopf erkennbar (vorher nur grauer Text) */
+.fr-newc { display: inline-flex; align-items: center; gap: 7px; justify-self: start; max-width: 100%; min-width: 0; box-sizing: border-box; margin: 12px 0 0; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.fr-newc svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
+.fr-newc.sure { color: #F05A50; border-color: color-mix(in srgb, #F05A50 55%, transparent); border-radius: 16px; line-height: 1.3; }
+.fr-newc span { min-width: 0; }
+.fr-newc.sure svg { color: #F05A50; }
 .fr-newc:disabled { opacity: .5; }
 .fr-cp b { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-size: 15px; }
 .fr-cp svg { width: 15px; height: 15px; flex: none; }
@@ -1304,7 +1308,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .ch-e2e button { display: inline-flex; gap: 7px; align-items: center; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .10); background: var(--glass, var(--chip)); color: var(--muted); font: inherit; font-size: 12.8px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
 .ch-e2e svg { width: 15px; height: 15px; color: var(--ok); flex: none; }
 .ch-e2e b { color: var(--ink); font-weight: 700; }
-/* Unter der Freundesliste: zwei Zeilen wie in den Einstellungen – „Ende-zu-Ende verschlüsselt“ (Info lesen, PIN ändern) und der Schalter für Mitteilungen */
+/* Unter der Freundesliste: die Zeile „Ende-zu-Ende verschlüsselt“ (Info lesen, Mitteilungen, PIN ändern) */
 .fl-set { margin: 16px 0 4px; border-radius: 16px; background: color-mix(in srgb, var(--sheet) 78%, #000); border: 1px solid rgba(255, 255, 255, .07); overflow: hidden; }
 .fl-set[hidden], .fl-set > button[hidden] { display: none; }
 .fl-set > button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1313,10 +1317,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .fl-set #frE2e svg { color: var(--ok); }
 .fl-set span { flex: 1; min-width: 0; }
 .fl-set em { font-style: normal; color: var(--muted); font-size: 20px; }
-.fl-set i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 14px; background: rgba(255, 255, 255, .16); transition: background-color .18s; }
-.fl-set i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: transform .18s; }
-.fl-set [aria-checked="true"] i { background: var(--gold); }
-.fl-set [aria-checked="true"] i::after { transform: translateX(18px); }
+
 /* Start-Screen und Info liegen als Ebene im Chat-Fenster (folgt so auch der Tastatur) */
 .su { position: absolute; inset: 0; z-index: 9; background: var(--cbg); display: flex; flex-direction: column; padding: var(--ctop) 24px calc(env(safe-area-inset-bottom, 0px) + 18px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .su[hidden] { display: none; }
@@ -1404,7 +1405,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su-set > button em { font-style: normal; color: var(--muted); font-size: 20px; }
 .su-sw i { position: relative; flex: none; width: 48px; height: 29px; border-radius: 15px; background: #3A3F52; transition: background .2s; }
 .su-sw i::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); transition: transform .2s cubic-bezier(.3, 1.3, .5, 1); }
-.su-sw[aria-checked="true"] i { background: var(--ok); }
+.su-sw[aria-checked="true"] i { background: var(--gold); }
 .su-sw[aria-checked="true"] i::after { transform: translateX(19px); }
 .su-note { margin: 9px 6px 0; font-size: 12.8px; line-height: 1.4; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .su.in, .su-fld.err, .cbdg:not([hidden]) { animation: none; } }
@@ -1413,6 +1414,42 @@ html.prisc .chat-ov { --cbg: #150C13; --glass: rgba(62, 40, 55, .88); }
    lässt sich von der Seite aus nicht abschalten). Die obere Reihe beginnt deshalb wie der Kopf der Liste 36px unter der Statusleiste, sonst wirkt sie verschwommen. */
 .chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 8px); }
 .standalone .chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 36px); }
+/* Neue Nachricht, während der Chat nicht offen ist: Leiste oben mit Profilbild, Name und Text (wie das Erfolg-Banner). Tippen öffnet den Chat. */
+.msg-ban { border: 1px solid rgba(255, 255, 255, .10); font: inherit; color: var(--ink); text-align: left; cursor: pointer; z-index: 61; -webkit-tap-highlight-color: transparent; }
+.msg-ban[hidden] { display: none; }
+.standalone .ach-ban.msg-ban { top: calc(env(safe-area-inset-top, 0px) + 36px); } /* unter dem Bereich, den das iPhone unscharf zeichnet */
+.msg-ban .mb-av { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--gold); display: block; }
+.msg-ban .mb-av .avr, .msg-ban .mb-av img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+.msg-ban b { font-size: 16px; }
+.msg-ban i { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; margin-top: 1px; }
+/* Nachrichten auswählen und löschen (wie in WhatsApp): Kreis links an jeder Nachricht, unten die Leiste, danach die Frage „Für alle / Für mich“ */
+.chat.sel .ch-m { padding-left: 36px; }
+.chat.sel .ch-m::before { display: none; }
+.chat.sel .ch-m::after { content: ""; position: absolute; left: 2px; top: 50%; width: 23px; height: 23px; margin-top: -11.5px; border-radius: 50%; border: 1.7px solid rgba(255, 255, 255, .38); box-sizing: border-box; }
+.chat.sel .ch-m.ty::after { display: none; }
+.chat.sel .ch-m.on::after { border-color: var(--gold); background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1405' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300L18.500 7.500'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.chat.sel .ch-ln, .chat.sel .ch-dr, .chat.sel .ch-dn { display: none; }
+.ch-sel { display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 0 6px; border-radius: 25px; }
+.ch-sel[hidden] { display: none; }
+.ch-sel button { border: 0; background: none; font: inherit; color: var(--muted); font-size: 15px; font-weight: 600; min-height: 46px; padding: 0 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-sel button[data-sel="del"] { color: #F05A50; display: grid; place-items: center; }
+.ch-sel button:disabled { opacity: .4; }
+.ch-sel button svg { width: 23px; height: 23px; display: block; }
+.ch-sel b { flex: 1; min-width: 0; text-align: center; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ch-sh { position: absolute; inset: 0; z-index: 12; }
+.ch-sh[hidden] { display: none; }
+.ch-sh .sh-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }
+.ch-sh .sh-card { position: absolute; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); border-radius: 24px; background: var(--sheet); border: 1px solid rgba(255, 255, 255, .08); padding: 18px 14px 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); animation: shUp .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes shUp { from { transform: translateY(40px); opacity: 0; } }
+.sh-card > b { display: block; text-align: center; font-size: 17px; margin-bottom: 14px; color: var(--ink); }
+.sh-rows { border-radius: 16px; background: rgba(255, 255, 255, .05); overflow: hidden; }
+.sh-rows button, .sh-cc { display: block; width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sh-rows button { padding: 14px 16px; font-size: 16.5px; font-weight: 600; color: #F05A50; border-top: 1px solid rgba(255, 255, 255, .08); }
+.sh-rows button:first-child, .sh-rows button[hidden] + button { border-top: 0; }
+.sh-rows button[hidden] { display: none; }
+.sh-rows small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.sh-cc { margin-top: 10px; padding: 14px; text-align: center; border-radius: 16px; background: rgba(255, 255, 255, .07); font-size: 16px; font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ch-sh .sh-card { animation: none; } }
 #chatAsk { z-index: 47; } /* Rückfrage „Chat leeren?“ liegt über dem Chat */
 .chat-ov { --cbg: #0B0D16; --glass: rgba(40, 43, 60, .86); z-index: 44; padding: 0; display: block; place-items: initial; background: var(--cbg); }
 html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
@@ -1437,6 +1474,8 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-ms::before { content: ""; flex: 1 1 auto; } /* wenige Nachrichten stehen unten am Eingabefeld */
 .ch-ms > * { flex: none; }
 .su-fg { color: var(--muted); margin-top: 0; }
+.su-bell { padding-top: 26px; }
+.su-bell .su-fg { margin-top: 12px; }
 .ch-sys { align-self: center; max-width: 86%; margin: 12px 0 8px; padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); color: var(--muted); font-size: 12.5px; line-height: 1.35; text-align: center; }
 .ch-older { align-self: center; margin: 4px 0 10px; }
 .ch-older button { border: 0; border-radius: 99px; padding: 8px 14px; background: rgba(255, 255, 255, .08); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
@@ -1518,7 +1557,14 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-ty i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: chTy 1s ease-in-out infinite; }
 .ch-ty i:nth-child(2) { animation-delay: .15s; } .ch-ty i:nth-child(3) { animation-delay: .3s; }
 @keyframes chTy { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
-.ch-none { color: var(--muted); text-align: center; margin: 0 24px 30px; font-size: 14px; }
+/* Leerer Chat: Bild, Name und ein kurzer Satz in der Mitte zwischen Kopf und Eingabefeld */
+.ch-ms > .ch-none { flex: 1000 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 28px; padding: 6px 0 16px; color: var(--muted); text-align: center; font-size: 14.5px; line-height: 1.45; }
+.ch-none .av { width: 76px; height: 76px; margin: 0 0 12px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2.5px var(--gold); flex: none; }
+.ch-none .av .avr, .ch-none .av img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+.ch-none b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 4px; }
+.ch-none em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12.5px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
+.ch-none em svg { width: 13px; height: 13px; color: var(--ok); flex: none; }
+.chat.kbd .ch-none .av, .chat.hxs .ch-none .av { display: none; } /* wenig Platz (Tastatur offen, kleines Handy): ohne Bild */
 /* Eingabe */
 .ch-in { flex: none; position: relative; z-index: 2; padding: 6px 12px calc(env(safe-area-inset-bottom, 0px) + 8px); background: var(--cbg); }
 .chat.kbd .ch-in, .chat.att .ch-in { padding-bottom: 8px; }
@@ -2083,7 +2129,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V425</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V426</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2217,7 +2263,6 @@ html:not(.app) .dt { max-width: 560px; }
     <p class="fl-none" id="frListNone" hidden></p>
     <div class="fl-set" id="frSec" hidden>
       <button type="button" id="frE2e" data-e2e aria-label="Ende-zu-Ende verschlüsselt. Info lesen und PIN ändern"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Ende-zu-Ende verschlüsselt</span><em aria-hidden="true">›</em></button>
-      <button type="button" id="frBell" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/></svg><span>Mitteilungen</span><i aria-hidden="true"></i></button>
     </div>
     <button type="button" class="ov-btn main" id="frListAdd">+ Freund hinzufügen</button>
   </div>
@@ -2229,7 +2274,7 @@ html:not(.app) .dt { max-width: 560px; }
     <form class="fr-form" id="frForm" autocomplete="off"><input class="lg-in fr-in" id="frIn" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code deines Freundes" aria-label="Code deines Freundes"><button type="submit" class="ov-btn main" id="frGo">Hinzufügen</button></form>
     <p class="fr-err" id="frErr" role="alert" hidden></p>
     <div class="fr-mine"><button type="button" class="fr-cp" id="frCopy" aria-label="Code kopieren"><span class="fr-dc">Dein Code</span><b id="frMyCode">…</b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="fr-shr" id="frSend"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Schicken</button></div>
-    <button type="button" class="fr-newc" id="frNewCode">Neuer Code</button>
+    <button type="button" class="fr-newc" id="frNewCode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 4.500V9h-4.500"/></svg><span>Neuer Code</span></button>
   </div>
 </div>
 <div class="ov" id="frOv" hidden>
@@ -6187,7 +6232,7 @@ const frOv = $("#frOv"), frAddOv = $("#frAddOv"), frListOv = $("#frListOv");
 const CODE_AB = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // ohne 0/O und 1/I, damit man sich nicht vertippt
 const fmtCode = c => c ? c.slice(0, 4) + "-" + c.slice(4) : "";
 const profRef = uid => fb.F.doc(fb.db, "profiles", uid);
-function frClear() { if (CHAT_REAL === true) chatNet.stop(true); tipClear(); friends = []; store(KEY_FR, []); store(KEY_FRK, null); frAt = 0; frErrSt = ""; frSig = ""; if (frOv) { frOv.hidden = true; frAddOv.hidden = true; frListOv.hidden = true; document.getElementById("frAsk").hidden = true; } frCards(); }
+function frClear() { if (CHAT_REAL === true) chatNet.stop(true); try { localStorage.removeItem("cr-top100-chat-asked"); } catch (e) {} tipClear(); friends = []; store(KEY_FR, []); store(KEY_FRK, null); frAt = 0; frErrSt = ""; frSig = ""; if (frOv) { frOv.hidden = true; frAddOv.hidden = true; frListOv.hidden = true; document.getElementById("frAsk").hidden = true; } frCards(); }
 // Eigenes Profil für Freunde sichern, nur wenn sich etwas geändert hat
 async function profPush() {
   if (!user || !fb) return;
@@ -6289,7 +6334,7 @@ function frRender() {
   $("#frList").innerHTML = frL.map(f => { const st = frStat(f), both = st.list.filter(it => seen.has(it.id)).length;
     return `<button type="button" class="fl-it frk rt${st.rt}" data-uid="${esc(f.uid)}"><span class="fr-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span><span><b>${esc(f.name)}</b>${chatMode && chatLast(f.uid) ? `<span class="fl-msg"></span>` : `<small>${esc(st.rank)} <i>· ${both} gemeinsam</i></small>`}</span>${chatMode ? `<span class="fl-chat" role="button" aria-label="Chat mit ${esc(f.name)}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.3 6.5L4.5 19.5l1.3-3.9A7.5 7.5 0 1 1 20 11.5z"/></svg><em class="fl-n" hidden></em></span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
   }).join("");
-  chatBellUpd(); // Karte unter der Liste: „Ende-zu-Ende verschlüsselt“ und der Schalter für Mitteilungen
+  chatBellUpd(); // Zeile unter der Liste: „Ende-zu-Ende verschlüsselt“
   const m = $("#frListNone");
   m.textContent = frErrSt === "rules" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln."
     : !n ? "Noch keine Freunde. Füg welche hinzu und vergleicht, was ihr gesehen habt." : "";
@@ -6633,7 +6678,6 @@ frListOv.addEventListener("click", e => {
     if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { chatWait(() => $("#frE2e").click()); return; } if (g) { chatSuAfter = ""; chatSuOpen(g); return; } }
     else if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = ""; chatSuOpen("setup"); return; }
     chatSuOpen("info"); return; }
-  if (e.target.closest("#frBell")) { chatBellTap(); return; } // Schalter „Mitteilungen“
   if (CHAT_ON === true) { const c = e.target.closest(".fl-chat"); if (c) { chatOpen(c.closest(".fl-it").dataset.uid); return; } } // Sprechblase = Chat, Name und Bild = Profil
   const b = e.target.closest("[data-uid]");
   if (b && friends.some(f => f.uid === b.dataset.uid)) { frListOv.classList.add("under"); frOv.classList.add("from-list"); frShow(b.dataset.uid); }
@@ -6671,9 +6715,9 @@ async function frOpenAdd() {
 frAddOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) { frAddOv.hidden = true; document.activeElement && document.activeElement.blur && document.activeElement.blur(); } });
 // „Neuer Code“: zweimal tippen (wie „Chat leeren“). Danach gilt der alte Code nicht mehr, die Freunde bleiben.
 $("#frNewCode").addEventListener("click", async () => {
-  const b = $("#frNewCode");
-  if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Der alte Code gilt dann nicht mehr. Nochmal tippen"; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("sure"); b.textContent = "Neuer Code"; }, 4000); return; }
-  clearTimeout(b._t); b.classList.remove("sure"); b.textContent = "Neuer Code"; b.disabled = true;
+  const b = $("#frNewCode"), lb = b.querySelector("span");
+  if (!b.classList.contains("sure")) { b.classList.add("sure"); lb.textContent = "Der alte Code gilt dann nicht mehr. Nochmal tippen"; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("sure"); lb.textContent = "Neuer Code"; }, 4000); return; }
+  clearTimeout(b._t); b.classList.remove("sure"); lb.textContent = "Neuer Code"; b.disabled = true;
   try {
     if (!FB_HOST) { $("#frMyCode").textContent = fmtCode([...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_AB[x % 32]).join("")); toast("Neuer Code. Der alte gilt nicht mehr."); return; } // ohne Konto (Artefakt): nur zum Ansehen
     const r = await frCodeRenew(); $("#frMyCode").textContent = fmtCode(r.code); prepCodeCard(); toast(r.gone ? "Neuer Code. Der alte gilt nicht mehr." : "Neuer Code erstellt.");
@@ -7699,6 +7743,7 @@ function chatBuild() {
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
       <div class="ch-ln"><button type="button" class="ch-pl gl" id="chatAdd" aria-label="Anhängen" aria-expanded="false">${I.plus}</button><div class="ch-fld gl"><textarea id="chatIn" rows="1" maxlength="2000" placeholder="Nachricht" aria-label="Nachricht" autocomplete="off"></textarea></div><button type="button" class="ch-go" id="chatGo" hidden aria-label="Senden">${I.send}</button></div>
+      <div class="ch-sel gl" id="chatSel" hidden><button type="button" data-sel="del" aria-label="Ausgewählte Nachrichten löschen" disabled>${I.trash}</button><b id="chatSelN" aria-live="polite"></b><button type="button" data-sel="x">Abbrechen</button></div>
     </div>
     <div class="ch-att" id="chatAtt" hidden>
       <label for="chatFP" role="button" tabindex="0" data-att="photos"><span>${I.photo}</span>Fotos</label>
@@ -7720,6 +7765,7 @@ function chatBuild() {
       <div class="vw-cap" id="vwCap"></div>
     </div>
     <div class="ch-mn" id="chatMn" hidden><div class="mn-bg"></div><div class="mn-em" id="mnEm"></div><div class="mn-ac" id="mnAc"></div></div>
+    <div class="ch-sh" id="chatSh" hidden><div class="sh-bg" data-shx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><div class="sh-rows"><button type="button" data-sh="all">Für alle löschen<small></small></button><button type="button" data-sh="me">Für mich löschen<small></small></button></div><button type="button" class="sh-cc" data-shx>Abbrechen</button></div></div>
     <div class="su" id="chatSu" hidden></div>
   </div><div class="ch-dim"></div>`;
   document.body.append(chatOv);
@@ -7757,6 +7803,17 @@ function chatBuild() {
   });
   // Tastatur: Beschriftungen (öffnen die Auswahl) und Karten in den Blasen
   chatOv.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("label[for], [role=button]")) { e.preventDefault(); e.target.click(); } });
+  // Auswahl-Modus (Löschen): Tippen auf eine Nachricht wählt sie aus, sonst nur Leiste, Frage und Zurück
+  chatOv.addEventListener("click", e => {
+    if (!chatSel) return;
+    const t = e.target;
+    if (t.closest("[data-older]")) return; // ältere Nachrichten nachladen geht weiter
+    e.stopPropagation();
+    if (t.closest("#chatSh")) { if (t.closest("[data-shx]")) { $("#chatSh").hidden = true; return; } const b = t.closest("[data-sh]"); if (b && Date.now() - chatShAt > 500) chatSelDo(b.dataset.sh); return; } // ein versehentlicher Doppel-Tipp zählt nicht
+    if (t.closest("[data-close]")) { chatSelEnd(); return; } // der Zurück-Pfeil beendet zuerst die Auswahl
+    const sb = t.closest("[data-sel]"); if (sb) { if (sb.dataset.sel === "x") chatSelEnd(); else chatSelAsk(); return; }
+    const row = t.closest("#chatMs .ch-m"); if (row && row.dataset.k && !row.classList.contains("ty")) chatSelTap(row.dataset.k);
+  }, true);
   // Menü (lange gedrückt) ist offen: jeder Tipp gehört dem Menü
   chatOv.addEventListener("click", e => {
     if ($("#chatMn").hidden) return;
@@ -7814,6 +7871,7 @@ function chatBuild() {
     if (ok && p.dx >= 56) chatReply(p.k);
   };
   ms.addEventListener("touchstart", e => {
+    if (chatSel) return; // beim Auswählen: kein Menü, kein Wischen zum Antworten
     if (e.touches.length !== 1) { tpEnd(false); return; }
     if (e.touches[0].clientX <= 24) return; // vom linken Rand wischt man zurück
     const bub = e.target.closest(".ch-b"), row = bub && bub.closest(".ch-m"); if (!row || row.classList.contains("ty") || bub.classList.contains("del")) return;
@@ -7867,7 +7925,7 @@ function chatBuild() {
   su.addEventListener("pointerdown", e => { if (e.target.closest("#suGo, #suAlt")) e.preventDefault(); }); // die Tastatur bleibt offen
   su.addEventListener("click", e => {
     const t = e.target;
-    if (t.closest("[data-sux]")) { chatSuBack(); return; }
+    if (t.closest("[data-sux]")) { if (chatSu.mode === "bell") chatSuFin(); else chatSuBack(); return; } // bei der Frage nach Mitteilungen heißt „zurück“ dasselbe wie „Später“
     if (t.closest("#suGo")) { chatSuNext(); return; }
     if (t.closest("#suAlt")) { // Ziffern ↔ Buchstaben: das iPhone wechselt die Tastatur nur bei einem neuen Feld, deshalb wird das Feld ausgetauscht
       chatSu.alpha = !chatSu.alpha; const old = $("#suPin"), neu = old.cloneNode(false); neu.value = ""; neu.classList.remove("has", "err"); old.replaceWith(neu); chatSuStep(); chatSuFocus(); return; }
@@ -7875,7 +7933,9 @@ function chatBuild() {
     const pr = t.closest("[data-pref]");
     if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
     if (t.closest("[data-supin]")) { chatSuGo("pin"); chatSuFocus(); return; }
-    if (t.closest("[data-supush]")) { chatBellTap().then(() => { if (chatSu.mode === "info") chatSuRender(); }); return; }
+    if (t.closest("[data-supush]")) { chatBellTap().then(() => { const b = $("#chatSu [data-supush]"); if (b) b.setAttribute("aria-checked", String(chatBellSt() === "on")); }); return; }
+    if (t.closest("#suBellOn")) { const b = $("#suBellOn"); b.disabled = true; chatBellTap().then(chatSuFin); return; } // beim Einrichten: einschalten (das iPhone fragt dabei nach der Erlaubnis), dann weiter zum Chat
+    if (t.closest("#suBellNo")) { chatSuFin(); return; }
     if (t.closest("[data-cipf]")) { chatOv.style.zIndex = 39; frListOv.classList.add("under"); frShow(chatUid); return; } // der Chat rückt so lange eine Ebene nach hinten: Profil, Titel, Erfolge und Rückfragen liegen wie sonst darüber
     if (t.closest("[data-cipics]")) { chatSuGo("pics"); return; }
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
@@ -7994,7 +8054,7 @@ function chatRender(bottom) {
     want.push({ key: m.k, cls: `ch-m ${m.from === "me" ? "r" : "l"}${grp(L[i - 1], m) ? " gp" : ""}${grp(m, L[i + 1]) ? " gn" : ""}${!m.del && m.rx && Object.values(m.rx).some(Boolean) ? " hasrx" : ""}`, html });
   });
   if (chatPf.ty && chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
-  if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `Schreib ${esc(f.name)} etwas, schick ein Foto oder mit ＋ einen Anime-Tipp.` });
+  if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `<span class="av">${frFace(f)}</span><b>${esc(f.name)}</b><span>Schreib die erste Nachricht oder über ＋ einen Anime-Tipp.</span><em><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Ende-zu-Ende verschlüsselt</em>` });
   const have = new Map([...box.children].map(el => [el.dataset.k, el])), first = !box.childElementCount;
   let prev = null;
   want.forEach(w => {
@@ -8005,7 +8065,7 @@ function chatRender(bottom) {
       el.innerHTML = w.html; el._h = w.html;
       el.querySelectorAll("img[data-ik]").forEach(i => { const o = old.get(i.dataset.ik); if (o && o.getAttribute("src")) i.replaceWith(o); });
     }
-    const keep = el.classList.contains("lift") ? " lift" : "";
+    const keep = (el.classList.contains("lift") ? " lift" : "") + (el.classList.contains("on") ? " on" : "");
     if (el.className !== w.cls + keep) el.className = w.cls + keep;
     const at = prev ? prev.nextElementSibling : box.firstElementChild;
     if (at !== el) box.insertBefore(el, at);
@@ -8046,7 +8106,7 @@ function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
   if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { chatWait(() => chatOpen(uid)); return; } if (g) { chatSuAfter = uid; chatSuOpen(g); return; } } // echter Chat: PIN festlegen oder (neues Gerät) eingeben
   else if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = uid; chatSuOpen("setup"); return; } // beim ersten Chat: erst der Start-Screen mit PIN
-  chatBuild(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = 300;
+  chatBuild(); chatSelEnd(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = 300;
   const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.t !== "sys" && x.at > c.rMe && !x.del);
   chatNewK = neu.length ? neu[0].k : ""; chatNewN = neu.length; // Linie „Neue Nachrichten“ vor der ersten ungelesenen
   c.rMe = chatNow(); chatSave(); if (CHAT_REAL) chatNet.read(uid);
@@ -8061,7 +8121,7 @@ function chatOpen(uid) {
 }
 function chatClose(now) {
   if (!chatOv) return;
-  chatTextSave(); chatNewK = "";
+  chatTextSave(); chatNewK = ""; chatSelEnd();
   chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false);
   const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
   $("#chatIn").blur();
@@ -8119,9 +8179,14 @@ function chatSuRender() {
   }
   const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
   const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos sehen nur du und dein Freund.</p><div class="su-ls">${li("Ohne Handynummer", "Kein Adressbuch nötig. Nur dein Konto hier.")}${li("AES-256 verschlüsselt", "Schon auf deinem Handy, bevor etwas gesendet wird.")}${li("Kein Zugriff für Dritte", "Auch der Server kann nichts lesen und kennt keine Namen.")}</div>`;
+  if (s.mode === "bell") { // einmal nach dem Einrichten: Mitteilungen einschalten?
+    el.className = "su";
+    el.innerHTML = hd + `<span class="su-ring">${ic('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/>')}</span><h3 class="su-h">Mitteilungen einschalten?</h3><p class="su-sub">Dann siehst du sofort, wenn dir jemand schreibt – auch wenn die App zu ist.</p><div class="su-pin su-bell"><button type="button" class="su-go" id="suBellOn">Einschalten</button><button type="button" class="su-alt su-fg" id="suBellNo">Später</button></div>`;
+    return;
+  }
   if (s.mode === "info") {
     el.className = "su info";
-    el.innerHTML = hd + about + `<div class="su-set">${CHAT_REAL && chatNet.pushState() !== "none" ? `<button type="button" data-supush><span>Mitteilungen</span><small>${chatNet.pushState() === "on" ? "An" : "Aus"}</small></button>` : ""}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
+    el.innerHTML = hd + about + `<div class="su-set">${chatBellCan() ? `<button type="button" class="su-sw" data-supush role="switch" aria-checked="${chatBellSt() === "on"}"><span>Mitteilungen</span><i aria-hidden="true"></i></button>` : ""}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
     return;
   }
   const ch = s.mode === "pin" || s.mode === "restore";
@@ -8175,22 +8240,23 @@ function chatSuNext() {
   store(KEY_CPIN, { v: 1, a: s.alpha ? 1 : 0, at: Date.now() }); s.first = ""; inp.value = ""; inp.blur();
   if (s.mode === "pin") { toast("PIN geändert"); chatSuPop(); return; }
   toast("Deine Chats sind jetzt gesichert");
-  const after = chatSuAfter; chatSuAfter = "";
-  chatSuClose(true);
-  if (after) setTimeout(() => chatOpen(after), 330);
+  chatSuDone();
 }
-// Karte unter der Freundesliste: die Schloss-Zeile steht immer da, der Schalter zeigt, ob Mitteilungen an sind.
-// In Safari (nicht als App vom Home-Bildschirm) kann das iPhone keine Mitteilungen – dort fehlt nur die Schalter-Zeile.
+// Einrichten ist fertig: einmal je Gerät nach den Mitteilungen fragen (nur wenn sie hier möglich und noch aus sind), dann weiter zum Chat
+function chatSuDone() {
+  if (chatBellSt() === "off" && chatBellCan() && !load(KEY_CASK, 0)) { store(KEY_CASK, 1); chatSu.st = []; chatSu.mode = "bell"; chatSu.step = 1; chatSuRender(); const el = $("#chatSu"); el.scrollTop = 0; el.classList.add("fw"); return; }
+  chatSuFin();
+}
+function chatSuFin() { const after = chatSuAfter; chatSuAfter = ""; chatSuClose(true); if (after) setTimeout(() => chatOpen(after), 330); }
+// Unter der Freundesliste steht immer die Zeile „Ende-zu-Ende verschlüsselt“. Mitteilungen schaltet man im Fenster „Sichere Chats“ (und einmal beim Einrichten).
 var chatDemoBell = false; // Beispiel-Chat: der Schalter lässt sich umlegen, verschickt wird nichts
-function chatBellUpd() {
-  const box = $("#frSec"), b = $("#frBell"); if (!box) return;
-  box.hidden = !(CHAT_ON === true && friends.length);
-  const st = CHAT_REAL ? chatNet.pushState() : chatDemoBell ? "on" : "off", app = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
-  b.hidden = CHAT_REAL && st === "none" && !app;
-  b.setAttribute("aria-checked", String(st === "on"));
-}
+var KEY_CASK = "cr-top100-chat-asked"; // die Frage „Mitteilungen einschalten?“ kam auf diesem Gerät schon
+function chatBellUpd() { const box = $("#frSec"); if (box) box.hidden = !(CHAT_ON === true && friends.length); }
+var chatBellSt = () => CHAT_REAL ? chatNet.pushState() : chatDemoBell ? "on" : "off";
+// Gibt es hier Mitteilungen? In Safari (nicht als App vom Home-Bildschirm) kann das iPhone keine – dann fehlt die Zeile.
+var chatBellCan = () => !CHAT_REAL || chatBellSt() !== "none" || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 async function chatBellTap() {
-  if (!CHAT_REAL) { chatDemoBell = !chatDemoBell; toast(chatDemoBell ? "Mitteilungen sind an" : "Mitteilungen sind aus"); chatBellUpd(); return; }
+  if (!CHAT_REAL) { chatDemoBell = !chatDemoBell; toast(chatDemoBell ? "Mitteilungen sind an" : "Mitteilungen sind aus"); return; }
   const st = chatNet.pushState();
   if (st === "on") { await chatNet.pushOff(); toast("Mitteilungen sind aus"); chatBellUpd(); return; }
   if (st === "none") { toast("Geht hier noch nicht: App vom Home-Bildschirm löschen und neu hinzufügen.", null, 6000); return; }
@@ -8211,7 +8277,7 @@ async function chatSuNet(fn, okMsg) {
   }
   s.first = ""; inp.value = ""; inp.blur(); toast(okMsg);
   if (mode === "pin") { chatSuPop(); return; }
-  const after = chatSuAfter; chatSuAfter = ""; chatSuClose(true); if (after) setTimeout(() => chatOpen(after), 330);
+  chatSuDone();
 }
 // innerhalb des Fensters weiter (Chat-Info → Verschlüsselung → PIN ändern) und wieder zurück
 function chatSuGo(mode) { const i = $("#suPin"); if (i) i.blur(); chatSu.st.push(chatSu.mode); chatSu.mode = mode; chatSu.step = 1; chatSu.alpha = false; chatSu.first = ""; chatSuRender(); $("#chatSu").scrollTop = 0; $("#chatSu").classList.add("fw"); }
@@ -8276,6 +8342,29 @@ function chatWait(then) {
   const t = setTimeout(() => toast("Einen Moment, der Chat startet noch …"), 600);
   Promise.resolve(chatNet.boot()).catch(() => {}).then(() => { clearTimeout(t); chatWaitOn = false; if (chatNet.gate() !== "wait") then(); else toast("Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.", null, 4000); });
 }
+// Neue Nachricht, während der Chat nicht offen ist: Leiste oben mit Profilbild, Name und Text (statt dem kleinen Hinweis unten).
+// Tippen öffnet den Chat, nach oben wischen oder ein paar Sekunden warten blendet sie aus.
+var chatBanT = 0;
+function chatBan(f, text) {
+  let b = $("#chatBan");
+  if (!b) {
+    b = document.createElement("button"); b.type = "button"; b.id = "chatBan"; b.className = "ach-ban msg-ban"; b.hidden = true; document.body.append(b);
+    b.addEventListener("click", () => { const u = b.dataset.uid; chatBanHide(true); if (u && friends.some(x => x.uid === u)) chatOpen(u); });
+    let y0 = null;
+    b.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+    b.addEventListener("touchmove", e => { if (y0 != null && e.touches[0].clientY - y0 < -18) { y0 = null; chatBanHide(); } }, { passive: true });
+  }
+  b.dataset.uid = f.uid; b.setAttribute("aria-label", `Neue Nachricht von ${f.name}. Chat öffnen`);
+  b.innerHTML = `<span class="mb-av">${frFace(f)}</span><span class="t"><b>${esc(f.name)}</b><i>${esc(String(text || "").replace(/\s+/g, " ").slice(0, 120))}</i></span><span class="ct">jetzt</span>`;
+  const was = b.hidden, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; b.hidden = false; b.getAnimations && b.getAnimations().forEach(a => a.cancel());
+  if (was && !calm && b.animate) b.animate([{ transform: "translateY(calc(-100% - 40px))", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.22,.9,.3,1)" });
+  clearTimeout(chatBanT); chatBanT = setTimeout(() => chatBanHide(), 4500);
+}
+function chatBanHide(now) {
+  const b = $("#chatBan"); if (!b || b.hidden) return; clearTimeout(chatBanT);
+  if (now || !b.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { b.hidden = true; return; }
+  b.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(calc(-100% - 40px))", opacity: 0 }], { duration: 240, easing: "ease-in" }).onfinish = () => { b.hidden = true; };
+}
 // Kurzer, leiser Ton beim Senden (zwei Töne nach oben). Der Stumm-Schalter des iPhones schaltet ihn mit aus, Musik läuft weiter.
 var chatAC = null;
 function chatSnd() {
@@ -8304,13 +8393,59 @@ function chatSend(t, x, extra) {
 }
 // Fotos, Videos und Datei einer Nachricht vom Gerät entfernen
 function chatDrop(m) { (m.im || []).forEach(x => { if (x.k) chatBlobs.del(x.k); if (x.p) chatBlobs.del(x.p); }); if (m.f && m.f.k) chatBlobs.del(m.f.k); }
-function chatDelete(k) {
+// ---- Nachrichten auswählen und löschen (wie in WhatsApp): Menü „Löschen“ → weitere antippen → Papierkorb → „Für alle“ oder „Für mich“ ----
+var chatSel = null, chatShAt = 0;
+function chatSelStart(k) {
+  if (!chatUid || !chatOv) return;
+  chatSel = new Set(k ? [k] : []); chatAttSet(false); $("#chatIn").blur();
+  chatOv.firstElementChild.classList.add("sel"); $("#chatSel").hidden = false; $("#chatSh").hidden = true; chatSelUpd();
+}
+function chatSelEnd() {
+  if (!chatSel) return; chatSel = null;
+  if (!chatOv) return;
+  chatOv.firstElementChild.classList.remove("sel"); $("#chatSel").hidden = true; $("#chatSh").hidden = true;
+  $("#chatMs").querySelectorAll(".ch-m.on").forEach(el => el.classList.remove("on"));
+}
+function chatSelUpd() {
+  if (!chatSel) return;
+  const have = new Set(chatConv(chatUid).m.map(m => m.k));
+  [...chatSel].forEach(k => { if (!have.has(k)) chatSel.delete(k); }); // inzwischen nicht mehr da
+  $("#chatMs").querySelectorAll(".ch-m").forEach(el => el.classList.toggle("on", chatSel.has(el.dataset.k)));
+  const n = chatSel.size; $("#chatSelN").textContent = n ? `${n} ausgewählt` : "Nachrichten antippen"; $("#chatSel [data-sel=del]").disabled = !n;
+}
+function chatSelTap(k) { if (!chatSel || !chatMsg(k)) return; if (chatSel.has(k)) chatSel.delete(k); else chatSel.add(k); chatSelUpd(); }
+function chatSelAsk() {
+  if (!chatSel) return; chatSelUpd(); if (!chatSel.size) return;
+  const f = chatF(), nm = f ? f.name : "deinem Freund", n = chatSel.size, L = [...chatSel].map(chatMsg);
+  $("#shT").textContent = n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
+  const A = $("#chatSh [data-sh=all]"), M = $("#chatSh [data-sh=me]");
+  A.hidden = !L.every(m => m.from === "me" && !m.del); // „Für alle“ geht nur bei eigenen Nachrichten
+  A.querySelector("small").textContent = `Verschwindet auch bei ${nm}`;
+  M.querySelector("small").textContent = `Bei ${nm} bleibt ${n === 1 ? "sie" : "alles"} stehen`;
+  chatShAt = Date.now(); $("#chatSh").hidden = false;
+}
+function chatSelDo(how) {
+  if (!chatSel || !chatUid) return;
+  const ks = [...chatSel].filter(k => chatMsg(k)), n = ks.length; chatSelEnd(); if (!n) return;
+  if (how === "all") ks.forEach(k => chatDelete(k, true)); else chatDeleteMe(ks);
+  chatSave(); chatRender(); chatListUpd();
+  toast(n === 1 ? "Nachricht gelöscht" : `${n} Nachrichten gelöscht`);
+}
+// „Für mich löschen“: die Nachrichten verschwinden nur hier (und auf den eigenen anderen Geräten), beim Freund bleiben sie stehen
+function chatDeleteMe(ks) {
+  const c = chatConv(chatUid), S = new Set(ks);
+  c.m.filter(m => S.has(m.k)).forEach(chatDrop); c.m = c.m.filter(m => !S.has(m.k));
+  if (chatDraft.re && S.has(chatDraft.re)) { chatDraft.re = ""; chatDraftRender(); }
+  if (CHAT_REAL) for (let i = 0; i < ks.length; i += 50) chatNet.ev(chatUid, { t: "dm", r: ks.slice(i, i + 50) });
+}
+// „Für alle löschen“ (nur eigene Nachrichten): bei beiden steht danach „Nachricht gelöscht“
+function chatDelete(k, quiet) {
   const m = chatMsg(k); if (!m || m.from !== "me") return;
   const rm = CHAT_REAL && !m.q ? { s: m.sq || 0, b: (m.im || []).flatMap(x => [x.k, x.p]).concat(m.f ? [m.f.k] : []).filter(Boolean) } : null; // auch beim Dienst entfernen
   if (rm) chatNet.ev(chatUid, { t: "d", r: k }, rm);
   chatDrop(m); ["im", "f", "re", "rx", "id"].forEach(p => delete m[p]); m.t = "txt"; m.x = ""; m.del = 1;
   if (chatDraft.re === k) { chatDraft.re = ""; chatDraftRender(); }
-  chatSave(); chatRender(); chatListUpd();
+  if (!quiet) { chatSave(); chatRender(); chatListUpd(); }
 }
 function chatReact(k, emo) {
   const m = chatMsg(k); if (!m || m.del) return;
@@ -8328,7 +8463,7 @@ function chatMenu(k) {
   const acts = [["re", "Antworten", I.reply]];
   if (m.x) acts.push(["cp", "Kopieren", I.copy]);
   if (m.t === "img" || m.t === "file") acts.push(["sv", "Sichern", I.save]);
-  if (mine) acts.push(["del", "Löschen", I.trash]);
+  acts.push(["del", "Löschen", I.trash]); // eigene und fremde Nachrichten: danach lassen sich weitere auswählen
   $("#mnEm").innerHTML = CHAT_EMO.map(e => `<button type="button" data-emo="${e}"${e === my ? ' class="on"' : ""} aria-label="Mit ${e} reagieren">${e}</button>`).join("");
   $("#mnAc").innerHTML = acts.map(a => `<button type="button" data-mna="${a[0]}"${a[0] === "del" ? ' class="dg"' : ""}><span>${a[1]}</span>${a[2]}</button>`).join("");
   row.classList.add("lift"); mn.hidden = false;
@@ -8344,7 +8479,7 @@ function chatMenu(k) {
 function chatMenuClose() { const mn = $("#chatMn"); if (!mn || mn.hidden) return; mn.hidden = true; chatMnK = ""; $("#chatMs").querySelectorAll(".lift").forEach(el => el.classList.remove("lift")); }
 function chatMenuAct(a) {
   const k = chatMnK, m = chatMsg(k); if (!m) { chatMenuClose(); return; }
-  if (a === "del") { if (!chatMnDel) { chatMnDel = true; $("#mnAc [data-mna=del] span").textContent = "Wirklich löschen?"; return; } chatMenuClose(); chatDelete(k); return; }
+  if (a === "del") { chatMenuClose(); chatSelStart(k); return; }
   chatMenuClose();
   if (a === "re") chatReply(k);
   else if (a === "cp") chatCopy(m.x);
@@ -8515,7 +8650,7 @@ function chatDemoReply(uid, m) {
     const c = chatConv(uid), r = { k: "r" + chatNow().toString(36) + chatRnd(), from: uid, t: "txt", x: pick(A[m.t] || A.txt), at: chatNow() };
     c.m.push(r);
     if (chatUid === uid) { c.rMe = chatNow(); const near = chatNear(); chatSave(); chatRender(); if (!near) { const dn = $("#chatDn"); dn.hidden = false; dn.querySelector("i").hidden = false; } }
-    else { chatSave(); toast(`💬 ${f.name}: ${chatBody(r)}`); }
+    else { chatSave(); chatBan(f, chatBody(r)); }
     chatBadges();
   });
 }
@@ -8678,6 +8813,9 @@ var chatNet = (() => {
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
+    if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen
+      if (mine && Array.isArray(ev.r)) { const ks = new Set(ev.r.filter(x => typeof x === "string").slice(0, 100)), gone = c.m.filter(m => ks.has(m.k)); if (gone.length) { gone.forEach(chatDrop); c.m = c.m.filter(m => !ks.has(m.k)); } }
+      return 0; }
     if (ev.t === "ty") { if (!mine && !seq) { chatTyping = uid; clearTimeout(tyT); tyT = setTimeout(() => { if (chatTyping === uid) { chatTyping = ""; if (isOpen(uid)) chatRender(); } }, 5000); } return 0; }
     return 0;
   }
@@ -8688,7 +8826,7 @@ var chatNet = (() => {
     if (neu) {
       mark(uid, "dl");
       if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); }
-      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) toast(`💬 ${f.name}: ${chatBody(m).replace(/\s+/g, " ").slice(0, 90)}`); }
+      else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); }
     }
     touch(uid);
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
