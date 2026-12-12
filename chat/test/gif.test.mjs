@@ -21,6 +21,10 @@ const outbound = async req => {
     if (!u.pathname.startsWith("/api/v1/KL-123/gifs/")) return new MfResponse("{}", { status: 401 });
     const q = u.searchParams.get("q");
     if (q === "kaputt") return new MfResponse("oops", { status: 500 });
+    if (q === "gross") { const f = (s, z, m, n) => ({ url: `https://static.klipy.com/ii/${s}/${z}.${m}`, width: z === "sm" ? 220 : 498, height: z === "sm" ? 124 : 280, size: n });
+      return MfResponse.json({ result: true, data: { data: [
+        { slug: "g1", title: "Gross", type: "gif", file: { hd: { gif: f("g1", "hd", "gif", 6e6), webp: f("g1", "hd", "webp", 2400000) }, md: { gif: f("g1", "md", "gif", 4e6), webp: f("g1", "md", "webp", 1900000) }, sm: { gif: f("g1", "sm", "gif", 5e5), webp: f("g1", "sm", "webp", 3e5), jpg: f("g1", "sm", "jpg", 9000) } } },
+        { slug: "g2", title: "Riesig", type: "gif", file: { hd: { gif: f("g2", "hd", "gif", 9e6), webp: f("g2", "hd", "webp", 4e6) }, md: { gif: f("g2", "md", "gif", 7e6), webp: f("g2", "md", "webp", 3e6) }, sm: { gif: f("g2", "sm", "gif", 9e5), webp: f("g2", "sm", "webp", 6e5) } } }], has_next: false } }); }
     return MfResponse.json({ result: true, data: { data: [klipyItem("a1"), { type: "ad", file: { md: { gif: { url: "https://static.klipy.com/ad.gif" } } } }, klipyItem("b2", { file: { md: { gif: { url: "https://boese.example/x.gif", width: 1, height: 1 } } } }), klipyItem("c3")], current_page: +u.searchParams.get("page"), per_page: 24, has_next: true } });
   }
   if (u.hostname === "api.giphy.com") return MfResponse.json({ data: [{ id: "g1", title: "Hund", images: { fixed_width_small: { url: "https://media2.giphy.com/media/g1/100w.gif", width: "100", height: "56", size: "30000" }, downsized: { url: "https://media2.giphy.com/media/g1/giphy-downsized.gif", width: "384", height: "216", size: "1500000" }, original: { url: "https://media2.giphy.com/media/g1/giphy.gif", width: "480", height: "270", size: "4000000" } } }, { id: "g2", title: "ohne Bilder" }], pagination: { total_count: 500, count: 2, offset: 0 } });
@@ -55,7 +59,7 @@ test("Klipy: Suche nur für Angemeldete, Ergebnisse aufbereitet, Bilder nur vom 
   const r = await call("/v1/gif?q=" + encodeURIComponent("  süße   Katze ") + "&page=2", { headers: { ...A, "cf-connecting-ip": "203.0.113.9", "x-forwarded-for": "203.0.113.9", "user-agent": "iPhone von Nico" } });
   assert.equal(r.status, 200); const j = await r.json();
   assert.equal(j.by, "klipy"); assert.equal(j.more, true); assert.equal(j.items.length, 2); // Werbung und das Bild von fremder Adresse fallen raus
-  assert.deepEqual(j.items[0], { id: "a1", t: "Katze a1", p: "https://static.klipy.com/ii/a1/sm.webp", pw: 220, ph: 124, u: "https://static.klipy.com/ii/a1/md.gif", w: 320, h: 180, s: 1200000 });
+  assert.deepEqual(j.items[0], { id: "a1", t: "Katze a1", p: "https://static.klipy.com/ii/a1/sm.webp", pw: 220, ph: 124, u: "https://static.klipy.com/ii/a1/md.gif", w: 320, h: 180, s: 1200000, a: "https://static.klipy.com/ii/a1/hd.webp", aw: 498, ah: 280, as: 900000, j: "https://static.klipy.com/ii/a1/sm.jpg" });
   const up = new URL(seen[0].url);
   assert.equal(up.origin + up.pathname, "https://api.klipy.com/api/v1/KL-123/gifs/search"); assert.equal(up.searchParams.get("q"), "süße Katze"); assert.equal(up.searchParams.get("page"), "2"); assert.equal(up.searchParams.get("locale"), "de"); assert.equal(up.searchParams.get("content_filter"), "medium"); assert.equal(up.searchParams.get("customer_id"), null);
   const hs = JSON.stringify(seen[0].h); assert.equal(/203\.0\.113\.9|iPhone von Nico|Bearer/.test(hs), false, "der Anbieter erfährt weder Adresse noch Gerät noch Anmeldung: " + hs);
@@ -75,9 +79,16 @@ test("Klipy: Suche nur für Angemeldete, Ergebnisse aufbereitet, Bilder nur vom 
   assert.equal(seen.some(x => x.url.includes("boese.example")), false);
   assert.equal((await call("/v1/gif/f?u=" + encodeURIComponent("https://static.klipy.com/um.gif"), { headers: A })).status, 200);
   seen.length = 0; assert.equal((await call("/v1/gif/f?u=" + encodeURIComponent("https://static.klipy.com/kreis.gif"), { headers: A })).status, 502); assert.equal(seen.length, 3);
-  // Probe: zeigt nur Zahlen, keine Adressen der Bilder
+  // Ist die mittlere Fassung zu groß, wird die kleine angeboten; beim WebP die kleinste der großen, sonst die kleine
+  const big = await (await call("/v1/gif?q=gross", { headers: A })).json();
+  assert.equal(big.items[0].u, "https://static.klipy.com/ii/g1/sm.gif"); assert.equal(big.items[0].w, 220); assert.equal(big.items[0].a, "https://static.klipy.com/ii/g1/md.webp"); assert.equal(big.items[0].as, 1900000);
+  assert.equal(big.items[1].a, "https://static.klipy.com/ii/g2/sm.webp");
+  // Probe: zeigt nur Zahlen, keine Adressen der Bilder – und woran das Durchreichen zuletzt scheiterte
   const pr = await (await call("/v1/gif/ok?probe=1")).json();
-  assert.equal(pr.on, true); assert.equal(pr.n, 2); assert.equal(pr.sample.w, 320); assert.equal(pr.sample.u, "static.klipy.com/….gif"); assert.equal(JSON.stringify(pr).includes("a1"), false); assert.equal(JSON.stringify(pr).includes("KL-123"), false);
+  assert.equal(pr.on, true); assert.equal(pr.n, 2); assert.equal(pr.sample.w, 320); assert.equal(pr.sample.u, "static.klipy.com/….gif"); assert.equal(pr.sample.a, "static.klipy.com/….webp"); assert.equal(JSON.stringify(pr).includes("a1"), false); assert.equal(JSON.stringify(pr).includes("KL-123"), false);
+  assert.ok(pr.shape.includes("hd.gif 498×280 3100000 static.klipy.com")); assert.equal(pr.get.length, 8); assert.ok(pr.get.every(g => g.ok && g.st === 200));
+  const why = pr.log.map(e => e.why); for (const w of ["auth", "bad", "gross", "typ", "ziel", "kreis"]) assert.ok(why.includes(w), "Grund gemerkt: " + w + " in " + why.join(","));
+  assert.equal(JSON.stringify(pr.log).includes("klipy.com/"), false); assert.ok(pr.log.length <= 12);
 });
 
 test("Probe verrät bei einem Fehler nichts vom Schlüssel, und die Suche ist je Anschluss begrenzt", async () => {

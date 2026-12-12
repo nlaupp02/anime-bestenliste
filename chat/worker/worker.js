@@ -21,6 +21,8 @@ const MAX_SUBS = 6;                    // Geräte mit Mitteilungen je Raum
 const PUSH_HOSTS = /^https:\/\/([a-z0-9-]+\.)+(push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)\/|^https:\/\/fcm\.googleapis\.com\//; // nur echte Mitteilungs-Dienste (Apple, Google, Mozilla, Microsoft)
 const GIF_HOSTS = /^https:\/\/([a-z0-9-]+\.)*(klipy\.com|klipy\.co|giphy\.com)\//; // nur von hier werden GIFs geholt
 const GIF_MAX = 8 * 1048576;           // größtes GIF, das durchgereicht wird
+let GIF_NOTES = 0;                     // gemerkte Fehler seit dem Start dieser Instanz (gedeckelt, damit sich damit nichts überfluten lässt)
+const GIF_SEND = 2.5e6;                // bis zu dieser Größe wird die schärfere Fassung zum Senden angeboten, darüber die kleinere
 const DAY_GIF_Q = 1500, DAY_GIF_F = 6000; // GIF-Suchen und GIF-Bilder je Internet-Anschluss und Tag
 const RE_ROOM = /^[A-Za-z0-9_-]{43}$/, RE_ID = /^[A-Za-z0-9_-]{16,32}$/, RE_UID = /^[A-Za-z0-9:_-]{1,128}$/;
 
@@ -128,19 +130,23 @@ async function route(req, env) {
       try {
         const r = await gifList(env, (u.searchParams.get("q") || "").slice(0, 60), 1, true), x = r.items[0], short = a => { try { const z = new URL(a); return z.hostname + z.pathname.replace(/^.*?(\.[a-z0-9]+)?$/i, "/…$1"); } catch (e) { return ""; } };
         const get = []; // lassen sich Vorschau und GIF der ersten Einträge holen? (nur Status, Art und Größe)
-        for (const it of r.items.slice(0, 3)) for (const k of ["p", "u"]) { const g = await gifGet(it[k]); get.push({ k, ok: !g.err, ...g.d }); }
+        for (const it of r.items.slice(0, 2)) for (const k of ["j", "p", "u", "a"]) { if (!it[k]) continue; const g = await gifGet(it[k]); get.push({ k, ok: !g.err, ...g.d }); }
         const med = a => { const s = a.filter(n => n > 0).sort((p, q) => p - q); return s.length ? s[s.length >> 1] : 0; };
-        return json({ on: true, by, n: r.items.length, more: r.more, sample: x ? { pw: x.pw, ph: x.ph, w: x.w, h: x.h, s: x.s, p: short(x.p), u: short(x.u) } : null, shape: r.shape, keys: r.keys, get, medS: med(r.items.map(i => i.s)), maxS: Math.max(0, ...r.items.map(i => i.s || 0)), medW: med(r.items.map(i => i.w)) });
+        let log = []; try { log = ((await (await env.QUOTA.get(env.QUOTA.idFromName("giflog")).fetch("https://do/log")).json()).log || []).map(e => ({ ...e, t: undefined, vor: Math.round((Date.now() - e.t) / 6e4) + " min" })); } catch (e) {}
+        return json({ on: true, by, n: r.items.length, more: r.more, sample: x ? { pw: x.pw, ph: x.ph, w: x.w, h: x.h, s: x.s, p: short(x.p), u: short(x.u), a: x.a ? short(x.a) : "", as: x.as || 0, aw: x.aw || 0, j: x.j ? short(x.j) : "" } : null, shape: r.shape, keys: r.keys, get, medS: med(r.items.map(i => i.s)), maxS: Math.max(0, ...r.items.map(i => i.s || 0)), medW: med(r.items.map(i => i.w)), medA: med(r.items.map(i => i.as || 0)), maxA: Math.max(0, ...r.items.map(i => i.as || 0)), nA: r.items.filter(i => i.a).length, log });
       }
       catch (e) { const m = String(e && e.message || ""); return json({ on: true, by, err: /^(klipy|giphy) \d{3}$/.test(m) ? m : "netz" }, 502); } // nie die Adresse mit dem Schlüssel zurückgeben
     }
     if (!by) return json({ err: "off" }, 404);
-    if (!(await fbUser(req, env))) return json({ err: "auth" }, 401); // nur angemeldete Nutzer der App
+    // Schlägt das Durchreichen fehl, wird nur der Grund gemerkt (ohne Adresse, ohne Nutzer; nach einem Tag weg): so lässt sich mit ?probe=1 sehen, woran es lag
+    const note = (why, d) => GIF_NOTES++ > 60 ? null : env.QUOTA.get(env.QUOTA.idFromName("giflog")).fetch("https://do/log", { method: "POST", body: JSON.stringify({ t: Date.now(), why, ...(d || {}) }) }).catch(() => {});
+    if (!(await fbUser(req, env))) { if (p[2] === "f") await note("auth"); return json({ err: "auth" }, 401); } // nur angemeldete Nutzer der App
     if (p[2] === "f") { // ein GIF (oder dessen Vorschau) durchreichen
-      const src = u.searchParams.get("u") || ""; if (src.length > 700 || !GIF_HOSTS.test(src)) return json({ err: "bad" }, 400);
-      if (!(await use("giff", DAY_GIF_F))) return json({ err: "quota" }, 429);
-      const g = await gifGet(src); if (g.err) return json({ err: g.err }, g.code);
-      return new Response(g.buf, { headers: { "content-type": g.ty } });
+      const src = u.searchParams.get("u") || ""; if (src.length > 700 || !GIF_HOSTS.test(src)) { await note("bad"); return json({ err: "bad" }, 400); }
+      if (!(await use("giff", DAY_GIF_F))) { await note("quota"); return json({ err: "quota" }, 429); }
+      let g; try { g = await gifGet(src, true); } catch (e) { g = { err: "up", code: 502, d: { why: "fehler" } }; }
+      if (g.err) { await note(g.d.why || g.err, { st: g.d.st, ty: g.d.ty, len: g.d.len, hops: g.d.hops, f: (src.match(/\.([a-z0-9]{2,5})(\?|$)/i) || [])[1] || "" }); return json({ err: g.err, why: g.d.why || "" }, g.code); }
+      return new Response(g.body || g.buf, { headers: g.body ? { "content-type": g.ty, "content-length": String(g.d.len) } : { "content-type": g.ty } });
     }
     if (!p[2]) {
       if (!(await use("gifq", DAY_GIF_Q))) return json({ err: "quota" }, 429);
@@ -159,8 +165,8 @@ async function route(req, env) {
 
 // ===== GIF-Suche bei Klipy oder GIPHY =====
 // Holt ein Bild beim Anbieter. Weiterleitungen werden einzeln geprüft: auch das Ziel muss beim Anbieter liegen (sonst ließe sich der Dienst auf fremde Adressen schicken).
-// Liefert { buf, ty } oder { err, code }; d sagt für die Prüfung, woran es lag (ohne Adressen).
-async function gifGet(src) {
+// Liefert { buf, ty } (oder mit pass = true { body, ty }) oder { err, code }; d sagt für die Prüfung, woran es lag (ohne Adressen).
+async function gifGet(src, pass) {
   const d = { hops: 0, st: 0, ty: "", len: 0, host: "", why: "" };
   let r = null, cur = src;
   try {
@@ -178,6 +184,7 @@ async function gifGet(src) {
   if (!r.ok) { d.why = "status"; return { err: "up", code: 502, d }; }
   if (!/^image\/(gif|webp|jpeg|png)$/.test(ty)) { d.why = "typ"; return { err: "up", code: 502, d }; }
   if (d.len > GIF_MAX) { d.why = "gross"; return { err: "big", code: 413, d }; }
+  if (pass && d.len > 0 && !r.headers.get("content-encoding") && r.body) return { body: r.body, ty, d }; // Größe steht fest: direkt weiterreichen (schneller, braucht keinen Speicher)
   const buf = await r.arrayBuffer(); d.len = buf.byteLength;
   if (buf.byteLength > GIF_MAX) { d.why = "gross"; return { err: "big", code: 413, d }; }
   return { buf, ty, d };
@@ -235,9 +242,16 @@ function gifKlipy(it) {
   const fmt = f => f.path.includes("gif") || /\.gif(\?|$)/i.test(f.url) ? "gif" : f.path.includes("webp") || /\.webp(\?|$)/i.test(f.url) ? "webp" : f.path.includes("jpg") || /\.jpe?g(\?|$)/i.test(f.url) ? "jpg" : "";
   const size = f => ["xs", "sm", "md", "hd"].find(z => f.path.includes(z)) || "";
   const best = (fmts, sizes) => { for (const z of sizes) for (const m of fmts) { const x = found.find(f => fmt(f) === m && size(f) === z); if (x) return x; } for (const m of fmts) { const x = found.find(f => fmt(f) === m); if (x) return x; } return null; };
-  const full = best(["gif"], ["md", "sm", "hd", "xs"]); if (!full) return null;
+  const at = (m, z) => found.find(f => fmt(f) === m && size(f) === z) || null;
+  // GIF zum Senden: die mittlere Größe, solange sie klein genug ist – sonst die kleine (große GIFs brauchen lange und viel Platz)
+  let full = at("gif", "md"); if (!full || full.s > GIF_SEND) full = at("gif", "sm") || full || best(["gif"], ["hd", "xs"]); if (!full) return null;
   const pv = best(["webp", "gif", "jpg"], ["sm", "xs", "md"]) || full;
-  return { id: String(it.slug || it.id || "").slice(0, 64), t: String(it.title || "").slice(0, 80), p: pv.url, pw: gifNum(pv.w, 100), ph: gifNum(pv.h, 100), u: full.url, w: gifNum(full.w, 200), h: gifNum(full.h, 200), s: full.s };
+  const out = { id: String(it.slug || it.id || "").slice(0, 64), t: String(it.title || "").slice(0, 80), p: pv.url, pw: gifNum(pv.w, 100), ph: gifNum(pv.h, 100), u: full.url, w: gifNum(full.w, 200), h: gifNum(full.h, 200), s: full.s };
+  // Dasselbe als bewegtes WebP: gleiche Schärfe bei einem Bruchteil der Größe. Die kleinste der beiden großen Fassungen; ist auch die zu groß, die kleine.
+  let an = [at("webp", "hd"), at("webp", "md")].filter(f => f && f.s > 0).sort((x, y) => x.s - y.s)[0] || null; if (!an || an.s > GIF_SEND) an = at("webp", "sm") || an;
+  if (an) { out.a = an.url; out.aw = gifNum(an.w, 200); out.ah = gifNum(an.h, 200); out.as = an.s; }
+  const still = best(["jpg"], ["sm", "md", "xs"]); if (still && fmt(still) === "jpg") out.j = still.url; // stehendes Bild für den schnellen ersten Aufbau der Liste
+  return out;
 }
 
 // ===== Ein Raum: Liste verschlüsselter Pakete + Live-Verbindung =====
@@ -470,6 +484,14 @@ export class Quota {
   constructor(ctx) { this.ctx = ctx; }
   async fetch(req) {
     const u = new URL(req.url), k = u.searchParams.get("k"), n = +u.searchParams.get("n") || 0, max = +u.searchParams.get("max") || 0;
+    if (u.pathname === "/log") { // die letzten Fehler beim Durchreichen von GIFs (nur Grund und Zahlen)
+      if (req.method !== "POST") return json({ log: (await this.ctx.storage.get("log")) || [] });
+      let e = null; try { e = await req.json(); } catch (x) {} if (!e || typeof e !== "object") return json({ err: "bad" }, 400);
+      const L = (await this.ctx.storage.get("log")) || []; L.push({ t: +e.t || Date.now(), why: String(e.why || "").slice(0, 12), st: +e.st || 0, ty: String(e.ty || "").slice(0, 40), len: +e.len || 0, hops: +e.hops || 0, f: String(e.f || "").slice(0, 5) });
+      await this.ctx.storage.put("log", L.slice(-12));
+      if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 26 * 3600e3);
+      return json({ ok: true });
+    }
     const cur = (await this.ctx.storage.get(k)) || 0;
     if (cur + n > max) return json({ err: "quota" }, 429);
     await this.ctx.storage.put(k, cur + n);
