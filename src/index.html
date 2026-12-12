@@ -1778,7 +1778,54 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .cp-ht { min-width: 0; max-width: 100%; text-align: center; line-height: 1.2; }
 .cp-ht b { display: block; font-size: 17px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp-ht small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-ht small:empty { display: none; }
-.cp-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+.cp-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+/* V438: Reihen – großer Vorschlag oben, darunter Reihen zum seitlichen Wischen */
+.cp-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; gap: 14px; margin: 2px 14px 6px; padding: 14px; border-radius: 22px; min-height: 196px; }
+.cp-hero img.bg { position: absolute; inset: -30px; z-index: -1; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(26px) brightness(.42) saturate(1.3); }
+.cp-hero .hc { flex: none; width: 112px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; align-self: center; }
+.cp-hero .hc img, .cp-hero .hc .ph { display: block; width: 112px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--chip); box-shadow: 0 10px 26px rgba(0, 0, 0, .5); }
+.cp-hero .hin { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.cp-hero .lb, .cp-sp .lb { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.cp-hero b { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.12; overflow-wrap: anywhere; }
+.cp-hero .m, .cp-sp .m { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #D6D9E6; }
+.cp-hero .m .stamp, .cp-sp .m .stamp { flex: none; width: 40px; height: 40px; font-size: 13.5px; border-width: 2px; }
+.cp-hero p { margin: 0; font-size: 13.5px; line-height: 1.35; color: #D6D9E6; }
+.cp-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start; margin-top: 4px; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--gold); color: var(--on-gold); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-go svg { width: 18px; height: 18px; flex: none; }
+.cp-go:active, .cp-tl:active .w, .cp-hero .hc:active { opacity: .8; }
+.cp-rw { margin-top: 16px; }
+.cp-rw h3 { margin: 0 16px 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 16px; }
+.cp-rw h3 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.cp-rs { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 0 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cp-rs::-webkit-scrollbar { display: none; }
+.cp-tl { flex: none; display: block; width: 108px; scroll-snap-align: start; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-tl .w { position: relative; display: block; }
+.cp-tl img, .cp-tl .ph { display: block; width: 108px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--chip); }
+.cp-tl .stamp { position: absolute; right: -3px; bottom: -6px; width: 36px; height: 36px; font-size: 12.5px; border-width: 2px; box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+.cp-tl .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 9px; font-size: 13px; font-weight: 500; line-height: 1.25; }
+/* Vor dem Senden */
+.cp-sd { position: absolute; inset: 0; z-index: 2; }
+.cp-sd[hidden] { display: none; }
+.standalone .cp-sd { bottom: 200px; } /* das Fenster reicht als App 200px unter den Bildschirm (siehe .standalone .ov) */
+.cp-sdb { position: absolute; inset: 0; background: rgba(0, 0, 0, .62); touch-action: none; }
+.cp-sdc { position: absolute; left: 0; right: 0; bottom: var(--kb, 0px); max-width: 520px; margin: 0 auto; max-height: calc(var(--vh, 100%) - 10px); overflow-y: auto; overscroll-behavior: contain; background: var(--sheet); border-radius: 26px 26px 0 0; padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 16px); animation: cpUp .28s cubic-bezier(.2, .85, .25, 1); }
+.cp-sd.kb .cp-sdc { padding-bottom: 12px; }
+@keyframes cpUp { from { transform: translateY(40%); opacity: .5; } }
+.cp-hdl { display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+.cp-sp { display: flex; gap: 14px; align-items: center; }
+.cp-sp img { flex: none; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--chip); }
+.cp-sp > div { min-width: 0; }
+.cp-sp b { display: block; margin: 4px 0 8px; font-family: var(--f-display); font-weight: 400; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+.cp-sd.kb .cp-sp img { width: 48px; }
+.cp-sd.kb .cp-lb2, .cp-sd.kb .cp-qc { display: none; }
+.cp-lb2 { margin: 18px 2px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cp-qc { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-qc button { height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--line); background: var(--chip); color: #D6D9E6; font: inherit; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-qc button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 700; }
+.cp-in { display: block; width: 100%; height: 46px; margin-top: 12px; padding: 0 16px; border-radius: 23px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
+.cp-in:focus { border-color: var(--muted); }
+.cp-in::placeholder { color: var(--muted); opacity: 1; }
+.cp-go.wide { display: flex; width: 100%; align-self: stretch; height: 52px; margin-top: 16px; border-radius: 26px; font-size: 16px; }
 .gf-card.kb .cp-list { padding-bottom: 12px; }
 .cp-sec { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 18px 8px; background: var(--sheet); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cp-it { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-width: 0; margin: 0; padding: 9px 18px 9px 16px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2273,7 +2320,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V437</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V438</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7900,7 +7947,7 @@ function chatBuild() {
     q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(gT); q.blur(); chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1); } });
   }
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
-  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div>`;
+  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div><div class="cp-sd" id="cpSd" hidden><div class="cp-sdb" data-cpx></div><div class="cp-sdc" role="dialog" aria-modal="true" aria-labelledby="cpSdT"><i class="cp-hdl" aria-hidden="true"></i><div class="cp-sp"><img id="cpSdC" alt="" draggable="false"><div><span class="lb" id="cpSdL"></span><b id="cpSdT"></b><div class="m"><span class="stamp" id="cpSdS"></span><span id="cpSdG"></span></div></div></div><p class="cp-lb2">Nachricht dazu</p><div class="cp-qc" id="cpQc"></div><input type="text" id="cpSdI" class="cp-in" placeholder="Eigene Nachricht (optional)" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Nachricht dazu"><button type="button" class="cp-go wide" id="cpSdGo" data-cpsend>${I.send}<span>Senden</span></button></div></div>`;
   document.body.append(chatPick);
   new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
@@ -7997,7 +8044,7 @@ function chatBuild() {
     if (t.closest("#chatDn")) { chatScroll(); return; }
     if (t.closest("#chatAdd")) { if (chatEdK) { chatEdEnd(); return; } chatAttSet($("#chatAtt").hidden); return; } // beim Bearbeiten ist das ＋ ein ✕
     const at = t.closest("#chatAtt [data-att]");
-    if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#chatIn").blur(); $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; $("#cpList").scrollTop = 0; chatGifFit(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
+    if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#chatIn").blur(); $("#cpQ").value = ""; cpSdClose(); chatPickRender(); chatPick.hidden = false; $("#cpList").scrollTop = 0; $("#cpList").querySelectorAll(".cp-rs").forEach(r => { r.scrollLeft = 0; }); chatGifFit(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
     const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "ed") { chatEdEnd(); return; } if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
     if (t.closest("[data-pvx]")) { const q = chatPvGif; chatPvClose(); if (q != null) chatGifOpen(q); return; }
     if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
@@ -8007,13 +8054,17 @@ function chatBuild() {
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
   });
   chatPick.addEventListener("click", e => {
-    if (e.target.closest("[data-close]")) { $("#cpQ").blur(); chatPick.hidden = true; return; }
-    const b = e.target.closest("[data-pick]"); if (!b) return;
-    const x = inp.value.replace(/\s+/g, " ").trim().slice(0, 500); inp.value = ""; chatGrow(); chatGoUpd();
-    $("#cpQ").blur(); chatPick.hidden = true; chatSend("tip", x, { id: b.dataset.pick });
+    if (e.target.closest("[data-cpx]")) { cpSdClose(); return; }
+    if (e.target.closest("[data-cpsend]")) { cpSdSend(); return; }
+    const qb = e.target.closest("#cpQc button"); if (qb) { const on = qb.getAttribute("aria-pressed") !== "true"; $("#cpQc").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === qb && on))); $("#cpSdI").value = on ? qb.textContent : ""; return; }
+    if (e.target.closest("[data-close]")) { cpSdClose(); $("#cpQ").blur(); chatPick.hidden = true; return; }
+    const b = e.target.closest("[data-pick]"); if (!b || !$("#cpSd").hidden) return;
+    cpSdOpen(b.dataset.pick);
   });
   $("#cpQ").addEventListener("input", () => { chatPickRender(); $("#cpList").scrollTop = 0; });
   $("#cpQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+  $("#cpSdI").addEventListener("input", () => $("#cpQc").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === $("#cpSdI").value))));
+  $("#cpSdI").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); cpSdSend(); } });
   // Nachrichten: tippen (Foto groß, Datei öffnen, Zitat anspringen, Tipp öffnen)
   ms.addEventListener("click", e => {
     if (Date.now() - chatSup < 500) return;
@@ -8160,25 +8211,69 @@ function chatBuild() {
 }
 // V436: Anime empfehlen – oben, was du gesehen hast und der Freund noch nicht; was er schon kennt oder schon von dir hat, steht gedimmt mit Hinweis
 function chatPickRender() {
-  const f = chatF(), q = qFold($("#cpQ").value || ""), fn = f ? esc(f.name.trim().split(/\s+/)[0]) : "";
+  const f = chatF(), q = qFold($("#cpQ").value || ""), fn0 = f ? f.name.trim().split(/\s+/)[0] : "", fn = esc(fn0), I = CHAT_IC;
   const fs = new Set(f ? f.seen : []), sent = new Set(f ? tipsOutAll().filter(t => t.to === f.uid).map(t => t.id) : []);
-  const to = $("#cpTo"); if (to) to.textContent = f ? "an " + f.name.trim().split(/\s+/)[0] : "";
-  const ok = it => !goneIds.has(it.id) && (!prisc || isRom(it));
-  const row = it => {
-    const u = coverOf(it), saw = fs.has(it.id), was = sent.has(it.id);
-    const sub = was ? `<small class="nt">${I_CHK}Schon empfohlen</small>` : saw ? `<small class="nt">${I_CHK}${fn} hat’s gesehen</small>` : `<small>${esc(it.genres.slice(0, 2).join(" · "))}</small>`;
-    return `<button type="button" class="cp-it${was || saw ? " dim" : ""}" data-pick="${it.id}">${u ? `<img${coverAttrs(u, "40px")} alt="" loading="lazy" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b>${esc(shortT(it.title))}</b>${sub}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></button>`;
-  };
-  const sec = t => `<p class="cp-sec">${t}</p>`;
-  let h = "";
-  if (q) { const L = byMine.filter(it => ok(it) && qFold(it.title).includes(q)).slice(0, 60); h = L.map(row).join(""); }
-  else {
-    const fresh = byMine.filter(it => ok(it) && !fs.has(it.id) && !sent.has(it.id));
-    const a = fresh.filter(it => seen.has(it.id)).slice(0, 60), b = fresh.filter(it => !seen.has(it.id)).slice(0, a.length ? 20 : 60);
-    if (a.length) h += sec(f ? `Du hast’s gesehen, ${fn} noch nicht` : "Von dir gesehen") + a.map(row).join("");
-    if (b.length) h += sec(a.length ? "Weitere Top-Titel" : f ? `Top-Titel, die ${fn} noch nicht kennt` : "Top-Titel") + b.map(row).join("");
+  const to = $("#cpTo"); if (to) to.textContent = f ? "an " + fn0 : "";
+  const ok = it => !goneIds.has(it.id) && (!prisc || isRom(it)), box = $("#cpList");
+  const stamp = it => `<span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span>`;
+  const pic = (it, sz, cls) => { const u = coverOf(it); return u ? `<img${cls ? ` class="${cls}"` : ""}${coverAttrs(u, sz)} alt="" loading="lazy" decoding="async" draggable="false">` : cls === "bg" ? "" : `<span class="ph"></span>`; };
+  if (q) { // Suche: Liste mit Hinweis, was der Freund schon kennt oder schon von dir hat
+    const row = it => {
+      const saw = fs.has(it.id), was = sent.has(it.id);
+      const sub = was ? `<small class="nt">${I_CHK}Schon empfohlen</small>` : saw ? `<small class="nt">${I_CHK}${fn} hat’s gesehen</small>` : `<small>${esc(it.genres.slice(0, 2).join(" · "))}</small>`;
+      return `<button type="button" class="cp-it${was || saw ? " dim" : ""}" data-pick="${it.id}">${pic(it, "44px")}<span><b>${esc(shortT(it.title))}</b>${sub}</span>${stamp(it)}</button>`;
+    };
+    const L = byMine.filter(it => ok(it) && qFold(it.title).includes(q)).slice(0, 60);
+    box.classList.remove("rw"); box.innerHTML = L.map(row).join("") || `<p class="cp-none">Nichts gefunden</p>`; return;
   }
-  $("#cpList").innerHTML = h || `<p class="cp-none">Nichts gefunden</p>`;
+  // V438: Reihen – oben ein großer Vorschlag, darunter Reihen zum seitlichen Wischen (nur, was der Freund noch nicht kennt und noch nicht von dir hat)
+  const fresh = byMine.filter(it => ok(it) && !fs.has(it.id) && !sent.has(it.id));
+  const cnt = new Map(); items.forEach(it => { if (fs.has(it.id)) it.genres.forEach(g => cnt.set(g, (cnt.get(g) || 0) + 1)); });
+  const favs = [...cnt].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(g => !(prisc && g === "Romance")); // was der Freund am meisten schaut
+  const mineNew = fresh.filter(it => seen.has(it.id)), pool = mineNew.length ? mineNew : fresh;
+  const fav = favs.find(g => pool.some(it => it.genres.includes(g)));
+  const hero = (fav && pool.find(it => it.genres.includes(fav))) || pool[0];
+  const tile = it => `<button type="button" class="cp-tl" data-pick="${it.id}"><span class="w">${pic(it, "112px")}${stamp(it)}</span><span class="nm">${esc(shortT(it.title))}</span></button>`;
+  const rowH = (t, L) => L.length ? `<section class="cp-rw"><h3>${t}<small>${L.length}</small></h3><div class="cp-rs">${L.map(tile).join("")}</div></section>` : "";
+  let h = "";
+  if (hero) {
+    const why = fav && hero.genres.includes(fav) ? `${fn} schaut gern ${esc(fav)}${seen.has(hero.id) ? " – und kennt den hier noch nicht." : "."}` : seen.has(hero.id) ? `Einer deiner besten – ${fn} kennt ihn noch nicht.` : `${fn} kennt ihn noch nicht.`;
+    h += `<div class="cp-hero">${pic(hero, "120px", "bg")}<button type="button" class="hc" data-pick="${hero.id}" aria-label="${esc(shortT(hero.title))} empfehlen">${pic(hero, "120px")}</button><div class="hin"><span class="lb">${fav && hero.genres.includes(fav) ? "Passt zu " + fn : "Dein Top-Tipp für " + fn}</span><b>${esc(shortT(hero.title))}</b><div class="m">${stamp(hero)}<span>${esc(hero.genres.slice(0, 2).join(" · "))}</span></div><p>${why}</p><button type="button" class="cp-go" data-pick="${hero.id}">${I.send}Empfehlen</button></div></div>`;
+  }
+  const rest = fresh.filter(it => it !== hero);
+  h += mineNew.length ? rowH(`Du hast’s gesehen, ${fn} noch nicht`, rest.filter(it => seen.has(it.id)).slice(0, 20)) : rowH(`Top-Titel für ${fn}`, rest.slice(0, 20));
+  const gs = [...new Set([...favs.slice(0, 3), ...GENRES])].filter(g => !(prisc && g === "Romance"));
+  let n = 0; gs.forEach(g => { if (n >= 4) return; const L = rest.filter(it => it.genres.includes(g)).slice(0, 15); if (L.length >= 3) { h += rowH(esc(g), L); n++; } });
+  box.classList.add("rw"); box.innerHTML = h || `<p class="cp-none">${fn} kennt schon alles oder hat es von dir. Such oben nach einem Titel.</p>`;
+}
+// Vor dem Senden: großes Cover, fertige Nachrichten zum Antippen oder eigene Nachricht
+var CP_Q = ["Musst du sehen!", "Das Ende ist krass", "Passt perfekt zu dir", "Schauen wir zusammen?"], cpSdId = "", cpSdAt = 0;
+function cpSdOpen(id) {
+  const it = items.find(x => x.id === id), f = chatF(); if (!it || !f) return;
+  const fn0 = f.name.trim().split(/\s+/)[0], u = coverOf(it), c = $("#cpSdC");
+  cpSdId = id; cpSdAt = Date.now();
+  if (u) { c.src = u; c.hidden = false; } else { c.removeAttribute("src"); c.hidden = true; }
+  $("#cpSdL").textContent = "Tipp an " + fn0; $("#cpSdT").textContent = shortT(it.title); $("#cpSdG").textContent = it.genres.slice(0, 2).join(" · ");
+  const sp = $("#cpSdS"); sp.className = "stamp " + tier(it.mine); sp.textContent = fmt(it.mine);
+  $("#cpQc").innerHTML = CP_Q.map(x => `<button type="button" aria-pressed="false">${esc(x)}</button>`).join("");
+  const ci = $("#chatIn"), x = ci.value.replace(/\s+/g, " ").trim().slice(0, 500), inp = $("#cpSdI"); inp.value = x;
+  $("#cpSdGo").lastChild.textContent = "An " + fn0 + " senden";
+  $("#cpQ").blur(); $("#cpSd").hidden = false; cpSdFit();
+}
+function cpSdClose() { const s = $("#cpSd"); if (s) { s.hidden = true; s.classList.remove("kb"); } const i = $("#cpSdI"); if (i) i.blur(); }
+function cpSdSend() {
+  const id = cpSdId; if (!id || Date.now() - cpSdAt < 350) return;
+  const x = $("#cpSdI").value.replace(/\s+/g, " ").trim().slice(0, 500), ci = $("#chatIn");
+  cpSdClose(); $("#cpQ").blur(); chatPick.hidden = true; cpSdId = "";
+  if (ci.value.trim()) { ci.value = ""; chatGrow(); chatGoUpd(); chatTextSave(); } // die angefangene Nachricht steckt jetzt im Tipp
+  chatSend("tip", x, { id });
+}
+function cpSdFit() { // mit Tastatur sitzt das Blatt über ihr
+  const s = $("#cpSd"), vv = window.visualViewport; if (!s || s.hidden || !vv) return;
+  const off = Math.max(0, Math.round(s.getBoundingClientRect().bottom - vv.offsetTop - vv.height)); // so weit reicht das Fenster unter den sichtbaren Bereich (Tastatur, oder die 200px Reserve der App)
+  chatGifFull = Math.max(chatGifFull, innerHeight, vv.height);
+  s.style.setProperty("--kb", off + "px"); s.style.setProperty("--vh", Math.round(vv.height) + "px");
+  s.classList.toggle("kb", chatGifFull - vv.height > 120);
 }
 var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // ---- Leiste und Nachrichten fahren mit der Tastatur mit, statt zu springen (nur in der App auf dem Home-Bildschirm) ----
@@ -8849,7 +8944,7 @@ function chatGifOpen(q) {
 }
 // Mit Tastatur endet das Fenster über ihr (statt halb dahinter zu verschwinden). Oben bleibt es stehen.
 var chatGifFull = 0, chatGifW = 0;
-function chatGifFit() { chatShFit($("#chatGif")); chatShFit(chatPick); } // GIF-Suche und „Anime empfehlen“ (gleiches Blatt)
+function chatGifFit() { chatShFit($("#chatGif")); chatShFit(chatPick); cpSdFit(); } // GIF-Suche und „Anime empfehlen“ (gleiches Blatt)
 function chatShFit(g) {
   if (!g || g.hidden) return;
   const c = g.querySelector(".gf-card"), vv = window.visualViewport; if (!vv) return;
