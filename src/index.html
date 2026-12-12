@@ -1671,6 +1671,9 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-sh.al .sh-tx { margin: 0 12px 22px; text-align: left; font-size: 16.5px; line-height: 1.35; color: var(--ink); }
 .ch-sh.al .al-b { display: block; width: 100%; height: 50px; margin: 0; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: var(--ink); font: inherit; font-size: 17px; font-weight: 600; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ch-sh.al .al-b + .al-b { margin-top: 8px; }
+/* V442: Löschen wie bei Signal – Frage links, darunter einzelne Knöpfe in Rot */
+.ch-sh.al .al-b.dg { color: #F05A50; } .ch-sh.al .al-b[hidden], .ch-sh .sh-tx[hidden] { display: none; }
+.ch-sh.dl .sh-card > b { margin-bottom: 22px; } .ch-sh.dl .sh-tx { margin-top: -14px; }
 .ch-sh.al .al-b:active { background: rgba(255, 255, 255, .16); }
 .pn-seg.many { gap: 1px; } /* viele fixierte: schmalere Lücken */
 /* Liste aller fixierten Nachrichten */
@@ -1723,10 +1726,9 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-all { order: -1; flex: none; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .ch-all[hidden] { display: none; }
 .chat.sel .ch-pf, .chat.sel .ch-hd > .ch-bk[data-close] { display: none; }
-.ch-seln { flex: 1; min-width: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 76px; } /* der Abstand rechts gleicht den breiteren Knopf links aus: der Name steht in der Bildschirmmitte */
+.ch-seln { flex: 1; min-width: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 52px; } /* V442: „Alle löschen“ ist in die Chat-Info gewandert – der Abstand links gleicht den ✕-Knopf rechts aus, so steht der Name in der Mitte */
 .ch-seln[hidden], .ch-selx[hidden] { display: none; }
 .ch-selx svg { width: 17px; height: 17px; margin: 0; }
-@media (max-width: 379px) { .ch-seln { padding-right: 0; } }
 .sel-sp { width: 47px; flex: none; }
 .dr-x b { display: block; font-size: 13px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dr-it.fl .dr-x b { color: var(--ink); font-size: 14px; }
@@ -1751,7 +1753,22 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .pv-b { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; display: grid; place-items: center; padding: 0; flex: none; cursor: pointer; }
 .pv-b svg { width: 18px; height: 18px; } .pv-b[hidden] { display: none; }
 .pv-to { font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .15); padding: 8px 13px; border-radius: 999px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-#vwN { margin: 0 auto; font-size: 14px; font-weight: 700; }
+/* V442: Foto-Ansicht wie bei Signal – oben Zurück, Name und Zeit, „…“; unten Teilen und Antworten; Tippen blendet alles aus */
+.vw-top { justify-content: space-between; transition: opacity .18s; }
+.vw-pill { display: grid; justify-items: center; gap: 1px; min-width: 0; max-width: calc(100% - 124px); padding: 6px 18px 7px; border-radius: 999px; background: rgba(255, 255, 255, .13); text-align: center; }
+.vw-pill b { max-width: 100%; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#vwN { font-size: 12.5px; font-weight: 500; color: #C9CDDA; white-space: nowrap; }
+.vw-top .pv-b, .vw-bot .pv-b { width: 44px; height: 44px; } .vw-top .pv-b svg, .vw-bot .pv-b svg { width: 20px; height: 20px; }
+.vw-bot { flex: none; display: flex; justify-content: space-between; padding: 6px 16px calc(env(safe-area-inset-bottom, 0px) + 10px); transition: opacity .18s; }
+.ch-vw .vw-cap { padding-bottom: 4px; transition: opacity .18s; } .ch-vw .vw-cap:empty { display: none; }
+.ch-vw.bare .vw-top, .ch-vw.bare .vw-bot, .ch-vw.bare .vw-cap { opacity: 0; pointer-events: none; }
+.vw-mn { position: absolute; inset: 0; z-index: 3; } .vw-mn[hidden] { display: none; }
+.vw-mbg { position: absolute; inset: 0; }
+.vw-mc { position: absolute; right: 12px; top: calc(var(--ctop, 12px) + 54px); min-width: 236px; border-radius: 18px; background: rgba(44, 47, 64, .97); overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, .55); animation: ovIn .14s ease-out; }
+.vw-mc button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 0 16px; border: 0; border-top: 1px solid rgba(255, 255, 255, .08); background: none; color: #fff; font: inherit; font-size: 16px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vw-mc button:first-child { border-top: 0; } .vw-mc button svg { width: 20px; height: 20px; flex: none; } .vw-mc button.dg { color: #F05A50; }
+.vw-mc button:active { background: rgba(255, 255, 255, .08); }
+.vw-mc p { margin: 0; padding: 10px 16px 12px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 12.5px; line-height: 1.35; color: #9BA0B4; } .vw-mc p:empty { display: none; }
 .pv-main { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
 .pv-main::-webkit-scrollbar { display: none; }
 .pv-pg { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
@@ -2369,7 +2386,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V441</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V442</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7852,7 +7869,7 @@ var CHAT_PIC = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://ww
 var CHAT_IC = (() => {
   const s = (d, w) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   return {
-    back: s('<path d="M15 5l-7 7 7 7"/>', 2.4), plus: s('<path d="M12 5v14M5 12h14"/>', 2.2), x: s('<path d="M6 6l12 12M18 6L6 18"/>', 2.3),
+    back: s('<path d="M15 5l-7 7 7 7"/>', 2.4), more: s('<circle cx="5.5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="18.5" cy="12" r="1.1"/>', 2.6), sel: s('<circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.5 2.5 4.8-5.2"/>'), goto: s('<path d="M20 11.5a7.5 7.5 0 0 1-11.3 6.5L4.5 19.5l1.3-3.9A7.5 7.5 0 1 1 20 11.5z"/>'), plus: s('<path d="M12 5v14M5 12h14"/>', 2.2), x: s('<path d="M6 6l12 12M18 6L6 18"/>', 2.3),
     cam: s('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/>', 1.9),
     photo: s('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/>'),
     doc: s('<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>'),
@@ -8045,12 +8062,14 @@ function chatBuild() {
       <div class="pv-bot"><p class="pv-info" id="pvInfo"></p><div class="pv-th" id="pvTh"></div><div class="pv-line"><input type="text" id="pvCap" maxlength="500" placeholder="Bildunterschrift …" autocomplete="off" enterkeyhint="send" aria-label="Bildunterschrift"><button type="button" class="ch-go" id="pvGo" aria-label="Senden">${I.send}</button></div></div>
     </div>
     <div class="ch-vw" id="chatVw" hidden>
-      <div class="pv-top"><button type="button" class="pv-b" data-vwx aria-label="Schließen">${I.x}</button><span id="vwN"></span><button type="button" class="pv-b" id="vwShare" aria-label="Sichern oder teilen">${I.save}</button></div>
+      <div class="pv-top vw-top"><button type="button" class="pv-b" data-vwx aria-label="Zurück">${I.back}</button><div class="vw-pill"><b id="vwWho"></b><small id="vwN"></small></div><button type="button" class="pv-b" id="vwMore" aria-label="Mehr">${I.more}</button></div>
       <div class="pv-main" id="vwMain"></div>
       <div class="vw-cap" id="vwCap"></div>
+      <div class="vw-bot"><button type="button" class="pv-b" id="vwShare" aria-label="Sichern oder teilen">${I.save}</button><button type="button" class="pv-b" id="vwRe" aria-label="Antworten">${I.reply}</button></div>
+      <div class="vw-mn" id="vwMn" hidden><div class="vw-mbg" data-vwmx></div><div class="vw-mc"><button type="button" data-vwm="go"><span>Im Chat zeigen</span>${I.goto}</button><button type="button" data-vwm="del" class="dg"><span>Löschen</span>${I.trash}</button><p id="vwInfo"></p></div></div>
     </div>
     <div class="ch-mn" id="chatMn" hidden><div class="mn-bg"></div><div class="mn-em" id="mnEm"></div><div class="mn-ac" id="mnAc"></div></div>
-    <div class="ch-sh" id="chatSh" hidden><div class="sh-bg" data-shx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><div class="sh-rows"><button type="button" data-sh="all">Für alle löschen<small></small></button><button type="button" data-sh="me">Für mich löschen<small></small></button><button type="button" data-sh="clr" hidden>Alle Nachrichten löschen<small></small></button></div><button type="button" class="sh-cc" data-shx>Abbrechen</button></div></div>
+    <div class="ch-sh al dl" id="chatSh" hidden><div class="sh-bg" data-shx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><p class="sh-tx" id="shTx" hidden></p><button type="button" class="al-b dg" data-sh="me">Für mich löschen</button><button type="button" class="al-b dg" data-sh="all">Für alle löschen</button><button type="button" class="al-b dg" data-sh="clr" hidden>Alle Nachrichten löschen</button><button type="button" class="al-b sh-cc" data-shx>Abbrechen</button></div></div>
     <div class="ch-sh nt" id="chatFxSh" hidden><div class="sh-bg" data-fxsx></div><div class="sh-card" role="dialog" aria-modal="true" aria-labelledby="fxsT"><b id="fxsT">Fixiert lassen für …</b><div class="sh-rows"><button type="button" data-fxh="24">24 Stunden</button><button type="button" data-fxh="168">7 Tage</button><button type="button" data-fxh="720">30 Tage</button><button type="button" data-fxh="0">Für immer</button></div><button type="button" class="sh-cc" data-fxsx>Abbrechen</button></div></div>
     <div class="ch-sh al" id="chatFxRp" hidden><div class="sh-bg" data-fxsx></div><div class="sh-card" role="alertdialog" aria-modal="true" aria-labelledby="fxrT" aria-describedby="fxrD"><b id="fxrT">Älteste fixierte Nachricht ersetzen?</b><p class="sh-tx" id="fxrD">Wenn du diese Nachricht fixierst, wird die älteste Nachricht ersetzt</p><button type="button" class="al-b" data-fxrp>Ersetzen</button><button type="button" class="al-b sh-cc" data-fxsx>Abbrechen</button></div></div>
     <div class="ch-fxl" id="chatFxL" hidden><div class="fxl-bg" data-fxlx></div><div class="fxl-card" role="dialog" aria-modal="true" aria-labelledby="fxlT"><div class="fxl-hd"><b id="fxlT">Fixierte Nachrichten</b><small id="fxlN"></small><button type="button" class="gf-x" data-fxlx aria-label="Schließen">${I.x}</button></div><div class="fxl-list" id="fxlList"></div><button type="button" class="fxl-all" data-fxlall>Alle lösen</button></div></div>
@@ -8127,6 +8146,13 @@ function chatBuild() {
   });
   // Tastatur: Beschriftungen (öffnen die Auswahl) und Karten in den Blasen
   chatOv.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("label[for], [role=button]")) { e.preventDefault(); e.target.click(); } });
+  // V442: Blatt „Löschen“ / „Chat leeren“ auch ohne Auswahl (aus dem Menü, der Foto-Ansicht und der Chat-Info); in der Auswahl regelt es der Teil darunter
+  $("#chatSh").addEventListener("click", e => {
+    if (chatSel) return;
+    e.stopPropagation(); const t = e.target;
+    if (t.closest("[data-shx]")) { $("#chatSh").hidden = true; chatDelKs = null; return; }
+    const b = t.closest("[data-sh]"); if (b && Date.now() - chatShAt > 500) chatSelDo(b.dataset.sh); // ein versehentlicher Doppel-Tipp zählt nicht
+  });
   // Auswahl-Modus (Löschen): Tippen auf eine Nachricht wählt sie aus, sonst nur Leiste, Frage und Zurück
   chatOv.addEventListener("click", e => {
     if (!chatSel) return;
@@ -8176,6 +8202,11 @@ function chatBuild() {
     const pi = t.closest("[data-pvi]"); if (pi) { chatPvGo(+pi.dataset.pvi); return; }
     if (t.closest("#pvGo")) { chatPvSend(); return; }
     if (t.closest("[data-vwx]")) { chatVwClose(); return; }
+    if (t.closest("#vwRe")) { const k = chatVwK; chatVwClose(); chatReply(k); return; } // V442: Antworten direkt aus der Foto-Ansicht
+    if (t.closest("#vwMore")) { $("#vwMn").hidden = false; return; }
+    if (t.closest("[data-vwmx]")) { $("#vwMn").hidden = true; return; }
+    { const vm = t.closest("[data-vwm]"); if (vm) { const k = chatVwK; $("#vwMn").hidden = true; if (vm.dataset.vwm === "del") chatDelSheet([k]); else { chatVwClose(); chatGoto(k); } return; } }
+    if (t.closest("#vwMain") && !t.closest("video")) { $("#chatVw").classList.toggle("bare"); return; } // Tippen aufs Foto blendet Knöpfe und Text aus (wie bei Signal)
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
   });
   chatPick.addEventListener("click", e => {
@@ -8282,6 +8313,7 @@ function chatBuild() {
     if (t.closest("[data-cimute]")) { chatSuGo("mute"); return; }
     if (t.closest("[data-cifind]")) { chatSuClose(true); chatFindOpen(); return; }
     const mu = t.closest("[data-mu]"); if (mu) { chatMute(+mu.dataset.mu); chatSuBack(); return; }
+    if (t.closest("[data-ciclr]")) { chatClrAsk(); return; } // V442: Chat leeren wie bei WhatsApp in der Chat-Info
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
@@ -8652,7 +8684,7 @@ function chatSuRender() {
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
       <div class="ci-acts"><button type="button" data-cimute class="${chatMuted(chatUid) ? "on" : ""}"><span>${chatMuted(chatUid) ? CHAT_IC.belloff : CHAT_IC.bell}</span>${chatMuted(chatUid) ? "Stumm an" : "Stumm"}</button><button type="button" data-cifind><span>${CHAT_IC.find}</span>Suchen</button></div>
-      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div>`;
+      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
     chatImgs(el); return;
   }
   if (s.mode === "mute") { // Chat stummschalten: keine Mitteilung, keine Leiste, kein Ton – die Nachrichten kommen weiter an
@@ -8782,15 +8814,16 @@ function chatSuBack() {
 }
 // alle Fotos eines Chats (neueste zuletzt)
 var chatPics = c => c.m.filter(m => m.t === "img" && !m.del).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x })).filter(p => !p.x.v && chatImTag(p.x)));
-// „Alle löschen“ (oben links in der Auswahl): fragt in einem Blatt von unten nach, wie bei Signal – an anderer Stelle als der Knopf, ein versehentlicher Doppel-Tipp löscht nichts
-function chatAllAsk() {
-  if (!chatSel) return;
-  const f = chatF(), nm = f ? f.name : "deinem Freund", sh = $("#chatSh");
-  $("#shT").textContent = "Alle Nachrichten in diesem Chat löschen?";
-  sh.querySelector("[data-sh=all]").hidden = true; sh.querySelector("[data-sh=me]").hidden = true;
-  const C = sh.querySelector("[data-sh=clr]"); C.hidden = false; C.querySelector("small").textContent = `Bei ${nm} bleiben sie stehen`;
+// V442: „Chat leeren“ in der Chat-Info: fragt in einem Blatt von unten nach, ein versehentlicher Doppel-Tipp löscht nichts
+function chatClrAsk() {
+  if (!chatUid) return;
+  const f = chatF(), nm = f ? f.name : "deinem Freund", sh = $("#chatSh"); chatDelKs = null;
+  $("#shT").textContent = "Chat leeren?";
+  const tx = $("#shTx"); tx.hidden = false; tx.textContent = `Alle Nachrichten und Fotos verschwinden bei dir. Bei ${nm} bleiben sie stehen.`;
+  sh.querySelector("[data-sh=me]").hidden = true; sh.querySelector("[data-sh=all]").hidden = true; sh.querySelector("[data-sh=clr]").hidden = false;
   chatShAt = Date.now(); sh.hidden = false;
 }
+function chatAllAsk() { chatClrAsk(); }
 // Alle Nachrichten und Fotos dieses Chats von diesem Gerät entfernen
 function chatClear() {
   if (!chatUid) return; chatSelEnd(); chatEdEnd();
@@ -9175,24 +9208,29 @@ function chatSelUpd() {
   const have = new Set(chatConv(chatUid).m.map(m => m.k));
   [...chatSel].forEach(k => { if (!have.has(k)) chatSel.delete(k); }); // inzwischen nicht mehr da
   $("#chatMs").querySelectorAll(".ch-m").forEach(el => el.classList.toggle("on", chatSel.has(el.dataset.k)));
-  $("#chatAll").hidden = !have.size; const f0 = chatF(); $("#chatSelNm").textContent = f0 ? f0.name : ""; $("#chatSelNm").hidden = false; $("#chatSelX").hidden = false;
+  $("#chatAll").hidden = true; const f0 = chatF(); $("#chatSelNm").textContent = f0 ? f0.name : ""; $("#chatSelNm").hidden = false; $("#chatSelX").hidden = false;
   const n = chatSel.size; $("#chatSelN").textContent = n ? `${n} ausgewählt` : "Nachrichten antippen"; $("#chatSel [data-sel=del]").disabled = !n;
 }
 function chatSelTap(k) { if (!chatSel || !chatMsg(k)) return; if (chatSel.has(k)) chatSel.delete(k); else chatSel.add(k); chatSelUpd(); }
-function chatSelAsk() {
-  if (!chatSel) return; chatSelUpd(); if (!chatSel.size) return;
-  const f = chatF(), nm = f ? f.name : "deinem Freund", n = chatSel.size, L = [...chatSel].map(chatMsg);
-  $("#shT").textContent = n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
-  const A = $("#chatSh [data-sh=all]"), M = $("#chatSh [data-sh=me]"); $("#chatSh [data-sh=clr]").hidden = true; M.hidden = false;
-  A.hidden = !L.every(m => m.from === "me" && !m.del); // „Für alle“ geht nur bei eigenen Nachrichten
-  A.querySelector("small").textContent = `Verschwindet auch bei ${nm}`;
-  M.querySelector("small").textContent = `Bei ${nm} bleibt ${n === 1 ? "sie" : "alles"} stehen`;
-  chatShAt = Date.now(); $("#chatSh").hidden = false;
+function chatSelAsk() { if (!chatSel) return; chatSelUpd(); if (chatSel.size) chatDelSheet([...chatSel]); }
+// V442: Löschen wie bei Signal – direkt aus dem Menü, aus der Foto-Ansicht oder aus der Auswahl
+var chatDelKs = null;
+function chatDelSheet(ks) {
+  const f = chatF(), nm = f ? f.name : "deinem Freund", L = ks.map(chatMsg).filter(Boolean), n = L.length; if (!n) return;
+  chatDelKs = L.map(m => m.k);
+  const all = L.every(m => m.from === "me" && !m.del), w = n === 1 ? "diese Nachricht" : `diese ${n} Nachrichten`;
+  $("#shT").textContent = all ? `Für wen möchtest du ${w} löschen?` : n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
+  const tx = $("#shTx"); tx.hidden = all; tx.textContent = `Bei ${nm} ${n === 1 ? "bleibt sie" : "bleiben sie"} stehen.`;
+  const sh = $("#chatSh"); sh.querySelector("[data-sh=me]").hidden = false; sh.querySelector("[data-sh=all]").hidden = !all; sh.querySelector("[data-sh=clr]").hidden = true;
+  chatShAt = Date.now(); sh.hidden = false;
 }
 function chatSelDo(how) {
-  if (!chatSel || !chatUid) return;
-  if (how === "clr") { chatClear(); return; }
-  const ks = [...chatSel].filter(k => chatMsg(k)), n = ks.length; chatSelEnd(); if (!n) return;
+  if (!chatUid) return;
+  $("#chatSh").hidden = true;
+  if (how === "clr") { chatDelKs = null; chatClear(); return; }
+  const ks = (chatDelKs || []).filter(k => chatMsg(k)), n = ks.length; chatDelKs = null;
+  if (chatSel) chatSelEnd(); if (!n) return;
+  if (chatVwK && ks.includes(chatVwK)) chatVwClose();
   if (how === "all") ks.forEach(k => chatDelete(k, true)); else chatDeleteMe(ks);
   chatSave(); chatRender(); chatListUpd();
   toast(n === 1 ? "Nachricht gelöscht" : `${n} Nachrichten gelöscht`);
@@ -9233,7 +9271,8 @@ function chatMenu(k) {
   if (m.x) acts.push(["cp", "Kopieren", I.copy]);
   if (m.t === "img" || m.t === "file") acts.push(["sv", "Sichern", I.save]);
   acts.push(chatPins(chatUid).includes(k) ? ["unpin", "Lösen", I.pinoff] : ["pin", "Fixieren", I.pin]);
-  acts.push(["del", "Löschen", I.trash]); // eigene und fremde Nachrichten: danach lassen sich weitere auswählen
+  acts.push(["sel", "Auswählen", I.sel]); // V442: mehrere Nachrichten auswählen
+  acts.push(["del", "Löschen", I.trash]); // eigene und fremde Nachrichten
   $("#mnEm").innerHTML = CHAT_EMO.map(e => `<button type="button" data-emo="${e}"${e === my ? ' class="on"' : ""} aria-label="Mit ${e} reagieren">${e}</button>`).join("");
   $("#mnAc").innerHTML = acts.map(a => `<button type="button" data-mna="${a[0]}"${a[0] === "del" ? ' class="dg"' : ""}><span>${a[1]}</span>${a[2]}</button>`).join("");
   row.classList.add("lift"); mn.hidden = false;
@@ -9249,7 +9288,8 @@ function chatMenu(k) {
 function chatMenuClose() { const mn = $("#chatMn"); if (!mn || mn.hidden) return; mn.hidden = true; chatMnK = ""; $("#chatMs").querySelectorAll(".lift").forEach(el => el.classList.remove("lift")); }
 function chatMenuAct(a) {
   const k = chatMnK, m = chatMsg(k); if (!m) { chatMenuClose(); return; }
-  if (a === "del") { chatMenuClose(); chatSelStart(k); return; }
+  if (a === "del") { chatMenuClose(); chatDelSheet([k]); return; } // V442: gleich fragen, für wen (wie bei Signal)
+  if (a === "sel") { chatMenuClose(); chatSelStart(k); return; } // mehrere auswählen und löschen
   chatMenuClose();
   if (a === "re") chatReply(k);
   else if (a === "ed") chatEdStart(k);
@@ -9380,7 +9420,7 @@ function chatView(k, i) {
   const el = $("#vwMain");
   el.innerHTML = m.im.map(x => `<div class="pv-pg">${x.v ? `<video controls playsinline preload="none"></video>` : `<img${chatImTag(x)} alt="" draggable="false">`}</div>`).join("");
   chatImgs(el);
-  $("#chatIn").blur(); $("#chatVw").hidden = false;
+  $("#chatIn").blur(); $("#chatVw").classList.remove("bare"); $("#vwMn").hidden = true; $("#chatVw").hidden = false;
   i = Math.max(0, Math.min(m.im.length - 1, i || 0));
   el.scrollTo({ left: i * el.clientWidth, behavior: "auto" }); chatVwSet(i);
 }
@@ -9390,8 +9430,10 @@ function chatVwSet(i) {
   if (old && ox) { const v = old.querySelector("video"); if (v) { try { v.pause(); } catch (e) {} } else if (ox.p && chatBlobs.url(ox.p)) { const im = old.querySelector("img"); if (im) im.src = chatBlobs.url(ox.p); } } // spart Arbeitsspeicher
   chatVwI = i;
   const x = m.im[i], pg = pages[i], f = chatF();
-  $("#vwN").textContent = m.im.length > 1 ? `${i + 1} / ${m.im.length}` : "";
-  $("#vwCap").innerHTML = `<small>${esc(m.from === "me" ? "Du" : f ? f.name : "")} · ${esc(chatDay(m.at))}, ${hm(m.at)}${x.k ? ` · ${x.v ? "Video" : "Foto"} im Original${x.v ? "" : ` · ${x.w} × ${x.h}`}${x.s ? " · " + chatSize(x.s) : ""}` : ""}</small>${m.x ? esc(m.x) : ""}`;
+  $("#vwWho").textContent = m.from === "me" ? "Du" : f ? f.name : "";
+  $("#vwN").textContent = `${chatDay(m.at)}, ${hm(m.at)}` + (m.im.length > 1 ? ` · ${i + 1} von ${m.im.length}` : "");
+  $("#vwInfo").textContent = x.k ? `${x.v ? "Video" : "Foto"} im Original${x.v ? "" : ` · ${x.w} × ${x.h}`}${x.s ? " · " + chatSize(x.s) : ""}` : "";
+  $("#vwCap").innerHTML = m.x ? esc(m.x) : ""; // V442: Name, Zeit und Größe stehen oben bzw. unter „…“
   if (!x.k || !pg) return;
   const tok = chatVwK + ":" + i, cur = () => chatVwK + ":" + chatVwI === tok;
   chatBlobs.load(x.k).then(u => {
