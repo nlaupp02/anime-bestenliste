@@ -1413,6 +1413,7 @@ html.prisc .chat-ov { --cbg: #150C13; --glass: rgba(62, 40, 55, .88); }
    lässt sich von der Seite aus nicht abschalten). Die obere Reihe beginnt deshalb wie der Kopf der Liste 36px unter der Statusleiste, sonst wirkt sie verschwommen. */
 .chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 8px); }
 .standalone .chat-ov { --ctop: calc(env(safe-area-inset-top, 0px) + 36px); }
+#chatAsk { z-index: 47; } /* Rückfrage „Chat leeren?“ liegt über dem Chat */
 .chat-ov { --cbg: #0B0D16; --glass: rgba(40, 43, 60, .86); z-index: 44; padding: 0; display: block; place-items: initial; background: var(--cbg); }
 html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .chat { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--cbg); overflow: hidden; } /* Höhe = sichtbarer Bereich (per JS), das Fenster selbst reicht wie alle Fenster über den Rand */
@@ -2084,7 +2085,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V423</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V424</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2259,6 +2260,14 @@ html:not(.app) .dt { max-width: 560px; }
     <b id="frAskTitle">Als Freund entfernen?</b>
     <p id="frAskText">Ihr seht dann nicht mehr, was der andere gesehen hat. Mit dem Code könnt ihr euch jederzeit wieder hinzufügen.</p>
     <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="frAskOk">Entfernen</button></div>
+  </div>
+</div>
+<div class="ov" id="chatAsk" hidden>
+  <div class="ov-bg" data-close></div>
+  <div class="ov-card ask" role="alertdialog" aria-modal="true" aria-labelledby="chatAskTitle" aria-describedby="chatAskText">
+    <b id="chatAskTitle">Chat leeren?</b>
+    <p id="chatAskText">Alle Nachrichten und Fotos verschwinden bei dir.</p>
+    <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="chatAskOk">Chat leeren</button></div>
   </div>
 </div>
 <div class="ov" id="outAsk" hidden>
@@ -7725,8 +7734,18 @@ function chatBuild() {
   inp.addEventListener("focus", () => chatAttSet(false));
   // Am PC schickt die Eingabetaste ab, am Handy macht sie wie in Messengern eine neue Zeile
   inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(hover: hover) and (pointer: fine)").matches) { e.preventDefault(); chatSubmit(); } });
-  go.addEventListener("pointerdown", e => e.preventDefault()); // die Tastatur bleibt offen
-  go.addEventListener("click", chatSubmit);
+  // Senden, ohne dass die Tastatur zugeht: Am iPhone nimmt ein Tipp auf den Knopf dem Eingabefeld sonst den Fokus weg.
+  // Deshalb wird schon beim Loslassen des Fingers gesendet und der Rest des Tipps (Fokus-Wechsel, Klick) abgebrochen.
+  let goT = 0;
+  const goSend = () => { const had = document.activeElement === inp; chatSubmit(); if (had && document.activeElement !== inp) inp.focus({ preventScroll: true }); };
+  go.addEventListener("pointerdown", e => e.preventDefault());
+  go.addEventListener("mousedown", e => e.preventDefault());
+  go.addEventListener("touchend", e => {
+    const p = e.changedTouches && e.changedTouches[0], el = p && document.elementFromPoint(p.clientX, p.clientY);
+    if (e.cancelable) e.preventDefault(); if (!el || !go.contains(el)) return; // Finger weggezogen: nichts senden
+    goT = Date.now(); goSend();
+  }, { passive: false });
+  go.addEventListener("click", () => { if (Date.now() - goT > 700) goSend(); });
   $("#pvCap").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); chatPvSend(); } });
   const pick = e => { const fs = [...e.target.files]; e.target.value = ""; chatPhotos(fs); };
   $("#chatFP").addEventListener("change", pick);
@@ -7865,11 +7884,17 @@ function chatBuild() {
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
     const cl = t.closest("[data-ciclr]");
-    if (cl) { // zweimal tippen, damit nichts aus Versehen weg ist
-      if (cl.dataset.sure) { chatClear(); return; }
-      cl.dataset.sure = "1"; cl.querySelector("span").textContent = "Wirklich leeren? Noch einmal tippen";
-      setTimeout(() => { if (cl.isConnected) { delete cl.dataset.sure; cl.querySelector("span").textContent = "Chat leeren"; } }, 4000);
+    if (cl) { // eigene Rückfrage an anderer Stelle: zweimal schnell auf dieselbe Zeile tippen leert nichts mehr
+      const f = chatF(), ask = $("#chatAsk");
+      $("#chatAskTitle").textContent = `Chat mit ${f ? f.name : "deinem Freund"} leeren?`;
+      $("#chatAskText").textContent = `Alle Nachrichten und Fotos verschwinden bei dir. Bei ${f ? f.name : "deinem Freund"} bleiben sie.`;
+      ask.dataset.at = Date.now(); ask.hidden = false;
     }
+  });
+  $("#chatAsk").addEventListener("click", e => {
+    const ask = $("#chatAsk");
+    if (e.target.closest("[data-close]")) { ask.hidden = true; return; }
+    if (e.target.closest("#chatAskOk")) { if (Date.now() - +ask.dataset.at < 700) return; ask.hidden = true; chatClear(); } // ein versehentlicher Doppel-Tipp zählt nicht
   });
   su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
   su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
@@ -7880,18 +7905,27 @@ function chatBuild() {
   // Oben genau am sichtbaren Bereich: In Safari und im Claude-Fenster steht die Seite intern 200px weit „gerollt“ (OFF),
   // das Fenster beginnt aber ganz oben auf der Seite. Ohne Ausgleich lag der Kopf des Chats unsichtbar darüber und unten blieb Platz frei.
   const vv = window.visualViewport;
-  let fitSig = "";
+  let fitSig = "", fullH = 0, fullW = 0;
   chatFit = () => {
     if (chatOv.hidden) return;
-    const c = chatOv.firstElementChild, h = Math.round(vv ? vv.height : innerHeight), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
-    c.classList.toggle("kbd", !!vv && innerHeight - vv.height > 120);
-    const full = Math.round(innerHeight); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
+    const vh = vv ? vv.height : innerHeight;
+    // Volle Höhe ohne Tastatur merken. Neuere iPhones verkleinern mit der Tastatur auch innerHeight – dann war die Tastatur nicht mehr zu erkennen
+    // und unter dem Eingabefeld blieb der Abstand für den unteren Bildschirmrand stehen (Lücke zwischen Feld und Tastatur).
+    if (innerWidth !== fullW) { fullW = innerWidth; fullH = 0; } // gedreht: neu messen
+    fullH = Math.max(fullH, innerHeight, vh, navigator.standalone === true && innerWidth === screen.width ? screen.height : 0);
+    const c = chatOv.firstElementChild, h = Math.round(vh), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
+    c.classList.toggle("kbd", fullH - vh > 120);
+    const full = Math.round(fullH); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     const sig = h + "|" + t; if (sig === fitSig && c.style.height) return; fitSig = sig;
     c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); }
   addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true });
+  // App verlassen: das Eingabefeld loslassen. Sonst steht beim Zurückkommen nur die Leiste der Tastatur da – mitten über dem Eingabefeld.
+  const chatLeave = () => { if (chatOv.hidden) return; const a = document.activeElement; if (a && a !== document.body && chatOv.contains(a) && a.blur) a.blur(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) chatLeave(); else if (!chatOv.hidden) { chatFit(); setTimeout(chatFit, 150); setTimeout(chatFit, 450); } });
+  addEventListener("pagehide", chatLeave);
 }
 function chatPickRender() {
   const q = qFold($("#cpQ").value || "");
@@ -8235,8 +8269,22 @@ function chatSubmit() {
   } else if (x) { inp.value = ""; chatGrow(); chatSend("txt", x); }
   chatGoUpd();
 }
+// Kurzer, leiser Ton beim Senden (zwei Töne nach oben). Der Stumm-Schalter des iPhones schaltet ihn mit aus, Musik läuft weiter.
+var chatAC = null;
+function chatSnd() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!chatAC) chatAC = new AC();
+    if (chatAC.state === "suspended") chatAC.resume();
+    const t = chatAC.currentTime + .01, g = chatAC.createGain(), o = chatAC.createOscillator();
+    o.type = "sine"; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(990, t + .09);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.08, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .17);
+    o.connect(g); g.connect(chatAC.destination); o.start(t); o.stop(t + .19);
+  } catch (e) {}
+}
 function chatSend(t, x, extra) {
   const uid = chatUid; if (!uid) return;
+  chatSnd();
   const c = chatConv(uid), m = Object.assign({ k: CHAT_REAL ? E2E.id() : "m" + chatNow().toString(36) + chatRnd(), from: "me", t, x: x || "", at: chatNow() }, extra || {});
   if (CHAT_REAL) m.q = 1; // liegt im Postausgang, bis der Dienst es hat
   const q = chatDraft.re && c.m.find(y => y.k === chatDraft.re);
@@ -8345,7 +8393,7 @@ function chatMediaPrep(file) {
       v.src = u; try { v.load(); } catch (e) {}
     } else {
       const im = new Image();
-      im.onload = async () => { const W = im.naturalWidth, H = im.naturalHeight; let pv = null; if (Math.max(W, H) > 1280 || file.size > 4e5) { try { pv = await chatThumb(im, W, H); } catch (e) {} } done({ w: W, h: H, pv }); };
+      im.onload = async () => { const W = im.naturalWidth, H = im.naturalHeight; let pv = null; if (file.type !== "image/gif" && (Math.max(W, H) > 1280 || file.size > 4e5)) { try { pv = await chatThumb(im, W, H); } catch (e) {} } done({ w: W, h: H, pv }); }; // GIFs ohne stehende Vorschau: sie laufen dann auch in der Blase
       im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); };
       im.src = u;
     }
