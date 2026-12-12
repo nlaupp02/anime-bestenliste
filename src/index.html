@@ -1546,6 +1546,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-tc .tx b { display: block; font-size: 15px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-tc .tx i { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-tc .stamp { flex: none; }
+.ch-tc .tx i.ok { display: flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; } .ch-tc .tx i.ok svg { width: 13px; height: 13px; flex: none; }
 .ch-tc:active, .ch-f:active, .ch-q:active { opacity: .8; }
 .ch-f { background: rgba(0, 0, 0, .24); padding: 9px 12px 9px 9px; min-width: 190px; }
 .ch-b.r .ch-f { background: rgba(255, 255, 255, .16); }
@@ -1773,7 +1774,13 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .gf-by { flex: none; margin: 0; padding: 9px 0 calc(env(safe-area-inset-bottom, 0px) + 9px); text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 .gf-card.kb .gf-by { padding-bottom: 9px; }
 .cp-card { width: min(440px, 100%); max-height: 80vh; display: flex; flex-direction: column; gap: 10px; }
-.cp-hd { display: flex; align-items: center; justify-content: space-between; } .cp-hd b { font-size: 18px; }
+.cp-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .cp-hd b { font-size: 18px; }
+.cp-ht { min-width: 0; } .cp-ht b { display: block; } .cp-ht small { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-ht small:empty { display: none; }
+.cp-sec { margin: 12px 2px 2px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cp-sec:first-child { margin-top: 2px; }
+.cp-it .stamp { width: 44px; height: 44px; font-size: 15px; border-width: 2px; }
+.cp-it.dim img, .cp-it.dim .ph, .cp-it.dim b, .cp-it.dim .stamp { opacity: .5; }
+.cp-it small.nt { display: flex; align-items: center; gap: 4px; color: var(--muted); } .cp-it small.nt svg { width: 13px; height: 13px; flex: none; }
 #cpQ { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); padding: 0 12px; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 .cp-list { overflow-y: auto; overscroll-behavior: contain; display: grid; min-height: 0; }
 .cp-it { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; }
@@ -2260,7 +2267,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V435</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V436</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5370,7 +5377,7 @@ function setMark(id, act, on) {
   // Speichern, Zähler und ggf. Liste neu filtern erst im nächsten Bild, damit der Knopf nicht hängt
   requestAnimationFrame(() => setTimeout(() => {
     if (act === "seen" && !frOv.hidden && frCur && shelfOv.hidden) frShow(frCur); // offenes Freundes-Profil gleich mitziehen
-    if ((tipsIn && tipsIn.length) || document.querySelector(".frw.tip")) { frCardSig = ""; frCards(); tipRow(); } // Tipp gesehen oder gemerkt: Zeile und Reihe anpassen
+    if ((tipsIn && tipsIn.length) || tipsChat(false).length || document.querySelector(".frw.tip")) { frCardSig = ""; frCards(); tipRow(); } // Tipp gesehen oder gemerkt: Zeile und Reihe anpassen
     store(act === "seen" ? KEY.seen : KEY.saved, [...set]);
     if (unsave) store(KEY.saved, [...saved]);
     renderDayTip();
@@ -6349,6 +6356,25 @@ const KEY_TIPS = "cr-top100-tips", KEY_SENT = "cr-top100-tips-sent", KEY_TIPK = 
 var tipsIn = acct.uid ? load(KEY_TIPS, []) : [], tipsOut = acct.uid ? load(KEY_SENT, []) : [];
 if (!Array.isArray(tipsIn)) tipsIn = [];
 if (!Array.isArray(tipsOut)) tipsOut = [];
+// V436: Anime-Tipps aus dem Chat gelten auch als Tipps – in „Tipps von Freunden“, „… empfiehlt dir das“ an der Karte, „schon empfohlen“,
+// „… hat deinen Tipp geschaut“ und beim Erfolg „Tippgeber“. Sie bleiben dabei auf dem Gerät (der Chat ist verschlüsselt), nichts geht zusätzlich an Firebase.
+// Ein Chat-Tipp meldet sich nicht noch einmal als großes Fenster „Neuer Tipp“ – die Nachricht im Chat hat schon Bescheid gesagt.
+var KEY_TIPC = "cr-top100-tips-chatx", KEY_TIPWC = "cr-top100-tips-chat-t0"; // weggeklickte Chat-Tipps (Kennung der Nachricht); ab wann „geschaut“ für Chat-Tipps gemeldet wird
+var tipCx = new Set(load(KEY_TIPC, []) || []); // gilt auch ohne Anmeldung (Beispiel-Chat); beim Abmelden geleert
+function tipsChat(mine) {
+  const db = typeof chatDB !== "undefined" && chatDB && CHAT_ON ? chatDB.c : null, out = [];
+  if (!db) return out;
+  Object.keys(db).forEach(uid => {
+    const c = db[uid]; if (!c || !Array.isArray(c.m)) return;
+    c.m.forEach(m => {
+      if (!m || m.t !== "tip" || m.del || !m.id || (m.from === "me") !== !!mine) return;
+      if (mine) out.push({ to: uid, id: m.id, at: m.at, c: 1 }); else if (m.from === uid && !tipCx.has(m.k)) out.push({ k: "c:" + m.k, from: uid, id: m.id, at: m.at, c: 1 });
+    });
+  });
+  return out;
+}
+var tipsInAll = () => (tipsIn || []).concat(tipsChat(false));
+var tipsOutAll = () => { const s = new Set(tipsOut.map(t => t.to + "|" + t.id)); return tipsOut.concat(tipsChat(true).filter(t => !s.has(t.to + "|" + t.id))); };
 let frAt = 0, frBusy = false, frErrSt = "", frCur = "", frTab = "", frSig = "";
 const frOv = $("#frOv"), frAddOv = $("#frAddOv"), frListOv = $("#frListOv");
 const CODE_AB = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // ohne 0/O und 1/I, damit man sich nicht vertippt
@@ -6470,7 +6496,7 @@ function frCards() {
   if (!cardEls) return;
   // Tipps an mich: ersetzen die Zeile „… hat's gesehen“, bis ich den Titel gesehen oder den Tipp weggeklickt habe
   const fr = new Map([...friends, ...tipFrX].map(f => [f.uid, f])), rec = new Map();
-  (tipsIn || []).slice().sort((a, b) => a.at - b.at).forEach(t => {
+  tipsInAll().sort((a, b) => a.at - b.at).forEach(t => {
     const f = fr.get(t.from); if (!f || seen.has(t.id)) return;
     const l = rec.get(t.id); if (!l) rec.set(t.id, [f]); else if (!l.includes(f)) l.push(f);
   });
@@ -6512,7 +6538,7 @@ var tipSendOv = $("#tipSendOv"), tipOv = $("#tipOv");
 $("#tpsShare").insertAdjacentHTML("afterbegin", ICON.share);
 function tipClear() {
   tipsIn = []; tipsOut = []; tipAt = 0; tipRowSig = ""; tipQ = []; tipI = 0; tipBack = false;
-  [KEY_TIPS, KEY_SENT].forEach(k => store(k, [])); [KEY_TIPK, KEY_TIPW, KEY_TIPD].forEach(k => store(k, null)); try { tipAcctK = new Set(); } catch (e) {}
+  [KEY_TIPS, KEY_SENT].forEach(k => store(k, [])); [KEY_TIPK, KEY_TIPW, KEY_TIPD, KEY_TIPC, KEY_TIPWC].forEach(k => store(k, null)); tipCx = new Set(); try { tipAcctK = new Set(); } catch (e) {}
   if (tipSendOv) { tipSendOv.hidden = true; tipOv.hidden = true; }
   tipRow(true);
 }
@@ -6588,8 +6614,9 @@ function tipNews() {
   if (fresh.length) { const ks = tipsIn.map(t => t.k); tipCalm(() => { store(KEY_TIPK, ks); tipAcctPut(ks); tipShow(fresh); }); return; }
   store(KEY_TIPK, tipsIn.map(t => t.k)); tipAcctPut(tipsIn.map(t => t.k));
   const told = load(KEY_TIPW, null), tw = new Set(Array.isArray(told) ? told : []);
-  const watched = tipsOut.filter(t => { const f = fr.get(t.to); return f && f.seen.includes(t.id); });
-  const nw = watched.filter(t => !tw.has(tipKey(t.to, t.id)));
+  const watched = tipsOutAll().filter(t => { const f = fr.get(t.to); return f && f.seen.includes(t.id); });
+  let t0 = +load(KEY_TIPWC, 0); if (!t0) { t0 = Date.now(); store(KEY_TIPWC, t0); } // Chat-Tipps von vor V436: nicht nachträglich melden
+  const nw = watched.filter(t => !tw.has(tipKey(t.to, t.id)) && !(t.c && t.at < t0));
   store(KEY_TIPW, watched.map(t => tipKey(t.to, t.id)));
   if (Array.isArray(told) && nw.length) {
     const t = nw[0], f = fr.get(t.to), it = items.find(x => x.id === t.id);
@@ -6671,7 +6698,7 @@ $("#tpOpen").addEventListener("click", () => {
 // Gemerkt: Reihe „Tipps von Freunden“ (nicht gesehen, nicht selbst gemerkt, höchstens 20)
 function tipList() {
   const fr = new Map([...friends, ...tipFrX].map(f => [f.uid, f])), by = new Map();
-  (tipsIn || []).forEach(t => {
+  tipsInAll().forEach(t => {
     const f = fr.get(t.from); if (!f || seen.has(t.id) || saved.has(t.id)) return;
     const e = by.get(t.id) || { at: 0, fs: [] }; e.at = Math.max(e.at, t.at); if (!e.fs.includes(f)) e.fs.push(f); by.set(t.id, e);
   });
@@ -6693,6 +6720,7 @@ $("#tipRow").addEventListener("click", e => {
   const d = e.target.closest("[data-del]"); if (d) tipDismiss(d.dataset.del);
 });
 function tipDismiss(id) {
+  { const ck = tipsChat(false).filter(t => t.id === id).map(t => t.k.slice(2)); if (ck.length) { ck.forEach(k => tipCx.add(k)); store(KEY_TIPC, [...tipCx].slice(-500)); if (!tipsIn.some(t => t.id === id)) { frCardSig = ""; frCards(); tipRow(); return; } } }
   if (!user) { if (tipFrX.length) { tipsIn = tipsIn.filter(t => t.id !== id); frCardSig = ""; frCards(); tipRow(); } return; }
   const uid = user.uid, gone = tipsIn.filter(t => t.id === id);
   tipsIn = tipsIn.filter(t => t.id !== id); store(KEY_TIPS, tipsIn);
@@ -6711,7 +6739,7 @@ function tpsRender() {
   img.hidden = !u; if (u) img.src = u;
   $("#tpsTitle").textContent = `${it.title.split(" – ")[0]} empfehlen`;
   $("#tpsFr").innerHTML = friends.map(f => {
-    const sent = tipsOut.some(t => t.to === f.uid && t.id === tpsId), saw = f.seen.includes(tpsId), on = tpsSel.has(f.uid);
+    const sent = tipsOutAll().some(t => t.to === f.uid && t.id === tpsId), saw = f.seen.includes(tpsId), on = tpsSel.has(f.uid);
     return `<button type="button" class="tp-f${sent ? " sent" : ""}" data-uid="${esc(f.uid)}" aria-pressed="${on}"${sent || saw ? " disabled" : ""}><span class="av">${frFace(f)}</span><span class="nm">${esc(f.name)}</span>${sent || saw ? `<small>${sent ? "schon empfohlen" : "hat’s schon gesehen"}</small>` : ""}</button>`;
   }).join("");
   const sel = friends.filter(f => tpsSel.has(f.uid)), go = $("#tpsGo");
@@ -6949,7 +6977,7 @@ var ACHM = (() => {
     ["merk", "帳", "Merkzettel", "br", "10 Titel gemerkt", () => [saved.size, 10]],
     ["dice", "賽", "Würfelglück", "br", "Einen Würfel-Tipp geschaut", () => [(ev.dice || []).some(id => seen.has(id)) ? 1 : 0, 1]],
     ["friend", "友", "Verbündet", "br", "Ersten Freund hinzugefügt", () => [Math.min(friends.length, 1), 1]],
-    ["tips", "送", "Tippgeber", "br", "3 Tipps verschickt", () => [new Set(tipsOut.map(t => t.to + "|" + t.id)).size, 3]],
+    ["tips", "送", "Tippgeber", "br", "3 Tipps verschickt", () => [new Set(tipsOutAll().map(t => t.to + "|" + t.id)).size, 3]],
     ["action", "剣", "Klingenmeister", "sv", "15 Action-Animes", c => [cnt(c.all, G("Action")), 15]],
     ["comedy", "笑", "Lachkrampf", "sv", "15 Comedys", c => [cnt(c.all, G("Comedy")), 15]],
     ["romance", "恋", "Romantiker", "sv", "15 Romanzen", c => [cnt(c.all, G("Romance")), 15]],
@@ -7780,6 +7808,7 @@ function chatAppBadge(n) {
 }
 function chatBadges() {
   if (!CHAT_ON) return;
+  try { tipRow(); frCards(); } catch (e) {} // V436: ein Anime-Tipp im Chat steht auch in „Tipps von Freunden“ und an der Karte
   const n = chatTotal(), tab = $("#tab-seen");
   chatAppBadge(chatFriends().reduce((a, f) => a + (chatMuted(f.uid) ? 0 : chatUnread(f.uid)), 0)); // stumme Chats zählen am App-Symbol nicht mit
   let dot = tab.querySelector(".cdot"); if (!dot) { dot = document.createElement("i"); dot.className = "cdot"; dot.setAttribute("aria-hidden", "true"); tab.append(dot); }
@@ -7865,7 +7894,7 @@ function chatBuild() {
     q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(gT); q.blur(); chatGifLoad(q.value.replace(/\s+/g, " ").trim(), 1); } });
   }
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
-  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card" role="dialog" aria-modal="true" aria-label="Anime schicken"><div class="cp-hd"><b>Anime schicken</b><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="cpQ" placeholder="Titel suchen" autocomplete="off" aria-label="Titel suchen"><div class="cp-list" id="cpList"></div></div>`;
+  chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="ov-card cp-card" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="cp-hd"><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><input type="search" id="cpQ" placeholder="Titel suchen" autocomplete="off" aria-label="Titel suchen"><div class="cp-list" id="cpList"></div></div>`;
   document.body.append(chatPick);
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
   inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
@@ -8121,11 +8150,29 @@ function chatBuild() {
   document.addEventListener("visibilitychange", () => { chatVisAt = Date.now(); if (document.hidden) chatLeave(); else if (!chatOv.hidden) { chatFit(); setTimeout(chatFit, 150); setTimeout(chatFit, 450); } });
   addEventListener("pagehide", chatLeave);
 }
+// V436: Anime empfehlen – oben, was du gesehen hast und der Freund noch nicht; was er schon kennt oder schon von dir hat, steht gedimmt mit Hinweis
 function chatPickRender() {
-  const q = qFold($("#cpQ").value || "");
-  const L = (q ? items.filter(it => qFold(it.title).includes(q)) : byMine).slice(0, 40);
-  $("#cpList").innerHTML = L.length ? L.map(it => { const u = coverOf(it); return `<button type="button" class="cp-it" data-pick="${it.id}">${u ? `<img${coverAttrs(u, "40px")} alt="" loading="lazy" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b>${esc(shortT(it.title))}</b><small>${esc(it.genres.slice(0, 2).join(" · "))}</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></button>`; }).join("") : `<p class="cp-none">Nichts gefunden</p>`;
+  const f = chatF(), q = qFold($("#cpQ").value || ""), fn = f ? esc(f.name.trim().split(/\s+/)[0]) : "";
+  const fs = new Set(f ? f.seen : []), sent = new Set(f ? tipsOutAll().filter(t => t.to === f.uid).map(t => t.id) : []);
+  const to = $("#cpTo"); if (to) to.textContent = f ? "an " + f.name.trim().split(/\s+/)[0] : "";
+  const ok = it => !goneIds.has(it.id) && (!prisc || isRom(it));
+  const row = it => {
+    const u = coverOf(it), saw = fs.has(it.id), was = sent.has(it.id);
+    const sub = was ? `<small class="nt">${I_CHK}Schon empfohlen</small>` : saw ? `<small class="nt">${I_CHK}${fn} hat’s gesehen</small>` : `<small>${esc(it.genres.slice(0, 2).join(" · "))}</small>`;
+    return `<button type="button" class="cp-it${was || saw ? " dim" : ""}" data-pick="${it.id}">${u ? `<img${coverAttrs(u, "40px")} alt="" loading="lazy" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b>${esc(shortT(it.title))}</b>${sub}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></button>`;
+  };
+  const sec = t => `<p class="cp-sec">${t}</p>`;
+  let h = "";
+  if (q) { const L = byMine.filter(it => ok(it) && qFold(it.title).includes(q)).slice(0, 60); h = L.map(row).join(""); }
+  else {
+    const fresh = byMine.filter(it => ok(it) && !fs.has(it.id) && !sent.has(it.id));
+    const a = fresh.filter(it => seen.has(it.id)).slice(0, 60), b = fresh.filter(it => !seen.has(it.id)).slice(0, a.length ? 20 : 60);
+    if (a.length) h += sec(f ? `Du hast’s gesehen, ${fn} noch nicht` : "Von dir gesehen") + a.map(row).join("");
+    if (b.length) h += sec(a.length ? "Weitere Top-Titel" : f ? `Top-Titel, die ${fn} noch nicht kennt` : "Top-Titel") + b.map(row).join("");
+  }
+  $("#cpList").innerHTML = h || `<p class="cp-none">Nichts gefunden</p>`;
 }
+var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // ---- Leiste und Nachrichten fahren mit der Tastatur mit, statt zu springen (nur in der App auf dem Home-Bildschirm) ----
 // Die Kurve ist an der iPhone-Tastatur gemessen: ein Wert je Bild (1/60 s), 0 = alter Platz, 1 = neuer Platz. Sie startet schnell und läuft weich aus.
 var KB_CURVE = [.032, .147, .286, .422, .546, .652, .735, .803, .855, .892, .921, .943, .959, .971, .978, .984, .989, .992, .994, .996, .998, .999, 1];
@@ -8200,10 +8247,15 @@ function chatMsgHTML(m, f) {
   if (m.t === "tip") {
     const it = items.find(i => i.id === m.id); if (!it) return "";
     const u = coverOf(it);
-    return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u, "40px")} data-ik="c${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
+    return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u, "40px")} data-ik="c${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
   }
   if (m.t === "file") return `<div class="ch-b ${r}">${q}<div class="ch-f" role="button" tabindex="0" data-fl>${chatFileIc(m.f.n)}<span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s)}</small></span></div>${txt}${meta}${rx}</div>`;
   return `<div class="ch-b ${r}">${q}${txt}${meta}${rx}</div>`;
+}
+// V436: Stand des Tipps in der Karte – eigener Tipp: hat der Freund ihn geschaut? Erhaltener: schon gesehen oder gemerkt? Sonst die Genres.
+function chatTipSt(it, mine, f) {
+  const st = mine ? (f && f.seen.includes(it.id) ? `${esc(f.name.trim().split(/\s+/)[0])} hat’s gesehen` : "") : seen.has(it.id) ? "Gesehen" : saved.has(it.id) ? "Gemerkt" : "";
+  return st ? `<i class="ok">${I_CHK}${st}</i>` : `<i>${esc(it.genres.slice(0, 2).join(" · "))}</i>`;
 }
 // Nachrichten zeichnen: Vorhandenes bleibt stehen (kein Aufblitzen der Fotos), nur Neues und Geändertes wird gebaut
 function chatRender(bottom) {
@@ -8774,6 +8826,7 @@ function chatSend(t, x, extra) {
   if (!CHAT_REAL && c.m.length > 300) c.m.splice(0, c.m.length - 300).forEach(chatDrop);
   chatSave(); chatRender(true); chatListUpd();
   if (CHAT_DEMO) chatDemoReply(uid, m); else if (CHAT_REAL) chatNet.send(uid, m.k);
+  if (t === "tip" && typeof ACHM !== "undefined" && ACHM) ACHM.check(); // zählt beim Erfolg „Tippgeber“ mit
 }
 // Fotos, Videos und Datei einer Nachricht vom Gerät entfernen
 function chatDrop(m) { (m.im || []).forEach(x => { if (x.k) chatBlobs.del(x.k); if (x.p) chatBlobs.del(x.p); }); if (m.f && m.f.k) chatBlobs.del(m.f.k); }
