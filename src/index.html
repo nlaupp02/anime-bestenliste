@@ -1027,7 +1027,7 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 .fr-form { display: grid; gap: 10px; }
 .fr-in { text-transform: uppercase; letter-spacing: .08em; font-size: 18px; text-align: center; padding: 14px; }
 .fr-in::placeholder { text-transform: none; letter-spacing: normal; font-size: 16px; }
-.fr-mine { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; color: var(--muted); }
+.fr-mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; color: var(--muted); }
 /* Eigener Code: Antippen kopiert ihn, langes Drücken markiert nichts */
 .fr-cp { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 8px 0; cursor: pointer;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -1035,9 +1035,9 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 /* Kopiert: kein grauer Blitz, nur der Haken statt Kopier-Symbol und der Code kurz grün */
 .fr-cp.ok b, .fr-cp.ok svg { color: var(--ok); }
 /* „Neuer Code“: als Knopf erkennbar (vorher nur grauer Text) */
-.fr-newc { display: inline-flex; align-items: center; gap: 7px; justify-self: start; max-width: 100%; min-width: 0; box-sizing: border-box; margin: 12px 0 0; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.fr-newc { display: inline-flex; align-items: center; gap: 7px; flex: none; max-width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
 .fr-newc svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
-.fr-newc.sure { color: #F05A50; border-color: color-mix(in srgb, #F05A50 55%, transparent); border-radius: 16px; line-height: 1.3; }
+.fr-newc.sure { color: #F05A50; border-color: color-mix(in srgb, #F05A50 55%, transparent); }
 .fr-newc span { min-width: 0; }
 .fr-newc.sure svg { color: #F05A50; }
 .fr-newc:disabled { opacity: .5; }
@@ -1045,9 +1045,9 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 .fr-cp svg { width: 15px; height: 15px; flex: none; }
 .fr-cp { white-space: nowrap; }
 @media (max-width: 359px) { .fr-cp .fr-dc { display: none; } }
-.fr-shr { display: inline-flex; align-items: center; gap: 6px; flex: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.fr-shr:active { filter: brightness(.9); }
-.fr-shr svg { width: 15px; height: 15px; }
+/* Schmale iPhones (375 breit): „Neu“ statt „Neuer Code“, damit Code und Knopf in einer Zeile bleiben */
+.fr-newc i { font-style: normal; }
+@media (min-width: 360px) and (max-width: 379px) { .fr-newc i { display: none; } }
 .fr-err { margin: -4px 0 0; font-size: 13.5px; color: var(--warn); text-align: center; }
 .fr-err[hidden] { display: none; }
 /* Profil eines Freundes: kompakt, nicht höher als nötig (auch am iPhone mit Abstand zur Uhr oben) */
@@ -1485,6 +1485,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-day { align-self: center; font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 14px 0 6px; }
 .ch-m { position: relative; display: flex; flex-direction: column; margin-top: 9px; touch-action: pan-y; }
 .ch-m.gp { margin-top: 3px; }
+.ch-m.nf .ch-t { display: none; } /* wie bei Signal: von mehreren Nachrichten hintereinander zeigt nur die letzte Zeit und Haken (siehe chatFoot) */
 .ch-m.l { align-items: flex-start; } .ch-m.r { align-items: flex-end; }
 .ch-m.hasrx { margin-bottom: 15px; }
 .ch-m.lift { z-index: 7; }
@@ -1588,6 +1589,13 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-dr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 8px 52px; } .ch-dr[hidden] { display: none; }
 .dr-it { display: flex; align-items: center; gap: 9px; background: var(--chip); border-radius: 14px; padding: 6px 4px 6px 10px; border-left: 4px solid var(--gold); }
 .dr-it.fl { border-left: 0; padding-left: 8px; }
+.dr-it.ed > svg { width: 17px; height: 17px; flex: none; color: var(--gold); } .dr-it.ed .dr-x b { color: var(--ink); } /* „Nachricht bearbeiten“ über dem Eingabefeld */
+.chat.edm .ch-pl { transform: rotate(45deg); } /* beim Bearbeiten wird das ＋ zum ✕ (abbrechen) */
+.ch-ed { font-style: normal; }
+/* Auswahl (Löschen): oben rechts „Alle löschen“, das Profil macht solange Platz */
+.ch-all { margin-left: auto; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.ch-all[hidden] { display: none; }
+.chat.sel .ch-pf { display: none; }
 .dr-x b { display: block; font-size: 13px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dr-it.fl .dr-x b { color: var(--ink); font-size: 14px; }
 .dr-x small { display: block; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2151,7 +2159,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V427</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V428</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2295,8 +2303,7 @@ html:not(.app) .dt { max-width: 560px; }
     <div class="ov-head"><b class="fr-title" id="frAddTitle">Freund hinzufügen</b><button type="button" class="inst-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <form class="fr-form" id="frForm" autocomplete="off"><input class="lg-in fr-in" id="frIn" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code deines Freundes" aria-label="Code deines Freundes"><button type="submit" class="ov-btn main" id="frGo">Hinzufügen</button></form>
     <p class="fr-err" id="frErr" role="alert" hidden></p>
-    <div class="fr-mine"><button type="button" class="fr-cp" id="frCopy" aria-label="Code kopieren"><span class="fr-dc">Dein Code</span><b id="frMyCode">…</b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="fr-shr" id="frSend"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Schicken</button></div>
-    <button type="button" class="fr-newc" id="frNewCode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 4.500V9h-4.500"/></svg><span>Neuer Code</span></button>
+    <div class="fr-mine"><button type="button" class="fr-cp" id="frCopy" aria-label="Code kopieren"><span class="fr-dc">Dein Code</span><b id="frMyCode">…</b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="fr-newc" id="frNewCode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 4.500V9h-4.500"/></svg><span>Neu<i>er Code</i></span></button></div>
   </div>
 </div>
 <div class="ov" id="frOv" hidden>
@@ -2330,9 +2337,9 @@ html:not(.app) .dt { max-width: 560px; }
 <div class="ov" id="chatAsk" hidden>
   <div class="ov-bg" data-close></div>
   <div class="ov-card ask" role="alertdialog" aria-modal="true" aria-labelledby="chatAskTitle" aria-describedby="chatAskText">
-    <b id="chatAskTitle">Chat leeren?</b>
+    <b id="chatAskTitle">Alle Nachrichten löschen?</b>
     <p id="chatAskText">Alle Nachrichten und Fotos verschwinden bei dir.</p>
-    <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="chatAskOk">Chat leeren</button></div>
+    <div class="ov-row"><button type="button" class="ov-btn" data-close>Abbrechen</button><button type="button" class="ov-btn danger" id="chatAskOk">Alle löschen</button></div>
   </div>
 </div>
 <div class="ov" id="outAsk" hidden>
@@ -6729,20 +6736,20 @@ function frErr(t) { const m = $("#frErr"); m.hidden = !t; m.textContent = t || "
 async function frOpenAdd() {
   frErr(""); $("#frIn").value = ""; frAddOv.hidden = false;
   const c = $("#frMyCode");
-  if (acct.code) { c.textContent = fmtCode(acct.code); prepCodeCard(); return; }
+  if (acct.code) { c.textContent = fmtCode(acct.code); return; }
   c.textContent = "…";
-  try { if (!(await fbUser())) { c.textContent = "–"; return; } c.textContent = fmtCode(await myCode()); prepCodeCard(); }
+  try { if (!(await fbUser())) { c.textContent = "–"; return; } c.textContent = fmtCode(await myCode()); }
   catch (e) { c.textContent = "–"; frErr(e && e.code === "permission-denied" ? "Freunde sind noch nicht eingerichtet: In Firebase fehlen die neuen Regeln." : "Keine Verbindung. Versuch es gleich nochmal."); }
 }
 frAddOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) { frAddOv.hidden = true; document.activeElement && document.activeElement.blur && document.activeElement.blur(); } });
-// „Neuer Code“: zweimal tippen (wie „Chat leeren“). Danach gilt der alte Code nicht mehr, die Freunde bleiben.
+// „Neuer Code“ sitzt neben dem eigenen Code. Zweimal tippen: beim ersten Mal steht „Sicher?“ im Knopf. Danach gilt der alte Code nicht mehr, die Freunde bleiben.
 $("#frNewCode").addEventListener("click", async () => {
   const b = $("#frNewCode"), lb = b.querySelector("span");
-  if (!b.classList.contains("sure")) { b.classList.add("sure"); lb.textContent = "Der alte Code gilt dann nicht mehr. Nochmal tippen"; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("sure"); lb.textContent = "Neuer Code"; }, 4000); return; }
-  clearTimeout(b._t); b.classList.remove("sure"); lb.textContent = "Neuer Code"; b.disabled = true;
+  if (!b.classList.contains("sure")) { b.classList.add("sure"); lb.textContent = "Sicher?"; toast("Der alte Code gilt dann nicht mehr. Zum Bestätigen nochmal tippen.", null, 3800); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("sure"); lb.innerHTML = "Neu<i>er Code</i>"; }, 4000); return; }
+  clearTimeout(b._t); b.classList.remove("sure"); lb.innerHTML = "Neu<i>er Code</i>"; b.disabled = true;
   try {
     if (!FB_HOST) { $("#frMyCode").textContent = fmtCode([...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_AB[x % 32]).join("")); toast("Neuer Code. Der alte gilt nicht mehr."); return; } // ohne Konto (Artefakt): nur zum Ansehen
-    const r = await frCodeRenew(); $("#frMyCode").textContent = fmtCode(r.code); prepCodeCard(); toast(r.gone ? "Neuer Code. Der alte gilt nicht mehr." : "Neuer Code erstellt.");
+    const r = await frCodeRenew(); $("#frMyCode").textContent = fmtCode(r.code); toast(r.gone ? "Neuer Code. Der alte gilt nicht mehr." : "Neuer Code erstellt.");
   } catch (e) { toast("Das hat nicht geklappt. Bitte noch einmal versuchen."); }
   finally { b.disabled = false; }
 });
@@ -6756,82 +6763,7 @@ $("#frCopy").addEventListener("click", async () => {
     b.classList.add("ok"); clearTimeout(b._t);
     b._t = setTimeout(() => { b.classList.remove("ok"); const s2 = b.querySelector("svg"); if (s2 && b.dataset.ic) s2.outerHTML = b.dataset.ic; }, 1500);
   }
-  catch (e) { toast("Kopieren ging hier nicht. Tippe auf „Schicken“."); }
-});
-// Freundes-Code als Bild: Profil-Kachel mit Bild, Name, Rang und Code, damit der Freund sofort sieht, worum es geht.
-// Wird beim Öffnen von „Freund hinzufügen“ frisch gemalt (immer der aktuelle Stand) und liegt beim Tippen auf „Schicken“ schon bereit:
-// Das iPhone erlaubt Teilen nur direkt nach dem Tippen, für langes Malen wäre es dann zu spät.
-// Im Priscilla-Modus rosa mit Liebes-Rang und Romanzen. Geht Teilen mit Bild nicht, wird wie bisher nur der Code geschickt.
-const RT_COL = { 0: "#A3A8C2", 5: "#7CB4F0", 1: "#5FD3A6", 2: "#F2C14E", 3: "#FF8A3D", 4: "#FF3B3B", 6: "#FF3B3B" };
-const RT_COL_P = { 0: "#A3A8C2", 5: "#B9A7EB", 1: "#FF9CC8", 2: "#FF8B6E", 3: "#FF4D6D", 4: "#F6C453" };
-let codeFile = null, codeTok = 0;
-async function codeCard() {
-  if (!acct.code) return null;
-  const me = meNow() || { name: acct.name || "", av: acct.av || "" };
-  const name = [...String(me.name || "")].slice(0, 11).join("").trim() || "Ich";
-  const mine = withGone.filter(it => seen.has(it.id) && (!prisc || isRom(it))), n = mine.length;
-  const R = prisc ? LOVE : RANKS, r = R[R.reduce((a, x, i) => n >= x[0] ? i : a, 0)], rc = (prisc ? RT_COL_P : RT_COL)[r[4]] || "#A3A8C2";
-  const acc = prisc ? "#FF9CC8" : "#F2C14E", king = !prisc && r === RANKS[RANKS.length - 1]; // Dämonenkönig: dunkles Banner, rotes Zeichen (sonst gleich rot wie Dämon)
-  const cnt = {};
-  mine.forEach(it => { let g = MAIN_G[it.key] || it.genres[0]; if (prisc && g === "Romance") g = it.genres.find(x => x !== "Romance"); if (g) cnt[g] = (cnt[g] || 0) + 1; });
-  const fav = (Object.entries(cnt).sort((a, b) => b[1] - a[1])[0] || [""])[0];
-  const sub = " · " + (prisc ? `${n} ${n === 1 ? "Romanze" : "Romanzen"}` : `${n} gesehen` + (fav ? " · " + fav : "")); // im Priscilla-Modus kein Genre: es sind ja alles Romanzen
-  const BODY = 'Murecho, "Helvetica Neue", Arial, sans-serif', KJ = '"Hiragino Mincho ProN", "Anime KJ", "Yu Mincho", "Noto Serif CJK JP", serif', MONO = '"SF Mono", Menlo, Consolas, monospace';
-  try { await Promise.all(["700 40px Murecho", "500 40px Murecho"].map(f => document.fonts.load(f))); } catch (e) {}
-  const S = 1080, c = document.createElement("canvas"); c.width = c.height = S;
-  const x = c.getContext("2d"), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",");
-  const rr = (l, t, w, h, rad) => { x.beginPath(); x.moveTo(l + rad, t); x.arcTo(l + w, t, l + w, t + h, rad); x.arcTo(l + w, t + h, l, t + h, rad); x.arcTo(l, t + h, l, t, rad); x.arcTo(l, t, l + w, t, rad); x.closePath(); };
-  const circ = (cx, cy, rad) => { x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.fill(); };
-  const spaced = (t, px, y, sp, center) => { const ch = [...t], w = ch.reduce((a, k) => a + x.measureText(k).width, 0) + sp * (ch.length - 1); let p = center ? px - w / 2 : px; x.textAlign = "left"; ch.forEach(k => { x.fillText(k, p, y); p += x.measureText(k).width + sp; }); };
-  const parts = (list, y) => { const w = list.reduce((a, [t, f]) => { x.font = f; return a + x.measureText(t).width; }, 0); let p = S / 2 - w / 2; x.textAlign = "left"; list.forEach(([t, f, col]) => { x.font = f; x.fillStyle = col; x.fillText(t, p, y); p += x.measureText(t).width; }); };
-  x.textBaseline = "top";
-  // Grund und Banner in der Rangfarbe, dahinter groß das Rang-Zeichen
-  const BG = prisc ? "#281A25" : "#1B1E2C", BOXF = prisc ? "#1C1019" : "#11131F", MUT = prisc ? "#BFAEB9" : "#B3B7C6";
-  x.fillStyle = BG; x.fillRect(0, 0, S, S);
-  const g = x.createLinearGradient(0, 0, S, 520);
-  g.addColorStop(0, `rgba(${rgb(rc)},.6)`); g.addColorStop(.55, `rgba(${rgb(rc)},.16)`); g.addColorStop(1, `rgba(${rgb(rc)},.05)`);
-  const ring = rc, kjCol = king ? "rgba(255,59,59,.3)" : "rgba(255,255,255,.1)";
-  if (king) { const k = x.createLinearGradient(0, 0, S, 520); k.addColorStop(0, "#3A0610"); k.addColorStop(.6, "#1A060C"); k.addColorStop(1, "#12070D"); x.fillStyle = k; } else x.fillStyle = g;
-  x.fillRect(0, 0, S, 356);
-  x.save(); x.beginPath(); x.rect(0, 0, S, 356); x.clip(); x.fillStyle = kjCol; x.font = `400 500px ${KJ}`; x.textAlign = "right"; x.fillText(r[1], S + 36, -92); x.restore();
-  x.fillStyle = "rgba(236,238,248,.85)"; x.font = `700 28px ${BODY}`; spaced("LASS UNS FREUNDE SEIN!", 56, 48, 3.4, false);
-  // Profilbild mit Ring und Rang-Zeichen
-  x.fillStyle = ring; circ(540, 344, 154); x.fillStyle = BG; circ(540, 344, 146);
-  x.save(); x.beginPath(); x.arc(540, 344, 136, 0, Math.PI * 2); x.clip();
-  let drawn = false;
-  if (me.av && AV_IMG[me.av]) { try { const im = new Image(); im.src = avSrc(me.av); await im.decode(); x.drawImage(im, 404, 208, 272, 272); drawn = true; } catch (e) {} }
-  if (!drawn) { x.fillStyle = "#F47521"; x.fillRect(404, 208, 272, 272); x.fillStyle = "#fff"; x.font = `700 130px ${BODY}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(([...name][0] || "?").toUpperCase(), 540, 350); x.textBaseline = "top"; }
-  x.restore();
-  rr(608, 412, 80, 80, 24); x.fillStyle = BG; x.fill(); x.lineWidth = 5; x.strokeStyle = ring; x.stroke();
-  x.fillStyle = ring; x.font = `700 46px ${KJ}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(r[1], 648, 454); x.textBaseline = "top";
-  // Name, Rang
-  let fs = 72; x.font = `700 ${fs}px ${BODY}`; while (x.measureText(name).width > 940 && fs > 40) { fs -= 4; x.font = `700 ${fs}px ${BODY}`; }
-  x.fillStyle = "#ECEEF8"; x.textAlign = "center"; x.fillText(name, 540, 524 + (72 - fs) / 2);
-  parts([[r[3], `700 36px ${BODY}`, rc], [sub, `700 36px ${BODY}`, MUT]], 622);
-  // Code im Kasten
-  const box = acc; // Code-Kasten immer gleich (gold)
-  rr(88, 712, 904, 208, 40); x.fillStyle = BOXF; x.fill(); x.lineWidth = 4; x.strokeStyle = box; x.stroke();
-  x.fillStyle = MUT; x.font = `700 26px ${BODY}`; spaced("MEIN CODE FÜR DIE ANIME-APP", 540, 744, 3.6, true);
-  x.fillStyle = acc; x.font = `700 100px ${MONO}`; spaced(fmtCode(acct.code), 540, 790, 5, true);
-  parts([["In der App: ", `500 32px ${BODY}`, MUT], ["Profil → Freunde → +", `700 32px ${BODY}`, "#ECEEF8"]], 962);
-  const blob = await new Promise(res => c.toBlob(res, "image/png"));
-  return blob ? new File([blob], "anime-freundes-code.png", { type: "image/png" }) : null;
-}
-function prepCodeCard() {
-  const t = ++codeTok; codeFile = null;
-  codeCard().then(f => { if (t === codeTok) codeFile = f; }).catch(() => {});
-}
-$("#frSend").addEventListener("click", async () => {
-  if (!acct.code || sharing) return;
-  const text = fmtCode(acct.code), f = codeFile;
-  let done = false;
-  if (f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
-    sharing = true;
-    try { await navigator.share({ files: [f], text }); done = true; }
-    catch (e) { done = !!(e && e.name === "AbortError"); } // abgebrochen: nichts weiter tun
-    finally { sharing = false; }
-  }
-  if (!done) shareText(text, "Code kopiert. Jetzt in WhatsApp einfügen.");
+  catch (e) { toast("Kopieren ging hier leider nicht."); }
 });
 // Code im Text finden: getippt („7k4q x2pm“) oder die ganze WhatsApp-Nachricht eingefügt
 const CODE_CH = "[2-9A-HJ-NP-Z]";
@@ -6840,9 +6772,16 @@ function codeIn(t) {
   const m = new RegExp(`(?:^|[^0-9A-Z])(${CODE_CH}{4})[-\\s]?(${CODE_CH}{4})(?![0-9A-Z])`).exec(t);
   return m ? m[1] + m[2] : "";
 }
-$("#frIn").addEventListener("input", () => {
-  const i = $("#frIn"), c = codeIn(i.value);
-  if (c && i.value !== fmtCode(c) && i.value.replace(/[^0-9A-Z]/gi, "").length > 8) i.value = fmtCode(c); // ganze Nachricht eingefügt: nur der Code bleibt stehen
+$("#frIn").addEventListener("input", e => {
+  const i = $("#frIn"), c = codeIn(i.value), an = i.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (c && i.value !== fmtCode(c) && an.length > 8) i.value = fmtCode(c); // ganze Nachricht eingefügt: nur der Code bleibt stehen
+  else if (an.length <= 8) {
+    // Beim Tippen kommt der Strich nach dem vierten Zeichen von selbst (beim Löschen nicht, sonst ließe er sich nie entfernen). Der Zeiger bleibt an seiner Stelle.
+    const del = /^delete/.test((e && e.inputType) || ""), at = i.selectionStart == null ? i.value.length : i.selectionStart;
+    const before = i.value.slice(0, at).replace(/[^0-9A-Za-z]/g, "").length;
+    const v = an.length > 4 ? an.slice(0, 4) + "-" + an.slice(4) : an.length === 4 && !del ? an + "-" : an;
+    if (v !== i.value) { i.value = v; const p = before > 4 || (before === 4 && !del && v.length > 4) ? before + 1 : before; try { i.setSelectionRange(p, p); } catch (x) {} }
+  }
   frErr("");
 });
 $("#frForm").addEventListener("submit", async e => {
@@ -7661,6 +7600,7 @@ var CHAT_IC = (() => {
     reply: s('<path d="M10 7l-5 5 5 5"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/>'), copy: s('<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'),
     save: s('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'), trash: s('<path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>'),
     del: s('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+    edit: s('<path d="M4.500 19.500l1-4.300L16.300 4.400a2.050 2.050 0 0 1 2.900 2.900L8.400 18.100z"/><path d="M14.300 6.400l2.900 2.900"/>'),
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
   };
 })();
@@ -7760,7 +7700,7 @@ function chatTimes() {
   document.querySelectorAll("#chatMs time[data-at]").forEach(e => { const x = chatAgo(+e.dataset.at); if (e.textContent !== x) e.textContent = x; });
   document.querySelectorAll("#frList .fl-when[data-at]").forEach(e => { if (!e.dataset.at) return; const x = chatWhen(+e.dataset.at); if (e.textContent !== x) e.textContent = x; });
 }
-setInterval(() => { if ((chatOv && !chatOv.hidden) || !frListOv.hidden) chatTimes(); }, 20000);
+setInterval(() => { if ((chatOv && !chatOv.hidden) || !frListOv.hidden) { chatTimes(); if (chatOv && !chatOv.hidden) chatFoot(); } }, 20000);
 // Oberfläche (einmal anlegen)
 var chatOv = null, chatPick = null, chatFit = () => {};
 function chatBuild() {
@@ -7769,7 +7709,7 @@ function chatBuild() {
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
     <div class="ch-ms" id="chatMs"></div>
-    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button></div>
+    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button><button type="button" class="ch-all gl" id="chatAll" hidden>Alle löschen</button></div>
     <div class="ch-in">
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
@@ -7864,6 +7804,7 @@ function chatBuild() {
     e.stopPropagation();
     if (t.closest("#chatSh")) { if (t.closest("[data-shx]")) { $("#chatSh").hidden = true; return; } const b = t.closest("[data-sh]"); if (b && Date.now() - chatShAt > 500) chatSelDo(b.dataset.sh); return; } // ein versehentlicher Doppel-Tipp zählt nicht
     if (t.closest("[data-close]")) { chatSelEnd(); return; } // der Zurück-Pfeil beendet zuerst die Auswahl
+    if (t.closest("#chatAll")) { chatAllAsk(); return; }
     const sb = t.closest("[data-sel]"); if (sb) { if (sb.dataset.sel === "x") chatSelEnd(); else chatSelAsk(); return; }
     const row = t.closest("#chatMs .ch-m"); if (row && row.dataset.k && !row.classList.contains("ty")) chatSelTap(row.dataset.k);
   }, true);
@@ -7883,10 +7824,10 @@ function chatBuild() {
     if (t.closest("#chatPf")) { chatTextSave(); $("#chatIn").blur(); chatSuOpen("ci"); return; }
     if (t.closest("#chatGifB")) { chatGifOpen(); return; }
     if (t.closest("#chatDn")) { chatScroll(); return; }
-    if (t.closest("#chatAdd")) { chatAttSet($("#chatAtt").hidden); return; }
+    if (t.closest("#chatAdd")) { if (chatEdK) { chatEdEnd(); return; } chatAttSet($("#chatAtt").hidden); return; } // beim Bearbeiten ist das ＋ ein ✕
     const at = t.closest("#chatAtt [data-att]");
     if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#cpQ").value = ""; chatPickRender(); chatPick.hidden = false; } else if (at.dataset.att === "gif") { chatAttSet(false); chatGifOpen(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
-    const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
+    const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "ed") { chatEdEnd(); return; } if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
     if (t.closest("[data-pvx]")) { chatPvClose(); return; }
     if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
     const pi = t.closest("[data-pvi]"); if (pi) { chatPvGo(+pi.dataset.pvi); return; }
@@ -7995,13 +7936,6 @@ function chatBuild() {
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
-    const cl = t.closest("[data-ciclr]");
-    if (cl) { // eigene Rückfrage an anderer Stelle: zweimal schnell auf dieselbe Zeile tippen leert nichts mehr
-      const f = chatF(), ask = $("#chatAsk");
-      $("#chatAskTitle").textContent = `Chat mit ${f ? f.name : "deinem Freund"} leeren?`;
-      $("#chatAskText").textContent = `Alle Nachrichten und Fotos verschwinden bei dir. Bei ${f ? f.name : "deinem Freund"} bleiben sie.`;
-      ask.dataset.at = Date.now(); ask.hidden = false;
-    }
   });
   $("#chatAsk").addEventListener("click", e => {
     const ask = $("#chatAsk");
@@ -8068,7 +8002,8 @@ function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endg
 function chatGlide(inEl, ms, dyIn, dyMs) {
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
   const dur = (KB_CURVE.length - 1) * 1000 / 60, frames = dy => KB_CURVE.map(p => ({ transform: "translate3d(0," + (dy * (1 - p)).toFixed(2) + "px,0)" }));
-  const run = (el, dy) => { let a = null; try { a = el.animate(frames(dy), { duration: dur, easing: "linear" }); } catch (e) {} if (a) chatGlideA.push(a); return a; };
+  // sofort loslaufen (nicht erst mit dem nächsten Bild): die Tastatur ist zu diesem Zeitpunkt schon unterwegs
+  const run = (el, dy) => { let a = null; try { a = el.animate(frames(dy), { duration: dur, easing: "linear" }); const t = document.timeline && document.timeline.currentTime; if (typeof t === "number") a.startTime = t; } catch (e) {} if (a) chatGlideA.push(a); return a; };
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
     if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; chatGlideEnd = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
@@ -8084,7 +8019,7 @@ var chatNear = () => { const b = $("#chatMs"); return !b || b.scrollHeight - b.s
 var chatScroll = () => { const b = $("#chatMs"); if (!b) return; b.scrollTop = b.scrollHeight; const dn = $("#chatDn"); if (dn) { dn.hidden = true; dn.querySelector("i").hidden = true; } };
 var chatGrow = () => { const t = $("#chatIn"); if (!t) return; const near = chatNear(); t.style.height = "auto"; const h = t.scrollHeight; t.style.height = Math.max(43, Math.min(120, h)) + "px"; t.style.overflowY = h > 120 ? "auto" : "hidden"; if (near) chatScroll(); };
 var chatGifOn = false, chatGifBy = "";
-var chatGoUpd = () => { const on = !!($("#chatIn").value.trim() || chatDraft.file); $("#chatGo").hidden = !on; $("#chatIcs").hidden = on; $("#chatGifB").hidden = !chatGifOn; $("#chatAttGif").hidden = !chatGifOn; }; // Symbole nur im leeren Feld, sonst steht dort der Senden-Knopf
+var chatGoUpd = () => { const on = !!($("#chatIn").value.trim() || chatDraft.file); $("#chatGo").hidden = !on; $("#chatIcs").hidden = on || !!chatEdK; $("#chatGifB").hidden = !chatGifOn; $("#chatAttGif").hidden = !chatGifOn; }; // Symbole nur im leeren Feld, sonst steht dort der Senden-Knopf
 function chatAttSet(on) {
   const p = $("#chatAtt"); if (!p || p.hidden === !on) return;
   const near = chatNear();
@@ -8107,7 +8042,7 @@ function chatImgs(root) {
 var chatTxt = x => esc(x).replace(/\b((?:https?:\/\/|www\.)[^\s<>"']*[^\s<>"'.,;:!?)\]»“])/gi, u => /&quot;|&#|&lt;|&gt;/.test(u) ? u : `<a class="ch-a" href="${/^www\./i.test(u) ? "https://" + u : u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
 function chatMsgHTML(m, f) {
   const I = CHAT_IC, mine = m.from === "me", r = mine ? "r" : "l";
-  const meta = `<span class="ch-t"><time data-at="${m.at}"></time>${mine && !m.del ? `<i class="ch-st"></i>` : ""}</span>`;
+  const meta = `<span class="ch-t">${m.ed && !m.del ? `<i class="ch-ed">Bearbeitet</i>` : ""}<time data-at="${m.at}"></time>${mine && !m.del ? `<i class="ch-st"></i>` : ""}</span>`;
   if (m.del) return `<div class="ch-b ${r} del">${I.del}<span>${mine ? "Du hast diese Nachricht gelöscht" : "Diese Nachricht wurde gelöscht"}</span>${meta}</div>`;
   const rxs = m.rx ? Object.values(m.rx).filter(Boolean) : [], uq = [...new Set(rxs)];
   const rx = rxs.length ? `<button type="button" class="ch-rx" aria-label="Reaktionen">${uq.join("")}${rxs.length > 1 && uq.length === 1 ? " " + rxs.length : ""}</button>` : "";
@@ -8166,15 +8101,28 @@ function chatRender(bottom) {
   chatImgs(box); chatTimes(); chatMarks();
   if (stick) chatScroll();
 }
+// Wie bei Signal: Stehen Nachrichten desselben Absenders mit gleicher Zeitangabe (und gleichem Haken) direkt untereinander,
+// zeigt nur die letzte davon Zeit und Haken. Bearbeitete, gelöschte und nicht gesendete behalten ihre Zeile.
+function chatFoot() {
+  const box = $("#chatMs"); if (!box || !chatUid) return;
+  const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m])), rows = [...box.children];
+  rows.forEach((el, i) => {
+    if (!el.classList.contains("ch-m") || el.classList.contains("ty")) return;
+    const m = by.get(el.dataset.k), nx = rows[i + 1], n = nx && nx.classList.contains("ch-m") && !nx.classList.contains("ty") ? by.get(nx.dataset.k) : null;
+    const hide = !!(m && n && m.from === n.from && !m.del && !n.del && !m.ed && !m.fail && !m.q && chatAgo(m.at) === chatAgo(n.at) && (m.from !== "me" || chatStat(c, m) === chatStat(c, n)));
+    if (el.classList.contains("nf") !== hide) el.classList.toggle("nf", hide);
+  });
+}
 function chatMarks() {
   if (!chatUid || !chatOv || chatOv.hidden) return;
   const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m]));
   $("#chatMs").querySelectorAll(".ch-st").forEach(e => { const row = e.closest(".ch-m"), m = row && by.get(row.dataset.k); if (!m) return; const s = String(chatStat(c, m)); if (e.dataset.s !== s) { e.dataset.s = s; e.innerHTML = chatMark(+s); } });
+  chatFoot();
 }
 // Angefangene Nachricht pro Chat merken (steht beim nächsten Öffnen wieder im Feld, in der Liste als „Entwurf“)
 var chatNewK = "", chatNewN = 0, chatDrT = 0;
 function chatTextSave() {
-  clearTimeout(chatDrT); if (!chatUid || !chatOv) return;
+  clearTimeout(chatDrT); if (!chatUid || !chatOv || chatEdK) return; // beim Bearbeiten steht der Text einer alten Nachricht im Feld: kein Entwurf
   const c = chatConv(chatUid), v = $("#chatIn").value.trim().slice(0, 2000);
   if ((c.dr || "") === v) return;
   if (v) c.dr = v; else delete c.dr;
@@ -8213,7 +8161,7 @@ function chatOpen(uid) {
 }
 function chatClose(now) {
   if (!chatOv) return;
-  chatTextSave(); chatNewK = ""; chatSelEnd(); chatGifClose();
+  chatEdEnd(); chatTextSave(); chatNewK = ""; chatSelEnd(); chatGifClose();
   chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false);
   const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
   $("#chatIn").blur();
@@ -8259,8 +8207,7 @@ function chatSuRender() {
     el.className = "su ci";
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
-      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div>
-      <div class="su-set"><button type="button" class="ci-red" data-ciclr>${ic('<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.400L17 7M10.500 11v5M13.500 11v5"/>')}<span>Chat leeren</span></button></div>`;
+      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div>`;
     chatImgs(el); return;
   }
   if (s.mode === "num") {
@@ -8382,14 +8329,21 @@ function chatSuBack() {
 }
 // alle Fotos eines Chats (neueste zuletzt)
 var chatPics = c => c.m.filter(m => m.t === "img" && !m.del).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x })).filter(p => !p.x.v && chatImTag(p.x)));
-// Chat leeren: alle Nachrichten und Fotos dieses Chats von diesem Gerät entfernen
+// „Alle löschen“ (oben rechts in der Auswahl): fragt erst nach, an anderer Stelle als der Knopf – ein versehentlicher Doppel-Tipp löscht nichts
+function chatAllAsk() {
+  const f = chatF(), nm = f ? f.name : "deinem Freund", ask = $("#chatAsk");
+  $("#chatAskTitle").textContent = "Alle Nachrichten löschen?";
+  $("#chatAskText").textContent = `Alle Nachrichten und Fotos dieses Chats verschwinden bei dir. Bei ${nm} bleiben sie.`;
+  ask.dataset.at = Date.now(); ask.hidden = false;
+}
+// Alle Nachrichten und Fotos dieses Chats von diesem Gerät entfernen
 function chatClear() {
-  if (!chatUid) return;
+  if (!chatUid) return; chatSelEnd(); chatEdEnd();
   const c = chatConv(chatUid); c.m.forEach(chatDrop); c.m = []; delete c.dr; chatNewK = "";
   if (CHAT_REAL) chatNet.ev(chatUid, { t: "cl" }); // gilt auch für die eigenen anderen Geräte
   chatSave(); $("#chatIn").value = ""; chatGrow(); chatGoUpd();
   const el = $("#chatSu"); el.hidden = true; el.innerHTML = ""; chatSu.mode = ""; chatSu.st = [];
-  chatRender(true); chatListUpd(); toast("Chat geleert");
+  chatRender(true); chatListUpd(); toast("Alle Nachrichten gelöscht");
 }
 function chatSuClose(done) {
   const el = $("#chatSu"); if (!el || el.hidden) return;
@@ -8403,6 +8357,8 @@ function chatSuClose(done) {
 // Über dem Eingabefeld: „Antwort an …“ und eine angehängte Datei
 function chatDraftRender() {
   const box = $("#chatDr"), f = chatF(), I = CHAT_IC; let h = "";
+  if (chatEdK && !chatEdOk(chatMsg(chatEdK))) { chatEdK = ""; chatOv.firstElementChild.classList.remove("edm"); $("#chatIn").value = chatEdPrev || ""; chatEdPrev = ""; chatGrow(); } // die Nachricht gibt es nicht mehr
+  if (chatEdK) h += `<div class="dr-it ed">${I.edit}<span class="dr-x"><b>Nachricht bearbeiten</b></span><button type="button" data-drx="ed" aria-label="Bearbeiten abbrechen">${I.x}</button></div>`;
   const m = chatDraft.re && chatMsg(chatDraft.re);
   if (m && !m.del && f) h += `<div class="dr-it"><span class="dr-x"><b>Antwort an ${m.from === "me" ? "dich selbst" : esc(f.name)}</b><small>${esc(chatBody(m, true))}</small></span><button type="button" data-drx="re" aria-label="Antwort verwerfen">${I.x}</button></div>`; else chatDraft.re = "";
   if (chatDraft.file) h += `<div class="dr-it fl">${chatFileIc(chatDraft.file.n)}<span class="dr-x"><b>${esc(chatDraft.file.n)}</b><small>${chatSize(chatDraft.file.s)}</small></span><button type="button" data-drx="file" aria-label="Datei entfernen">${I.x}</button></div>`;
@@ -8410,7 +8366,35 @@ function chatDraftRender() {
   box.innerHTML = h; box.hidden = !h; chatGoUpd();
   if (near) chatScroll();
 }
-function chatReply(k) { const m = chatMsg(k); if (!m || m.del) return; chatDraft.re = k; chatDraftRender(); $("#chatIn").focus({ preventScroll: true }); }
+// ---- Nachricht bearbeiten (wie bei Signal): eigene Textnachrichten, bis 24 Stunden nach dem Senden, höchstens zehnmal. Danach steht „Bearbeitet“ an der Nachricht. ----
+var chatEdK = "", chatEdPrev = "";
+var chatEdOk = m => !!m && m.from === "me" && m.t === "txt" && !m.del && !m.fail && chatNow() - m.at < 864e5 && (m.ed || 0) < 10;
+function chatEdStart(k) {
+  const m = chatMsg(k); if (!chatEdOk(m) || !chatOv) return;
+  const inp = $("#chatIn"); chatAttSet(false);
+  if (!chatEdK) { chatTextSave(); chatEdPrev = inp.value; } // was gerade im Feld stand, ist als Entwurf gemerkt und kommt danach zurück
+  chatEdK = k; chatDraft.re = ""; chatDraft.file = null;
+  inp.value = m.x; chatGrow(); chatOv.firstElementChild.classList.add("edm"); chatDraftRender();
+  inp.focus({ preventScroll: true }); try { inp.setSelectionRange(m.x.length, m.x.length); } catch (e) {}
+}
+function chatEdEnd() {
+  if (!chatEdK) return; chatEdK = "";
+  if (chatOv) chatOv.firstElementChild.classList.remove("edm");
+  const inp = $("#chatIn"); if (inp) { inp.value = chatEdPrev || ""; chatGrow(); } chatEdPrev = "";
+  chatDraftRender();
+}
+function chatEdSave(x) {
+  const k = chatEdK, m = chatMsg(k);
+  if (!chatEdOk(m)) { chatEdEnd(); toast("Diese Nachricht lässt sich nicht mehr bearbeiten."); return; }
+  if (!x) { toast("Der Text ist leer. Zum Entfernen die Nachricht löschen."); return; }
+  if (x !== m.x) {
+    const ts = chatNow(); m.x = x; m.ed = (m.ed || 0) + 1; m.eAt = ts;
+    if (CHAT_REAL) chatNet.ev(chatUid, { t: "ed", r: k, x, ts, n: m.ed });
+    chatSave();
+  }
+  chatEdEnd(); chatRender(); chatListUpd();
+}
+function chatReply(k) { const m = chatMsg(k); if (!m || m.del) return; chatEdEnd(); chatDraft.re = k; chatDraftRender(); $("#chatIn").focus({ preventScroll: true }); }
 function chatGoto(k) {
   const box = $("#chatMs"), el = [...box.children].find(x => x.dataset.k === k); if (!el) { toast("Die Nachricht ist nicht mehr da.", null, 1600); return; }
   box.scrollTo({ top: Math.max(0, el.offsetTop - (box.clientHeight - el.offsetHeight) / 2), behavior: "smooth" });
@@ -8419,6 +8403,7 @@ function chatGoto(k) {
 function chatSubmit() {
   if (!chatUid) return;
   const inp = $("#chatIn"), x = inp.value.replace(/\r/g, "").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
+  if (chatEdK) { chatEdSave(x); chatGoUpd(); return; }
   if (chatDraft.file) {
     const d = chatDraft.file, k = chatKey("f"); chatBlobs.put(k, d.blob); chatDraft.file = null;
     inp.value = ""; chatGrow(); chatSend("file", x, { f: { k, n: d.n, s: d.s, ty: d.ty, rk: chatRk() } });
@@ -8542,13 +8527,13 @@ async function chatGifPick(i) {
 var chatSel = null, chatShAt = 0;
 function chatSelStart(k) {
   if (!chatUid || !chatOv) return;
-  chatSel = new Set(k ? [k] : []); chatAttSet(false); $("#chatIn").blur();
+  chatEdEnd(); chatSel = new Set(k ? [k] : []); chatAttSet(false); $("#chatIn").blur();
   chatOv.firstElementChild.classList.add("sel"); $("#chatSel").hidden = false; $("#chatSh").hidden = true; chatSelUpd();
 }
 function chatSelEnd() {
   if (!chatSel) return; chatSel = null;
   if (!chatOv) return;
-  chatOv.firstElementChild.classList.remove("sel"); $("#chatSel").hidden = true; $("#chatSh").hidden = true;
+  chatOv.firstElementChild.classList.remove("sel"); $("#chatSel").hidden = true; $("#chatSh").hidden = true; $("#chatAll").hidden = true;
   $("#chatMs").querySelectorAll(".ch-m.on").forEach(el => el.classList.remove("on"));
 }
 function chatSelUpd() {
@@ -8556,6 +8541,7 @@ function chatSelUpd() {
   const have = new Set(chatConv(chatUid).m.map(m => m.k));
   [...chatSel].forEach(k => { if (!have.has(k)) chatSel.delete(k); }); // inzwischen nicht mehr da
   $("#chatMs").querySelectorAll(".ch-m").forEach(el => el.classList.toggle("on", chatSel.has(el.dataset.k)));
+  $("#chatAll").hidden = !have.size;
   const n = chatSel.size; $("#chatSelN").textContent = n ? `${n} ausgewählt` : "Nachrichten antippen"; $("#chatSel [data-sel=del]").disabled = !n;
 }
 function chatSelTap(k) { if (!chatSel || !chatMsg(k)) return; if (chatSel.has(k)) chatSel.delete(k); else chatSel.add(k); chatSelUpd(); }
@@ -8586,9 +8572,9 @@ function chatDeleteMe(ks) {
 // „Für alle löschen“ (nur eigene Nachrichten): bei beiden steht danach „Nachricht gelöscht“
 function chatDelete(k, quiet) {
   const m = chatMsg(k); if (!m || m.from !== "me") return;
-  const rm = CHAT_REAL && !m.q ? { s: m.sq || 0, b: (m.im || []).flatMap(x => [x.k, x.p]).concat(m.f ? [m.f.k] : []).filter(Boolean) } : null; // auch beim Dienst entfernen
+  const rm = CHAT_REAL && !m.q ? { s: m.sq || 0, e: (m.es || []).slice(0, 12), b: (m.im || []).flatMap(x => [x.k, x.p]).concat(m.f ? [m.f.k] : []).filter(Boolean) } : null; // auch beim Dienst entfernen
   if (rm) chatNet.ev(chatUid, { t: "d", r: k }, rm);
-  chatDrop(m); ["im", "f", "re", "rx", "id"].forEach(p => delete m[p]); m.t = "txt"; m.x = ""; m.del = 1;
+  chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(p => delete m[p]); m.t = "txt"; m.x = ""; m.del = 1;
   if (chatDraft.re === k) { chatDraft.re = ""; chatDraftRender(); }
   if (!quiet) { chatSave(); chatRender(); chatListUpd(); }
 }
@@ -8606,6 +8592,7 @@ function chatMenu(k) {
   const I = CHAT_IC, mine = m.from === "me", my = (m.rx || {}).me || "";
   chatMnK = k; chatMnDel = false;
   const acts = [["re", "Antworten", I.reply]];
+  if (chatEdOk(m)) acts.push(["ed", "Bearbeiten", I.edit]);
   if (m.x) acts.push(["cp", "Kopieren", I.copy]);
   if (m.t === "img" || m.t === "file") acts.push(["sv", "Sichern", I.save]);
   acts.push(["del", "Löschen", I.trash]); // eigene und fremde Nachrichten: danach lassen sich weitere auswählen
@@ -8627,6 +8614,7 @@ function chatMenuAct(a) {
   if (a === "del") { chatMenuClose(); chatSelStart(k); return; }
   chatMenuClose();
   if (a === "re") chatReply(k);
+  else if (a === "ed") chatEdStart(k);
   else if (a === "cp") chatCopy(m.x);
   else if (a === "sv") chatSaveMsg(m);
 }
@@ -8954,7 +8942,11 @@ var chatNet = (() => {
       return mine ? 0 : 1;
     }
     if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from]; } return 0; }
-    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
+      const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
+      if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
+      return 0; }
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
@@ -9043,6 +9035,7 @@ var chatNet = (() => {
           try {
             const gone = async path => { const r = await api(path, { method: "DELETE" }); if (r.status === 429 || r.status >= 500) throw new Error("net"); };
             if (it.rm.s) await gone("/r/" + p.room + "/m?s=" + it.rm.s);
+            for (const s2 of it.rm.e || []) await gone("/r/" + p.room + "/m?s=" + s2); // auch die bearbeiteten Fassungen
             for (const b of it.rm.b || []) await gone("/r/" + p.room + "/b/" + b);
           } catch (x) { fail = true; break; }
           drop(); touch(it.u); continue;
@@ -9062,6 +9055,10 @@ var chatNet = (() => {
         drop();
         if (m) { delete m.q; m.sq = seq; }
         if (it.mk && c.mk && c.mk[it.mk]) { const mk = c.mk[it.mk]; if (mk.s) api("/r/" + p.room + "/m?s=" + mk.s, { method: "DELETE" }).catch(() => {}); mk.s = seq; }
+        if (!m && e && e.t === "ed") { // beim Dienst bleibt nur die neueste Fassung liegen: ältere werden entfernt
+          const tm = c.m.find(x => x.k === e.r);
+          if (tm) { const old = tm.es || []; tm.es = [seq]; old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
+        }
         if (it.rm) chatDB.q.push({ u: it.u, del: 1, rm: it.rm });
         touch(it.u); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
       }

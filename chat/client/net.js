@@ -152,7 +152,11 @@ var chatNet = (() => {
       return mine ? 0 : 1;
     }
     if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from]; } return 0; }
-    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
+      const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
+      if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
+      return 0; }
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
@@ -241,6 +245,7 @@ var chatNet = (() => {
           try {
             const gone = async path => { const r = await api(path, { method: "DELETE" }); if (r.status === 429 || r.status >= 500) throw new Error("net"); };
             if (it.rm.s) await gone("/r/" + p.room + "/m?s=" + it.rm.s);
+            for (const s2 of it.rm.e || []) await gone("/r/" + p.room + "/m?s=" + s2); // auch die bearbeiteten Fassungen
             for (const b of it.rm.b || []) await gone("/r/" + p.room + "/b/" + b);
           } catch (x) { fail = true; break; }
           drop(); touch(it.u); continue;
@@ -260,6 +265,10 @@ var chatNet = (() => {
         drop();
         if (m) { delete m.q; m.sq = seq; }
         if (it.mk && c.mk && c.mk[it.mk]) { const mk = c.mk[it.mk]; if (mk.s) api("/r/" + p.room + "/m?s=" + mk.s, { method: "DELETE" }).catch(() => {}); mk.s = seq; }
+        if (!m && e && e.t === "ed") { // beim Dienst bleibt nur die neueste Fassung liegen: ältere werden entfernt
+          const tm = c.m.find(x => x.k === e.r);
+          if (tm) { const old = tm.es || []; tm.es = [seq]; old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
+        }
         if (it.rm) chatDB.q.push({ u: it.u, del: 1, rm: it.rm });
         touch(it.u); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
       }
