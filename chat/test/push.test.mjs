@@ -72,12 +72,12 @@ test("Mitteilung: nur an die andere Seite, verschlüsselt für genau dieses Ger�
 
 test("Hintergrund-Dienst der App: öffnet die Nachricht auf dem Gerät und zeigt Name und Text", async () => {
   const nico = await E2E.newIdentity(), lara = await E2E.newIdentity(), pN = await E2E.pair(nico, lara.pub), pL = await E2E.pair(lara, nico.pub);
-  const store = new Map([["p:" + pL.room, { uid: "nico", name: "Nico", mk: pL.mk, me: pL.me }]]), shown = [], handlers = {};
+  const store = new Map([["p:" + pL.room, { uid: "nico", name: "Nico", mk: pL.mk, me: pL.me }]]), shown = [], handlers = {}, badges = [];
   const req = fn => { const q = {}; setTimeout(() => { q.result = fn(); if (q.onsuccess) q.onsuccess(); }, 0); return q; };
   const ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, TextDecoder, atob, btoa, setTimeout, Uint8Array, DataView, JSON, Promise, String, encodeURIComponent,
-    indexedDB: { open: () => req(() => ({ transaction: () => ({ objectStore: () => ({ get: k => req(() => store.get(k)) }) }) })) },
+    indexedDB: { open: () => req(() => ({ transaction: () => ({ objectStore: () => ({ get: k => req(() => store.get(k)), put: (v, k) => { store.set(k, v); return req(() => k); } }) }) })) },
     importScripts: f => vm.runInContext(fs.readFileSync(path.join(dir, "../..", f), "utf8"), ctx) });
-  ctx.globalThis = ctx; ctx.self = { addEventListener: (n, f) => { handlers[n] = f; }, skipWaiting() {}, clients: { claim() {}, matchAll: async () => [] }, registration: { showNotification: async (t, o) => { shown.push({ t, ...o }); } } };
+  ctx.globalThis = ctx; ctx.self = { addEventListener: (n, f) => { handlers[n] = f; }, skipWaiting() {}, clients: { claim() {}, matchAll: async () => [] }, registration: { showNotification: async (t, o) => { shown.push({ t, ...o }); } }, navigator: { setAppBadge: async n => { badges.push(n); } } };
   vm.runInContext(fs.readFileSync(path.join(dir, "../../sw.js"), "utf8"), ctx);
   const push = async data => { let p; handlers.push({ data: data === null ? null : { json: () => data }, waitUntil: x => { p = x; } }); await p; return shown[shown.length - 1]; };
   const pk = async (p, ev) => Buffer.from(await E2E.seal(p, { i: E2E.id(), t: "m", ts: Date.now(), ...ev })).toString("base64");
@@ -89,4 +89,7 @@ test("Hintergrund-Dienst der App: öffnet die Nachricht auf dem Gerät und zeigt
   n = await push({ r: room() }); assert.equal(n.t, "Neue Nachricht"); assert.equal(n.body, "");                // unbekannter Raum
   n = await push(null); assert.equal(n.t, "Neue Nachricht");
   n = await push({ r: pL.room, d: await pk(pN, { k: "txt", x: "<b>x</b> " + "lang ".repeat(80) }) }); assert.ok(n.body.length <= 180);
+  // Zahl am App-Symbol: jede Mitteilung zählt eins weiter, vom Stand, den die App abgelegt hat
+  assert.deepEqual(badges, [1, 2, 3, 4, 5, 6, 7]); assert.equal(store.get("badge"), 7);
+  store.set("badge", 2); await push({ r: pL.room }); assert.equal(badges[badges.length - 1], 3); assert.equal(store.get("badge"), 3);
 });

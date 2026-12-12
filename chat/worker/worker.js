@@ -19,6 +19,9 @@ const PIN_TRIES = 10, PIN_LOCK = 24 * 3600 * 1000;
 const CHUNK = 1048576;                 // Fotos liegen in Stücken von 1 MB
 const MAX_SUBS = 6;                    // Geräte mit Mitteilungen je Raum
 const PUSH_HOSTS = /^https:\/\/([a-z0-9-]+\.)+(push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)\/|^https:\/\/fcm\.googleapis\.com\//; // nur echte Mitteilungs-Dienste (Apple, Google, Mozilla, Microsoft)
+const GIF_HOSTS = /^https:\/\/([a-z0-9-]+\.)*(klipy\.com|klipy\.co|giphy\.com)\//; // nur von hier werden GIFs geholt
+const GIF_MAX = 8 * 1048576;           // größtes GIF, das durchgereicht wird
+const DAY_GIF_Q = 1500, DAY_GIF_F = 6000; // GIF-Suchen und GIF-Bilder je Internet-Anschluss und Tag
 const RE_ROOM = /^[A-Za-z0-9_-]{43}$/, RE_ID = /^[A-Za-z0-9_-]{16,32}$/, RE_UID = /^[A-Za-z0-9:_-]{1,128}$/;
 
 const cors = (req, env) => {
@@ -115,12 +118,96 @@ async function route(req, env) {
   }
   // ---- öffentlicher Schlüssel eines Kontos ----
   if (p[1] === "key" && M === "GET" && RE_UID.test(p[2] || "")) return env.USER.get(env.USER.idFromName(p[2])).fetch("https://do/key");
+  // ---- GIF-Suche: läuft über diesen Dienst, damit der Anbieter nicht sieht, wer sucht. Der Schlüssel liegt nur hier (KLIPY_KEY oder GIPHY_KEY). ----
+  if (p[1] === "gif" && M === "GET") {
+    const by = gifBy(env), ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
+    const use = async (k, max) => (await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=" + k + "&n=1&max=" + max)).status === 200;
+    if (p[2] === "ok") { // ist die Suche eingerichtet? Mit ?probe=1: einmal beim Anbieter nachsehen, ob Ergebnisse kommen (ohne Inhalte zurückzugeben)
+      if (!by || u.searchParams.get("probe") !== "1") return json({ on: !!by, by });
+      if (!(await use("gifp", 40))) return json({ err: "quota" }, 429);
+      try { const r = await gifList(env, "", 1), x = r.items[0]; return json({ on: true, by, n: r.items.length, more: r.more, sample: x ? { pw: x.pw, ph: x.ph, w: x.w, h: x.h, s: x.s, p: new URL(x.p).hostname + new URL(x.p).pathname.replace(/^.*(\.[a-z0-9]+)$/i, "/…$1"), u: new URL(x.u).hostname + new URL(x.u).pathname.replace(/^.*(\.[a-z0-9]+)$/i, "/…$1") } : null }); }
+      catch (e) { const m = String(e && e.message || ""); return json({ on: true, by, err: /^(klipy|giphy) \d{3}$/.test(m) ? m : "netz" }, 502); } // nie die Adresse mit dem Schlüssel zurückgeben
+    }
+    if (!by) return json({ err: "off" }, 404);
+    if (!(await fbUser(req, env))) return json({ err: "auth" }, 401); // nur angemeldete Nutzer der App
+    if (p[2] === "f") { // ein GIF (oder dessen Vorschau) durchreichen
+      const src = u.searchParams.get("u") || ""; if (src.length > 700 || !GIF_HOSTS.test(src)) return json({ err: "bad" }, 400);
+      if (!(await use("giff", DAY_GIF_F))) return json({ err: "quota" }, 429);
+      // Weiterleitungen werden einzeln geprüft: auch das Ziel muss beim Anbieter liegen (sonst ließe sich der Dienst auf fremde Adressen schicken)
+      let r = null, cur = src;
+      try {
+        for (let hop = 0; hop < 3 && !r; hop++) {
+          const x = await fetch(cur, { redirect: "manual", headers: { accept: /\.gif(\?|$)/i.test(cur) ? "image/gif" : "image/*" } });
+          if (x.status >= 300 && x.status < 400) { const loc = x.headers.get("location"); try { cur = loc ? new URL(loc, cur).href : ""; } catch (e) { cur = ""; } if (cur.length > 700 || !GIF_HOSTS.test(cur)) return json({ err: "up" }, 502); }
+          else r = x;
+        }
+      } catch (e) { return json({ err: "up" }, 502); }
+      if (!r) return json({ err: "up" }, 502);
+      const ty = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (!r.ok || !/^image\/(gif|webp|jpeg|png)$/.test(ty)) return json({ err: "up" }, 502);
+      if ((+r.headers.get("content-length") || 0) > GIF_MAX) return json({ err: "big" }, 413);
+      const buf = await r.arrayBuffer(); if (buf.byteLength > GIF_MAX) return json({ err: "big" }, 413);
+      return new Response(buf, { headers: { "content-type": ty } });
+    }
+    if (!p[2]) {
+      if (!(await use("gifq", DAY_GIF_Q))) return json({ err: "quota" }, 429);
+      const q = (u.searchParams.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60), page = Math.max(1, Math.min(20, Math.floor(+u.searchParams.get("page") || 1)));
+      try { const r = await gifList(env, q, page); return json({ by, items: r.items, more: r.more }); } catch (e) { return json({ err: "up" }, 502); }
+    }
+    return json({ err: "not found" }, 404);
+  }
   // ---- ab hier nur mit Firebase-Anmeldung ----
   if (p[1] === "key" || p[1] === "bk") {
     const uid = await fbUser(req, env); if (!uid) return json({ err: "auth" }, 401);
     return env.USER.get(env.USER.idFromName(uid)).fetch(new Request("https://do/" + p[1] + (p[2] ? "/" + p[2] : ""), { method: M, headers: { "content-type": "application/json" }, body: M === "GET" ? undefined : await req.text() }));
   }
   return json({ err: "not found" }, 404);
+}
+
+// ===== GIF-Suche bei Klipy oder GIPHY =====
+// Welcher Anbieter? Liegt ein GIPHY-Schlüssel da, gilt der, sonst Klipy. Ohne Schlüssel gibt es keine GIF-Suche.
+const gifBy = env => env.GIPHY_KEY ? "giphy" : env.KLIPY_KEY ? "klipy" : "";
+// Liefert { items: [{ id, t: Titel, p: Vorschau, pw, ph, u: GIF zum Senden, w, h, s: Bytes }], more }
+async function gifList(env, q, page) {
+  if (gifBy(env) === "giphy") {
+    const u = new URL("https://api.giphy.com/v1/gifs/" + (q ? "search" : "trending"));
+    u.searchParams.set("api_key", env.GIPHY_KEY); if (q) { u.searchParams.set("q", q); u.searchParams.set("lang", "de"); }
+    u.searchParams.set("limit", "24"); u.searchParams.set("offset", String((page - 1) * 24)); u.searchParams.set("rating", "pg-13");
+    const r = await fetch(u, { headers: { accept: "application/json" } }); if (!r.ok) throw new Error("giphy " + r.status);
+    const j = await r.json(), L = Array.isArray(j && j.data) ? j.data : [], pg = (j && j.pagination) || {};
+    return { items: L.map(gifGiphy).filter(Boolean), more: (+pg.offset || 0) + (+pg.count || L.length) < (+pg.total_count || 0) };
+  }
+  const u = new URL("https://api.klipy.com/api/v1/" + encodeURIComponent(env.KLIPY_KEY) + "/gifs/" + (q ? "search" : "trending"));
+  if (q) u.searchParams.set("q", q);
+  u.searchParams.set("page", String(page)); u.searchParams.set("per_page", "24"); u.searchParams.set("locale", "de"); u.searchParams.set("content_filter", "medium"); u.searchParams.set("format_filter", "gif,webp,jpg");
+  const r = await fetch(u, { headers: { accept: "application/json" } }); if (!r.ok) throw new Error("klipy " + r.status);
+  const j = await r.json(), d = j && j.data, L = d && Array.isArray(d.data) ? d.data : Array.isArray(d) ? d : [];
+  return { items: L.map(gifKlipy).filter(Boolean), more: !!(d && d.has_next) };
+}
+const gifNum = (v, f) => { const n = Math.round(+v); return n > 0 && n < 100000 ? n : f; };
+function gifGiphy(it) {
+  const im = it && it.images; if (!im || typeof im !== "object") return null;
+  const pick = (...names) => { for (const n of names) { const x = im[n]; if (x && typeof x.url === "string" && x.url.length < 600 && GIF_HOSTS.test(x.url)) return x; } return null; };
+  const pv = pick("fixed_width_small", "fixed_width_downsampled", "fixed_width", "preview_gif"), full = pick("downsized", "fixed_width", "downsized_medium", "original");
+  if (!pv || !full) return null;
+  return { id: String(it.id || "").slice(0, 64), t: String(it.title || "").slice(0, 80), p: pv.url, pw: gifNum(pv.width, 100), ph: gifNum(pv.height, 100), u: full.url, w: gifNum(full.width, 200), h: gifNum(full.height, 200), s: +full.size || 0 };
+}
+// Klipy legt die Dateien verschachtelt nach Größe (hd, md, sm, xs) und Format (gif, webp, jpg, mp4) ab. Hier wird tolerant gelesen: alles mit einer Adresse zählt.
+function gifKlipy(it) {
+  if (!it || typeof it !== "object" || it.type === "ad") return null;
+  const found = [];
+  const walk = (o, path, depth) => {
+    if (!o || typeof o !== "object" || depth > 5) return;
+    if (typeof o.url === "string") { if (o.url.length < 600 && GIF_HOSTS.test(o.url)) found.push({ path, url: o.url, w: +o.width || 0, h: +o.height || 0, s: +o.size || 0 }); return; }
+    for (const k in o) walk(o[k], path.concat(String(k).toLowerCase()), depth + 1);
+  };
+  walk(it.file || it.files || it, [], 0);
+  const fmt = f => f.path.includes("gif") || /\.gif(\?|$)/i.test(f.url) ? "gif" : f.path.includes("webp") || /\.webp(\?|$)/i.test(f.url) ? "webp" : f.path.includes("jpg") || /\.jpe?g(\?|$)/i.test(f.url) ? "jpg" : "";
+  const size = f => ["xs", "sm", "md", "hd"].find(z => f.path.includes(z)) || "";
+  const best = (fmts, sizes) => { for (const z of sizes) for (const m of fmts) { const x = found.find(f => fmt(f) === m && size(f) === z); if (x) return x; } for (const m of fmts) { const x = found.find(f => fmt(f) === m); if (x) return x; } return null; };
+  const full = best(["gif"], ["md", "sm", "hd", "xs"]); if (!full) return null;
+  const pv = best(["webp", "gif", "jpg"], ["sm", "xs", "md"]) || full;
+  return { id: String(it.slug || it.id || "").slice(0, 64), t: String(it.title || "").slice(0, 80), p: pv.url, pw: gifNum(pv.w, 100), ph: gifNum(pv.h, 100), u: full.url, w: gifNum(full.w, 200), h: gifNum(full.h, 200), s: full.s };
 }
 
 // ===== Ein Raum: Liste verschlüsselter Pakete + Live-Verbindung =====

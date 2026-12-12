@@ -168,7 +168,7 @@ var chatNet = (() => {
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
-      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); }
+      if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
       else if (live && f) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); }
     }
     touch(uid);
@@ -372,10 +372,19 @@ var chatNet = (() => {
     socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
     pairs.clear(); dirty.clear(); S = null; chatDB = null; state = "off";
   }
+  // ---- GIF-Suche: läuft über den eigenen Dienst (der Anbieter sieht nicht, wer sucht) ----
+  let gifSt = null; // { on, by, t }: ist die Suche eingerichtet? Ein „nein“ wird nach 10 Minuten neu gefragt
+  async function gifOk() {
+    if (gifSt && (gifSt.on || Date.now() - gifSt.t < 10 * 60e3)) return gifSt;
+    let j = { on: false, by: "" }; try { const r = await api("/gif/ok"); if (r.status === 200) j = await r.json(); } catch (e) {}
+    return gifSt = { on: !!j.on, by: String(j.by || ""), t: Date.now() };
+  }
+  async function gifFind(q, page) { const r = await authed("/gif?q=" + encodeURIComponent(q || "") + "&page=" + (page || 1)); if (r.status !== 200) throw new Error("gif"); const j = await r.json(); return { items: Array.isArray(j.items) ? j.items : [], more: !!j.more }; }
+  async function gifFile(u) { const r = await authed("/gif/f?u=" + encodeURIComponent(u)); if (r.status !== 200) throw new Error("gif"); return r.blob(); }
   // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
   const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, gifOk, gifFind, gifFile, get state() { return state; } };
 })();

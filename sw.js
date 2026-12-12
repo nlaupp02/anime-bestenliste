@@ -16,6 +16,14 @@ async function note(data) {
   } catch (e) {}
   return { title: String(title).slice(0, 60), body: String(body).replace(/\s+/g, " ").slice(0, 180), tag: "chat-" + (uid || "x"), uid };
 }
+// Zahl am App-Symbol: bei jeder Mitteilung eins mehr. Die App setzt sie beim Öffnen wieder auf den echten Stand (ungelesene Nachrichten).
+async function bump() {
+  try {
+    const d = await db(); if (!d) return;
+    const n = await new Promise(res => { try { const s = d.transaction("b", "readwrite").objectStore("b"), q = s.get("badge"); q.onsuccess = () => { try { const v = (+q.result || 0) + 1; s.put(v, "badge"); res(v); } catch (e) { res(0); } }; q.onerror = () => res(0); } catch (e) { res(0); } });
+    if (n && self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(n);
+  } catch (e) {}
+}
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", e => {
@@ -23,6 +31,7 @@ self.addEventListener("push", e => {
     let data = null; try { data = e.data ? e.data.json() : null; } catch (x) {}
     const n = await note(data);
     await self.registration.showNotification(n.title, { body: n.body, tag: n.tag, lang: "de", icon: "icon-192.png", data: { uid: n.uid } });
+    await bump();
   })());
 });
 self.addEventListener("notificationclick", e => {
