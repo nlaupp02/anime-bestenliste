@@ -2,7 +2,9 @@
 // Diese Datei wird von chat/tools/inline.py in src/index.html eingesetzt (zwischen den Marken „chat-net“).
 var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel liegt beim Dienst, bk: PIN-Sicherung angelegt, peers: { uid: { pub, t } } }
 var KEY_CPUSH = "cr-top100-chatpush"; // { on, id: Kennung dieses Geräts, ep: Adresse beim Mitteilungs-Dienst, rooms: { Raum: wann angemeldet } }
-var chatWin = 300;
+// V445: Hintergrund mit den Skizzen schon beim Start laden und fertig entpacken – beim Öffnen eines Chats ist er sofort da (vorher erst leer, dann das Muster)
+var chatBgIm = (() => { try { const im = new Image(); im.decoding = "async"; im.src = "chat-bg.webp"; if (im.decode) im.decode().catch(() => {}); return im; } catch (e) { return null; } })();
+var CHAT_W0 = 60, chatWin = CHAT_W0, chatNoIn = false, chatOldT = 0; // erst nur die letzten 60 zeichnen (öffnet und sendet schneller), ältere kommen beim Hochscrollen dazu
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {

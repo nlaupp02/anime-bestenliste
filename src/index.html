@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#11131F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="chat-bg.webp" as="image" type="image/webp" fetchpriority="low">
 <meta name="apple-mobile-web-app-title" content="Animes">
 <!-- App: Statusleiste durchsichtig, die Liste läuft unter der Uhr durch (wie bei iPhone-Apps) -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1598,6 +1599,18 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-tc .stamp { flex: none; }
 .ch-tc .tx i.ok { display: flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; } .ch-tc .tx i.ok svg { width: 13px; height: 13px; flex: none; }
 .ch-tc:active, .ch-f:active, .ch-q:active { opacity: .8; }
+/* V445: Link-Vorschau (nur Titel aus der Liste und die eigene App, alles aus der App selbst) */
+.ch-b.lpw { width: min(300px, 80%); }
+.ch-lp { display: flex; gap: 10px; align-items: center; border-radius: 14px; margin: -3px -8px 7px; padding: 8px; background: rgba(0, 0, 0, .26); color: var(--ink); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-b.r .ch-lp { background: rgba(17, 19, 31, .9); }
+.ch-lp img, .ch-lp .ph { width: 46px; height: 66px; border-radius: 8px; object-fit: cover; flex: none; background: var(--chip); display: block; }
+.ch-lp img.ap { width: 50px; height: 50px; border-radius: 12px; }
+.ch-lp .tx { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.ch-lp .tx b { font-size: 14.5px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-lp .tx i, .ch-lp .tx small { font-style: normal; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-lp .tx i { font-size: 12.5px; } .ch-lp .tx small { font-size: 11.5px; opacity: .85; }
+.ch-lp .stamp { flex: none; }
+.ch-lp:active { opacity: .8; }
 .ch-f { background: rgba(0, 0, 0, .24); padding: 9px 12px 9px 9px; min-width: 190px; }
 .ch-b.r .ch-f { background: rgba(255, 255, 255, .16); }
 .ch-fi { width: 34px; height: 42px; border-radius: 6px; background: #7B8198; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; display: grid; place-items: end center; padding-bottom: 6px; flex: none; }
@@ -1620,6 +1633,17 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-none b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 4px; }
 .ch-none em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12.5px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
 .ch-none em svg { width: 13px; height: 13px; color: var(--ok); flex: none; }
+/* V445: Hinweise im Chat auf fester Fläche wie bei WhatsApp – die Skizzen im Hintergrund scheinen nicht mehr durch, die Schrift ist klar lesbar */
+.chat-ov { --cpill: #1B1F2E; --cpill-t: #C6CAD8; }
+html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
+.ch-sys { background: var(--cpill); color: var(--cpill-t); }
+.ch-day { background: var(--cpill); color: var(--cpill-t); padding: 4px 12px; border-radius: 999px; }
+.ch-b.del { background: var(--cpill); color: var(--cpill-t); }
+.ch-older button, .ch-nt button, .ch-ng button { background: var(--cpill); }
+.ch-nt span { background: var(--cpill); color: var(--cpill-t); padding: 7px 12px; border-radius: 12px; }
+.ch-none .nc { display: flex; flex-direction: column; align-items: center; max-width: 320px; padding: 22px 20px 18px; border-radius: 24px; background: var(--cpill); color: var(--cpill-t); }
+.ch-none em { background: rgba(255, 255, 255, .07); }
+.ch-none .av .avr.fr-l { display: grid; place-items: center; font-size: 32px; font-weight: 800; } /* Buchstabe statt Bild: mittig */
 .chat.kbd .ch-none .av, .chat.hxs .ch-none .av { display: none; } /* wenig Platz (Tastatur offen, kleines Handy): ohne Bild */
 /* Eingabe */
 .ch-in { flex: none; position: relative; z-index: 2; padding: 6px 12px calc(env(safe-area-inset-bottom, 0px) + 8px); background: var(--cbg); }
@@ -1636,6 +1660,16 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-cam svg { width: 25px; height: 25px; } .ch-cam[hidden] { display: none; }
 .ch-go { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--gold); color: var(--on-gold); display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ch-go[hidden] { display: none; } .ch-go svg { width: 21px; height: 21px; } .ch-go:active { filter: brightness(.9); }
+/* V445 wie bei Signal: Die Leiste schwebt über den Nachrichten – sie laufen darunter durch. Der Senden-Knopf (Pfeil nach oben) ploppt beim ersten Buchstaben auf. */
+.ch-in { background: none; }
+.ch-hd::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 22px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--cbg) 78%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 60%, transparent); } /* oben genauso weich: Nachrichten hinter dem Kopf stören nicht (ging mit V443 verloren) */
+.chat.pin .ch-hd::before { height: calc(100% + 76px); }
+.ch-in::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--cbg) 72%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 55%, transparent); } /* weicher Übergang: Text hinter der Leiste stört nicht, das Muster bleibt sichtbar */
+.ch-ms { margin-bottom: calc(-1 * var(--cin, 60px)); padding-bottom: calc(var(--cin, 60px) + 8px); }
+.ch-dr .dr-it { background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+#chatGo { animation: goPop .26s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes goPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #chatGo { animation: none; } }
 .ch-dn { position: absolute; right: 12px; top: -48px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; }
 .ch-dn[hidden] { display: none; } .ch-dn svg { width: 19px; height: 19px; }
 .ch-dn i { position: absolute; top: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: #E5534B; border: 2px solid var(--cbg); } .ch-dn i[hidden] { display: none; }
@@ -1655,7 +1689,6 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-pin > button[data-pinx] { width: 38px; height: 38px; border-radius: 50%; border: 0; background: none; color: var(--muted); display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
 .ch-pin > button[data-pinx] svg { width: 15px; height: 15px; }
 .chat.pin .ch-ms { padding-top: calc(var(--ctop) + 114px); }
-.chat.pin::before { height: calc(var(--ctop) + 138px); }
 .chat.sel .ch-pin { display: none; }
 /* Fixieren wie bei Signal: Striche links (welche der fixierten gerade zu sehen ist), Pin rechts öffnet das Menü */
 .ch-pin { padding: 0 5px 0 14px; }
@@ -2388,7 +2421,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V444</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V445</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7876,7 +7909,7 @@ var CHAT_IC = (() => {
     photo: s('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/>'),
     doc: s('<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>'),
     star: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>',
-    send: s('<path d="M5 12h13M13 6l6 6-6 6"/>', 2.4), down: s('<path d="M12 5v13M6 12l6 6 6-6"/>', 2.3),
+    send: s('<path d="M12 19.5V5.5M6 11l6-6 6 6"/>', 2.4), down: s('<path d="M12 5v13M6 12l6 6 6-6"/>', 2.3),
     prof: s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2.4 3.4-3.5 5.5-3.5s4 1.1 5.5 3.5"/>'),
     reply: s('<path d="M10 7l-5 5 5 5"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/>'), copy: s('<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'),
     save: s('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'), trash: s('<path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>'),
@@ -8097,8 +8130,9 @@ function chatBuild() {
   document.body.append(chatPick);
   new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
-  inp.addEventListener("input", () => { chatGrow(); chatGoUpd(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
-  $("#chatMs").addEventListener("click", e => { if (!e.target.closest("[data-older]")) return; const ms = $("#chatMs"), h = ms.scrollHeight; chatWin += 300; chatRender(); ms.scrollTop += ms.scrollHeight - h; }); // ältere dazu, die Stelle bleibt stehen
+  if (window.ResizeObserver) new ResizeObserver(() => chatCin()).observe(chatOv.querySelector(".ch-in")); // Leiste wird höher (mehrzeilig, Antwort an …): unten mehr Platz
+  inp.addEventListener("input", () => { chatGoUpd(); chatGrow(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
+  $("#chatMs").addEventListener("click", e => { if (e.target.closest("[data-older]")) chatOlder(true); }); // ältere dazu, die Stelle bleibt stehen
   inp.addEventListener("focus", () => chatAttSet(false));
   $("#chatFindIn").addEventListener("input", () => { clearTimeout(chatFindT); chatFindT = setTimeout(chatFindRun, 180); });
   $("#chatFindIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(chatFindT); chatFindRun(); e.target.blur(); } });
@@ -8232,7 +8266,7 @@ function chatBuild() {
     const o = e.target.closest("[data-open]"); if (o) { shelfOv.style.zIndex = 46; openShelf(o.dataset.open); }
   });
   ms.addEventListener("contextmenu", e => { const b = e.target.closest(".ch-b"), r = b && b.closest(".ch-m"); if (!r || r.classList.contains("ty")) return; e.preventDefault(); chatMenu(r.dataset.k); });
-  ms.addEventListener("scroll", () => { const far = ms.scrollHeight - ms.scrollTop - ms.clientHeight > 260, dn = $("#chatDn"); if (dn.hidden === far) { dn.hidden = !far; if (!far) dn.querySelector("i").hidden = true; } }, { passive: true });
+  ms.addEventListener("scroll", () => { clearTimeout(chatOldT); if (ms.scrollTop < 1200 && ms.querySelector("[data-older]")) chatOldT = setTimeout(chatOlder, 120); const far = ms.scrollHeight - ms.scrollTop - ms.clientHeight > 260, dn = $("#chatDn"); if (dn.hidden === far) { dn.hidden = !far; if (!far) dn.querySelector("i").hidden = true; } }, { passive: true });
   // Finger: lange drücken = Menü, nach rechts wischen = antworten
   let tp = null;
   const tpEnd = ok => {
@@ -8355,7 +8389,7 @@ function chatBuild() {
     const full = Math.round(fullH); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     if (same) return; fitSig = sig;
-    c.style.height = h + "px"; c.style.top = t + "px"; chatScroll();
+    c.style.height = h + "px"; c.style.top = t + "px"; chatCin(); chatScroll();
     if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, kb && !pre ? 25 : 0); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
@@ -8491,6 +8525,22 @@ function chatImgs(root) {
 }
 // Links in Nachrichten antippbar (nur http, https und www.), alles andere bleibt reiner Text
 var chatTxt = x => esc(x).replace(/\b((?:https?:\/\/|www\.)[^\s<>"']*[^\s<>"'.,;:!?)\]»“])/gi, u => /&quot;|&#|&lt;|&gt;/.test(u) ? u : `<a class="ch-a" href="${/^www\./i.test(u) ? "https://" + u : u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+// V445: Sichere Link-Vorschau – nur für Crunchyroll-Serien aus der Liste und Links zu dieser App. Alles kommt aus der App selbst (Cover, Titel, Wertung),
+// es wird nichts aus dem Netz nachgeladen und niemand erfährt, dass ein Link angesehen wurde. Fremde Links bleiben reiner Text.
+var chatCrIdx = null;
+function chatLp(x) {
+  if (!x || !/https?:\/\/|www\./i.test(x)) return "";
+  for (const u of x.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || []) {
+    const m = /^(?:https?:\/\/)?(?:www\.)?crunchyroll\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?series\/([A-Z0-9]{6,})/i.exec(u);
+    if (m) {
+      if (!chatCrIdx) { chatCrIdx = new Map(); items.forEach(it => { const c = crLinkOf(it), k = c && /^(?:series\/)?([A-Z0-9]{6,})(?:\/|$)/i.exec(c); if (k && !chatCrIdx.has(k[1].toUpperCase())) chatCrIdx.set(k[1].toUpperCase(), it); }); }
+      const it = chatCrIdx.get(m[1].toUpperCase());
+      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c, "46px")} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>crunchyroll.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
+    }
+    if (/^(?:https?:\/\/)?nlaupp02\.github\.io\/anime-bestenliste(?:[\/?#]|$)/i.test(u)) return `<a class="ch-lp" href="${esc(/^https?:/i.test(u) ? u : "https://" + u)}" target="_blank" rel="noopener noreferrer nofollow"><img class="ap" src="icon-192.png" alt="" draggable="false"><span class="tx"><b>Die besten Animes auf Crunchyroll</b><i>Die Anime-Bestenliste</i><small>nlaupp02.github.io</small></span></a>`;
+  }
+  return "";
+}
 function chatMsgHTML(m, f) {
   const I = CHAT_IC, mine = m.from === "me", r = mine ? "r" : "l";
   const meta = `<span class="ch-t">${m.ed && !m.del ? `<i class="ch-ed">Bearbeitet</i>` : ""}${chatFxS.has(m.k) && !m.del ? `<i class="ch-pi">${I.pin}</i>` : ""}<time data-at="${m.at}"></time>${mine && !m.del ? `<i class="ch-st"></i>` : ""}</span>`;
@@ -8511,12 +8561,24 @@ function chatMsgHTML(m, f) {
     return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u, "40px")} data-ik="c${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
   }
   if (m.t === "file") return `<div class="ch-b ${r}">${q}<div class="ch-f" role="button" tabindex="0" data-fl>${chatFileIc(m.f.n)}<span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s)}</small></span></div>${txt}${meta}${rx}</div>`;
-  return `<div class="ch-b ${r}">${q}${txt}${meta}${rx}</div>`;
+  const lp = chatLp(m.x);
+  return `<div class="ch-b ${r}${lp ? " lpw" : ""}">${q}${lp}${txt}${meta}${rx}</div>`;
 }
 // V436: Stand des Tipps in der Karte – eigener Tipp: hat der Freund ihn geschaut? Erhaltener: schon gesehen oder gemerkt? Sonst die Genres.
 function chatTipSt(it, mine, f) {
   const st = mine ? (f && f.seen.includes(it.id) ? `${esc(f.name.trim().split(/\s+/)[0])} hat’s gesehen` : "") : seen.has(it.id) ? "Gesehen" : saved.has(it.id) ? "Gemerkt" : "";
   return st ? `<i class="ok">${I_CHK}${st}</i>` : `<i>${esc(it.genres.slice(0, 2).join(" · "))}</i>`;
+}
+// Höhe der schwebenden Leiste: so viel Platz bleibt unter der letzten Nachricht frei. Steht man unten, bleibt man unten.
+function chatCin() {
+  if (!chatOv) return; const cin = chatOv.querySelector(".ch-in"), c = chatOv.firstElementChild; if (!cin) return;
+  const v = Math.round(cin.offsetHeight) + "px"; if (!cin.offsetHeight || c.style.getPropertyValue("--cin") === v) return;
+  const nb = chatNear(); c.style.setProperty("--cin", v); if (nb) chatScroll();
+}
+// Ältere Nachrichten dazuholen, sobald man oben ankommt (erst wenn das Wischen ausgelaufen ist, sonst stoppt das iPhone den Schwung)
+function chatOlder(force) {
+  const ms = $("#chatMs"); if (!ms || !chatUid || !ms.querySelector("[data-older]") || (!force && ms.scrollTop >= 1200)) return;
+  const h = ms.scrollHeight, top = ms.scrollTop; chatWin += 150; chatNoIn = true; chatRender(); chatNoIn = false; ms.scrollTop = top + ms.scrollHeight - h;
 }
 // Nachrichten zeichnen: Vorhandenes bleibt stehen (kein Aufblitzen der Fotos), nur Neues und Geändertes wird gebaut
 function chatRender(bottom) {
@@ -8556,12 +8618,12 @@ function chatRender(bottom) {
     want.push({ key: m.k, cls: `ch-m ${m.from === "me" ? "r" : "l"}${grp(pv, m) ? " gp" : ""}${grp(m, nx) ? " gn" : ""}${!m.del && m.rx && Object.values(m.rx).some(Boolean) ? " hasrx" : ""}`, html });
   });
   if (chatPf.ty && chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
-  if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `<span class="av">${frFace(f)}</span><b>${esc(f.name)}</b><span>Schreib die erste Nachricht oder über ＋ einen Anime-Tipp.</span><em><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Ende-zu-Ende verschlüsselt</em>` });
+  if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `<div class="nc"><span class="av">${frFace(f)}</span><b>${esc(f.name)}</b><span>Schreib die erste Nachricht oder über ＋ einen Anime-Tipp.</span><em><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Ende-zu-Ende verschlüsselt</em></div>` });
   const have = new Map([...box.children].map(el => [el.dataset.k, el])), first = !box.childElementCount;
   let prev = null;
   want.forEach(w => {
     let el = have.get(w.key);
-    if (el) have.delete(w.key); else { el = document.createElement("div"); el.dataset.k = w.key; el._h = null; if (!first) { el.dataset.in = "1"; setTimeout(() => { delete el.dataset.in; }, 320); } } // neue Nachricht gleitet kurz herein
+    if (el) have.delete(w.key); else { el = document.createElement("div"); el.dataset.k = w.key; el._h = null; if (!first && !chatNoIn) { el.dataset.in = "1"; setTimeout(() => { delete el.dataset.in; }, 320); } } // neue Nachricht gleitet kurz herein
     if (el._h !== w.html) {
       const old = new Map([...el.querySelectorAll("img[data-ik]")].map(i => [i.dataset.ik, i]));
       el.innerHTML = w.html; el._h = w.html;
@@ -8622,11 +8684,12 @@ function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
   if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { chatWait(() => chatOpen(uid)); return; } if (g) { chatSuAfter = uid; chatSuOpen(g); return; } } // echter Chat: PIN festlegen oder (neues Gerät) eingeben
   else if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = uid; chatSuOpen("setup"); return; } // beim ersten Chat: erst der Start-Screen mit PIN
-  chatBuild(); chatSelEnd(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = 300; chatFxK = ""; chatNtOpen.clear();
+  chatBuild(); chatSelEnd(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = CHAT_W0; chatFxK = ""; chatNtOpen.clear();
   if (CHAT_REAL) chatNet.check(uid); // hat der Freund die Chats zurückgesetzt (neuer Schlüssel)? Dann gleich den neuen nehmen
   if (CHAT_REAL) chatNet.gifOk().then(g => { chatGifOn = g.on; chatGifBy = g.by; if (chatOv && !chatOv.hidden) chatGoUpd(); }); // GIF-Knopf im Eingabefeld nur, wenn die Suche beim Dienst eingerichtet ist
   const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.t !== "sys" && x.at > c.rMe && !x.del);
   chatNewK = neu.length ? neu[0].k : ""; chatNewN = neu.length; // Linie „Neue Nachrichten“ vor der ersten ungelesenen
+  if (neu.length) chatWin = Math.max(CHAT_W0, c.m.length - c.m.indexOf(neu[0]) + 20); // die Linie muss mit drin sein
   c.rMe = chatNow(); chatSave(); if (CHAT_REAL) chatNet.read(uid);
   const was = chatOv.hidden || chatOv.classList.contains("out"), su = $("#chatSu"); su.hidden = true; su.innerHTML = ""; chatSu.mode = ""; // „out“: schließt gerade noch → neu hereinschieben
   chatOv.classList.remove("out", "solo");
@@ -9063,13 +9126,18 @@ function chatBanHide(now) {
   b.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(calc(-100% - 40px))", opacity: 0 }], { duration: 240, easing: "ease-in" }).onfinish = () => { b.hidden = true; };
 }
 // Kurzer, leiser Ton beim Senden (zwei Töne nach oben). Der Stumm-Schalter des iPhones schaltet ihn mit aus, Musik läuft weiter.
-var chatAC = null;
+// Der Ton läuft nur kurz an und wird gleich wieder pausiert: solange eine Seite Ton offen hält, schaltet das iPhone die Tastenklicks ab.
+var chatAC = null, chatACT = 0;
+function chatACOff() { try { if (chatAC && chatAC.state === "running") chatAC.suspend(); } catch (e) {} }
 function chatSnd(kind) { // "in": eine Nachricht kommt im offenen Chat an (zwei Töne nach unten, leiser); sonst: gesendet
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {} // mischt sich mit Musik, Stumm-Schalter gilt
     if (!chatAC) chatAC = new AC();
-    if (chatAC.state === "suspended") chatAC.resume();
-    if (kind === "prime") return; // nur bereit machen: das iPhone erlaubt Ton erst nach einem Tipp
+    clearTimeout(chatACT);
+    if (chatAC.state !== "running") chatAC.resume();
+    if (kind === "prime") { chatACT = setTimeout(chatACOff, 80); return; } // nur freischalten: das iPhone erlaubt Ton erst nach einem Tipp
+    chatACT = setTimeout(chatACOff, 450);
     const inn = kind === "in", t = chatAC.currentTime + .01, g = chatAC.createGain(), o = chatAC.createOscillator();
     o.type = "sine"; o.frequency.setValueAtTime(inn ? 740 : 620, t); o.frequency.exponentialRampToValueAtTime(inn ? 520 : 990, t + (inn ? .11 : .09));
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(inn ? .055 : .08, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + (inn ? .2 : .17));
@@ -9084,7 +9152,7 @@ function chatSend(t, x, extra) {
   const q = chatDraft.re && c.m.find(y => y.k === chatDraft.re);
   if (q && !q.del) { m.re = { k: q.k, from: q.from, x: chatBody(q, true).slice(0, 140) }; if (q.t === "img" && q.im[0] && chatImTag(q.im[0])) m.re.im = q.im[0].u ? { u: q.im[0].u } : { k: q.im[0].p || q.im[0].k }; }
   chatDraft.re = ""; chatDraftRender();
-  c.m.push(m); c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT);
+  c.m.push(m); c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT); chatWin = CHAT_W0; // springt eh nach unten: oben wieder weniger zeichnen
   if (!CHAT_REAL && c.m.length > 300) c.m.splice(0, c.m.length - 300).forEach(chatDrop);
   chatSave(); chatRender(true); chatListUpd();
   if (CHAT_DEMO) chatDemoReply(uid, m); else if (CHAT_REAL) chatNet.send(uid, m.k);
@@ -9480,7 +9548,9 @@ function chatDemoReply(uid, m) {
 // Diese Datei wird von chat/tools/inline.py in src/index.html eingesetzt (zwischen den Marken „chat-net“).
 var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel liegt beim Dienst, bk: PIN-Sicherung angelegt, peers: { uid: { pub, t } } }
 var KEY_CPUSH = "cr-top100-chatpush"; // { on, id: Kennung dieses Geräts, ep: Adresse beim Mitteilungs-Dienst, rooms: { Raum: wann angemeldet } }
-var chatWin = 300;
+// V445: Hintergrund mit den Skizzen schon beim Start laden und fertig entpacken – beim Öffnen eines Chats ist er sofort da (vorher erst leer, dann das Muster)
+var chatBgIm = (() => { try { const im = new Image(); im.decoding = "async"; im.src = "chat-bg.webp"; if (im.decode) im.decode().catch(() => {}); return im; } catch (e) { return null; } })();
+var CHAT_W0 = 60, chatWin = CHAT_W0, chatNoIn = false, chatOldT = 0; // erst nur die letzten 60 zeichnen (öffnet und sendet schneller), ältere kommen beim Hochscrollen dazu
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {
