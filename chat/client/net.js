@@ -160,13 +160,15 @@ var chatNet = (() => {
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
       if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
       return 0; }
-    if (ev.t === "pn") { // fixiert oder gelöst (gilt für beide Seiten): die neueste Angabe zählt
-      const ts = Math.min(+ev.ts || now, now + 6e5);
-      if (ts > (c.pAt || 0)) { c.pAt = ts; const m = find(ev.r); if (m && !m.del) c.pin = m.k; else delete c.pin; }
+    if (ev.t === "fx") { if (typeof ev.r === "string") chatFxApply(c, from, { r: ev.r, on: ev.on, u: ev.u, ts: Math.min(+ev.ts || now, now + 6e5) }); return 0; } // fixiert oder gelöst: je Nachricht zählt die neueste Angabe
+    if (ev.t === "pn") { // aus V430 (nur eine fixierte Nachricht): als Fixieren der einen und Lösen der übrigen lesen
+      const ts = Math.min(+ev.ts || now, now + 6e5); chatFxMig(c);
+      Object.keys(c.fx || {}).forEach(k => { if (k !== ev.r && c.fx[k].on) chatFxApply(c, from, { r: k, on: 0, ts }); });
+      if (typeof ev.r === "string" && ev.r) chatFxApply(c, from, { r: ev.r, on: 1, u: 0, ts });
       return 0; }
     if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
-    if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; } return 0; }   // auf einem anderen eigenen Gerät geleert
+    if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; delete c.nt; delete c.fx; } return 0; }   // auf einem anderen eigenen Gerät geleert
     if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen
       if (mine && Array.isArray(ev.r)) { const ks = new Set(ev.r.filter(x => typeof x === "string").slice(0, 100)), gone = c.m.filter(m => ks.has(m.k)); if (gone.length) { gone.forEach(chatDrop); c.m = c.m.filter(m => !ks.has(m.k)); } }
       return 0; }
@@ -275,7 +277,7 @@ var chatNet = (() => {
         if (it.mk && c.mk && c.mk[it.mk]) { const mk = c.mk[it.mk]; if (mk.s) api("/r/" + p.room + "/m?s=" + mk.s, { method: "DELETE" }).catch(() => {}); mk.s = seq; }
         if (!m && e && e.t === "ed") { // beim Dienst bleibt nur die neueste Fassung liegen: ältere werden entfernt
           const tm = c.m.find(x => x.k === e.r);
-          if (tm) { const old = tm.es || []; tm.es = [seq]; old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
+          if (tm && tm.from === "me") { const old = tm.es || []; tm.es = [seq]; old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
         }
         if (it.rm) chatDB.q.push({ u: it.u, del: 1, rm: it.rm });
         touch(it.u); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
@@ -402,7 +404,8 @@ var chatNet = (() => {
   // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
   const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
+  async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, get state() { return state; } };
 })();
