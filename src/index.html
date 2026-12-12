@@ -1697,11 +1697,12 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-gifb[hidden] { display: none; }
 /* GIF-Suche wie bei Signal: Blatt von unten über die ganze Breite, ✕ links, Titel in der Mitte, Suchfeld mit Lupe, drei Spalten bis zum Rand */
 #chatGif { padding-left: 0; padding-right: 0; }
+#chatGif > .ov-bg { background: #000; }
 .gf-card { position: relative; width: 100%; max-width: 520px; height: min(80vh, 680px); display: flex; flex-direction: column; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); animation: gfIn .3s cubic-bezier(.2, .85, .25, 1); }
 @keyframes gfIn { from { transform: translateY(28%); opacity: .4; } }
 /* Auf dem Handy: oben angesetzt und fast bildschirmhoch. So bleibt das Fenster stehen, wenn die Tastatur kommt – es wird nur unten kürzer (siehe chatGifFit) */
 .app #chatGif { align-items: start; }
-.app .gf-card { height: 100%; max-height: 100%; }
+.app .gf-card { height: 100%; max-height: none; } /* die genaue Höhe setzt chatGifFit */
 .standalone #chatGif { padding: 0 0 200px; }
 .standalone .gf-card { margin-top: calc(env(safe-area-inset-top, 0px) + 10px); height: calc(100% - env(safe-area-inset-top, 0px) - 10px); max-height: none; border-radius: 26px 26px 0 0; box-shadow: none; }
 .gf-hd { flex: none; position: relative; height: 62px; display: grid; place-items: center; padding: 0 64px; }
@@ -2213,7 +2214,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V430</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V431</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8633,14 +8634,20 @@ function chatGifFit() {
   if (innerWidth !== chatGifW) { chatGifW = innerWidth; chatGifFull = 0; }
   chatGifFull = Math.max(chatGifFull, innerHeight, vv.height, navigator.standalone === true && innerWidth === screen.width ? screen.height : 0);
   const kb = chatGifFull - vv.height > 120; c.classList.toggle("kb", kb);
-  if (!kb) { if (c.style.maxHeight) c.style.maxHeight = ""; return; }
-  const mh = Math.max(220, Math.round(vv.offsetTop + vv.height - c.getBoundingClientRect().top)) + "px";
-  if (c.style.maxHeight !== mh) c.style.maxHeight = mh;
+  const top = g.getBoundingClientRect().top + c.offsetTop; // ohne die Bewegung beim Öffnen gemessen
+  if (!document.documentElement.classList.contains("app")) { // PC: Fenster in der Mitte, nur mit Tastatur kürzer
+    const mh = kb ? Math.max(220, Math.round(vv.offsetTop + vv.height - top - 10)) + "px" : "";
+    if (c.style.maxHeight !== mh) c.style.maxHeight = mh; return;
+  }
+  // Handy: Das Blatt reicht immer bis an den unteren Rand des sichtbaren Bereichs, mit Tastatur bis an die Tastatur.
+  // Die Höhe wird gemessen statt aus CSS berechnet: als App auf dem iPhone endete es sonst eine Statusleiste zu früh, und darunter schaute das Eingabefeld des Chats hervor.
+  const h = Math.max(220, Math.round(vv.offsetTop + vv.height - top)) + "px";
+  if (c.style.height !== h) c.style.height = h;
 }
 function chatGifDrop() { const st = chatGifSt; st.urls.forEach(u => URL.revokeObjectURL(u)); st.urls = []; st.items = []; st.vis.clear(); st.aq = 0; if (st.io) st.io.disconnect(); }
 function chatGifClose() {
   const g = $("#chatGif"); if (!g || g.hidden) return;
-  const c = g.querySelector(".gf-card"); g.hidden = true; c.style.maxHeight = ""; c.classList.remove("kb");
+  const c = g.querySelector(".gf-card"); g.hidden = true; c.style.maxHeight = ""; c.style.height = ""; c.classList.remove("kb");
   chatGifSt.tok++; chatGifSt.load = false; chatGifSt.busy = false; chatGifDrop(); $("#gfList").innerHTML = ""; $("#gfQ").blur();
 }
 async function chatGifLoad(q, page) {
