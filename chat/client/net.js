@@ -10,7 +10,8 @@ var chatNet = (() => {
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
   const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
-  const who = async () => CHAT_TEST ? { uid: CHAT_TEST.uid, token: CHAT_TEST.token } : user ? { uid: user.uid, token: await user.getIdToken() } : null;
+  // Wer ist angemeldet? Kurz nach dem Öffnen der App ist die Anmeldung noch nicht geladen: dann darauf warten (höchstens ein paar Sekunden).
+  const who = async () => { if (CHAT_TEST) return { uid: CHAT_TEST.uid, token: CHAT_TEST.token }; const u = user || (typeof fbUser === "function" ? await fbUser().catch(() => null) : null); return u ? { uid: u.uid, token: await u.getIdToken() } : null; };
   const api = (path, o) => fetch(base() + "/v1" + path, o);
   const authed = async (path, method, body) => { const a = await who(); if (!a) throw new Error("auth"); return api(path, { method: method || "GET", headers: { authorization: "Bearer " + a.token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); };
   const saveS = () => store(KEY_CNET, S);
@@ -30,13 +31,33 @@ var chatNet = (() => {
     if (booting) return booting.then(() => { if (state === "on") return rooms(); }); // läuft schon: danach neue Freunde nachziehen
     return booting = start().catch(() => {}).finally(() => { booting = null; });
   }
-  async function start() {
-    const a = await who(); if (!a) { state = "off"; return; }
-    state = "boot"; clearTimeout(waitT);
-    S = load(KEY_CNET, null); if (!S || S.uid !== a.uid) S = { uid: a.uid, id: null, ok: 0, bk: 0, peers: {} };
-    if (!chatDB || chatDB.uid !== a.uid) { chatDB = { v: 2, uid: a.uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + a.uid); if (Array.isArray(q)) chatDB.q = q; }
+  // Gespräche und Postausgang dieses Kontos vom Gerät laden
+  async function local(uid) {
+    if (!chatDB || chatDB.uid !== uid) { chatDB = { v: 2, uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + uid); if (Array.isArray(q)) chatDB.q = q; }
     await convs(); chatBadges();
+  }
+  async function start() {
+    // 1) Sofort bereit: Liegt der eigene Schlüssel schon auf diesem Gerät, geht der Chat ohne Warten auf – noch bevor Anmeldung und Dienst geantwortet haben.
+    //    Lesen, schreiben und empfangen brauchen die Anmeldung nicht. Die Prüfung beim Dienst läuft danach weiter (Schritt 2).
+    const uid0 = CHAT_TEST ? CHAT_TEST.uid : user ? user.uid : (typeof acct === "object" && acct && acct.uid) || "";
+    let quick = false;
+    if (uid0 && state !== "on") {
+      const s0 = load(KEY_CNET, null);
+      if (s0 && s0.uid === uid0 && s0.id && s0.ok) { S = s0; await local(uid0); state = "on"; quick = true; rooms().then(flush).catch(() => {}); }
+    }
+    // 2) Anmeldung abwarten, Schlüssel beim Dienst prüfen
+    const a = await who(); if (!a) { if (!quick) state = "off"; return; }
+    if (!quick) state = "boot"; clearTimeout(waitT);
+    if (!quick || !S || S.uid !== a.uid) { // kein Schnellstart, oder inzwischen ist ein anderes Konto angemeldet
+      if (quick) { quick = false; state = "boot"; pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
+      S = load(KEY_CNET, null); if (!S || S.uid !== a.uid) S = { uid: a.uid, id: null, ok: 0, bk: 0, peers: {} };
+    }
+    await local(a.uid);
     try { await keys(a); } catch (e) { state = S.id && S.ok ? "on" : "wait"; } // ohne Netz: mit dem bekannten Schlüssel weiterarbeiten
+    if (quick && state !== "on") { // der Schlüssel beim Dienst ist ein anderer (auf einem anderen Gerät neu eingerichtet): Räume schließen, die Seite fragt nach der PIN
+      pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
+      if (typeof chatLost === "function") chatLost();
+    }
     if (state === "wait") { waitN = Math.min(waitN + 1, 5); waitT = setTimeout(() => { if (state === "wait") boot(); }, [8e3, 8e3, 2e4, 6e4, 12e4, 3e5][waitN]); return; } // Dienst nicht erreichbar: in größer werdenden Abständen wieder versuchen
     waitN = 0;
     if (state === "on") { await rooms(); flush(); }

@@ -1431,8 +1431,6 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-av .avr.fr-l { display: grid; place-items: center; font-size: 16px; font-weight: 800; }
 .ch-who { min-width: 0; display: block; }
 .ch-who b { display: block; font-size: 16.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ch-who small { display: block; font-size: 11.5px; font-weight: 700; color: var(--gold); line-height: 1.15; }
-.ch-who small[hidden] { display: none; }
 .ch-pf > svg { width: 16px; height: 16px; opacity: .7; flex: none; }
 /* Nachrichten */
 .ch-ms { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--ctop) + 60px) 12px 6px; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -2085,7 +2083,7 @@ html:not(.app) .dt { max-width: 560px; }
       <button type="button" class="ib-x" id="ibClose" aria-label="Hinweis schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V424</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V425</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -6632,7 +6630,7 @@ frListOv.addEventListener("click", e => {
   if (e.target.closest("#frListAdd")) { frOpenAdd(); return; }
   const ch = e.target.closest("[data-chat]"); if (ch) { chatOpen(ch.dataset.chat); return; } // TEST: Nachrichten
   if (e.target.closest("[data-e2e]")) { // Info zur Verschlüsselung lesen, PIN ändern. Ohne Chat-PIN zuerst die PIN (dort steht dieselbe Info)
-    if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { toast("Einen Moment, der Chat startet noch …"); chatNet.boot(); return; } if (g) { chatSuAfter = ""; chatSuOpen(g); return; } }
+    if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { chatWait(() => $("#frE2e").click()); return; } if (g) { chatSuAfter = ""; chatSuOpen(g); return; } }
     else if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = ""; chatSuOpen("setup"); return; }
     chatSuOpen("info"); return; }
   if (e.target.closest("#frBell")) { chatBellTap(); return; } // Schalter „Mitteilungen“
@@ -7696,7 +7694,7 @@ function chatBuild() {
   chatOv = document.createElement("div"); chatOv.className = "ov chat-ov"; chatOv.id = "chatOv"; chatOv.hidden = true;
   chatOv.innerHTML = `<div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatName">
     <div class="ch-ms" id="chatMs"></div>
-    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b><small id="chatSub" hidden>schreibt …</small></span>${I.prof}</button></div>
+    <div class="ch-hd"><button type="button" class="ch-bk gl" data-close aria-label="Zurück">${I.back}</button><button type="button" class="ch-pf gl" id="chatPf" aria-label="Chat-Info"><span class="ch-av" id="chatAv"></span><span class="ch-who"><b id="chatName"></b></span>${I.prof}</button></div>
     <div class="ch-in">
       <button type="button" class="ch-dn gl" id="chatDn" hidden aria-label="Zur neuesten Nachricht">${I.down}<i hidden></i></button>
       <div class="ch-dr" id="chatDr" hidden></div>
@@ -7982,7 +7980,7 @@ function chatMsgHTML(m, f) {
 function chatRender(bottom) {
   if (!chatOv || chatOv.hidden) return;
   const f = chatF(); if (!f) return;
-  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; $("#chatSub").hidden = !(chatPf.ty && chatTyping === chatUid);
+  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; // „schreibt …“ steht nicht mehr im Kopf, nur noch als drei Punkte unten im Chat
   const c = chatConv(chatUid), box = $("#chatMs"), stick = bottom || chatNear(), want = [];
   const grp = (a, b) => !!a && !!b && a.from === b.from && !a.del && !b.del && Math.abs(a.at - b.at) < 120e3 && deDay(a.at) === deDay(b.at);
   let lastDay = -1;
@@ -8046,7 +8044,7 @@ function chatSlide(open, done) {
 }
 function chatOpen(uid) {
   if (!chatFriends().some(f => f.uid === uid)) return;
-  if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { toast("Einen Moment, der Chat startet noch …"); chatNet.boot(); return; } if (g) { chatSuAfter = uid; chatSuOpen(g); return; } } // echter Chat: PIN festlegen oder (neues Gerät) eingeben
+  if (CHAT_REAL) { const g = chatNet.gate(); if (g === "wait") { chatWait(() => chatOpen(uid)); return; } if (g) { chatSuAfter = uid; chatSuOpen(g); return; } } // echter Chat: PIN festlegen oder (neues Gerät) eingeben
   else if (CHAT_DEMO && !chatPinSet()) { chatSuAfter = uid; chatSuOpen("setup"); return; } // beim ersten Chat: erst der Start-Screen mit PIN
   chatBuild(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = 300;
   const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.t !== "sys" && x.at > c.rMe && !x.del);
@@ -8268,6 +8266,15 @@ function chatSubmit() {
     inp.value = ""; chatGrow(); chatSend("file", x, { f: { k, n: d.n, s: d.s, ty: d.ty, rk: chatRk() } });
   } else if (x) { inp.value = ""; chatGrow(); chatSend("txt", x); }
   chatGoUpd();
+}
+// Der Schlüssel beim Dienst passt nicht mehr zu diesem Gerät (auf einem anderen Gerät neu eingerichtet): offenen Chat schließen, beim nächsten Öffnen kommt die PIN
+function chatLost() { if (chatOv && !chatOv.hidden) chatClose(true); toast("Dein Chat wurde auf einem anderen Gerät neu eingerichtet. Bitte gib die Chat-PIN ein.", null, 5000); }
+// Der Chat startet noch (die ersten Sekunden nach dem Öffnen der App): kurz warten und dann von selbst weitermachen – kein zweites Tippen nötig.
+var chatWaitOn = false;
+function chatWait(then) {
+  if (chatWaitOn) return; chatWaitOn = true;
+  const t = setTimeout(() => toast("Einen Moment, der Chat startet noch …"), 600);
+  Promise.resolve(chatNet.boot()).catch(() => {}).then(() => { clearTimeout(t); chatWaitOn = false; if (chatNet.gate() !== "wait") then(); else toast("Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.", null, 4000); });
 }
 // Kurzer, leiser Ton beim Senden (zwei Töne nach oben). Der Stumm-Schalter des iPhones schaltet ihn mit aus, Musik läuft weiter.
 var chatAC = null;
@@ -8525,7 +8532,8 @@ var chatNet = (() => {
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
   const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
-  const who = async () => CHAT_TEST ? { uid: CHAT_TEST.uid, token: CHAT_TEST.token } : user ? { uid: user.uid, token: await user.getIdToken() } : null;
+  // Wer ist angemeldet? Kurz nach dem Öffnen der App ist die Anmeldung noch nicht geladen: dann darauf warten (höchstens ein paar Sekunden).
+  const who = async () => { if (CHAT_TEST) return { uid: CHAT_TEST.uid, token: CHAT_TEST.token }; const u = user || (typeof fbUser === "function" ? await fbUser().catch(() => null) : null); return u ? { uid: u.uid, token: await u.getIdToken() } : null; };
   const api = (path, o) => fetch(base() + "/v1" + path, o);
   const authed = async (path, method, body) => { const a = await who(); if (!a) throw new Error("auth"); return api(path, { method: method || "GET", headers: { authorization: "Bearer " + a.token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); };
   const saveS = () => store(KEY_CNET, S);
@@ -8545,13 +8553,33 @@ var chatNet = (() => {
     if (booting) return booting.then(() => { if (state === "on") return rooms(); }); // läuft schon: danach neue Freunde nachziehen
     return booting = start().catch(() => {}).finally(() => { booting = null; });
   }
-  async function start() {
-    const a = await who(); if (!a) { state = "off"; return; }
-    state = "boot"; clearTimeout(waitT);
-    S = load(KEY_CNET, null); if (!S || S.uid !== a.uid) S = { uid: a.uid, id: null, ok: 0, bk: 0, peers: {} };
-    if (!chatDB || chatDB.uid !== a.uid) { chatDB = { v: 2, uid: a.uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + a.uid); if (Array.isArray(q)) chatDB.q = q; }
+  // Gespräche und Postausgang dieses Kontos vom Gerät laden
+  async function local(uid) {
+    if (!chatDB || chatDB.uid !== uid) { chatDB = { v: 2, uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + uid); if (Array.isArray(q)) chatDB.q = q; }
     await convs(); chatBadges();
+  }
+  async function start() {
+    // 1) Sofort bereit: Liegt der eigene Schlüssel schon auf diesem Gerät, geht der Chat ohne Warten auf – noch bevor Anmeldung und Dienst geantwortet haben.
+    //    Lesen, schreiben und empfangen brauchen die Anmeldung nicht. Die Prüfung beim Dienst läuft danach weiter (Schritt 2).
+    const uid0 = CHAT_TEST ? CHAT_TEST.uid : user ? user.uid : (typeof acct === "object" && acct && acct.uid) || "";
+    let quick = false;
+    if (uid0 && state !== "on") {
+      const s0 = load(KEY_CNET, null);
+      if (s0 && s0.uid === uid0 && s0.id && s0.ok) { S = s0; await local(uid0); state = "on"; quick = true; rooms().then(flush).catch(() => {}); }
+    }
+    // 2) Anmeldung abwarten, Schlüssel beim Dienst prüfen
+    const a = await who(); if (!a) { if (!quick) state = "off"; return; }
+    if (!quick) state = "boot"; clearTimeout(waitT);
+    if (!quick || !S || S.uid !== a.uid) { // kein Schnellstart, oder inzwischen ist ein anderes Konto angemeldet
+      if (quick) { quick = false; state = "boot"; pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} }); }
+      S = load(KEY_CNET, null); if (!S || S.uid !== a.uid) S = { uid: a.uid, id: null, ok: 0, bk: 0, peers: {} };
+    }
+    await local(a.uid);
     try { await keys(a); } catch (e) { state = S.id && S.ok ? "on" : "wait"; } // ohne Netz: mit dem bekannten Schlüssel weiterarbeiten
+    if (quick && state !== "on") { // der Schlüssel beim Dienst ist ein anderer (auf einem anderen Gerät neu eingerichtet): Räume schließen, die Seite fragt nach der PIN
+      pairs.clear(); socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
+      if (typeof chatLost === "function") chatLost();
+    }
     if (state === "wait") { waitN = Math.min(waitN + 1, 5); waitT = setTimeout(() => { if (state === "wait") boot(); }, [8e3, 8e3, 2e4, 6e4, 12e4, 3e5][waitN]); return; } // Dienst nicht erreichbar: in größer werdenden Abständen wieder versuchen
     waitN = 0;
     if (state === "on") { await rooms(); flush(); }
@@ -8896,7 +8924,7 @@ if (CHAT_REAL) {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") chatNet.wake(); else chatNet.sleep(); });
   window.addEventListener("online", () => chatNet.wake()); window.addEventListener("pagehide", () => chatNet.sleep());
   if (CHAT_TEST) { (CHAT_TEST.friends || []).forEach(f => friends.push(f)); chatNet.boot(); }
-  else if (user) chatNet.boot();
+  else if (user || (acct && acct.uid)) chatNet.boot(); // schon beim Öffnen der App: mit dem Schlüssel auf dem Gerät ist der Chat sofort bereit
 }
 </script>
 <script>
