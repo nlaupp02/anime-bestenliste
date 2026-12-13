@@ -306,6 +306,8 @@ html.covers .cbody > .meta, html.covers .card h2 { grid-column: 2; }
 html.covers .tags { grid-column: 2 / -1; }
 html.covers .cbody > .score { grid-column: 3; grid-row: 1 / span 2; }
 html.covers .facts { grid-column: 2 / -1; }
+/* V492: Titelkarte auf dem kleinsten iPhone (320 px): Cover etwas schmaler, sonst blieben für den Titel nur 60 px („Vinlan|d Saga“) */
+@media (max-width: 359px) { html.covers #shelfOv .cbody { grid-template-columns: 86px minmax(0, 1fr) auto; column-gap: 11px; } html.covers #shelfOv .cv { width: 86px; height: 121px; } }
 html.covers .cv { display: block; grid-column: 1; grid-row: 1 / span 4; align-self: start; width: 112px; height: 158px; margin-top: 2px; border-radius: 8px; overflow: hidden; background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .cv img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 /* Langes Drücken auf das Cover soll kein Bild-Menü öffnen: Berührungen gehen am Bild vorbei an die Karte */
@@ -1365,6 +1367,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 /* V485: Gemerkt | Gesehen als Umschalter, darunter alle Cover */
 .pf-sw { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; margin: 18px -16px 8px; padding: 8px 16px; background: var(--paper); transition: box-shadow .2s; } .pf-sw[hidden] { display: none; }
 .pf-sw.stuck { box-shadow: 0 10px 14px -10px rgba(0, 0, 0, .7); }
+.app:not(.standalone) #sc:not(.kb) .pf-sw { top: calc(200px + env(safe-area-inset-top, 0px)); } /* V492: in Safari steht die Seite intern 200px weit „gerollt“ (OFF) – sonst klebte der Umschalter 200px über dem Bildschirm */
 .pf-sw::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: env(safe-area-inset-top, 0px); background: var(--paper); opacity: 0; pointer-events: none; } .pf-sw.stuck::before { opacity: 1; } /* fest oben: Fläche bis unter die Uhr, wie eine iPhone-Leiste */ /* V487: bleibt beim Runterrollen oben stehen – Umschalten ohne Zurückrollen */
 .pf-sw .fp-seg button { padding: 9px 6px; font-size: 14px; }
 .pf-none { color: var(--muted); font-size: 14px; margin: 0; }
@@ -2598,7 +2601,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V494</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V495</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
