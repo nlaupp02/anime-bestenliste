@@ -1301,6 +1301,10 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .chat { z-index: 1; }
 .ch-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .chat-ov.sl { background: none; }
+/* V447: Das Muster läuft hinter der Tastatur weiter – die Glas-Tastatur zeigt es verschwommen wie bei Signal, statt einer leeren dunklen Fläche.
+   Liegt unter dem Chat (der hat sein eigenes Muster) und ist genau darauf ausgerichtet (--cbgy = wie weit der Chat nach unten gerückt ist). */
+.chat-ov::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: max(100%, 100lvh); background: url(chat-bg.webp) 0 var(--cbgy, 0px) / 282px auto repeat; opacity: .12; pointer-events: none; }
+.chat-ov.sl::before, .chat-ov.out::before { display: none; }
 .chat-ov.sl .chat { will-change: transform; box-shadow: -14px 0 44px rgba(0, 0, 0, .5); }
 .chat-ov.out { pointer-events: none; }
 .cbdg:not([hidden]) { animation: cbPop .32s cubic-bezier(.2, 1.4, .4, 1); }
@@ -1664,6 +1668,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-in { background: none; }
 .ch-hd::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 22px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--cbg) 78%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 60%, transparent); } /* oben genauso weich: Nachrichten hinter dem Kopf stören nicht (ging mit V443 verloren) */
 .chat.pin .ch-hd::before { height: calc(100% + 76px); }
+.chat.kbd .ch-in::before { display: none; } /* Tastatur offen: kein dunkler Streifen zwischen Leiste und Tastatur, das Muster geht durch */
 .ch-in::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--cbg) 72%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 55%, transparent); } /* weicher Übergang: Text hinter der Leiste stört nicht, das Muster bleibt sichtbar */
 .ch-ms { margin-bottom: calc(-1 * var(--cin, 60px)); padding-bottom: calc(var(--cin, 60px) + 8px); }
 .ch-dr .dr-it { background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
@@ -1734,6 +1739,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-nt span { text-align: center; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .ch-nt span svg { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; margin-right: 5px; }
 .ch-nt button, .ch-ng button { border: 0; border-radius: 999px; background: rgba(255, 255, 255, .08); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 18px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-nt button, .ch-ng button { background: var(--cpill); } /* V447: feste Fläche wie die anderen Hinweise (die V445-Regel wurde von der Regel darüber überschrieben) */
 .ch-ng { align-self: center; margin: 12px 14px 4px; max-width: 94%; }
 .ch-ng button { display: flex; align-items: center; gap: 8px; text-align: center; padding: 9px 16px; line-height: 1.3; }
 .ch-ng button > svg { width: 16px; height: 16px; flex: none; }
@@ -1773,6 +1779,8 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 /* ＋: große Knöpfe */
 .ch-att { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 20px); background: var(--sheet); border-radius: 26px 26px 0 0; animation: chUp .18s ease-out; }
 .ch-att[hidden], .ch-att > [hidden] { display: none; }
+.standalone .ch-att { animation: none; } /* V447: in der App fährt das Fach mit der Leiste (chatAttMove), nicht für sich */
+.ch-att.go { position: absolute; left: 0; right: 0; z-index: 1; }
 .ch-att > * { display: grid; justify-items: center; align-content: start; gap: 7px; border: 0; background: none; padding: 0; margin: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .ch-att span { width: 100%; height: 60px; border-radius: 20px; background: var(--chip); display: grid; place-items: center; }
 .ch-att span svg { width: 26px; height: 26px; }
@@ -1790,6 +1798,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .pv-to { font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .15); padding: 8px 13px; border-radius: 999px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* V442: Foto-Ansicht wie bei Signal – oben Zurück, Name und Zeit, „…“; unten Teilen und Antworten; Tippen blendet alles aus */
 .vw-top { justify-content: space-between; transition: opacity .18s; }
+.ch-vw.drag .vw-top, .ch-vw.drag .vw-bot, .ch-vw.drag .vw-cap { opacity: 0; pointer-events: none; } /* V447: beim Wegwischen nur das Bild */
 .vw-pill { display: grid; justify-items: center; gap: 1px; min-width: 0; max-width: calc(100% - 124px); padding: 6px 18px 7px; border-radius: 999px; background: rgba(255, 255, 255, .13); text-align: center; }
 .vw-pill b { max-width: 100%; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #vwN { font-size: 12.5px; font-weight: 500; color: #C9CDDA; white-space: nowrap; }
@@ -2421,7 +2430,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V446</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V447</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4274,6 +4283,12 @@ function goView(v) {
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => goView(b.dataset.view)));
 $("#pfSvAll").addEventListener("click", () => goView("saved")); // V440: Gemerkt ganz geöffnet (aus dem Profil)
 $("#vBack").addEventListener("click", () => goView("seen"));
+// V447: In „Gemerkt“ vom linken Rand nach rechts wischen = zurück zum Profil (wie „‹ Profil“). Nur in der App: in Safari gehört der Rand dem Browser.
+if (document.documentElement.classList.contains("standalone")) (() => {
+  let g = null;
+  document.addEventListener("touchstart", e => { g = null; const t = e.touches[0]; if (e.touches.length !== 1 || state.view !== "saved" || t.clientX > 28 || document.querySelector(".ov:not([hidden])")) return; g = { x: t.clientX, y: t.clientY, t: e.timeStamp }; }, { passive: true });
+  document.addEventListener("touchend", e => { if (!g) return; const t = e.changedTouches[0], dx = t.clientX - g.x, dy = t.clientY - g.y, v = dx / Math.max(1, e.timeStamp - g.t); g = null; if (dx > 70 && Math.abs(dy) < dx * .6 && (dx > innerWidth * .25 || v > .4) && state.view === "saved") goView("seen"); }, { passive: true });
+})();
 const toMain = () => { const t = document.querySelector("main").getBoundingClientRect().top; if (t < 0) jumpTo(getY() + t); };
 $("#tiles").addEventListener("click", e => {
   const t = e.target.closest(".tile"); if (!t) return;
@@ -8136,12 +8151,18 @@ function chatBuild() {
   chatPick = document.createElement("div"); chatPick.className = "ov chat-pick"; chatPick.id = "chatPick"; chatPick.hidden = true;
   chatPick.innerHTML = `<div class="ov-bg" data-close></div><div class="gf-card cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpT"><div class="gf-hd cp-hd"><button type="button" class="gf-x" data-close aria-label="Schließen">${I.x}</button><div class="cp-ht"><b id="cpT">Anime empfehlen</b><small id="cpTo"></small></div></div><label class="gf-sr">${I.find}<input type="search" id="cpQ" class="gf-q" placeholder="Titel suchen" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Titel suchen"></label><div class="cp-list" id="cpList"></div></div><div class="cp-sd" id="cpSd" hidden><div class="cp-sdb" data-cpx></div><div class="cp-sdc" role="dialog" aria-modal="true" aria-labelledby="cpSdT"><i class="cp-hdl" aria-hidden="true"></i><div class="cp-sp"><img id="cpSdC" alt="" draggable="false"><div><span class="lb" id="cpSdL"></span><b id="cpSdT"></b><div class="m"><span class="stamp" id="cpSdS"></span><span id="cpSdG"></span></div></div></div><input type="text" id="cpSdI" class="cp-in" placeholder="Nachricht dazu" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Nachricht dazu"><button type="button" class="cp-go wide" id="cpSdGo" data-cpsend>${I.send}<span>Senden</span></button></div></div>`;
   document.body.append(chatPick);
+  // V447: nach unten wegwischen – GIF-Suche, Anime empfehlen, „Vor dem Senden“, Fixierte Nachrichten und die Blätter von unten (Löschen, Fixieren …)
+  sheetDrag($("#chatGif .gf-card"), { grab: ".gf-hd, .gf-sr", list: () => $("#gfList"), close: chatGifClose, bg: () => $("#chatGif > .ov-bg") });
+  sheetDrag(chatPick.querySelector(".gf-card"), { grab: ".gf-hd, .gf-sr", list: () => $("#cpList"), ok: () => $("#cpSd").hidden, close: () => { cpSdClose(); $("#cpQ").blur(); chatPick.hidden = true; }, bg: () => chatPick.querySelector(".ov-bg") });
+  sheetDrag($("#cpSd .cp-sdc"), { close: cpSdClose, bg: () => $("#cpSd .cp-sdb") });
+  sheetDrag($("#chatFxL .fxl-card"), { grab: ".fxl-hd", list: () => $("#fxlList"), close: chatFxListClose, bg: () => $("#chatFxL .fxl-bg") });
+  ["#chatSh", "#chatFxSh", "#chatFxRp"].forEach(id => { const el = $(id); sheetDrag(el.querySelector(".sh-card"), { close: () => el.querySelector(".sh-bg").click(), bg: () => el.querySelector(".sh-bg") }); });
   new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
   if (window.ResizeObserver) new ResizeObserver(() => chatCin()).observe(chatOv.querySelector(".ch-in")); // Leiste wird höher (mehrzeilig, Antwort an …): unten mehr Platz
   inp.addEventListener("input", () => { chatGoUpd(); chatGrow(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
   $("#chatMs").addEventListener("click", e => { if (e.target.closest("[data-older]")) chatOlder(true); }); // ältere dazu, die Stelle bleibt stehen
-  inp.addEventListener("focus", () => chatAttSet(false));
+  inp.addEventListener("focus", () => chatAttSet(false, "kb"));
   $("#chatFindIn").addEventListener("input", () => { clearTimeout(chatFindT); chatFindT = setTimeout(chatFindRun, 180); });
   $("#chatFindIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(chatFindT); chatFindRun(); e.target.blur(); } });
   // App auf dem Home-Bildschirm: Der Tipp ins Eingabefeld wird selbst ausgeführt, mit „Seite nicht schieben“. Sonst rückt das iPhone
@@ -8307,6 +8328,37 @@ function chatBuild() {
   $("#pvMain").addEventListener("scroll", e => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== chatPvI && chatPvL[i]) { chatPvI = i; chatPvMark(); } }, { passive: true });
   let vwT = 0;
   $("#vwMain").addEventListener("scroll", e => { const el = e.currentTarget; clearTimeout(vwT); vwT = setTimeout(() => { if (chatVwK) chatVwSet(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }, 90); }, { passive: true });
+  // V447: Foto groß – nach unten wischen schließt es wie bei Signal (das Bild folgt dem Finger, der Chat erscheint dahinter). Seitwärts blättert weiter.
+  { const vw = $("#chatVw"), vm = $("#vwMain"); let s = null;
+    vm.addEventListener("touchstart", e => {
+      s = null; if (e.touches.length !== 1 || !$("#vwMn").hidden || (window.visualViewport && visualViewport.scale > 1.01)) return;
+      const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, on: false, dy: 0, pts: [[t.clientY, e.timeStamp]] };
+    }, { passive: true });
+    vm.addEventListener("touchmove", e => {
+      if (!s) return; const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+      if (!s.on) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (dy <= 0 || Math.abs(dx) * 1.2 > Math.abs(dy)) { s = null; return; } s.on = true; vm.style.transition = "none"; vm.style.willChange = "transform"; vw.classList.add("drag"); }
+      if (e.cancelable) e.preventDefault();
+      s.dy = Math.max(0, dy - 8); s.pts.push([t.clientY, e.timeStamp]); if (s.pts.length > 6) s.pts.shift();
+      const k = Math.min(1, s.dy / 320); vm.style.transform = `translate3d(0,${s.dy}px,0) scale(${(1 - k * .18).toFixed(3)})`; vw.style.backgroundColor = `rgba(0,0,0,${(1 - k * .9).toFixed(3)})`;
+    }, { passive: false });
+    const vEnd = ok => {
+      if (!s) return; const g = s; s = null; if (!g.on) return;
+      chatSup = Date.now();
+      const a = g.pts[0], z = g.pts[g.pts.length - 1], v = (z[0] - a[0]) / Math.max(16, z[1] - a[1]);
+      const clean = () => { vm.style.transition = vm.style.transform = vm.style.willChange = ""; vw.style.transition = vw.style.backgroundColor = ""; vw.classList.remove("drag"); };
+      if (ok && (g.dy > 110 || (v > .5 && g.dy > 24))) {
+        const dur = Math.round(Math.max(130, Math.min(230, (innerHeight - g.dy) / Math.max(v, 2))));
+        vm.style.transition = `transform ${dur}ms cubic-bezier(.3,.6,.4,1)`; vm.style.transform = `translate3d(0,${innerHeight}px,0) scale(.8)`;
+        vw.style.transition = `background-color ${dur}ms linear`; vw.style.backgroundColor = "rgba(0,0,0,0)";
+        setTimeout(() => { chatVwClose(); requestAnimationFrame(clean); }, dur);
+      } else {
+        vm.style.transition = "transform .26s cubic-bezier(.2,.8,.2,1)"; vm.style.transform = "translate3d(0,0,0)"; vw.style.transition = "background-color .26s"; vw.style.backgroundColor = "";
+        setTimeout(() => { if (!s) clean(); }, 280);
+      }
+    };
+    vm.addEventListener("touchend", () => vEnd(true), { passive: true });
+    vm.addEventListener("touchcancel", () => vEnd(false), { passive: true });
+  }
   // Vom linken Rand nach rechts wischen = zurück (das Fenster folgt dem Finger, wie in WhatsApp)
   let eg = null;
   const egBusy = () => !$("#chatMn").hidden || !$("#chatPv").hidden || !$("#chatVw").hidden || !$("#chatSu").hidden || (chatPick && !chatPick.hidden) || chatOv.classList.contains("out") || !chatUid;
@@ -8320,7 +8372,7 @@ function chatBuild() {
     if (!eg.on) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { eg = null; return; }
-      eg.on = true; clearTimeout(chatAnimT); chatOv.classList.add("sl"); c.style.transition = "none"; d.style.transition = "none"; chatAttSet(false);
+      eg.on = true; clearTimeout(chatAnimT); chatOv.classList.add("sl"); c.style.transition = "none"; d.style.transition = "none"; chatAttSet(false, "now");
     }
     if (e.cancelable) e.preventDefault();
     eg.v = (t.clientX - eg.lx) / Math.max(1, e.timeStamp - eg.lt); eg.lx = t.clientX; eg.lt = e.timeStamp;
@@ -8338,6 +8390,54 @@ function chatBuild() {
   chatOv.addEventListener("touchcancel", () => egEnd(false), { passive: true });
   // Start-Screen, Info, PIN
   const su = $("#chatSu");
+  // V447: In der Chat-Info und allen Seiten darin (Sichere Chats, Fotos, Stumm, PIN …) nach rechts wischen = zurück, wie der Pfeil oben links.
+  // Unterseite: der Inhalt folgt dem Finger, danach kommt die vorige Seite von links. Erste Seite: das ganze Fenster folgt dem Finger, dahinter liegt der Chat
+  // (aus der Freundesliste geöffnet: das Chat-Fenster, dahinter die App).
+  let sw = null;
+  su.addEventListener("touchstart", e => {
+    sw = null; if (e.touches.length !== 1 || !su.querySelector("[data-sux]") || e.target.closest("input, textarea, .su-keys") || chatOv.classList.contains("out")) return;
+    const t = e.touches[0]; sw = { x: t.clientX, y: t.clientY, on: false, dx: 0, lx: t.clientX, lt: e.timeStamp, v: 0 };
+  }, { passive: true });
+  su.addEventListener("touchmove", e => {
+    if (!sw) return; const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (!sw.on) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (dx <= 0 || Math.abs(dy) * 1.3 > Math.abs(dx)) { sw = null; return; }
+      const s = chatSu; sw.on = true;
+      sw.sub = s.mode !== "bell" && (s.st.length > 0 || ((s.mode === "setup" || s.mode === "pin") && s.step === 2));
+      sw.solo = !sw.sub && s.solo;
+      sw.els = sw.sub ? [...su.children].filter(x => !x.classList.contains("su-hd")) : [sw.solo ? chatOv.firstElementChild : su];
+      su.classList.remove("in", "fw", "bk"); clearTimeout(chatAnimT);
+      if (sw.solo) { chatOv.classList.add("sl"); chatOv.querySelector(".ch-dim").style.transition = "none"; }
+      sw.els.forEach(x => { x.style.transition = "none"; x.style.willChange = "transform"; });
+      const a = document.activeElement; if (a && su.contains(a) && a.blur) a.blur();
+    }
+    if (e.cancelable) e.preventDefault();
+    sw.v = (t.clientX - sw.lx) / Math.max(1, e.timeStamp - sw.lt); sw.lx = t.clientX; sw.lt = e.timeStamp;
+    sw.dx = Math.max(0, dx - 10);
+    sw.els.forEach(x => { x.style.transform = `translate3d(${sw.dx}px,0,0)`; if (sw.sub) x.style.opacity = (1 - Math.min(.7, sw.dx / innerWidth)).toFixed(3); });
+    if (sw.solo) chatOv.querySelector(".ch-dim").style.opacity = (.45 * (1 - Math.min(1, sw.dx / innerWidth))).toFixed(3);
+  }, { passive: false });
+  const swEnd = ok => {
+    if (!sw) return; const g = sw; sw = null; if (!g.on) return;
+    chatSup = Date.now();
+    const back = () => { if (chatSu.mode === "bell") chatSuFin(); else chatSuBack(); };
+    const clean = () => g.els.forEach(x => { x.style.transition = x.style.transform = x.style.opacity = x.style.willChange = ""; });
+    const go = ok && (g.dx > innerWidth * .3 || g.v > .5);
+    if (g.solo) { // wie am Rand des Chats: das Fenster gleitet weiter hinaus (chatSlide macht von hier aus weiter) oder zurück
+      const d = chatOv.querySelector(".ch-dim");
+      if (go) { back(); return; }
+      const c = g.els[0]; c.style.transition = "transform 220ms cubic-bezier(.22,.9,.28,1)"; d.style.transition = "opacity 220ms linear"; c.style.transform = "translate3d(0,0,0)"; d.style.opacity = ".45";
+      chatAnimT = setTimeout(() => { c.style.transition = c.style.transform = c.style.willChange = ""; d.style.transition = d.style.opacity = ""; chatOv.classList.remove("sl"); }, 260);
+      return;
+    }
+    if (!go) { g.els.forEach(x => { x.style.transition = "transform .22s cubic-bezier(.22,.9,.28,1), opacity .22s"; x.style.transform = "translate3d(0,0,0)"; x.style.opacity = ""; }); setTimeout(() => { if (!sw) clean(); }, 240); return; }
+    const dur = Math.round(Math.max(110, Math.min(210, (innerWidth - g.dx) / Math.max(g.v, 1.5))));
+    g.els.forEach(x => { x.style.transition = `transform ${dur}ms cubic-bezier(.3,.6,.4,1), opacity ${dur}ms`; x.style.transform = `translate3d(${innerWidth}px,0,0)`; if (g.sub) x.style.opacity = "0"; });
+    setTimeout(() => { clean(); back(); }, dur);
+  };
+  su.addEventListener("touchend", () => swEnd(true), { passive: true });
+  su.addEventListener("touchcancel", () => swEnd(false), { passive: true });
   su.addEventListener("pointerdown", e => { if (e.target.closest("#suGo, #suAlt")) e.preventDefault(); }); // die Tastatur bleibt offen
   su.addEventListener("click", e => {
     const t = e.target;
@@ -8394,10 +8494,12 @@ function chatBuild() {
     if (glide) { gIn = c.querySelector(".ch-in"); gMs = c.querySelector(".ch-ms"); gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top; near0 = chatNear(); a0 = gLast ? gLast.getBoundingClientRect().bottom : 0; }
     if (!same) chatGlideStop();
     c.classList.toggle("kbd", kb);
+    if (chatAttPend === 1 && !kb) { chatAttPend = 0; clearTimeout(chatAttT); $("#chatAtt").hidden = false; } // Tastatur geht: das Fach steht an ihrer Stelle (fährt mit der Leiste in einer Bewegung)
+    else if (chatAttPend === -1 && kb) { chatAttPend = 0; clearTimeout(chatAttT); $("#chatAtt").hidden = true; chatAttFlag(false); } // Tastatur kommt: das Fach macht ihr Platz
     const full = Math.round(fullH); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     if (same) return; fitSig = sig;
-    c.style.height = h + "px"; c.style.top = t + "px"; chatCin(); chatScroll();
+    c.style.height = h + "px"; c.style.top = t + "px"; chatOv.style.setProperty("--cbgy", t + "px"); chatCin(); chatScroll();
     if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, kb && !pre ? 25 : 0); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
@@ -8481,6 +8583,49 @@ var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6
 var KB_CURVE = [.032, .147, .286, .422, .546, .652, .735, .803, .855, .892, .921, .943, .959, .971, .978, .984, .989, .992, .994, .996, .998, .999, 1];
 var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof requestAnimationFrame === "function";
 var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
+// V447: Fenster nach unten wegwischen wie bei iOS – am Kopf immer, in der Liste nur, wenn sie ganz oben steht. Das X bleibt.
+// Das Fenster folgt dem Finger; weit genug oder mit Schwung losgelassen geht es zu, sonst federt es zurück.
+function sheetDrag(card, o) { // o: { grab: Kopf (Selektor, leer = überall), list: () => Liste, close, bg: () => Hintergrund, ok: () => darf gerade }
+  let s = null;
+  card.addEventListener("touchstart", e => {
+    s = null; if (e.touches.length !== 1 || (o.ok && !o.ok())) return;
+    const t = e.touches[0], L = o.list && o.list(), head = !o.grab || !!e.target.closest(o.grab);
+    if (!head && !(L && L.contains(e.target) && L.scrollTop <= 0)) return;
+    s = { x: t.clientX, y: t.clientY, on: false, dy: 0, head, pts: [[t.clientY, e.timeStamp]] };
+  }, { passive: true });
+  card.addEventListener("touchmove", e => {
+    if (!s) return; const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (!s.on) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      const L = o.list && o.list();
+      if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || (!s.head && L && L.scrollTop > 0)) { s = null; return; }
+      s.on = true; if (card.getAnimations) card.getAnimations().forEach(a => a.finish());
+      card.style.transition = "none"; card.style.willChange = "transform";
+      const a = document.activeElement; if (a && card.contains(a) && a.blur) a.blur(); // Tastatur weg, sonst schiebt sie das Fenster mit
+    }
+    if (e.cancelable) e.preventDefault();
+    s.dy = Math.max(0, dy - 6); s.pts.push([t.clientY, e.timeStamp]); if (s.pts.length > 6) s.pts.shift();
+    card.style.transform = `translate3d(0,${s.dy}px,0)`;
+    const b = o.bg && o.bg(); if (b) b.style.opacity = (1 - Math.min(.85, s.dy / Math.max(240, card.offsetHeight))).toFixed(3);
+  }, { passive: false });
+  const end = ok => {
+    if (!s) return; const g = s; s = null; if (!g.on) return;
+    const a = g.pts[0], z = g.pts[g.pts.length - 1], v = (z[0] - a[0]) / Math.max(16, z[1] - a[1]), b = o.bg && o.bg();
+    const clean = () => { card.style.transition = card.style.transform = card.style.willChange = ""; if (b) b.style.transition = b.style.opacity = ""; };
+    if (ok && (g.dy > Math.min(140, card.offsetHeight * .25) || (v > .5 && g.dy > 16))) {
+      const dur = Math.round(Math.max(130, Math.min(250, (card.offsetHeight - g.dy) / Math.max(v, 1.6))));
+      card.style.transition = `transform ${dur}ms cubic-bezier(.3,.6,.4,1)`; card.style.transform = "translate3d(0,110%,0)";
+      if (b) { b.style.transition = `opacity ${dur}ms linear`; b.style.opacity = "0"; }
+      setTimeout(() => { o.close(); requestAnimationFrame(clean); }, dur);
+    } else {
+      card.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1)"; card.style.transform = "translate3d(0,0,0)";
+      if (b) { b.style.transition = "opacity .28s"; b.style.opacity = ""; }
+      setTimeout(() => { if (!s) clean(); }, 300);
+    }
+  };
+  card.addEventListener("touchend", () => end(true), { passive: true });
+  card.addEventListener("touchcancel", () => end(false), { passive: true });
+}
 function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endgültigen Platz
   const g = chatGl; if (!g) return; chatGl = null;
   cancelAnimationFrame(g.raf); g.els.forEach(x => { x[0].style.transform = ""; }); if (g.end) g.end();
@@ -8513,12 +8658,35 @@ var chatScroll = () => { const b = $("#chatMs"); if (!b) return; b.scrollTop = b
 var chatGrow = () => { const t = $("#chatIn"); if (!t) return; const near = chatNear(); t.style.height = "auto"; const h = t.scrollHeight; t.style.height = Math.max(43, Math.min(120, h)) + "px"; t.style.overflowY = h > 120 ? "auto" : "hidden"; if (near) chatScroll(); };
 var chatGifOn = false, chatGifBy = "";
 var chatGoUpd = () => { const on = !!($("#chatIn").value.trim() || chatDraft.file); $("#chatGo").hidden = !on; $("#chatIcs").hidden = on || !!chatEdK; $("#chatGifB").hidden = !chatGifOn; }; // Symbole nur im leeren Feld, sonst steht dort der Senden-Knopf
-function chatAttSet(on) {
-  const p = $("#chatAtt"); if (!p || p.hidden === !on) return;
-  const near = chatNear();
+// V447: ＋ flüssig wie bei Signal. Das Fach fährt mit Leiste und Nachrichten in einer Bewegung hoch (gleiche Kurve wie die Tastatur) statt zu springen.
+// Ist die Tastatur offen, kommt das Fach erst, wenn sie geht – an ihrer Stelle. Tippt man ins Feld, bleibt das Fach, bis die Tastatur da ist.
+// how: "kb" = Tipp ins Feld, "now" = ohne Bewegung (Chat geht zu, Fenster darüber)
+var chatAttPend = 0, chatAttT = 0; // 1: Fach kommt, sobald die Tastatur weg ist; -1: Fach geht, sobald die Tastatur da ist
+function chatAttFlag(on) { chatOv.firstElementChild.classList.toggle("att", on); $("#chatAdd").setAttribute("aria-expanded", String(on)); }
+function chatAttSet(on, how) {
+  const p = $("#chatAtt"); if (!p) return;
+  const c = chatOv.firstElementChild;
+  if (chatAttPend) { clearTimeout(chatAttT); const was = chatAttPend; chatAttPend = 0; if (was === 1 && !on) { chatAttFlag(false); return; } if (was === -1 && on) return; }
+  if (p.hidden === !on) return;
+  const glide = chatGlideOk && how !== "now" && !chatOv.hidden && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
+  if (glide && on && c.classList.contains("kbd")) { chatAttPend = 1; chatAttFlag(true); $("#chatIn").blur(); chatAttT = setTimeout(() => { if (chatAttPend === 1) { chatAttPend = 0; chatAttMove(true, true); } }, 800); return; }
+  if (glide && !on && how === "kb") { chatAttPend = -1; chatAttT = setTimeout(() => { if (chatAttPend === -1) { chatAttPend = 0; chatAttMove(false, true); } }, 800); return; }
   if (on) $("#chatIn").blur();
-  p.hidden = !on; chatOv.firstElementChild.classList.toggle("att", on); $("#chatAdd").setAttribute("aria-expanded", String(on));
-  if (near) chatScroll();
+  chatAttMove(on, glide);
+}
+function chatAttMove(on, glide) {
+  const p = $("#chatAtt"), c = chatOv.firstElementChild, inEl = c.querySelector(".ch-in"), ms = $("#chatMs"), near = chatNear();
+  let y0 = 0, a0 = 0, last = null;
+  if (glide) { chatGlideStop(); y0 = inEl.getBoundingClientRect().top; last = ms.lastElementChild; a0 = last ? last.getBoundingClientRect().bottom : 0; }
+  const ph = on ? 0 : p.offsetHeight;
+  p.hidden = !on; chatAttFlag(on); chatCin(); if (near) chatScroll();
+  if (!glide) return;
+  chatGlide(inEl, ms, y0 - inEl.getBoundingClientRect().top, near && last ? a0 - last.getBoundingClientRect().bottom : 0, 0);
+  const g = chatGl; if (!g) return;
+  if (on) { g.els.push([p, p.offsetHeight]); return; } // das Fach fährt von unten mit hoch
+  // zu: das Fach fährt mit nach unten weg (liegt dafür kurz frei unten im Fenster)
+  p.hidden = false; p.classList.add("go"); p.style.bottom = -ph + "px"; g.els.push([p, -ph]);
+  const e0 = g.end; g.end = () => { if (e0) e0(); p.classList.remove("go"); p.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) p.hidden = true; };
 }
 // Bild-Quelle: Demo-Bild direkt, sonst aus der Datenbank (Vorschau für die Blase, Original erst in der großen Ansicht)
 var chatImTag = x => x.u ? ` src="${esc(x.u)}"` : x.p || !x.v ? ` data-ik="${esc(x.p || x.k)}"` : "";
@@ -8702,7 +8870,7 @@ function chatOpen(uid) {
   const was = chatOv.hidden || chatOv.classList.contains("out"), su = $("#chatSu"); su.hidden = true; su.innerHTML = ""; chatSu.mode = ""; // „out“: schließt gerade noch → neu hereinschieben
   chatOv.classList.remove("out", "solo");
   chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; chatFit();
-  chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose();
+  chatMenuClose(); chatAttSet(false, "now"); chatPvClose(); chatVwClose();
   $("#chatMs").innerHTML = ""; $("#chatIn").value = c.dr || ""; chatGrow(); chatGoUpd(); chatDraftRender(); // angefangene Nachricht steht wieder da
   chatRender(true); chatBadges();
   { const nw = $("#chatMs .ch-new"), ms = $("#chatMs"); if (nw) { const y = nw.offsetTop - Math.round(ms.clientHeight * .3); if (y < ms.scrollTop) ms.scrollTop = Math.max(0, y); } } // viele neue: bei der Linie anfangen
@@ -8711,7 +8879,7 @@ function chatOpen(uid) {
 function chatClose(now) {
   if (!chatOv) return;
   chatEdEnd(); chatFindClose(); chatTextSave(); chatNewK = ""; chatSelEnd(); chatGifClose();
-  chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false); chatFxListClose(); chatFxShClose(); chatPinMenuClose();
+  chatMenuClose(); chatPvClose(); chatVwClose(); chatAttSet(false, "now"); chatFxListClose(); chatFxShClose(); chatPinMenuClose();
   const su = $("#chatSu"); if (!su.hidden) { su.hidden = true; su.innerHTML = ""; } chatSu.mode = "";
   $("#chatIn").blur();
   const was = !chatOv.hidden, c = chatOv.firstElementChild;
@@ -8733,7 +8901,7 @@ var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 function chatSuOpen(mode) {
   chatBuild();
   const el = $("#chatSu"), solo = chatOv.hidden;
-  if (solo) { chatMenuClose(); chatAttSet(false); chatPvClose(); chatVwClose(); chatOv.classList.remove("out"); chatOv.classList.add("solo"); chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; }
+  if (solo) { chatMenuClose(); chatAttSet(false, "now"); chatPvClose(); chatVwClose(); chatOv.classList.remove("out"); chatOv.classList.add("solo"); chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; }
   chatSu = { mode, step: 1, alpha: false, first: "", solo: solo || chatOv.classList.contains("solo"), st: [] };
   el.hidden = false; el.scrollTop = 0; chatSuRender(); chatFit();
   el.classList.remove("in");
@@ -9062,7 +9230,7 @@ var chatEdK = "", chatEdPrev = "";
 var chatEdOk = m => !!m && m.from === "me" && m.t === "txt" && !m.del && !m.fail && chatNow() - m.at < 864e5 && (m.ed || 0) < 10;
 function chatEdStart(k) {
   const m = chatMsg(k); if (!chatEdOk(m) || !chatOv) return;
-  const inp = $("#chatIn"); chatAttSet(false);
+  const inp = $("#chatIn"); chatAttSet(false, "kb"); // gleich kommt die Tastatur: das Fach macht ihr dann Platz
   if (!chatEdK) { chatTextSave(); chatEdPrev = inp.value; } // was gerade im Feld stand, ist als Entwurf gemerkt und kommt danach zurück
   chatEdK = k; chatDraft.re = ""; chatDraft.file = null;
   inp.value = m.x; chatGrow(); chatOv.firstElementChild.classList.add("edm"); chatDraftRender();
