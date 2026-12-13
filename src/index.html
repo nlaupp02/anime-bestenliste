@@ -263,10 +263,12 @@ main { padding-block: 18px calc(max(16px, env(safe-area-inset-bottom, 0px)) + 76
    „hat’s gesehen“ steht mit im Platz neben dem Cover; Beschreibung wie bisher 3 Zeilen; Tipps stehen immer ganz da (lange Tipps im Text gekürzt, höchstens 2 Zeilen) */
 html.covers #list > .card .cbody { grid-template-rows: auto auto auto auto 1fr; }
 html.covers #list > .card .cv { grid-row: 1 / span 5; }
-html.covers #list > .card .cbody > .frw { grid-column: 2 / -1; grid-row: 5; align-self: start; margin-top: 10px; }
+html.covers #list > .card .cbody > .frw { grid-column: 2 / -1; grid-row: 5; align-self: end; margin-top: 10px; } /* V510: unten bündig mit dem Cover (ist kein Platz, steht es einfach darunter) */
 html.covers #list > .card .cbody > .frw .frw-t { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.35; }
 html.covers #list > .card .cbody > .frw .pf-stack { margin-left: 0; }
 #list > .card .more + .note { margin-top: 4px; }
+/* V510: kleinste iPhones (320px): Cover etwas schmaler wie auf der Titelkarte – sonst bricht der Titel in vier Zeilen („Apothe-|kerin“) */
+@media (max-width: 359px) { html.covers #list > .card .cbody { grid-template-columns: 86px minmax(0, 1fr) auto; column-gap: 11px; } html.covers #list > .card .cv { width: 86px; height: 121px; } }
 .foot { flex-wrap: nowrap; align-items: stretch; }
 .foot .btn.seen, .foot .btn.save { width: 42px; padding: 0; justify-content: center; flex: none; }
 .foot .btn.seen svg, .foot .btn.save svg { width: 16px; height: 16px; }
@@ -2635,7 +2637,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V510</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V511</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4723,7 +4725,7 @@ const ICON = {
 };
 
 // V508: Solange bei den Folgen „läuft gerade“ steht, zeigt der Tipp das von selbst an – ist die Staffel fertig, verschwindet der Satz wieder (vorher stand er fest im Tipp und veraltete)
-const noteOf = it => [it.note, /läuft gerade/i.test(it.len) ? "Läuft noch, die Wertung kann sich bis zum Ende ändern." : ""].filter(Boolean).join(" ");
+const noteOf = it => [it.note, /läuft gerade/i.test(it.len) ? "Die Wertung kann sich bis zum Ende noch ändern." : ""].filter(Boolean).join(" ");
 function card(it) {
   const isSaved = saved.has(it.id), isSeen = seen.has(it.id);
   return `
