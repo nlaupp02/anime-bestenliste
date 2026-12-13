@@ -1613,9 +1613,11 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 /* Fotos */
 .ch-b.pic { padding: 0; background: none; }
 .ch-b.cap { padding: 3px; max-width: none; width: calc(min(260px, 68vw) + 6px); }
+.ch-b.cap:has(.ch-g.n1) { width: calc(min(260px, 68vw, 320px * var(--ar, 1.333)) + 6px); } /* mit Text darunter so breit wie das Foto/Video */
 .ch-g { display: grid; gap: 3px; width: min(260px, 68vw); border-radius: 20px; overflow: hidden; }
 .ch-b.cap .ch-g { border-radius: 17px; }
 .ch-g.n1 { display: block; }
+.ch-g.n1 { width: min(260px, 68vw, calc(320px * var(--ar, 1.333))); } /* V473: einzelnes Foto oder Video so groß wie bei Signal/WhatsApp – quer bis 260 px breit, hochkant höchstens 320 px hoch (vorher bis 420 px) */
 .ch-g.n2 { grid-template-columns: 1fr 1fr; } .ch-g.n2 .ch-im { aspect-ratio: 3 / 4; }
 .ch-g.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 3 / 2; } .ch-g.n3 .ch-im:first-child { grid-row: 1 / 3; }
 .ch-g.n4 { grid-template-columns: 1fr 1fr; } .ch-g.n4 .ch-im { aspect-ratio: 1; }
@@ -1849,14 +1851,31 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .pv-to { font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .15); padding: 8px 13px; border-radius: 999px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* V442: Foto-Ansicht wie bei Signal – oben Zurück, Name und Zeit, „…“; unten Teilen und Antworten; Tippen blendet alles aus */
 .vw-top { justify-content: space-between; transition: opacity .18s; }
-.ch-vw.drag .vw-top, .ch-vw.drag .vw-bot, .ch-vw.drag .vw-cap { opacity: 0; pointer-events: none; } /* V447: beim Wegwischen nur das Bild */
+.ch-vw.drag .vw-top, .ch-vw.drag .vw-foot { opacity: 0; } .ch-vw.drag .vw-top *, .ch-vw.drag .vw-foot * { pointer-events: none; } /* V447: beim Wegwischen nur das Bild */
+/* V472: Foto und Video groß wie bei Signal – füllen den ganzen Bildschirm, die Knöpfe schweben darüber */
+.ch-vw > .pv-main { position: absolute; inset: 0; }
+.ch-vw > .vw-top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
+.vw-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; gap: 10px; padding-top: 36px; background: linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); pointer-events: none; transition: opacity .18s; }
+.vw-foot > * { pointer-events: auto; } .vw-foot > .vw-cap { pointer-events: none; }
+.vw-sk { display: flex; align-items: center; gap: 12px; margin: 0 12px; padding: 8px 18px; border-radius: 999px; background: rgba(48, 48, 56, .6); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vw-sk[hidden] { display: none; } .vw-sk span { min-width: 38px; } .vw-sk span:last-child { text-align: right; }
+.vw-tr { position: relative; flex: 1; height: 30px; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vw-tr::before, .vw-tr i { content: ""; position: absolute; left: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px; }
+.vw-tr::before { right: 0; background: rgba(255, 255, 255, .28); } .vw-tr i { width: 0; background: #fff; }
+.vw-tr b { position: absolute; left: 0; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); transition: transform .12s; }
+.vw-tr.on b { transform: scale(1.35); }
+.vw-bot .vw-pp { width: 52px; height: 52px; } .vw-bot .vw-pp svg { width: 24px; height: 24px; }
+.vw-bp { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; border: 0; padding: 0; background: rgba(0, 0, 0, .5); color: #fff; display: grid; place-items: center; cursor: pointer; transition: opacity .15s; }
+.vw-bp svg { width: 32px; height: 32px; margin-left: 4px; }
+.pv-pg.go .vw-bp, .pv-pg:has(.ch-pr) .vw-bp { opacity: 0; pointer-events: none; } /* läuft oder lädt noch: kein großer Knopf */
+.ch-vw.bare .vw-bp { opacity: 0; pointer-events: none; }
 .vw-pill { display: grid; justify-items: center; gap: 1px; min-width: 0; max-width: calc(100% - 124px); padding: 6px 18px 7px; border-radius: 999px; background: rgba(255, 255, 255, .13); text-align: center; }
 .vw-pill b { max-width: 100%; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #vwN { font-size: 12.5px; font-weight: 500; color: #C9CDDA; white-space: nowrap; }
 .vw-top .pv-b, .vw-bot .pv-b { width: 44px; height: 44px; } .vw-top .pv-b svg, .vw-bot .pv-b svg { width: 20px; height: 20px; }
 .vw-bot { flex: none; display: flex; justify-content: space-between; padding: 6px 16px calc(env(safe-area-inset-bottom, 0px) + 10px); transition: opacity .18s; }
-.ch-vw .vw-cap { padding-bottom: 4px; transition: opacity .18s; } .ch-vw .vw-cap:empty { display: none; }
-.ch-vw.bare .vw-top, .ch-vw.bare .vw-bot, .ch-vw.bare .vw-cap { opacity: 0; pointer-events: none; }
+.ch-vw .vw-cap { padding: 0 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); } .ch-vw .vw-cap:empty { display: none; }
+.ch-vw.bare .vw-top, .ch-vw.bare .vw-foot { opacity: 0; } .ch-vw.bare .vw-top *, .ch-vw.bare .vw-foot * { pointer-events: none; }
 .vw-mn { position: absolute; inset: 0; z-index: 3; } .vw-mn[hidden] { display: none; }
 .vw-mbg { position: absolute; inset: 0; }
 .vw-mc { position: absolute; right: 12px; top: calc(var(--ctop, 12px) + 54px); min-width: 236px; border-radius: 18px; background: rgba(44, 47, 64, .97); overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, .55); animation: ovIn .14s ease-out; }
@@ -2505,7 +2524,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V472</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V473</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8023,7 +8042,8 @@ var CHAT_IC = (() => {
     list: s('<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><circle cx="5" cy="6.5" r=".9"/><circle cx="5" cy="12" r=".9"/><circle cx="5" cy="17.5" r=".9"/>'),
     chats: s('<path d="M14.5 9.5a5 5 0 0 1-5 5H6l-3 2.5V9.5a5 5 0 0 1 5-5h1.5a5 5 0 0 1 5 5z"/><path d="M17 8.5a4.5 4.5 0 0 1 4 4.5v6.5l-2.6-2H15a4.5 4.5 0 0 1-3.6-1.8"/>'),
     chev: s('<path d="M7 10l5 5 5-5"/>', 2.2), ok: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.4),
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
   };
 })();
 // Fotos, Videos und Dateien liegen in der Datenbank des Browsers (auf dem Gerät), nicht im kleinen Seitenspeicher
@@ -8211,10 +8231,13 @@ function chatBuild() {
       <div class="pv-bot"><div class="pv-tools" id="pvTools" hidden><button type="button" class="pv-mu" id="pvMu" aria-pressed="false"></button></div><p class="pv-info" id="pvInfo"></p><div class="pv-th" id="pvTh"></div><div class="pv-line"><input type="text" id="pvCap" maxlength="500" placeholder="Bildunterschrift …" autocomplete="off" enterkeyhint="send" aria-label="Bildunterschrift"><button type="button" class="ch-go" id="pvGo" aria-label="Senden">${I.send}</button></div></div>
     </div>
     <div class="ch-vw" id="chatVw" hidden>
-      <div class="pv-top vw-top"><button type="button" class="pv-b" data-vwx aria-label="Zurück">${I.back}</button><div class="vw-pill"><b id="vwWho"></b><small id="vwN"></small></div><button type="button" class="pv-b" id="vwMore" aria-label="Mehr">${I.more}</button></div>
       <div class="pv-main" id="vwMain"></div>
-      <div class="vw-cap" id="vwCap"></div>
-      <div class="vw-bot"><button type="button" class="pv-b" id="vwShare" aria-label="Sichern oder teilen">${I.save}</button><button type="button" class="pv-b" id="vwRe" aria-label="Antworten">${I.reply}</button></div>
+      <div class="pv-top vw-top"><button type="button" class="pv-b" data-vwx aria-label="Zurück">${I.back}</button><div class="vw-pill"><b id="vwWho"></b><small id="vwN"></small></div><button type="button" class="pv-b" id="vwMore" aria-label="Mehr">${I.more}</button></div>
+      <div class="vw-foot">
+        <div class="vw-cap" id="vwCap"></div>
+        <div class="vw-sk" id="vwSk" hidden><span id="vwT0">0:00</span><div class="vw-tr" id="vwTr" role="slider" aria-label="Stelle im Video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="vwFi"></i><b id="vwKn"></b></div><span id="vwT1">-0:00</span></div>
+        <div class="vw-bot"><button type="button" class="pv-b" id="vwShare" aria-label="Sichern oder teilen">${I.save}</button><button type="button" class="pv-b vw-pp" id="vwPP" hidden aria-label="Abspielen">${I.play}</button><button type="button" class="pv-b" id="vwRe" aria-label="Antworten">${I.reply}</button></div>
+      </div>
       <div class="vw-mn" id="vwMn" hidden><div class="vw-mbg" data-vwmx></div><div class="vw-mc"><button type="button" data-vwm="go"><span>Im Chat zeigen</span>${I.goto}</button><button type="button" data-vwm="del" class="dg"><span>Löschen</span>${I.trash}</button><p id="vwInfo"></p></div></div>
     </div>
     <div class="ch-mn" id="chatMn" hidden><div class="mn-bg"></div><div class="mn-em" id="mnEm"></div><div class="mn-ac" id="mnAc"></div></div>
@@ -8374,7 +8397,8 @@ function chatBuild() {
     if (t.closest("#vwMore")) { $("#vwMn").hidden = false; return; }
     if (t.closest("[data-vwmx]")) { $("#vwMn").hidden = true; return; }
     { const vm = t.closest("[data-vwm]"); if (vm) { const k = chatVwK; $("#vwMn").hidden = true; if (vm.dataset.vwm === "del") chatDelSheet([k]); else { chatVwClose(); chatGoto(k); } return; } }
-    if (t.closest("#vwMain") && !t.closest("video")) { $("#chatVw").classList.toggle("bare"); return; } // Tippen aufs Foto blendet Knöpfe und Text aus (wie bei Signal)
+    if (t.closest("#vwPP") || t.closest("#vwMain .vw-bp")) { chatVwToggle(); return; }
+    if (t.closest("#vwMain")) { $("#chatVw").classList.toggle("bare"); return; } // Tippen aufs Foto oder Video blendet Knöpfe und Text aus (wie bei Signal)
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
   });
   chatPick.addEventListener("click", e => {
@@ -8458,6 +8482,16 @@ function chatBuild() {
   $("#pvMain").addEventListener("scroll", e => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== chatPvI && chatPvL[i]) { chatPvI = i; chatPvMark(); } }, { passive: true });
   let vwT = 0;
   $("#vwMain").addEventListener("scroll", e => { const el = e.currentTarget; clearTimeout(vwT); vwT = setTimeout(() => { if (chatVwK) chatVwSet(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }, 90); }, { passive: true });
+  // V472: Spulen – Finger auf der Leiste, das Video folgt (währenddessen angehalten, danach läuft es weiter)
+  { const tr = $("#vwTr"); let g = null;
+    const at = e => { const v = chatVwVid(); if (!v) return; const r = tr.getBoundingClientRect(), d = isFinite(v.duration) ? v.duration : 0; if (!d) return; const f = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))), t = f * d;
+      if (g && g.fast && typeof v.fastSeek === "function") v.fastSeek(t); else v.currentTime = t;
+      $("#vwFi").style.width = (f * 100).toFixed(2) + "%"; $("#vwKn").style.left = (f * 100).toFixed(2) + "%"; const n = Math.round(t), q = Math.round(d - t); $("#vwT0").textContent = Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); $("#vwT1").textContent = "-" + Math.floor(q / 60) + ":" + String(q % 60).padStart(2, "0"); };
+    tr.addEventListener("pointerdown", e => { const v = chatVwVid(); if (!v) return; e.preventDefault(); try { tr.setPointerCapture(e.pointerId); } catch (x) {} g = { run: !v.paused && !v.ended, fast: false }; v.pause(); tr.classList.add("on"); at(e); g.fast = true; });
+    tr.addEventListener("pointermove", e => { if (g) at(e); });
+    const up = (e, ok) => { if (!g) return; const run = g.run; g.fast = false; if (ok) at(e); g = null; tr.classList.remove("on"); const v = chatVwVid(); if (v && run) chatVwPlay(v); else chatVwUi(); };
+    tr.addEventListener("pointerup", e => up(e, true)); tr.addEventListener("pointercancel", e => up(e, false));
+  }
   // V447: Foto groß – nach unten wischen schließt es wie bei Signal (das Bild folgt dem Finger, der Chat erscheint dahinter). Seitwärts blättert weiter.
   { const vw = $("#chatVw"), vm = $("#vwMain"); let s = null;
     vm.addEventListener("touchstart", e => {
@@ -9022,8 +9056,9 @@ function chatMsgHTML(m, f) {
   const txt = m.x ? `<span class="ch-x">${chatTxt(m.x)}</span>` : "";
   if (m.t === "img") {
     const n = m.im.length, pr = m.from === "me" && m.q && CHAT_REAL && m.im.reduce((a, x) => a + (x.s || 0), 0) > 2e6 ? (chatNet.progress(m.k) || 0) : null; // großes Foto/Video wird gerade gesendet: Ring mit Prozent
-    const g = `<div class="ch-g n${Math.min(n, 4)}"${n === 1 ? ` style="--ar:${Math.max(.62, Math.min(1.9, (m.im[0].w || 4) / (m.im[0].h || 3))).toFixed(3)}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d || x.s ? `<em>${[x.d ? chatDur(x.d) : "", x.s ? chatSize(x.s) : ""].filter(Boolean).join(" · ")}</em>` : ""}` : ""}${i === 0 && pr != null ? chatPrRing(m.k, pr) : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
-    return q || txt ? `<div class="ch-b ${r} cap">${q}${g}<div class="ch-cx">${txt}${meta}</div>${rx}</div>` : `<div class="ch-b ${r} pic">${g}${meta}${rx}</div>`;
+    const arS = n === 1 ? Math.max(m.im[0].v ? .56 : .62, Math.min(1.9, (m.im[0].w || 4) / (m.im[0].h || 3))).toFixed(3) : "", vd1 = n === 1 && !!m.im[0].v;
+    const g = `<div class="ch-g n${Math.min(n, 4)}${vd1 ? " vd" : ""}"${n === 1 ? ` style="--ar:${arS}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d ? `<em>${chatDur(x.d)}</em>` : ""}` : ""}${i === 0 && pr != null ? chatPrRing(m.k, pr) : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
+    return q || txt ? `<div class="ch-b ${r} cap"${n === 1 ? ` style="--ar:${arS}"` : ""}>${q}${g}<div class="ch-cx">${txt}${meta}</div>${rx}</div>` : `<div class="ch-b ${r} pic">${g}${meta}${rx}</div>`;
   }
   if (m.t === "tip") {
     const it = items.find(i => i.id === m.id); if (!it) return "";
@@ -9118,7 +9153,7 @@ function chatFoot() {
   rows.forEach((el, i) => {
     if (!el.classList.contains("ch-m") || el.classList.contains("ty")) return;
     const m = by.get(el.dataset.k), nx = rows[i + 1], n = nx && nx.classList.contains("ch-m") && !nx.classList.contains("ty") ? by.get(nx.dataset.k) : null;
-    const hide = !!(m && n && m.from === n.from && !m.del && !n.del && !m.ed && !m.fail && !m.q && !chatFxS.has(m.k) && chatAgo(m.at) === chatAgo(n.at) && (m.from !== "me" || chatStat(c, m) === chatStat(c, n)));
+    const hide = false; // V472: wie bei WhatsApp – jede Nachricht zeigt ihre eigene Zeit und ihre Haken (vorher: bei mehreren hintereinander nur die letzte)
     if (el.classList.contains("nf") !== hide) el.classList.toggle("nf", hide);
   });
 }
@@ -10122,12 +10157,59 @@ async function chatVidInfo(file) {
       const tk = kids(tr.s, tr.e), th = tk.find(x => x.t === "tkhd"), md = tk.find(x => x.t === "mdia"); if (!th || !md || th.e - th.s < 84) continue;
       const hd = kids(md.s, md.e).find(x => x.t === "hdlr"); if (!hd || String.fromCharCode(b[hd.s + 8], b[hd.s + 9], b[hd.s + 10], b[hd.s + 11]) !== "vide") continue;
       let w = Math.round(dv.getUint32(th.e - 8) / 65536), h = Math.round(dv.getUint32(th.e - 4) / 65536);
-      const ma = dv.getInt32(th.e - 44), mb = dv.getInt32(th.e - 40);
-      if (ma === 0 && Math.abs(mb) === 65536) [w, h] = [h, w]; // hochkant gefilmt: das Video ist gedreht gespeichert
-      if (w > 0 && h > 0) return { w, h, d: isFinite(d) && d > 0 && d < 36000 ? d : 0 };
+      const ma = dv.getInt32(th.e - 44), mb = dv.getInt32(th.e - 40), rot = ((Math.round(Math.atan2(mb, ma) * 2 / Math.PI) % 4) + 4) % 4 * 90;
+      if (rot % 180) [w, h] = [h, w]; // hochkant gefilmt: das Video ist gedreht gespeichert
+      const mi = kids(md.s, md.e).find(x => x.t === "minf"), stbl = mi && kids(mi.s, mi.e).find(x => x.t === "stbl");
+      if (w > 0 && h > 0) return { w, h, d: isFinite(d) && d > 0 && d < 36000 ? d : 0, t: stbl ? { b, dv, kids, stbl, rot } : null };
     }
   } catch (e) {}
   return null;
+}
+// V472: Erstes Bild direkt aus der Datei entschlüsseln (WebCodecs) – ganz ohne Video-Element. Das iPhone (ab iOS 17.4) macht das sofort,
+// auch wenn es ein Video sonst erst beim Abspielen lädt. Gelesen wird nur das erste Schlüsselbild, nicht das ganze Video.
+async function chatVidFrame(file, T) {
+  if (!T || typeof VideoDecoder !== "function" || typeof EncodedVideoChunk !== "function") return null;
+  try {
+    const { b, dv, kids, stbl, rot } = T, L = kids(stbl.s, stbl.e), box = n => L.find(x => x.t === n);
+    const sd = box("stsd"), en = sd && kids(sd.s + 8, sd.e)[0]; if (!en || en.e - en.s < 78) return null;
+    const typ = en.t, cw = dv.getUint16(en.s + 24), ch = dv.getUint16(en.s + 26), cc = kids(en.s + 78, en.e), av = cc.find(x => x.t === "avcC"), hv = cc.find(x => x.t === "hvcC");
+    const hx = n => n.toString(16).toUpperCase().padStart(2, "0");
+    let codec = "", desc = null;
+    if (av) { codec = (typ === "avc3" ? "avc3" : "avc1") + "." + hx(b[av.s + 1]) + hx(b[av.s + 2]) + hx(b[av.s + 3]); desc = b.slice(av.s, av.e); }
+    else if (hv) {
+      const x = b[hv.s + 1]; let cf = dv.getUint32(hv.s + 2), rc = 0; for (let i = 0; i < 32; i++) { rc = (rc * 2) + (cf & 1); cf >>>= 1; }
+      const con = []; for (let i = 0; i < 6; i++) con.push(b[hv.s + 6 + i]); while (con.length && !con[con.length - 1]) con.pop();
+      codec = (/^(hev1|dvhe)$/.test(typ) ? "hev1" : "hvc1") + "." + (x >> 6 ? "ABC"[(x >> 6) - 1] : "") + (x & 31) + "." + rc.toString(16).toUpperCase() + "." + ((x >> 5) & 1 ? "H" : "L") + b[hv.s + 12] + (con.length ? "." + con.map(v => v.toString(16).toUpperCase()).join(".") : "");
+      desc = b.slice(hv.s, hv.e);
+    } else return null;
+    // wo steht das erste Schlüsselbild in der Datei?
+    const sz = box("stsz"), co = box("stco") || box("co64"), sc = box("stsc"), ss = box("stss"); if (!sz || !co || !sc) return null;
+    const n1 = ss && dv.getUint32(ss.s + 4) ? dv.getUint32(ss.s + 8) : 1, fix = dv.getUint32(sz.s + 4), size = k => fix || dv.getUint32(sz.s + 12 + (k - 1) * 4);
+    const c64 = co.t === "co64", nco = dv.getUint32(co.s + 4), off = k => c64 ? dv.getUint32(co.s + 8 + (k - 1) * 8) * 4294967296 + dv.getUint32(co.s + 12 + (k - 1) * 8) : dv.getUint32(co.s + 8 + (k - 1) * 4);
+    const nsc = dv.getUint32(sc.s + 4); let smp = 1, pos = -1;
+    for (let i = 0; i < nsc && pos < 0; i++) {
+      const fc = dv.getUint32(sc.s + 8 + i * 12), per = dv.getUint32(sc.s + 12 + i * 12), last = i + 1 < nsc ? dv.getUint32(sc.s + 8 + (i + 1) * 12) - 1 : nco;
+      if (!per) return null;
+      for (let c = fc; c <= last; c++) { if (smp + per > n1) { let o = off(c); for (let k = smp; k < n1; k++) o += size(k); pos = o; break; } smp += per; }
+    }
+    const len = size(n1); if (pos < 0 || !len || len > 32e6 || pos + len > file.size) return null;
+    const cfg = { codec, description: desc, codedWidth: cw, codedHeight: ch, optimizeForLatency: true };
+    const ok = await VideoDecoder.isConfigSupported(cfg).then(r => r && r.supported, () => false); if (!ok) return null;
+    const data = new Uint8Array(await file.slice(pos, pos + len).arrayBuffer());
+    const fr = await new Promise((res, rej) => {
+      let got = null; const dec = new VideoDecoder({ output: f => { if (got) f.close(); else got = f; }, error: rej });
+      setTimeout(() => rej(new Error("zeit")), 4000);
+      dec.configure(cfg); dec.decode(new EncodedVideoChunk({ type: "key", timestamp: 0, data }));
+      dec.flush().then(() => { try { dec.close(); } catch (e) {} res(got); }, rej);
+    });
+    if (!fr) return null;
+    try {
+      const fw = fr.displayWidth, fh = fr.displayHeight, sw = rot % 180 ? fh : fw, sh = rot % 180 ? fw : fh, k = Math.min(1, 1280 / Math.max(sw, sh, 1));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+      const g = c.getContext("2d"); g.fillStyle = "#111"; g.fillRect(0, 0, c.width, c.height); g.translate(c.width / 2, c.height / 2); g.rotate(rot * Math.PI / 180); g.drawImage(fr, -fw * k / 2, -fh * k / 2, fw * k, fh * k);
+      return await new Promise(res => { try { c.toBlob(bl => res(bl || null), "image/jpeg", .8); } catch (e) { res(null); } });
+    } finally { fr.close(); }
+  } catch (e) { return null; }
 }
 // Erstes Bild eines Videos als Vorschaubild. Am iPhone lädt ein Video nur, wenn es auf der Seite steht (winzig, unsichtbar);
 // und spielt (stumm, sofort wieder angehalten) – erst dann lädt es überhaupt. Nach höchstens ms ist Schluss.
@@ -10156,7 +10238,7 @@ async function chatMediaPrep(file) {
   const isV = /^video\//.test(file.type) || /\.(mp4|mov|m4v|webm)$/i.test(file.name || "");
   if (isV) { // V470: Vorschau geht sofort auf, das Vorschaubild kommt nach (vorher bis zu 6 Sek. Warten am iPhone)
     const base = { blob: file, s: file.size, n: file.name || "", v: 1 }, inf = await chatVidInfo(file);
-    if (inf) return Object.assign(base, inf, { pv: null, pvP: chatVidGrab(file, 8000).then(r => r.pv) });
+    if (inf) { const grab = () => chatVidGrab(file, 8000).then(r => r.pv); return Object.assign(base, { w: inf.w, h: inf.h, d: inf.d, pv: null, pvP: chatVidFrame(file, inf.t).then(pv => pv || grab(), grab) }); } // erst direkt aus der Datei, sonst übers Video
     const r = await chatVidGrab(file, 8000); // andere Formate: Angaben vom Video selbst
     if (!r.w && !r.pv) throw new Error("video");
     return Object.assign(base, { w: r.w || 16, h: r.h || 9, d: r.d || 0, pv: r.pv });
@@ -10279,7 +10361,7 @@ function chatView(k, i) {
   const m = chatMsg(k); if (!m || m.t !== "img" || m.del) return;
   chatVwK = k; chatVwI = -1;
   const el = $("#vwMain");
-  el.innerHTML = m.im.map(x => `<div class="pv-pg">${x.v ? `<video controls playsinline preload="none"></video>` : `<img${chatImTag(x)} alt="" draggable="false">`}</div>`).join("");
+  el.innerHTML = m.im.map(x => `<div class="pv-pg${x.v ? " vd" : ""}">${x.v ? `<video playsinline preload="auto"></video><button type="button" class="vw-bp" aria-label="Abspielen">${CHAT_IC.play}</button>` : `<img${chatImTag(x)} alt="" draggable="false">`}</div>`).join("");
   chatImgs(el);
   $("#chatIn").blur(); $("#chatVw").classList.remove("bare"); $("#vwMn").hidden = true; $("#chatVw").hidden = false;
   i = Math.max(0, Math.min(m.im.length - 1, i || 0));
@@ -10295,19 +10377,37 @@ function chatVwSet(i) {
   $("#vwN").textContent = `${chatDay(m.at)}, ${hm(m.at)}` + (m.im.length > 1 ? ` · ${i + 1} von ${m.im.length}` : "");
   $("#vwInfo").textContent = x.k ? `${x.v ? "Video" : "Foto"} im Original${x.v ? "" : ` · ${x.w} × ${x.h}`}${x.s ? " · " + chatSize(x.s) : ""}` : "";
   $("#vwCap").innerHTML = m.x ? esc(m.x) : ""; // V442: Name, Zeit und Größe stehen oben bzw. unter „…“
+  chatVwUi();
   if (!x.k || !pg) return;
   const tok = chatVwK + ":" + i, cur = () => chatVwK + ":" + chatVwI === tok;
   if (x.v && x.p) { const v0 = pg.querySelector("video"); if (v0 && !v0.poster) chatBlobs.load(x.p).then(u => { if (u && cur() && !v0.poster) v0.poster = u; }); } // beim Laden schon das Vorschaubild zeigen
   chatBlobs.load(x.k).then(u => {
     if (!u || !cur()) return;
     const v = pg.querySelector("video");
-    if (v) { if (v.getAttribute("src") !== u) { if (x.p && chatBlobs.url(x.p)) v.poster = chatBlobs.url(x.p); v.src = u; } return; }
+    if (v) { if (v.getAttribute("src") !== u) { if (x.p && chatBlobs.url(x.p)) v.poster = chatBlobs.url(x.p); chatVwBind(v); v.src = u; if (!v._seen) { v._seen = 1; chatVwPlay(v); } } return; } // V472: spielt gleich los (wie bei Signal)
     const im = pg.querySelector("img"); if (!im || im.getAttribute("src") === u) return;
     const t = new Image(); t.onload = () => { if (cur()) im.src = u; }; t.src = u;
   });
 }
+// V472: eigener Video-Spieler wie bei Signal – unten Zeit und Leiste zum Spulen, in der Mitte Abspielen/Pause
+function chatVwVid() { const pg = $("#vwMain") && $("#vwMain").children[chatVwI]; return pg ? pg.querySelector("video") : null; }
+function chatVwPlay(v) { try { const r = v.play(); if (r && r.catch) r.catch(() => chatVwUi()); } catch (e) {} }
+var chatVwRaf = 0;
+function chatVwUi() {
+  const v = chatVwVid(), sk = $("#vwSk"), pp = $("#vwPP"); if (!sk) return;
+  sk.hidden = pp.hidden = !v; if (!v) return;
+  const m = chatMsg(chatVwK), x = m && m.im[chatVwI], d = isFinite(v.duration) && v.duration > 0 ? v.duration : (x && x.d) || 0, t = Math.min(d || 0, v.currentTime || 0), f = d ? t / d : 0, run = !v.paused && !v.ended;
+  const tr = $("#vwTr"), sec = n => { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
+  $("#vwFi").style.width = (f * 100).toFixed(2) + "%"; $("#vwKn").style.left = (f * 100).toFixed(2) + "%"; tr.setAttribute("aria-valuenow", Math.round(f * 100));
+  $("#vwT0").textContent = sec(t); $("#vwT1").textContent = "-" + sec(Math.max(0, d - t));
+  if (pp.dataset.s !== (run ? "p" : "a")) { pp.dataset.s = run ? "p" : "a"; pp.innerHTML = run ? CHAT_IC.pause : CHAT_IC.play; pp.setAttribute("aria-label", run ? "Pause" : "Abspielen"); }
+  const pg = v.parentNode; if (pg) pg.classList.toggle("go", run);
+  cancelAnimationFrame(chatVwRaf); if (run) chatVwRaf = requestAnimationFrame(chatVwUi); // läuft: Leiste wandert flüssig mit
+}
+function chatVwBind(v) { if (v._b) return; v._b = 1; ["play", "playing", "pause", "ended", "loadedmetadata", "durationchange", "seeked", "timeupdate"].forEach(n => v.addEventListener(n, () => { if (v === chatVwVid()) chatVwUi(); })); }
+function chatVwToggle() { const v = chatVwVid(); if (!v) return; if (v.paused || v.ended) { if (v.ended) v.currentTime = 0; chatVwPlay(v); } else v.pause(); chatVwUi(); }
 function chatVwClose() {
-  const vw = $("#chatVw"); if (!vw || vw.hidden) return;
+  const vw = $("#chatVw"); if (!vw || vw.hidden) return; cancelAnimationFrame(chatVwRaf);
   vw.querySelectorAll("video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
   vw.hidden = true; $("#vwMain").innerHTML = ""; chatVwK = ""; chatVwI = -1;
 }
