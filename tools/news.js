@@ -128,11 +128,15 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   if (Object.keys(cov).length >= keys.length * 0.9) fs.writeFileSync(path.join(ROOT, "covers.json"), JSON.stringify(cov).replace(/","/g, '",\n"') + "\n");
 
   // Fortsetzungen verfolgen (nur Serien, keine Filme)
-  const OKF = ["TV", "TV_SHORT", "ONA"], chain = {};
+  // V499: auch nicht bei Specials (Art F in der Liste). „Monsters: 103 Mercies Dragon Damnation“ zeigte sonst die nächste Folge von
+  // One Piece, weil AniList One Piece dort als Fortsetzung einträgt.
+  const OKF = ["TV", "TV_SHORT", "ONA"], chain = {}, rows = loadRows();
+  const follow = k => !(rows[k] && rows[k].type === "F");
   for (const k of keys) { const root = byMal[ids[k]]; if (root && M[root].format !== "MOVIE") chain[k] = [root]; }
   for (let hop = 0; hop < 10; hop++) {
     const want = new Set();
-    for (const ch of Object.values(chain)) {
+    for (const [k, ch] of Object.entries(chain)) {
+      if (!follow(k)) continue;
       for (let p = 0; p < ch.length; p++) {
         const x = M[ch[p]]; if (!x) continue;
         for (const e of (x.relations && x.relations.edges) || []) if (e.relationType === "SEQUEL" && e.node.type === "ANIME" && OKF.includes(e.node.format) && !ch.includes(e.node.id)) ch.push(e.node.id);
@@ -158,7 +162,7 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   // Abgleich der Längenangaben
   const basePath = path.join(__dirname, "len-base.json"), t = Math.floor(Date.now() / 1000);
   let base = {}; try { base = JSON.parse(fs.readFileSync(basePath, "utf8")); } catch (e) {}
-  const rows = loadRows(), had = Object.keys(base).length;
+  const had = Object.keys(base).length;
   const chk = lenCheck(keys, rows, chain, M, base, Date.now());
   Object.keys(base).forEach(k => { if (!rows[k]) delete base[k]; });
   const ord = {}; Object.keys(base).sort().forEach(k => { ord[k] = base[k]; });
