@@ -2672,7 +2672,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V521</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V522</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9065,7 +9065,7 @@ function chatBuild() {
     let pre = false;
     // V456: Auch beim Schließen, wenn die App selbst die Tastatur wegnimmt (＋, Wischen nach unten): Die Leiste fährt sofort los, nicht erst auf die Meldung hin
     if (chatKbPre) { const open = fullH - vh > 120; if ((chatKbPre.close ? !open : open) || Date.now() > chatKbPre.until) chatKbPre = null; else { vh = chatKbPre.h; pre = true; } }
-    const now = performance.now(), wait = pre && !chatKbPre.close && !chatKbPre.tk; // V468: Tipp ins Feld – Takt erst bekannt, wenn die Tastatur losfährt (chatKbWatch); V518: Takt steht schon (KB_TAP)
+    const now = performance.now(), wait = pre && !chatKbPre.close; // V468: Tipp ins Feld – Takt erst bekannt, wenn die Tastatur losfährt (chatKbWatch)
     const tkPre = pre ? (wait ? now + 1000 : chatKbPre.tk) : 0;
     const c = chatOv.firstElementChild, h = Math.round(vh), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     // Tastatur kommt oder geht, und das iPhone hat die Seite dabei nicht verschoben (oben gleich geblieben): Leiste und Nachrichten fahren mit.
@@ -9117,10 +9117,9 @@ function chatBuild() {
   chatKbCome = () => {
     const kh = load(KEY_KBH, null), c = chatOv.firstElementChild;
     if (!chatGlideOk || chatOv.hidden || document.activeElement !== $("#chatIn") || !kh || kh.w !== innerWidth || kh.k <= 150 || fullH - kh.k <= 200 || c.classList.contains("kbd")) return;
-    // V518: Die Leiste startet sofort mit der Tastatur (KB_TAP nach dem Tipp) statt auf ihren Start zu warten. In einer Bildschirmaufnahme (60 Bilder/s)
-    // fuhr die Tastatur schon im Bild nach dem Tipp los, die wartende Leiste 1–2 Bilder später – so lange lag die Tastatur über dem Feld, dann sprang die Leiste nach.
-    // Die Fahrt läuft als Animation im iPhone selbst weiter, auch während die App beim Start der Tastatur kurz angehalten wird.
-    chatKbPre = { h: fullH - kh.k, until: Date.now() + 700, tk: performance.now() + KB_TAP }; chatFit();
+    // V522: Test aus V520 (Leiste startet sofort, KB_TAP) zurückgenommen – in der Aufnahme fuhr die Leiste der Tastatur ~90 ms voraus, und das iPhone
+    // zeichnete den Cursor (blaue Linie) während der Fahrt an falscher Stelle oben. Die Leiste wartet wieder auf den Start der Tastatur.
+    chatKbPre = { h: fullH - kh.k, until: Date.now() + 700 }; chatFit(); chatKbWatch(); // V468: die Leiste wartet auf den Start der Tastatur
     setTimeout(() => { if (chatKbPre && !chatKbPre.close) { chatKbPre = null; chatFit(); } }, 720); // kam keine Tastatur (z. B. mit angeschlossener Tastatur): zurück
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
@@ -9229,7 +9228,7 @@ var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
 // - Schließen: Die Tastatur fuhr 27 ms nach dem Loslassen des Felds los (✓), 40 ms nach einem Tipp auf ＋ (passte schon fast genau: 2 ms Unterschied).
 // - Wichtig: Eine Animation, die erst später beginnen soll (Vorlauf), schickt das iPhone erst bei ihrem Start los – das erste Bild kam dann 2–5 Bilder
 //   zu spät und die Fahrt sprang. Jetzt läuft sie sofort an und hält am Anfang still (der Vorlauf steckt in der Kurve selbst).
-var KB_TAP = 22, KB_UNBLOCK = 5, KB_VV_IN = 21, KB_VV_OUT = 22, KB_SYS = 36, KB_TAPOUT = 40, KB_OWN = 35, KB_ATT = 33; // V475: ✓ gemessen 27 und 39 ms → 36 (beim Schließen lieber einen Hauch hinter der Tastatur)
+var KB_UNBLOCK = 5, KB_VV_IN = 21, KB_VV_OUT = 22, KB_SYS = 36, KB_TAPOUT = 40, KB_OWN = 35, KB_ATT = 33; // V475: ✓ gemessen 27 und 39 ms → 36 (beim Schließen lieber einen Hauch hinter der Tastatur)
 // V473: Gemessen (Aufnahme 18:15): Jetzt fuhr die Leiste auf 3–11 ms genau mit. Nur beim ersten Mal nach dem Start der App wartete sie ein Bild zu lange
 // (auf die Bestätigung) – die Tastatur schob sich kurz über das Feld. Jetzt fährt sie immer gleich nach der Pause los, aber bis zur Bestätigung höchstens
 // bis 45 % (KB_CAP): Kommt doch noch eine zweite Pause, steht sie dann nur ein Stück vor und wartet, bis die Tastatur sie eingeholt hat.
