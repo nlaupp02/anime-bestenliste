@@ -1297,6 +1297,10 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .chat { z-index: 1; }
 .ch-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .chat-ov.sl { background: none; }
+/* V463: Neuere iPhones machen mit der Tastatur auch die Seite selbst kürzer – das Fenster endete dann über der Tastatur, und unter der
+   (leicht durchsichtigen) Tastatur und beim Zuklappen schien kurz die App durch (z. B. bei „PIN ändern“). Die Fläche reicht deshalb unten weiter. */
+.chat-ov::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; height: 100lvh; background: var(--cbg); pointer-events: none; }
+.chat-ov.sl::after { display: none; }
 .chat-ov.sl .chat { will-change: transform; box-shadow: -14px 0 44px rgba(0, 0, 0, .5); }
 .chat-ov.out { pointer-events: none; }
 .cbdg:not([hidden]) { animation: cbPop .32s cubic-bezier(.2, 1.4, .4, 1); }
@@ -2453,7 +2457,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V462</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V463</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
