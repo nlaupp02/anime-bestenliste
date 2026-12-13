@@ -10,6 +10,8 @@ const news = JSON.parse(fs.readFileSync(path.join(ROOT, "news.json"), "utf8"));
 
 // Titel, die nicht bei Crunchyroll laufen (Schlüssel wie in news.json „w“): keine Uhrzeit nötig
 const NOT_CR = ["Tokyo Revengers", "JoJo's Bizarre Adventure"];
+// V486: dazu alle Titel, die es nur auf Netflix gibt (NF_ONLY in src/index.html)
+{ const m = src.match(/const NF_ONLY = new Set\((\[[\s\S]*?\])\);/); if (m) NOT_CR.push(...JSON.parse(m[1])); }
 
 const cut = (start, end) => {
   const a = src.indexOf(start); if (a < 0) throw new Error("nicht gefunden: " + start);
