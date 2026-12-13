@@ -83,7 +83,7 @@ let mf; const call = (p, o = {}) => mf.dispatchFetch("http://chat.test" + p, o);
 before(async () => {
   mf = new Miniflare({ modules: true, scriptPath: path.join(dir, "../worker/worker.js"), compatibilityDate: "2025-09-01",
     durableObjects: { ROOM: { className: "Room", useSQLite: true }, USER: { className: "User", useSQLite: true }, QUOTA: { className: "Quota", useSQLite: true }, FILES: { className: "Files", useSQLite: true } },
-    bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "*", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }) } });
+    bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "*", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), PASS_FROM: "0", FB_FRIENDS_JSON: JSON.stringify({ nico: 1, lara: 1 }) } });
   await mf.ready;
 });
 after(async () => { await mf.dispose(); });
@@ -109,7 +109,9 @@ test("Zusammen mit dem Dienst: Nico und Lara schreiben sich, Foto, neues Handy m
   const live = await E2E.open(pL, inbox[0].subarray(9)); assert.equal(live.x, m1.x); assert.equal(live.mine, false);
   // Lara antwortet über die Live-Verbindung mit einem Foto
   const photo = crypto.randomBytes(2400000), sb = await E2E.sealBlob(photo), bid = E2E.id();
-  assert.equal((await call(`/v1/r/${pL.room}/b/${bid}`, { method: "PUT", body: sb.data, headers: { "content-length": String(sb.data.length) } })).status, 200);
+  assert.equal((await call(`/v1/r/${pL.room}/b/${bid}`, { method: "PUT", body: sb.data, headers: { "content-length": String(sb.data.length) } })).status, 401, "ohne Pass kein Hochladen");
+  const { pass } = await (await call("/v1/pass", { method: "POST", headers: H("lara") })).json();
+  assert.equal((await call(`/v1/r/${pL.room}/b/${bid}`, { method: "PUT", body: sb.data, headers: { "content-length": String(sb.data.length), "x-pass": pass } })).status, 200);
   const m2 = { i: E2E.id(), t: "m", ts: Date.now(), x: "Ja! Schau:", p: { b: bid, k: sb.key, n: photo.length, w: 4032, h: 3024 } };
   ws.send(Buffer.concat([Buffer.from([0, 1, 2, 3, 4]), Buffer.from(await E2E.seal(pL, m2))]));
   for (let i = 0; i < 100 && inbox.length < 2; i++) await new Promise(res => setTimeout(res, 20));

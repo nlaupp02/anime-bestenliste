@@ -3,8 +3,10 @@
 //  - Ein Gespräch ist ein „Raum“ mit einer zufällig aussehenden Nummer (43 Zeichen), die nur die zwei Handys ausrechnen können.
 //    Wer die Nummer nicht kennt, kommt nicht hinein. Für Räume gibt es keine Anmeldung, also auch keinen Namen am Paket.
 //  - Nachrichten und Fotos kommen schon verschlüsselt und auf feste Größen aufgefüllt an.
-//  - Nur für zwei Dinge wird die Firebase-Anmeldung geprüft: den öffentlichen Schlüssel eines Kontos ablegen
-//    und die mit der PIN gesicherte Schlüssel-Kopie (mit Sperre nach 10 falschen Versuchen).
+//  - Nur für wenige Dinge wird die Firebase-Anmeldung geprüft: den öffentlichen Schlüssel eines Kontos ablegen,
+//    die mit der PIN gesicherte Schlüssel-Kopie (mit Sperre nach 10 falschen Versuchen) und den „Pass“ fürs Hochladen.
+//  - Fotos, Videos und Dateien hochladen geht nur mit einem Pass (V523). Den bekommt nur, wer in der App angemeldet ist
+//    und dort mindestens einen Freund hat. Im Pass steht kein Konto, nur bis wann er gilt – so weiß der Dienst beim Hochladen nicht, wer es ist.
 // Es wird nichts mitgeschrieben (keine Logs).
 
 const VER = 1;
@@ -28,12 +30,15 @@ const GIF_MAX = 8 * 1048576;           // größtes GIF, das durchgereicht wird
 let GIF_NOTES = 0;                     // gemerkte Fehler seit dem Start dieser Instanz (gedeckelt, damit sich damit nichts überfluten lässt)
 const GIF_SEND = 2.5e6;                // bis zu dieser Größe wird die schärfere Fassung zum Senden angeboten, darüber die kleinere
 const DAY_GIF_Q = 1500, DAY_GIF_F = 6000; // GIF-Suchen und GIF-Bilder je Internet-Anschluss und Tag
+const PASS_FROM = Date.UTC(2026, 11, 16);  // ab dem 16.12.2026 braucht Hochladen einen Pass – bis dahin dürfen ältere App-Versionen noch ohne (Übergang)
+const PASS_TTL = 12 * 3600;              // ein Pass gilt 12 Stunden (in Sekunden)
+const DAY_PASS = 300;                    // Pässe je Internet-Anschluss und Tag (jeder kostet eine Abfrage bei Firebase)
 const RE_ROOM = /^[A-Za-z0-9_-]{43}$/, RE_ID = /^[A-Za-z0-9_-]{16,32}$/, RE_UID = /^[A-Za-z0-9:_-]{1,128}$/;
 
 const cors = (req, env) => {
   const o = req.headers.get("origin") || "", allow = (env.ORIGINS || "*").split(",").map(s => s.trim());
   const ok = allow.includes("*") || allow.includes(o) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
-  return { "access-control-allow-origin": ok ? (allow.includes("*") ? "*" : o) : "null", "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,x-eph,x-push,x-side", "access-control-max-age": "86400", "vary": "origin", "cache-control": "no-store", "x-content-type-options": "nosniff" };
+  return { "access-control-allow-origin": ok ? (allow.includes("*") ? "*" : o) : "null", "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,x-eph,x-push,x-side,x-pass", "access-control-max-age": "86400", "vary": "origin", "cache-control": "no-store", "x-content-type-options": "nosniff" };
 };
 const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", ...h } });
 const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
@@ -66,6 +71,34 @@ async function fbUser(req, env) {
     return ok ? c.sub : null;
   } catch (e) { return null; }
 }
+
+// ---- Pass fürs Hochladen (V523) ----
+// Hat das Konto mindestens einen Freund? Gefragt wird Firebase mit der Anmeldung des Nutzers selbst (er darf seine eigene Freundesliste lesen).
+// true / false, null = Firebase hat nicht geantwortet
+async function hasFriend(env, uid, tok) {
+  if (env.FB_FRIENDS_JSON) return (JSON.parse(env.FB_FRIENDS_JSON)[uid] || 0) > 0; // nur für die Tests
+  try {
+    const r = await fetch("https://firestore.googleapis.com/v1/projects/" + env.FB_PROJECT + "/databases/(default)/documents/friends/" + encodeURIComponent(uid) + "/list?pageSize=1&mask.fieldPaths=at", { headers: { authorization: "Bearer " + tok } });
+    if (!r.ok) return r.status === 403 || r.status === 404 ? false : null;
+    const j = await r.json(); return Array.isArray(j.documents) && j.documents.length > 0;
+  } catch (e) { return null; }
+}
+// Geheimer Schlüssel für die Pässe: wird einmal zufällig erzeugt und bleibt im Speicher des Dienstes (nie nach außen)
+let passKey = null;
+async function passSecret(env) {
+  if (passKey) return passKey;
+  const { k } = await (await env.QUOTA.get(env.QUOTA.idFromName("~pass-key")).fetch("https://do/secret")).json();
+  passKey = await crypto.subtle.importKey("raw", b64u(k), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  return passKey;
+}
+const passMsg = exp => new TextEncoder().encode("pass|" + exp);
+async function passMake(env) { const exp = Math.floor(Date.now() / 1000) + PASS_TTL; return exp + "." + ub(await crypto.subtle.sign("HMAC", await passSecret(env), passMsg(exp))); }
+async function passOk(env, p) {
+  const m = /^(\d{10})\.([A-Za-z0-9_-]{43})$/.exec(p || ""), now = Date.now() / 1000;
+  if (!m || +m[1] < now || +m[1] > now + PASS_TTL + 60) return false;
+  try { return await crypto.subtle.verify("HMAC", await passSecret(env), b64u(m[2]), passMsg(m[1])); } catch (e) { return false; }
+}
+const passNeeded = env => Date.now() >= (env.PASS_FROM != null ? +env.PASS_FROM : PASS_FROM);
 
 export default {
   async fetch(req, env) {
@@ -105,6 +138,7 @@ async function route(req, env) {
       if (M === "PUT") {
         const n = +(req.headers.get("content-length") || 0);
         if (!n || n > MAX_BLOB) return json({ err: "size" }, 413);
+        if (passNeeded(env) && !(await passOk(env, req.headers.get("x-pass")))) return json({ err: "pass" }, 401); // V523: nur mit Pass aus der App
         if ((r2 && await r2.head(key)) || (await files.fetch("https://do/", { method: "HEAD" })).status === 200) return json({ err: "exists" }, 409); // nichts überschreiben, auch keine alten Fotos
         const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=blob&n=" + n + "&max=" + DAY_BLOB);
         if (q.status !== 200) return json({ err: "quota" }, 429);
@@ -165,6 +199,20 @@ async function route(req, env) {
     return json({ err: "not found" }, 404);
   }
   // ---- ab hier nur mit Firebase-Anmeldung ----
+  if (p[1] === "pass") { // V523: Pass fürs Hochladen – nur für angemeldete Konten mit mindestens einem Freund
+    // Zum Prüfen: wie oft gab es in den letzten 24 Stunden einen Pass und warum nicht (nur Zahlen, nichts über Personen)
+    const stat = env.QUOTA.get(env.QUOTA.idFromName("~pass-stat")), tally = k => stat.fetch("https://do/use?k=" + k + "&n=1&max=1000000").catch(() => {});
+    if (M === "GET") return json({ need: passNeeded(env), from: new Date(env.PASS_FROM != null ? +env.PASS_FROM : PASS_FROM).toISOString().slice(0, 10), last24h: await (await stat.fetch("https://do/all")).json() });
+    if (M !== "POST") return json({ err: "method" }, 405);
+    const uid = await fbUser(req, env); if (!uid) { await tally("auth"); return json({ err: "auth" }, 401); }
+    const ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
+    if ((await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=pass&n=1&max=" + DAY_PASS)).status !== 200) { await tally("quota"); return json({ err: "quota" }, 429); }
+    const f = await hasFriend(env, uid, (req.headers.get("authorization") || "").slice(7));
+    if (f === null) { await tally("check"); return json({ err: "check" }, 503); }
+    if (!f) { await tally("friend"); return json({ err: "friend" }, 403); }
+    await tally("ok");
+    return json({ pass: await passMake(env), ttl: PASS_TTL });
+  }
   if (p[1] === "key" || p[1] === "bk") {
     const uid = await fbUser(req, env); if (!uid) return json({ err: "auth" }, 401);
     return env.USER.get(env.USER.idFromName(uid)).fetch(new Request("https://do/" + p[1] + (p[2] ? "/" + p[2] : ""), { method: M, headers: { "content-type": "application/json" }, body: M === "GET" ? undefined : await req.text() }));
@@ -505,6 +553,12 @@ export class Quota {
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 26 * 3600e3);
       return json({ ok: true });
     }
+    if (u.pathname === "/secret") { // V523: Schlüssel für die Pässe (nur unter dem Namen „~pass-key“, dort läuft nie ein Aufräum-Wecker)
+      let k = await this.ctx.storage.get("secret");
+      if (!k) { k = ub(crypto.getRandomValues(new Uint8Array(32))); await this.ctx.storage.put("secret", k); }
+      return json({ k });
+    }
+    if (u.pathname === "/all") return json(Object.fromEntries(await this.ctx.storage.list())); // V523: nur für „~pass-stat“ (Zahlen je Grund)
     if (u.pathname === "/sum") { // Gesamtzähler ohne Ablauf (alles, was in R2 liegt) – nur für R2_SUM, hier läuft nie ein Aufräum-Wecker
       if (req.method !== "POST") return json({ sum: (await this.ctx.storage.get("sum")) || 0 });
       const cur = (await this.ctx.storage.get("sum")) || 0;

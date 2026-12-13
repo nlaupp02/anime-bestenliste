@@ -11,7 +11,7 @@ let fails = 0; const ok = (c, t) => { if (!c) { fails++; console.log('  ✗ ' + 
 (async () => {
   const mf = new Miniflare({ modules: true, scriptPath: '/home/claude/chat-test/chat/worker/worker.js', compatibilityDate: '2025-09-01', host: '127.0.0.1', port: 8799,
     durableObjects: { ROOM: { className: 'Room', useSQLite: true }, USER: { className: 'User', useSQLite: true }, QUOTA: { className: 'Quota', useSQLite: true }, FILES: { className: 'Files', useSQLite: true } },
-    bindings: { FB_PROJECT: 'anime-bestenliste', ORIGINS: 'https://nlaupp02.github.io', FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }) } });
+    bindings: { FB_PROJECT: 'anime-bestenliste', ORIGINS: 'https://nlaupp02.github.io', FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), PASS_FROM: '99999999999999' } });
   await mf.ready;
   const br = await pw.chromium.launch(); const errs = [];
   try {

@@ -19,17 +19,18 @@ const token = (sub, o = {}, key = privateKey, kid = "k1") => {
 };
 const room = () => b64u(crypto.randomBytes(32));
 const id = () => b64u(crypto.randomBytes(16));
-let mf, mfR2, mfR2v;
+let mf, mfR2, mfR2v, mfP;
 const call = (p, o = {}) => mf.dispatchFetch("http://chat.test" + p, o);
 const auth = (uid, o) => ({ authorization: "Bearer " + token(uid, o) });
 const opts = (r2, extra = {}) => ({
   modules: true, scriptPath: path.join(dir, "../worker/worker.js"), compatibilityDate: "2025-09-01",
   durableObjects: { ROOM: { className: "Room", useSQLite: true }, USER: { className: "User", useSQLite: true }, QUOTA: { className: "Quota", useSQLite: true }, FILES: { className: "Files", useSQLite: true } },
   ...(r2 ? { r2Buckets: ["BLOBS"] } : {}),
-  bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "https://nlaupp02.github.io", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), ...extra },
+  bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "https://nlaupp02.github.io", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), PASS_FROM: "99999999999999", ...extra },
 });
-before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); mfR2v = new Miniflare(opts(true, { R2_MAX: String(5 * 1048576), FILES_MAX: String(7 * 1048576) })); await mf.ready; await mfR2.ready; await mfR2v.ready; });
-after(async () => { await mf.dispose(); await mfR2.dispose(); await mfR2v.dispose(); });
+before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); mfR2v = new Miniflare(opts(true, { R2_MAX: String(5 * 1048576), FILES_MAX: String(7 * 1048576) })); await mf.ready; await mfR2.ready; await mfR2v.ready;
+  mfP = new Miniflare(opts(true, { PASS_FROM: "0", FB_FRIENDS_JSON: JSON.stringify({ nico: 2, lara: 1, fremd: 0 }) })); await mfP.ready; });
+after(async () => { await mf.dispose(); await mfR2.dispose(); await mfR2v.dispose(); await mfP.dispose(); });
 
 test("Ping, unbekannte Wege, CORS", async () => {
   let r = await call("/v1/ping"); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, v: 1 });
@@ -217,4 +218,47 @@ test("Tages-Limit: nicht beliebig viele neue Räume von einem Anschluss", async 
   // ein schon bestehender Raum geht weiter, ein anderer Anschluss auch
   const R = room(); assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: crypto.randomBytes(256), headers: { "cf-connecting-ip": "203.0.113.78" } })).status, 200);
   assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: crypto.randomBytes(256), headers: H })).status, 200);
+});
+
+test("V523: Hochladen nur mit Pass – den gibt es nur angemeldet und mit mindestens einem Freund", async () => {
+  const c = (p, o = {}) => mfP.dispatchFetch("http://chat.test" + p, o);
+  const put = (r, i, d, pass) => c(`/v1/r/${r}/b/${i}`, { method: "PUT", body: d, headers: { "content-length": String(d.length), ...(pass ? { "x-pass": pass } : {}) } });
+  const R = room(), data = crypto.randomBytes(3000);
+  // ohne Pass: abgelehnt, es wird nichts gespeichert
+  let r = await put(R, id(), data); assert.equal(r.status, 401); assert.deepEqual(await r.json(), { err: "pass" });
+  // Pass holen: ohne Anmeldung nein, mit fremdem Schlüssel nein, ohne Freunde nein
+  assert.equal((await c("/v1/pass", { method: "POST" })).status, 401);
+  assert.equal((await c("/v1/pass", { method: "POST", headers: { authorization: "Bearer " + token("nico", {}, other.privateKey) } })).status, 401);
+  r = await c("/v1/pass", { method: "POST", headers: auth("fremd") }); assert.equal(r.status, 403); assert.deepEqual(await r.json(), { err: "friend" });
+  assert.equal((await c("/v1/pass", { method: "POST", headers: auth("unbekannt") })).status, 403);
+  assert.equal((await c("/v1/pass", { method: "PUT", headers: auth("nico") })).status, 405); // nur POST (GET zeigt die Zahlen)
+  // mit Freund: Pass ohne Konto darin
+  r = await c("/v1/pass", { method: "POST", headers: auth("nico") }); assert.equal(r.status, 200);
+  const j = await r.json(); assert.match(j.pass, /^\d{10}\.[A-Za-z0-9_-]{43}$/); assert.equal(j.ttl, 43200);
+  assert.ok(!j.pass.includes("nico") && !Buffer.from(j.pass.split(".")[1], "base64url").toString("latin1").includes("nico"));
+  const exp = +j.pass.split(".")[0], now = Date.now() / 1000; assert.ok(exp > now + 43000 && exp <= now + 43201);
+  // mit Pass: geht, Foto ist da
+  const I = id(); r = await put(R, I, data, j.pass); assert.equal(r.status, 200);
+  assert.ok(Buffer.from(await (await c(`/v1/r/${R}/b/${I}`)).arrayBuffer()).equals(data));
+  // derselbe Pass gilt auch für andere Räume, ein zweiter Freund bekommt einen eigenen
+  assert.equal((await put(room(), id(), data, j.pass)).status, 200);
+  const j2 = await (await c("/v1/pass", { method: "POST", headers: auth("lara") })).json(); assert.equal((await put(R, id(), data, j2.pass)).status, 200);
+  // verändert, ausgedacht, abgelaufen oder zu lange gültig: abgelehnt
+  const [e, sig] = j.pass.split(".");
+  const flip = sig.slice(0, -2) + (sig.at(-2) === "A" ? "B" : "A") + sig.at(-1);
+  for (const bad of [e + "." + flip, (+e + 100) + "." + sig, (+e - 50000) + "." + sig, "1700000000." + sig, (Math.floor(now) + 99999) + "." + sig, "x", e, j.pass + "x"])
+    assert.equal((await put(R, id(), data, bad)).status, 401, "falscher Pass: " + bad.slice(0, 20));
+  // ein Pass von einem anderen Dienst (anderer geheimer Schlüssel) gilt hier nicht
+  const fremdPass = await (await mfR2.dispatchFetch("http://chat.test/v1/pass", { method: "POST", headers: auth("nico") })).json();
+  if (fremdPass.pass) assert.equal((await put(R, id(), data, fremdPass.pass)).status, 401);
+  // Holen und Löschen gehen weiter ohne Pass (die Raum- und Foto-Nummer ist der Schlüssel)
+  assert.equal((await c(`/v1/r/${R}/b/${I}`, { method: "DELETE" })).status, 200);
+  // CORS erlaubt die Kopfzeile
+  r = await c(`/v1/r/${R}/b/${id()}`, { method: "OPTIONS", headers: { origin: "https://nlaupp02.github.io" } }); assert.match(r.headers.get("access-control-allow-headers"), /x-pass/);
+  // Zahlen zum Prüfen: nur Gründe und Anzahl, keine Konten
+  const st = await (await c("/v1/pass")).json(); assert.equal(st.need, true); assert.equal(st.from, "1970-01-01");
+  assert.ok(st.last24h.ok >= 2 && st.last24h.friend >= 2 && st.last24h.auth >= 2, JSON.stringify(st)); assert.ok(!JSON.stringify(st).includes("nico"));
+  const st0 = await (await call("/v1/pass")).json(); assert.equal(st0.need, false);
+  // vor dem Stichtag (Übergang) geht es noch ohne Pass
+  assert.equal((await call(`/v1/r/${room()}/b/${id()}`, { method: "PUT", body: data, headers: { "content-length": String(data.length) } })).status, 200);
 });

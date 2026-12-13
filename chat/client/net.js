@@ -241,8 +241,16 @@ var chatNet = (() => {
   const prog = (k, f) => { if (f == null) progM.delete(k); else progM.set(k, Math.max(0, Math.min(1, f))); if (typeof chatProgUpd === "function") { try { chatProgUpd(k, f == null ? null : progM.get(k)); } catch (e) {} } };
   const progress = k => progM.has(k) ? progM.get(k) : null;
   // Hochladen mit Fortschritt (fetch kann den Upload-Fortschritt nicht melden)
-  const putProg = (path, data, onp) => new Promise((res, rej) => {
-    const x = new XMLHttpRequest(); x.open("PUT", base() + "/v1" + path);
+  // V523: Hochladen geht nur mit einem Pass vom Dienst (nur für angemeldete Konten mit Freunden; im Pass steht kein Konto). Er gilt 12 Stunden und bleibt nur im Speicher.
+  let passV = null;
+  const passGet = async fresh => {
+    if (!fresh && passV && passV.exp - 600 > Date.now() / 1000) return passV.p;
+    passV = null;
+    try { const r = await authed("/pass", "POST"); if (r.status !== 200) return ""; const j = await r.json(), exp = +String(j.pass || "").split(".")[0] || 0; if (exp) passV = { p: j.pass, exp }; } catch (e) {}
+    return passV ? passV.p : "";
+  };
+  const putProg = (path, data, onp, pass) => new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open("PUT", base() + "/v1" + path); if (pass) x.setRequestHeader("x-pass", pass);
     x.upload.onprogress = e => { if (e.lengthComputable && e.total) onp(e.loaded / e.total); };
     x.onload = () => res({ status: x.status }); x.onerror = x.onabort = x.ontimeout = () => rej(new Error("net"));
     x.send(data);
@@ -252,12 +260,15 @@ var chatNet = (() => {
     const B = []; for (const [o, kf] of L) { const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad"; B.push(blob); }
     const tot = B.reduce((a, b) => a + b.size, 0), big = tot > PROG_MIN && typeof XMLHttpRequest === "function"; let done = 0;
     if (big) prog(m.k, 0);
+    let pass = await passGet();
     try {
       for (let i = 0; i < L.length; i++) {
         const [o, kf, rf, flag] = L[i], blob = B[i], path = "/r/" + p.room + "/b/" + o[kf];
         let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
         try {
-          const r = big ? await putProg(path, data, f => prog(m.k, (done + f * blob.size) / tot)) : await api(path, { method: "PUT", body: data });
+          const put = () => big ? putProg(path, data, f => prog(m.k, (done + f * blob.size) / tot), pass) : api(path, { method: "PUT", body: data, headers: pass ? { "x-pass": pass } : {} });
+          let r = await put();
+          if (r.status === 401) { pass = await passGet(true); if (pass) r = await put(); } // Pass abgelaufen oder Dienst neu: einmal neu holen
           if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net";
         } catch (e) { return "net"; }
         done += blob.size; if (big) prog(m.k, done / tot);
