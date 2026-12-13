@@ -1153,11 +1153,27 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 .lg-sy.busy .lg-sy-i { background: var(--chip); color: var(--muted); } .lg-sy.busy .ok { display: none; }
 .lg-sy.err .lg-sy-i { background: rgba(240, 192, 100, .14); color: #F0C064; } .lg-sy.err .ok { display: none; } .lg-sy.err .lg-sy-h b { color: #F0C064; }
 .lg-sy-n { display: none !important; } /* V477: Gesehen, Gemerkt und Erfolge stehen schon auf der Profilkarte */
-.lg-row { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lg-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lg-row[hidden] { display: none; } .lg-row:active { filter: brightness(1.15); }
 .lg-row-i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); } .lg-row-i svg { width: 18px; height: 18px; }
 .lg-row > span:nth-child(2) { flex: 1; min-width: 0; } .lg-row b { display: block; font-size: 15px; } .lg-row small { display: block; color: var(--muted); font-size: 12.5px; }
 .lg-row > i { font-style: normal; color: var(--muted); font-size: 20px; }
+/* V481: Konto wie die Einstellungen am iPhone – Sicherung als kleine Zeile im Profil, darunter eine Liste mit Zeilen (gleiche Abstände) */
+.lg-list { display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.lg-list[hidden] { display: none; }
+.lg-list > .lg-row + .lg-row:not([hidden]) { border-top: 1px solid var(--line); }
+.lg-list > .lg-row[hidden] + .lg-row { border-top: 0; }
+.lg-list .lg-row-i { border-radius: 9px; width: 32px; height: 32px; }
+.lg-row-i.bl { background: rgba(255, 99, 99, .16); color: #FF7A72; }
+.lg-row > i.sw { position: relative; flex: none; width: 48px; height: 29px; border-radius: 15px; background: #3A3F52; transition: background .2s; font-size: 0; }
+.lg-row > i.sw::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); transition: transform .2s cubic-bezier(.3, 1.3, .5, 1); }
+.lg-row[aria-checked="true"] > i.sw { background: var(--gold); } .lg-row[aria-checked="true"] > i.sw::after { transform: translateX(19px); }
+#lgInBox .lg-sy { grid-column: 1 / -1; display: block; margin-top: 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); background: none; border-radius: 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+#lgInBox .lg-sy-i { display: inline-grid; vertical-align: -4px; width: 18px; height: 18px; margin-right: 3px; background: none; } #lgInBox .lg-sy-i svg { width: 16px; height: 16px; }
+#lgInBox .lg-sy b { display: inline; font-size: 13px; font-weight: 700; color: #5FD3A6; }
+#lgInBox .lg-sy .lg-sync { display: inline; font-size: 13px; overflow-wrap: normal; } #lgInBox .lg-sy .lg-sync:not(:empty)::before { content: " · "; }
+#lgInBox .lg-sy.busy b { color: var(--muted); } #lgInBox .lg-sy.busy .lg-sy-i { background: none; }
+#lgInBox .lg-sy.err b { color: #F0C064; } #lgInBox .lg-sy.err .lg-sy-i { background: none; }
 .lg-sy-n0 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 11px; text-align: center; }
 .lg-sy-n div + div { border-left: 1px solid var(--line); }
 .lg-sy-n b { display: block; font-size: 17px; line-height: 1.2; }
@@ -2544,7 +2560,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V482</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V483</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2651,10 +2667,10 @@ html:not(.app) .dt { max-width: 560px; }
       <div class="lg-links"><button type="button" class="lg-link" id="lgMode">Neues Konto erstellen</button><button type="button" class="lg-link" id="lgForgot">Passwort vergessen?</button></div>
     </div>
     <div id="lgInBox" class="lg-form" hidden>
-      <div class="lg-me"><span class="lg-av" id="lgAv">?</span><span><b id="lgName"></b><small class="lg-rk" id="lgRk" hidden></small><small id="lgEmail"></small></span><button type="button" class="lg-pen" id="lgEdit" aria-label="Profil bearbeiten"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/></svg></button></div>
-      <div class="lg-sy" id="lgSy"><div class="lg-sy-h"><span class="lg-sy-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="ok"><path d="m17 15-5.5 5.5L9 18"/><path d="M5 17.743A7 7 0 1 1 15.71 10h1.79a4.5 4.5 0 0 1 1.5 8.742"/></g><path class="no" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span><b id="lgSyT"></b><small class="lg-sync" id="lgSync"></small></span></div><div class="lg-sy-n"><div><b id="lgNS">0</b><small>Gesehen</small></div><div><b id="lgNM">0</b><small>Gemerkt</small></div><div><b id="lgNE">0</b><small>Erfolge</small></div></div></div>
+      <div class="lg-me"><span class="lg-av" id="lgAv">?</span><span><b id="lgName"></b><small class="lg-rk" id="lgRk" hidden></small><small id="lgEmail"></small></span><button type="button" class="lg-pen" id="lgEdit" aria-label="Profil bearbeiten"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/></svg></button><span class="lg-sy" id="lgSy"><span class="lg-sy-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="ok"><path d="m17 15-5.5 5.5L9 18"/><path d="M5 17.743A7 7 0 1 1 15.71 10h1.79a4.5 4.5 0 0 1 1.5 8.742"/></g><path class="no" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><b id="lgSyT"></b><small class="lg-sync" id="lgSync"></small></span></div>
+      <span hidden><b id="lgNS">0</b><b id="lgNM">0</b><b id="lgNE">0</b></span>
     </div>
-    <button type="button" class="lg-row" id="lgChats" hidden><span class="lg-row-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span><b>Sichere Chats</b><small>PIN, Mitteilungen, Speicher</small></span><i aria-hidden="true">›</i></button>
+    <div class="lg-list" id="lgList" hidden><button type="button" class="lg-row" id="lgPush" role="switch" aria-checked="false" hidden><span class="lg-row-i bl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span><b>Mitteilungen</b><small>Bei neuen Nachrichten</small></span><i class="sw" aria-hidden="true"></i></button><button type="button" class="lg-row" id="lgChats"><span class="lg-row-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span><b>Sichere Chats</b><small>PIN, Speicher, Verschlüsselung</small></span><i aria-hidden="true">›</i></button></div>
     <div id="peBox" class="lg-form" hidden>
       <div class="pe-top frk" id="peTop"><span class="pe-pv" id="pePv" aria-hidden="true"></span><div class="pe-col"><div class="pe-nm"><input class="lg-in" id="peName" aria-label="Name" type="text" maxlength="11" autocomplete="nickname" placeholder="Dein Name"><span class="pe-cnt" id="peCnt" aria-hidden="true"></span></div><span class="pe-rk" id="peRk"></span></div></div>
       <div class="pe-grid" id="peGrid"></div>
@@ -6508,7 +6524,8 @@ function acctUi() {
   acctBtn.classList.toggle("warn", !!me && syncSt === "err");
   const ed = !!me && lgEditing, ch = !!user && !!choice;
   $("#lgOutBox").hidden = !!me; $("#lgInBox").hidden = !me || ed || ch; $("#peBox").hidden = !ed || ch;
-  $("#lgChats").hidden = !me || ed || ch || CHAT_ON !== true; // V477
+  $("#lgList").hidden = !me || ed || ch || CHAT_ON !== true; // V477, V481: als Liste
+  acctPushUpd();
   $("#lgFoot").hidden = !me || ed || ch; $("#lgChoice").hidden = !ch;
   { // Version (aus der Zeile oben, die es nur noch am PC zu sehen gibt)
     const v = $("#lgVer"), t = (document.querySelector("header.top .eyebrow .ver") || {}).textContent || "", m = /V\s*(\d+)/i.exec(t);
@@ -6646,6 +6663,9 @@ $("#pfEdit").addEventListener("click", openAcct);
 $("#pfLoginBtn").addEventListener("click", openAcct);
 acctOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeAcct(); });
 $("#lgChats").addEventListener("click", () => { closeAcct(); if (typeof chatE2eOpen === "function") chatE2eOpen(); }); // V477: PIN, Mitteilungen und Speicher auch ohne offenen Chat
+// V481: Mitteilungen gleich im Konto an- und ausschalten (wie in „Sichere Chats“; in Safari gibt es keine – dann fehlt die Zeile)
+function acctPushUpd() { const b = $("#lgPush"); if (!b) return; const ok = typeof chatBellCan === "function" && chatBellCan(); b.hidden = !ok; if (ok) b.setAttribute("aria-checked", String(chatBellSt() === "on")); }
+$("#lgPush").addEventListener("click", () => { if (typeof chatBellTap === "function") chatBellTap().then(acctPushUpd, acctPushUpd); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !acctOv.hidden) closeAcct(); });
 async function lgRun(fn) {
   lgMsg(""); lgBusy(true);
