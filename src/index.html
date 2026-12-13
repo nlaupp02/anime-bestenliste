@@ -1348,6 +1348,13 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .chat-ov::before { content: ""; position: absolute; left: 0; right: 0; top: var(--ct, 0px); height: calc(100% + 100lvh); z-index: -1; background: url(chat-bg.webp) 0 0 / 282px auto repeat; opacity: .12; pointer-events: none; }
 .chat-ov::after { z-index: -2; }
 .chat-ov.sl::before, .chat-ov:has(> .chat > .su:not([hidden]))::before { display: none; }
+/* V509: Das Muster im Chat selbst endet jetzt am unteren Rand des Chats. Vorher reichte es eine ganze Bildschirmhöhe weiter: Während die Leiste mit
+   der Tastatur hochfährt (.chat.gl, unten offen), lag es dort doppelt über dem Muster dahinter – erst heller, dann (Fahrt zu Ende) dunkler. */
+.chat-ov:not(.sl) .chat::before { height: 100%; }
+/* V509: Mit Tastatur läuft die Abdunklung hinter der Leiste nach unten wieder aus. Sonst endete sie dunkel genau an der Tastatur, und daneben
+   (neben der Leiste mit ˄ ˅ ✓) war das Muster dahinter wieder hell – ein dunkler Streifen mit Kante. */
+.chat.kbd .ch-in::before { background: linear-gradient(to top, transparent, color-mix(in srgb, var(--cbg) 55%, transparent) 30%, color-mix(in srgb, var(--cbg) 45%, transparent) 62%, transparent); }
+.chat.kbd .ch-in .gl { box-shadow: none; } /* V509: mit Tastatur kein Schatten unter Feld und ＋ – er wurde an der Tastatur abgeschnitten (dunkler Streifen mit Kante) */
 /* V475: Liegt eine ganze Seite über dem Chat (PIN, Chat-Info, Foto/Video, Vorschau), ist der Chat darunter unsichtbar – sonst schauten beim
    Hochfahren der Tastatur Leiste und Nachrichten unter der Seite hervor (z. B. bei „PIN ändern“) */
 .chat:has(> .su:not([hidden]), > .ch-vw:not([hidden]), > .ch-pv:not([hidden])) > :is(.ch-ms, .ch-in, .ch-hd, .ch-pin) { visibility: hidden; }
@@ -2628,7 +2635,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V509</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V510</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8779,10 +8786,14 @@ function chatBuild() {
     if (cur && fd.textContent !== cur.d.textContent) fd.textContent = cur.d.textContent;
     fd.classList.toggle("on", !!cur && cur.r.bottom < pr.top - 2); // steht der Trenner des Tages selbst gerade oben, reicht der
   };
-  const fdTch = on => () => { fdTouch = on; if (on) fdUser = true; };
+  // V509: Ein Tipp in den Verlauf ohne Wischen (z. B. um die Tastatur zu schließen) ließ fdUser an – beim nächsten Hochfahren der Tastatur
+  // rollt die App den Verlauf selbst, und oben blitzte kurz „Heute“ auf. Jetzt: Rollt nach dem Loslassen nichts weiter (kein Schwung), ist es vorbei.
+  let fdLast = 0;
+  const fdTch = on => () => { fdTouch = on; if (on) fdUser = true; else setTimeout(() => { if (!fdTouch && performance.now() - fdLast > 120) fdUser = false; }, 150); };
   ms.addEventListener("touchstart", fdTch(true), { passive: true }); ms.addEventListener("touchend", fdTch(false), { passive: true }); ms.addEventListener("touchcancel", fdTch(false), { passive: true });
   ms.addEventListener("wheel", () => { fdUser = true; }, { passive: true });
-  ms.addEventListener("scroll", () => { if (!fdUser) return; if (!fdRaf) fdRaf = requestAnimationFrame(fdUpd); clearTimeout(fdT); fdT = setTimeout(() => { fd.classList.remove("on"); if (!fdTouch) fdUser = false; }, 1000); }, { passive: true });
+  // V509: nicht, während Leiste und Verlauf mit der Tastatur fahren (chatGl)
+  ms.addEventListener("scroll", () => { fdLast = performance.now(); if (!fdUser || chatGl) return; if (!fdRaf) fdRaf = requestAnimationFrame(fdUpd); clearTimeout(fdT); fdT = setTimeout(() => { fd.classList.remove("on"); if (!fdTouch) fdUser = false; }, 1000); }, { passive: true });
   ms.addEventListener("scroll", () => { chatMsMoved = Date.now(); clearTimeout(chatOldT); if (ms.scrollTop < 1200 && ms.querySelector("[data-older]")) chatOldT = setTimeout(chatOlder, 120); const far = ms.scrollHeight - ms.scrollTop - ms.clientHeight > 260, dn = $("#chatDn"); if (dn.hidden === far) { dn.hidden = !far; if (!far) dn.querySelector("i").hidden = true; } }, { passive: true });
   // Finger: lange drücken = Menü, nach rechts wischen = antworten
   let tp = null;
