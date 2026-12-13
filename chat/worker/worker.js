@@ -9,14 +9,16 @@
 
 const VER = 1;
 const MAX_MSG = 65536;                 // größtes Nachrichten-Paket (Bytes)
-const MAX_BLOB = 60 * 1048576;         // größtes Foto/Datei-Paket
+const MAX_BLOB = 100 * 1048576;        // größtes Foto/Video/Datei-Paket (mehr nimmt Cloudflare im kostenlosen Tarif pro Anfrage nicht an)
 const MAX_ROOM_MSGS = 1000000;         // Pakete je Raum (Nachrichten, Reaktionen …; eine Million sind höchstens etwa 0,5 GB)
 const MAX_ROOM_DAY = 30 * 1048576;     // Nachrichten-Bytes je Raum und Tag
-const MAX_ROOM_BLOB = 3 * 1073741824;  // Fotos und Dateien je Raum (3 GB)
+const MAX_ROOM_BLOB = 3 * 1073741824;  // Fotos, Videos und Dateien je Raum (3 GB – bei 4 Chats genau die 12 GB, die es dafür kostenlos gibt)
 const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und Tag
-const DAY_BLOB = 600 * 1048576;        // hochgeladene Bytes je Internet-Anschluss und Tag
+const DAY_BLOB = 2 * 1073741824;       // hochgeladene Bytes je Internet-Anschluss und Tag
 const R2_MAX = 9e9;                    // R2 ist bis 10 GB kostenlos: bis 9 GB kommen neue Fotos dorthin, danach wieder in den eingebauten Speicher
 const R2_SUM = "~r2-gesamt";           // Zähler für alles, was in R2 liegt (kein gültiger Name für einen Anschluss, von außen nicht erreichbar)
+const FILES_MAX = 3e9;                 // Fotos im eingebauten Speicher (5 GB, teilen sich ihn mit den Nachrichten): höchstens 3 GB, damit Text immer weitergeht
+const FILES_SUM = "~files-gesamt";     // Zähler dafür (Fotos von vor diesem Zähler sind nicht mitgezählt – es waren nur wenige)
 const PIN_TRIES = 10, PIN_LOCK = 24 * 3600 * 1000;
 const CHUNK = 1048576;                 // Fotos liegen in Stücken von 1 MB
 const MAX_SUBS = 6;                    // Geräte mit Mitteilungen je Raum
@@ -88,7 +90,7 @@ async function route(req, env) {
       // Fotos von vor R2 liegen weiter in FILES. Beim Holen und Löschen wird deshalb zuerst R2 und dann FILES gefragt.
       const key = "r/" + p[2] + "/" + p[4], r2 = env.BLOBS || null, files = env.FILES.get(env.FILES.idFromName(key));
       const count = d => room.fetch("https://do/blob?d=" + d + "&ip=" + ip, { method: "POST" });
-      const sum = (n, max) => env.QUOTA.get(env.QUOTA.idFromName(R2_SUM)).fetch("https://do/sum?n=" + n + "&max=" + (max || 0), { method: "POST" });
+      const sum = (n, max, which) => env.QUOTA.get(env.QUOTA.idFromName(which || R2_SUM)).fetch("https://do/sum?n=" + n + "&max=" + (max || 0), { method: "POST" });
       if (M === "GET") {
         if (r2) { const o = await r2.get(key); if (o) return new Response(o.body, { headers: { "content-type": "application/octet-stream", "content-length": String(o.size) } }); }
         return files.fetch("https://do/");
@@ -96,7 +98,7 @@ async function route(req, env) {
       if (M === "DELETE") {
         let n = 0, inR2 = false;
         if (r2) { const o = await r2.head(key); if (o) { n = o.size; inR2 = true; await r2.delete(key); await sum(-n); } }
-        if (!inR2) n = (await (await files.fetch("https://do/", { method: "DELETE" })).json()).size || 0;
+        if (!inR2) { n = (await (await files.fetch("https://do/", { method: "DELETE" })).json()).size || 0; if (n) await sum(-n, 0, FILES_SUM); }
         if (n) await count(-n);
         return json({ ok: true });
       }
@@ -109,12 +111,13 @@ async function route(req, env) {
         const a = await count(n);
         if (a.status !== 200) return json({ err: a.status === 429 ? "quota" : "full" }, a.status);
         const inR2 = !!r2 && (await sum(n, +env.R2_MAX || R2_MAX)).status === 200; // Platz in R2 vormerken – ist R2 voll, geht das Foto in den eingebauten Speicher
+        if (!inR2 && (await sum(n, +env.FILES_MAX || FILES_MAX, FILES_SUM)).status !== 200) { await count(-n); return json({ err: "full" }, 507); } // dort nur bis FILES_MAX: der Rest bleibt für Nachrichten
         let ok = false;
         try {
           if (inR2) { const o = await r2.put(key, req.body); ok = !!o && o.size === n; if (o && !ok) await r2.delete(key); }
           else ok = (await files.fetch("https://do/?n=" + n, { method: "PUT", body: req.body })).status === 200;
         } catch (e) { ok = false; }
-        if (!ok) { await count(-n); if (inR2) await sum(-n); return json({ err: "size" }, 400); }
+        if (!ok) { await count(-n); await sum(-n, 0, inR2 ? R2_SUM : FILES_SUM); return json({ err: "size" }, 400); }
         return json({ ok: true });
       }
       return json({ err: "method" }, 405);

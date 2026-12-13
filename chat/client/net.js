@@ -10,7 +10,7 @@ var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32
 var chatNet = (() => {
   let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0, rxNote = null;
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
-  const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
+  const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, VID = /^video\/(mp4|quicktime|x-m4v)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
   // Wer ist angemeldet? Kurz nach dem Öffnen der App ist die Anmeldung noch nicht geladen: dann darauf warten (höchstens ein paar Sekunden).
   const who = async () => { if (CHAT_TEST) return { uid: CHAT_TEST.uid, token: CHAT_TEST.token }; const u = user || (typeof fbUser === "function" ? await fbUser().catch(() => null) : null); return u ? { uid: u.uid, token: await u.getIdToken() } : null; };
@@ -144,7 +144,8 @@ var chatNet = (() => {
       if (kind === "tip") { if (typeof ev.id === "string" && items.some(i => i.id === ev.id)) m.id = ev.id; else { m.t = "txt"; if (!m.x) m.x = "Anime-Tipp (in dieser Version der App noch nicht bekannt)"; } }
       if (kind === "img") {
         m.im = (Array.isArray(ev.im) ? ev.im.slice(0, 10) : []).filter(x => x && OKID.test(x.b || "") && OKKEY.test(x.kk || "")).map(x => {
-          const o = { k: x.b, rk: x.kk, w: Math.max(1, +x.w || 4), h: Math.max(1, +x.h || 3), s: +x.s || 0, ty: IMG.test(x.ty || "") ? x.ty : "image/jpeg" };
+          const v = x.v === 1, o = { k: x.b, rk: x.kk, w: Math.max(1, +x.w || 4), h: Math.max(1, +x.h || 3), s: +x.s || 0, ty: v ? (VID.test(x.ty || "") ? x.ty : "video/mp4") : IMG.test(x.ty || "") ? x.ty : "image/jpeg" };
+          if (v) { o.v = 1; o.d = Math.max(0, Math.min(36000, Math.round(+x.d || 0))); } // Video: Länge in Sekunden
           if (OKID.test(x.p || "") && OKKEY.test(x.pk || "")) { o.p = x.p; o.rp = x.pk; }
           if (typeof x.n === "string") o.n = x.n.slice(0, 80); return o; });
         if (!m.im.length) { m.t = "txt"; delete m.im; }
@@ -231,7 +232,7 @@ var chatNet = (() => {
     const e = { i: m.k, t: "m", k: m.t, ts: m.at, x: m.x };
     if (m.re) { e.re = { k: m.re.k, f: m.re.from === "me" ? p.me : 1 - p.me, x: m.re.x }; if (m.re.im && m.re.im.k) e.re.ik = m.re.im.k; }
     if (m.id != null) e.id = m.id;
-    if (m.im) e.im = m.im.map(x => ({ b: x.k, kk: x.rk, w: x.w, h: x.h, s: x.s, n: x.n, ty: x.ty, p: x.p, pk: x.rp }));
+    if (m.im) e.im = m.im.map(x => ({ b: x.k, kk: x.rk, w: x.w, h: x.h, s: x.s, n: x.n, ty: x.ty, p: x.p, pk: x.rp, v: x.v ? 1 : undefined, d: x.v ? x.d : undefined }));
     if (m.f) e.fl = { b: m.f.k, kk: m.f.rk, n: m.f.n, s: m.f.s, ty: m.f.ty };
     return e;
   };
@@ -408,9 +409,9 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
-  // Speicher eines Chats beim Dienst: { b: Fotos/Dateien, db: Nachrichten } in Bytes – oder null (offline, alter Dienst)
+  // Speicher eines Chats beim Dienst: { b: Fotos/Videos/Dateien, db: Nachrichten, max: Grenze für Fotos & Co. } in Bytes – oder null (offline, alter Dienst)
   async function usage(uid) {
-    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0) }; } catch (e) { return null; }
+    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
   return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };

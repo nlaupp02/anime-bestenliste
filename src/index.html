@@ -2435,7 +2435,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V460</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V461</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8124,8 +8124,8 @@ function chatBuild() {
       <label for="chatFF" role="button" tabindex="0" data-att="file"><span>${I.doc}</span>Datei</label>
       <button type="button" data-att="tip"><span class="gd">${I.star}</span>Anime-Tipp</button>
     </div>
-    <input type="file" class="ch-file" id="chatFP" accept="image/*" multiple tabindex="-1" aria-hidden="true">
-    <input type="file" class="ch-file" id="chatFC" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+    <input type="file" class="ch-file" id="chatFP" accept="image/*,video/*" multiple tabindex="-1" aria-hidden="true">
+    <input type="file" class="ch-file" id="chatFC" accept="image/*,video/*" capture="environment" tabindex="-1" aria-hidden="true">
     <input type="file" class="ch-file" id="chatFF" tabindex="-1" aria-hidden="true">
     <div class="ch-pv" id="chatPv" hidden>
       <div class="pv-top"><button type="button" class="pv-b" data-pvx aria-label="Abbrechen">${I.x}</button><button type="button" class="pv-b" id="pvDel" hidden aria-label="Dieses entfernen">${I.trash}</button><span class="pv-to" id="pvTo"></span></div>
@@ -8218,7 +8218,7 @@ function chatBuild() {
   $("#chatFF").addEventListener("change", e => {
     const f = e.target.files[0]; e.target.value = ""; if (!f || !chatUid) return;
     if (!f.size) { toast("Die Datei ist leer."); return; }
-    if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|avi|mkv)$/i.test(f.name || "")) { toast("Videos kommen später."); return; }
+    if (/^video\//.test(f.type) || /\.(mp4|mov|m4v)$/i.test(f.name || "")) { chatPhotos([f]); return; } // Videos laufen wie Fotos (mit Vorschau vor dem Senden)
     if (f.size > 25 * 1048576) { toast("Die Datei ist zu groß (höchstens 25 MB)."); return; }
     chatDraft.file = { blob: f, n: (f.name || "Datei").slice(0, 120), s: f.size, ty: f.type || "" }; chatDraftRender();
   });
@@ -9007,11 +9007,12 @@ function chatSuRender() {
   }
   if (s.mode === "mem") { // Speicher dieses Chats
     const f = chatF(); if (!f) { chatSuPop(); return; }
-    chatMemLoad(chatUid); const u = chatMemNow(chatUid), tot = u ? u.b + u.db : 0, pct = Math.min(100, tot / CHAT_MEM_MAX * 100);
+    chatMemLoad(chatUid); const u = chatMemNow(chatUid), tot = u ? u.b + u.db : 0, mx = (u && u.max) || CHAT_MEM_MAX, pct = Math.min(100, tot / mx * 100);
+    const gb = mx / 1073741824, mxT = (Number.isInteger(gb) ? gb : gb.toFixed(1).replace(".", ",")) + " GB";
     el.className = "su ci mem";
-    el.innerHTML = hdT("Speicher") + `<span class="su-ring">${ic(CHAT_MEM_IC)}</span><h3 class="su-h">${u ? chatMB(tot) : "…"}</h3><p class="su-sub">von 3 GB für diesen Chat</p>
-      <div class="mem-bar" role="img" aria-label="${u ? chatMB(tot) : "…"} von 3 GB belegt"><i style="width:${tot ? Math.max(pct, 1.5) : 0}%"></i></div>
-      <div class="su-set mem-ls"><div><span>Fotos und Dateien</span><small>${u ? chatMB(u.b) : "…"}</small></div><div><span>Nachrichten</span><small>${u ? chatMB(u.db) : "…"}</small></div></div>`;
+    el.innerHTML = hdT("Speicher") + `<span class="su-ring">${ic(CHAT_MEM_IC)}</span><h3 class="su-h">${u ? chatMB(tot) : "…"}</h3><p class="su-sub">von ${mxT} für diesen Chat</p>
+      <div class="mem-bar" role="img" aria-label="${u ? chatMB(tot) : "…"} von ${mxT} belegt"><i style="width:${tot ? Math.max(pct, 1.5) : 0}%"></i></div>
+      <div class="su-set mem-ls"><div><span>Fotos, Videos und Dateien</span><small>${u ? chatMB(u.b) : "…"}</small></div><div><span>Nachrichten</span><small>${u ? chatMB(u.db) : "…"}</small></div></div>`;
     return;
   }
   if (s.mode === "mute") { // Chat stummschalten: keine Mitteilung, keine Leiste, kein Ton – die Nachrichten kommen weiter an
@@ -9025,7 +9026,7 @@ function chatSuRender() {
     const f = chatF(), n = f && CHAT_REAL ? chatNet.num(chatUid) : ""; if (!n) { chatSuPop(); return; }
     el.className = "su num";
     chatNet.check(chatUid).then(ch => { if (ch && chatSu.mode === "num" && !$("#chatSu").hidden) chatSuRender(); }); // gleich beim Dienst nachsehen, ob der Freund einen neuen Schlüssel hat
-    el.innerHTML = hdT("Sicherheitsnummer") + `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h">Nur ihr zwei</h3><p class="su-sub">Vergleicht diese Nummer, wenn ihr euch seht oder telefoniert.</p><div class="su-num" aria-label="Sicherheitsnummer">${n.split(/\s+/).map(g => `<span>${g}</span>`).join("")}</div><p class="su-note">Steht bei ${esc(f.name)} genau dieselbe Nummer, liest niemand mit. Sie ändert sich nur, wenn einer von euch die Chats ganz neu einrichtet.</p>`;
+    el.innerHTML = hdT("Sicherheitsnummer") + `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h">Nur ihr zwei</h3><p class="su-sub">Vergleicht diese Nummer miteinander.</p><div class="su-num" aria-label="Sicherheitsnummer">${n.split(/\s+/).map(g => `<span>${g}</span>`).join("")}</div><p class="su-note">Steht bei ${esc(f.name)} genau dieselbe Nummer, liest niemand mit. Sie ändert sich nur, wenn einer von euch die Chats ganz neu einrichtet.</p>`;
     return;
   }
   const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
@@ -9141,7 +9142,7 @@ function chatSuBack() {
 }
 // alle Fotos eines Chats (neueste zuletzt)
 // Speicher eines Chats (Chat-Info → Speicher). Echter Chat: Zahlen vom Dienst. Ohne Verbindung oder in der Demo: grob aus den Nachrichten geschätzt.
-var CHAT_MEM_MAX = 3 * 1073741824, chatMemC = {};
+var CHAT_MEM_MAX = 3 * 1073741824, CHAT_VID_MAX = 90 * 1048576, chatMemC = {};
 var chatMB = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace(".", ",") + " GB" : b >= 10 * 1048576 ? Math.round(b / 1048576) + " MB" : b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : b > 0 ? Math.max(1, Math.round(b / 1024)) + " KB" : "0 MB";
 var chatMemLoc = uid => { const c = chatConv(uid); let b = 0, n = 0; c.m.forEach(m => { if (m.del) return; n++; (m.im || []).forEach(x => { b += x.s || Math.round((x.w || 600) * (x.h || 450) * .35); }); if (m.f) b += m.f.s || 0; }); return { b, db: n * 520 }; };
 var chatMemNow = uid => (chatMemC[uid] && chatMemC[uid].u) || (CHAT_REAL ? null : chatMemLoc(uid));
@@ -9728,6 +9729,27 @@ async function chatClean(file) {
     } finally { URL.revokeObjectURL(u); }
   } catch (e) { return file; }
 }
+// Videos: Ort (GPS) aus den Angaben im Video entfernen, ohne das Video neu zu rechnen (Qualität bleibt gleich).
+// Der Ort steht als Text im „moov“-Teil, z. B. „+48.9781+008.9864+250.000/“. Er wird an Ort und Stelle durch Nullen gleicher Länge ersetzt,
+// damit alle Positionen in der Datei stimmen. Gelesen werden nur die Kopfteile und „moov“, nicht das ganze Video.
+async function chatVidClean(file) {
+  try {
+    const N = file.size; let o = 0, moov = null;
+    for (let k = 0; k < 64 && o + 8 <= N; k++) {
+      const h = new DataView(await file.slice(o, Math.min(N, o + 16)).arrayBuffer());
+      let len = h.getUint32(0), hl = 8; const t = String.fromCharCode(h.getUint8(4), h.getUint8(5), h.getUint8(6), h.getUint8(7));
+      if (len === 1) { if (h.byteLength < 16) break; len = h.getUint32(8) * 4294967296 + h.getUint32(12); hl = 16; } else if (len === 0) len = N - o;
+      if (len < hl || o + len > N) break;
+      if (t === "moov") { moov = [o, len]; break; }
+      o += len;
+    }
+    if (!moov || moov[1] > 64 * 1048576) return file;
+    const b = new Uint8Array(await file.slice(moov[0], moov[0] + moov[1]).arrayBuffer()), s = new TextDecoder("latin1").decode(b); // ein Zeichen je Byte
+    const re = /[+-]\d{2}\.\d+[+-]\d{3}\.\d+(?:[+-]\d+(?:\.\d+)?)?\//g; let m, hit = 0;
+    while ((m = re.exec(s))) { for (let i = 0; i < m[0].length; i++) { const c = m[0].charCodeAt(i); if (c >= 48 && c <= 57) b[m.index + i] = 48; } hit++; }
+    return hit ? new File([file.slice(0, moov[0]), b, file.slice(moov[0] + moov[1])], file.name || "Video.mov", { type: file.type || "video/quicktime" }) : file;
+  } catch (e) { return file; }
+}
 var chatCrcT = null;
 function chatCrc(a) { // CRC-32 für PNG-Stücke
   if (!chatCrcT) { chatCrcT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; chatCrcT[n] = c >>> 0; } }
@@ -9777,17 +9799,19 @@ function chatMediaPrep(file) {
 }
 async function chatPhotos(files) {
   if (!chatUid) return;
-  // Videos kommen später (brauchen viel Speicher): vorerst nur Fotos
-  const L = files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|avif)$/i.test(f.name || ""));
-  if (!L.length) { if (files.length) toast(files.some(f => /^video\//.test(f.type)) ? "Videos kommen später. Im Moment gehen nur Fotos." : "Das ist kein Foto."); return; }
-  const room = 10 - chatPvL.length, first = chatPvL.length; let big = 0, bad = 0;
+  const isV = f => /^video\//.test(f.type) || /\.(mp4|mov|m4v)$/i.test(f.name || "");
+  const L = files.filter(f => isV(f) || /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|avif)$/i.test(f.name || ""));
+  if (!L.length) { if (files.length) toast("Das ist kein Foto oder Video."); return; }
+  const room = 10 - chatPvL.length, first = chatPvL.length; let big = 0, bigV = 0, bad = 0;
   if (L.reduce((a, f) => a + f.size, 0) > 3e7) toast("Einen Moment …", null, 1500);
   for (const f of L.slice(0, Math.max(0, room))) {
-    if (f.size > 50 * 1048576) { big++; continue; }
-    try { const p = await chatMediaPrep(await chatClean(f)); p.u = p.pv ? URL.createObjectURL(p.pv) : p.v ? "" : URL.createObjectURL(p.blob); chatPvL.push(p); } catch (e) { bad++; }
+    const v = isV(f);
+    if (f.size > (v ? CHAT_VID_MAX : 50 * 1048576)) { if (v) bigV++; else big++; continue; }
+    try { const p = await chatMediaPrep(v ? await chatVidClean(f) : await chatClean(f)); p.u = p.pv ? URL.createObjectURL(p.pv) : p.v ? "" : URL.createObjectURL(p.blob); chatPvL.push(p); } catch (e) { bad++; }
   }
   if (!chatUid) { chatPvClose(); return; }
   if (L.length > room) toast("Höchstens 10 auf einmal.");
+  else if (bigV) toast("Das Video ist zu groß (höchstens 90 MB, etwa 1 Minute).");
   else if (big) toast("Das Foto ist zu groß (höchstens 50 MB).");
   else if (bad) toast("Das konnte nicht geladen werden.");
   if (chatPvL.length) chatPvShow(Math.min(first, chatPvL.length - 1));
@@ -9907,7 +9931,7 @@ var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32
 var chatNet = (() => {
   let S = null, state = "off", booting = null, saveT = 0, flushT = 0, flushN = 0, flushing = false, tyAt = 0, tyT = 0, waitT = 0, waitN = 0, rxNote = null;
   const pairs = new Map(), socks = new Map(), chain = new Map(), dirty = new Set(), pulls = new Map(), retry = new Map();
-  const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
+  const OKID = /^[A-Za-z0-9_-]{16,32}$/, OKKEY = /^[A-Za-z0-9_-]{43}$/, IMG = /^image\/(jpeg|png|gif|webp|heic|heif|avif)$/, VID = /^video\/(mp4|quicktime|x-m4v)$/, FILE = /^(application\/pdf|text\/plain|image\/(jpeg|png|gif|webp|heic|heif|avif))$/;
   const base = () => (CHAT_TEST ? CHAT_TEST.url : CHAT_URL).replace(/\/+$/, "");
   // Wer ist angemeldet? Kurz nach dem Öffnen der App ist die Anmeldung noch nicht geladen: dann darauf warten (höchstens ein paar Sekunden).
   const who = async () => { if (CHAT_TEST) return { uid: CHAT_TEST.uid, token: CHAT_TEST.token }; const u = user || (typeof fbUser === "function" ? await fbUser().catch(() => null) : null); return u ? { uid: u.uid, token: await u.getIdToken() } : null; };
@@ -10041,7 +10065,8 @@ var chatNet = (() => {
       if (kind === "tip") { if (typeof ev.id === "string" && items.some(i => i.id === ev.id)) m.id = ev.id; else { m.t = "txt"; if (!m.x) m.x = "Anime-Tipp (in dieser Version der App noch nicht bekannt)"; } }
       if (kind === "img") {
         m.im = (Array.isArray(ev.im) ? ev.im.slice(0, 10) : []).filter(x => x && OKID.test(x.b || "") && OKKEY.test(x.kk || "")).map(x => {
-          const o = { k: x.b, rk: x.kk, w: Math.max(1, +x.w || 4), h: Math.max(1, +x.h || 3), s: +x.s || 0, ty: IMG.test(x.ty || "") ? x.ty : "image/jpeg" };
+          const v = x.v === 1, o = { k: x.b, rk: x.kk, w: Math.max(1, +x.w || 4), h: Math.max(1, +x.h || 3), s: +x.s || 0, ty: v ? (VID.test(x.ty || "") ? x.ty : "video/mp4") : IMG.test(x.ty || "") ? x.ty : "image/jpeg" };
+          if (v) { o.v = 1; o.d = Math.max(0, Math.min(36000, Math.round(+x.d || 0))); } // Video: Länge in Sekunden
           if (OKID.test(x.p || "") && OKKEY.test(x.pk || "")) { o.p = x.p; o.rp = x.pk; }
           if (typeof x.n === "string") o.n = x.n.slice(0, 80); return o; });
         if (!m.im.length) { m.t = "txt"; delete m.im; }
@@ -10128,7 +10153,7 @@ var chatNet = (() => {
     const e = { i: m.k, t: "m", k: m.t, ts: m.at, x: m.x };
     if (m.re) { e.re = { k: m.re.k, f: m.re.from === "me" ? p.me : 1 - p.me, x: m.re.x }; if (m.re.im && m.re.im.k) e.re.ik = m.re.im.k; }
     if (m.id != null) e.id = m.id;
-    if (m.im) e.im = m.im.map(x => ({ b: x.k, kk: x.rk, w: x.w, h: x.h, s: x.s, n: x.n, ty: x.ty, p: x.p, pk: x.rp }));
+    if (m.im) e.im = m.im.map(x => ({ b: x.k, kk: x.rk, w: x.w, h: x.h, s: x.s, n: x.n, ty: x.ty, p: x.p, pk: x.rp, v: x.v ? 1 : undefined, d: x.v ? x.d : undefined }));
     if (m.f) e.fl = { b: m.f.k, kk: m.f.rk, n: m.f.n, s: m.f.s, ty: m.f.ty };
     return e;
   };
@@ -10305,9 +10330,9 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
-  // Speicher eines Chats beim Dienst: { b: Fotos/Dateien, db: Nachrichten } in Bytes – oder null (offline, alter Dienst)
+  // Speicher eines Chats beim Dienst: { b: Fotos/Videos/Dateien, db: Nachrichten, max: Grenze für Fotos & Co. } in Bytes – oder null (offline, alter Dienst)
   async function usage(uid) {
-    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0) }; } catch (e) { return null; }
+    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
   return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };

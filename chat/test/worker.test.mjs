@@ -28,7 +28,7 @@ const opts = (r2, extra = {}) => ({
   ...(r2 ? { r2Buckets: ["BLOBS"] } : {}),
   bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "https://nlaupp02.github.io", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), ...extra },
 });
-before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); mfR2v = new Miniflare(opts(true, { R2_MAX: String(5 * 1048576) })); await mf.ready; await mfR2.ready; await mfR2v.ready; });
+before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); mfR2v = new Miniflare(opts(true, { R2_MAX: String(5 * 1048576), FILES_MAX: String(7 * 1048576) })); await mf.ready; await mfR2.ready; await mfR2v.ready; });
 after(async () => { await mf.dispose(); await mfR2.dispose(); await mfR2v.dispose(); });
 
 test("Ping, unbekannte Wege, CORS", async () => {
@@ -155,6 +155,16 @@ test("R2 voll: Fotos kommen in den eingebauten Speicher, alte Fotos bleiben auff
   assert.equal((await c(`/v1/r/${R}/b/${C}`, { method: "DELETE" })).status, 200);
   const D = id(), d = crypto.randomBytes(5 * 1048576);                         // alles gelöscht: der Zähler ist wieder bei 0, also passen genau 5 MB
   assert.equal((await put(R, D, d)).status, 200); assert.ok(await bucket.head(`r/${R}/${D}`), "Zähler stimmt nach dem Löschen");
+  // R2 ist jetzt voll (5 MB): weitere Fotos in den eingebauten Speicher, dort aber höchstens 7 MB – der Rest bleibt für Nachrichten
+  const E = id(), F = id(), G = id(), e4 = crypto.randomBytes(4 * 1048576);
+  assert.equal((await put(R, E, e4)).status, 200); assert.equal(await bucket.head(`r/${R}/${E}`), null);
+  assert.equal((await put(R, F, e4)).status, 507, "eingebauter Speicher für Fotos voll (4 + 4 > 7 MB)");
+  assert.equal((await c(`/v1/r/${R}/b/${F}`)).status, 404, "abgelehntes Foto liegt nirgends");
+  assert.equal((await c(`/v1/r/${R}/m`, { method: "POST", body: crypto.randomBytes(1000) })).status, 200, "Nachrichten gehen trotzdem");
+  assert.equal((await c(`/v1/r/${R}/b/${E}`, { method: "DELETE" })).status, 200);
+  assert.equal((await put(R, G, e4)).status, 200, "nach dem Löschen wieder Platz im eingebauten Speicher");
+  const big = crypto.randomBytes(100 * 1048576 + 1);
+  assert.equal((await put(R, id(), big)).status, 413, "über 100 MB: abgelehnt");
 });
 
 test("Schlüssel eines Kontos: nur mit gültiger Anmeldung ablegen, jeder darf lesen", async () => {
