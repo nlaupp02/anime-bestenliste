@@ -2496,7 +2496,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V466</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V467</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8369,6 +8369,7 @@ function chatBuild() {
   $("#cpQ").addEventListener("input", () => { chatPickRender(); $("#cpList").scrollTop = 0; });
   $("#cpQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
   $("#cpSdI").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); cpSdSend(); } });
+  $("#cpSdI").addEventListener("blur", () => { setTimeout(() => cpSdFit(), 60); setTimeout(() => cpSdFit(), 500); }); // Tastatur geht: Blatt wieder ganz nach unten
   // Nachrichten: tippen (Foto groß, Datei öffnen, Zitat anspringen, Tipp öffnen)
   ms.addEventListener("click", e => {
     if (Date.now() - chatSup < 500) return;
@@ -8707,12 +8708,17 @@ function cpSdSend() {
   if (ci.value.trim()) { ci.value = ""; chatGrow(); chatGoUpd(); chatTextSave(); } // die angefangene Nachricht steckt jetzt im Tipp
   chatSend("tip", x, { id });
 }
-function cpSdFit() { // mit Tastatur sitzt das Blatt über ihr
+var cpSdT = 0;
+function cpSdFit(again) { // mit Tastatur sitzt das Blatt über ihr
   const s = $("#cpSd"), vv = window.visualViewport; if (!s || s.hidden || !vv) return;
-  const off = Math.max(0, Math.round(s.getBoundingClientRect().bottom - vv.offsetTop - vv.height)); // so weit reicht das Fenster unter den sichtbaren Bereich (Tastatur, oder die 200px Reserve der App)
   chatGifFull = Math.max(chatGifFull, innerHeight, vv.height);
+  const kb = chatGifFull - vv.height > 120;
+  // V466: ohne Tastatur sitzt das Blatt immer ganz unten. Beim Zuklappen meldet das iPhone manchmal einen Zwischenstand als letzte Größe –
+  // dann blieb das Blatt ein Stück über dem Rand stehen und darunter schaute die Liste hervor.
+  const off = kb ? Math.max(0, Math.round(s.getBoundingClientRect().bottom - vv.offsetTop - vv.height)) : 0; // so weit reicht das Fenster unter den sichtbaren Bereich (Tastatur, oder die 200px Reserve der App)
   s.style.setProperty("--kb", off + "px"); s.style.setProperty("--vh", Math.round(vv.height) + "px");
-  s.classList.toggle("kb", chatGifFull - vv.height > 120);
+  s.classList.toggle("kb", kb);
+  if (!again) { clearTimeout(cpSdT); cpSdT = setTimeout(() => cpSdFit(true), 450); } // und kurz danach noch einmal messen, falls keine Meldung mehr kommt
   const c = s.querySelector(".cp-sdc"); s.classList.remove("sm"); // V439: passt das Blatt nicht ganz, wird es kompakt
   if (!s.classList.contains("kb") && c.scrollHeight > c.clientHeight + 1) s.classList.add("sm");
 }
