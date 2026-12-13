@@ -1380,7 +1380,8 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
    In der App klebt er deshalb 32px tiefer; die Fläche darüber (bis zur Uhr) deckt die Liste ab, wie eine iPhone-Leiste. */
 .app .pf-sw { top: calc(env(safe-area-inset-top, 0px) + 32px); }
 .app:not(.standalone) #sc:not(.kb) .pf-sw { top: calc(200px + env(safe-area-inset-top, 0px) + 32px); }
-.app .pf-sw::before { height: calc(env(safe-area-inset-top, 0px) + 32px); transition: opacity .15s; }
+.app .pf-sw::before { height: calc(env(safe-area-inset-top, 0px) + 32px); }
+.pf-sw::before, .pf-sw.stuck::before { opacity: 1; } #prog { z-index: 7; } /* V504: Fläche über dem Umschalter ist immer da – in Ruhe liegt die Profilkarte darüber, fest oben deckt sie die Cover ab, ohne auf das Rollen zu warten (beim schnellen Rollen blitzten sonst Cover auf) */
 .pf-none { color: var(--muted); font-size: 14px; margin: 0; }
 .pf-none[hidden] { display: none; }
 /* Reiter Chats: Liste der Gespräche */
@@ -2615,7 +2616,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V503</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V504</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4602,7 +4603,7 @@ const memKey = () => state.view === "genres" ? "genres:" + (state.g2 || "") : st
 const isAppMode = () => document.documentElement.classList.contains("app");
 // V414: auch „Alle ›“ bei Gemerkt im Profil und „‹ Profil“ wechseln so die Ansicht
 // V477: Profil = Karte, Gemerkt- und Gesehen-Reihe (ohne Suche/Filter). „Alle ›“ bei Gesehen öffnet die ganze Liste mit Suche (pfAll).
-var pfAll = false, PF_ROW = 24, pfSwN = [0, 0], pfTab = (() => { try { return localStorage.getItem("cr-top100-pftab") || ""; } catch (e) { return ""; } })();
+var pfAll = false, PF_ROW = 24, pfSwN = [0, 0], pfTab = ""; // V504: Reiter merkt sich die App nur solange sie offen ist – neu geöffnet startet das Profil bei Gemerkt
 // V485: im Profil Gemerkt | Gesehen als Umschalter – darunter alle Cover der gewählten Liste als Raster (wie früher, ohne „Alle ›“)
 const pfTabNow = () => pfTab === "seen" || pfTab === "sv" ? pfTab : (pfSwN[0] || !pfSwN[1] ? "sv" : "seen");
 function pfSwApply() {
@@ -4654,7 +4655,7 @@ $("#pfSw").addEventListener("click", e => {
   const b = e.target.closest("[data-pft]"); if (!b || b.dataset.pft === pfTabNow()) return;
   // V487: steht der Umschalter oben fest, beginnt die neue Liste direkt darunter (er bleibt an seinem Platz)
   const sw = $("#pfSw"), pv = sw.previousElementSibling, nat = sw.classList.contains("stuck") && pv ? getY() + pv.getBoundingClientRect().bottom + Math.max(parseFloat(getComputedStyle(sw).marginTop) || 0, parseFloat(getComputedStyle(pv).marginBottom) || 0) - pfSwTop(sw) : -1; // Ränder fallen zusammen: der größere zählt
-  pfTab = b.dataset.pft; try { localStorage.setItem("cr-top100-pftab", pfTab); } catch (er) {} render();
+  pfTab = b.dataset.pft; render();
   if (nat >= 0 && getY() > nat) setY(nat);
   pfSwStuck();
 });
