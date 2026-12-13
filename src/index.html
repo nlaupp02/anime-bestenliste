@@ -2500,7 +2500,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V468</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V469</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4875,8 +4875,11 @@ function ytPre() {
 function ytStart(id) {
   try { ytP.unMute(); ytP.loadVideoById(id); } catch (e) {}
 }
+// V469: Fenster, die aus einer Titelkarte im Chat aufgehen (Trailer, Tipp an Freunde, „Nicht gesehen?“), liegen sonst hinter dem Chat – jetzt immer ganz oben
+function ovTop(el) { el.style.zIndex = Math.max(40, ...[...document.querySelectorAll(".ov:not([hidden])")].filter(o => o !== el).map(o => +getComputedStyle(o).zIndex || 0)) + 1; }
 function trOpen(key) {
   const yt = TRAILER[key]; if (!yt || !trOv.hidden) return false;
+  ovTop(trOv);
   if (!REAL_HOST) {
     $("#trVid").innerHTML = `<a class="tr-ext" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener"><span class="trp">${V_PLAY}</span><b>Trailer auf YouTube öffnen</b><small>Im Artifact lässt sich das Video nicht einbetten. In der echten App läuft es direkt hier.</small></a>`;
     trOv.hidden = false; return true;
@@ -5738,7 +5741,7 @@ let seenAskId = null;
 function askUnseen(id) {
   const it = withGone.find(x => x.id === id);
   $("#seenAskText").textContent = "„" + (it ? it.title : "Dieser Titel") + "“ zählt dann nicht mehr zu deinem Fortschritt.";
-  seenAskId = id; seenAsk.hidden = false;
+  seenAskId = id; ovTop(seenAsk); seenAsk.hidden = false;
   $("#seenAskOk").focus({ preventScroll: true });
 }
 const closeSeenAsk = () => { seenAsk.hidden = true; seenAskId = null; };
@@ -7018,7 +7021,7 @@ function tipDismiss(id) {
 // Teilen-Knopf: mit Freunden erst „Empfehlen“, sonst gleich Link teilen
 function tipOrShare(id) {
   if (!user || !fb || !FB_HOST || !friends.length) { shareOne(id); return; }
-  tpsId = id; tpsSel = new Set(); tpsRender(); tipSendOv.hidden = false;
+  tpsId = id; tpsSel = new Set(); tpsRender(); ovTop(tipSendOv); tipSendOv.hidden = false;
 }
 function tpsRender() {
   const it = items.find(x => x.id === tpsId); if (!it) return;
@@ -7044,16 +7047,20 @@ $("#tpsGo").addEventListener("click", async () => {
   if (!sel.length || !user || !fb) return;
   const uid = user.uid, at = Date.now(), go = $("#tpsGo");
   go.disabled = true; go.textContent = "Wird geschickt …";
-  const ok = []; let rules = false;
+  const ok = [], viaChat = []; let rules = false;
+  // V469: Hat der Freund den Chat, kommt der Tipp als Karte in euren Chat (und steht bei ihm wie bisher oben in „Gemerkt“). Sonst wie bisher nur nach „Gemerkt“.
+  const chatOk = CHAT_DEMO ? chatPinSet() : CHAT_REAL && typeof chatNet !== "undefined" && chatNet.gate() === "";
   await Promise.all(sel.map(async f => {
+    if (chatOk && (CHAT_DEMO || await chatNet.peerOk(f.uid))) { viaChat.push(f); ok.push(f); return; }
     try { await fb.F.setDoc(fb.F.doc(fb.db, "tips", f.uid, "list", tipKey(uid, id)), { from: uid, id, at }); ok.push(f); }
     catch (e) { if (e && e.code === "permission-denied") rules = true; }
   }));
   if (!user || user.uid !== uid) return;
-  ok.forEach(f => { tipsOut = tipsOut.filter(t => !(t.to === f.uid && t.id === id)); tipsOut.push({ to: f.uid, id, at }); });
+  viaChat.forEach(f => chatSend("tip", "", { id }, f.uid));
+  ok.filter(f => !viaChat.includes(f)).forEach(f => { tipsOut = tipsOut.filter(t => !(t.to === f.uid && t.id === id)); tipsOut.push({ to: f.uid, id, at }); });
   store(KEY_SENT, tipsOut); ACHM && ACHM.check();
   tipSendOv.hidden = true; tpsSel = new Set();
-  if (ok.length) toast(`Tipp an ${ok.length === 1 ? ok[0].name : ok.length + " Freunde"} geschickt`);
+  if (ok.length) toast(`Tipp an ${ok.length === 1 ? ok[0].name : ok.length + " Freunde"}${viaChat.length === ok.length ? " im Chat" : ""} geschickt`);
   else toast(rules ? "Tipps gehen noch nicht: In Firebase fehlt die neue Regel." : "Der Tipp ging nicht raus. Prüf dein Internet.");
   // Schickt der Freund mehrere auf einmal, hat ggf. einer nicht geklappt: das sagt der nächste Versuch
 });
@@ -9617,17 +9624,21 @@ function chatSnd(kind) { // "in": eine Nachricht kommt im offenen Chat an (zwei 
     o.connect(g); g.connect(chatAC.destination); o.start(t); o.stop(t + (inn ? .22 : .19));
   } catch (e) {}
 }
-function chatSend(t, x, extra) {
-  const uid = chatUid; if (!uid) return;
-  chatSnd();
+function chatSend(t, x, extra, to) { // to: V469 – Tipp von einer Titelkarte aus, ohne dass der Chat offen ist
+  const uid = to || chatUid; if (!uid) return;
+  const here = uid === chatUid && !!chatOv && !chatOv.hidden;
+  if (here) chatSnd();
   const c = chatConv(uid), m = Object.assign({ k: CHAT_REAL ? E2E.id() : "m" + chatNow().toString(36) + chatRnd(), from: "me", t, x: x || "", at: chatNow() }, extra || {});
   if (CHAT_REAL) m.q = 1; // liegt im Postausgang, bis der Dienst es hat
-  const q = chatDraft.re && c.m.find(y => y.k === chatDraft.re);
-  if (q && !q.del) { m.re = { k: q.k, from: q.from, x: chatBody(q, true).slice(0, 140) }; if (q.t === "img" && q.im[0] && chatImTag(q.im[0])) m.re.im = q.im[0].u ? { u: q.im[0].u } : { k: q.im[0].p || q.im[0].k }; }
-  chatDraft.re = ""; chatDraftRender();
-  c.m.push(m); c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT); chatWin = CHAT_W0; // springt eh nach unten: oben wieder weniger zeichnen
+  if (here) {
+    const q = chatDraft.re && c.m.find(y => y.k === chatDraft.re);
+    if (q && !q.del) { m.re = { k: q.k, from: q.from, x: chatBody(q, true).slice(0, 140) }; if (q.t === "img" && q.im[0] && chatImTag(q.im[0])) m.re.im = q.im[0].u ? { u: q.im[0].u } : { k: q.im[0].p || q.im[0].k }; }
+    chatDraft.re = ""; chatDraftRender();
+  }
+  c.m.push(m);
+  if (here) { c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT); chatWin = CHAT_W0; } // springt eh nach unten: oben wieder weniger zeichnen
   if (!CHAT_REAL && c.m.length > 300) c.m.splice(0, c.m.length - 300).forEach(chatDrop);
-  chatSave(); chatRender(true); chatListUpd();
+  chatSave(); if (here) chatRender(true); chatListUpd();
   if (CHAT_DEMO) chatDemoReply(uid, m); else if (CHAT_REAL) chatNet.send(uid, m.k);
   if (t === "tip" && typeof ACHM !== "undefined" && ACHM) ACHM.check(); // zählt beim Erfolg „Tippgeber“ mit
 }
@@ -10640,6 +10651,7 @@ var chatNet = (() => {
   // Was vor dem Öffnen eines Chats noch nötig ist: "" (nichts), "setup" (PIN festlegen), "restore" (PIN eingeben), "wait" (startet noch)
   const gate = () => state === "pin" ? "restore" : state === "setup" || (state === "on" && S && !S.bk) ? "setup" : state === "on" ? "" : "wait";
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
+  async function peerOk(uid) { if (state !== "on") return false; try { return !!(await pairOf(uid)); } catch (e) { return false; } } // V469: hat der Freund den Chat eingerichtet (dann kann ein Tipp in den Chat)?
   async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
   // Speicher eines Chats beim Dienst: { b: Fotos/Videos/Dateien, db: Nachrichten, max: Grenze für Fotos & Co. } in Bytes – oder null (offline, alter Dienst)
@@ -10647,7 +10659,7 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, progress, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
