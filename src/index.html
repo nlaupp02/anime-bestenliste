@@ -1301,10 +1301,6 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .chat { z-index: 1; }
 .ch-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .chat-ov.sl { background: none; }
-/* V447: Das Muster läuft hinter der Tastatur weiter – die Glas-Tastatur zeigt es verschwommen wie bei Signal, statt einer leeren dunklen Fläche.
-   Liegt unter dem Chat (der hat sein eigenes Muster) und ist genau darauf ausgerichtet (--cbgy = wie weit der Chat nach unten gerückt ist). */
-.chat-ov::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: max(100%, 100lvh); background: url(chat-bg.webp) 0 var(--cbgy, 0px) / 282px auto repeat; opacity: .12; pointer-events: none; }
-.chat-ov.sl::before, .chat-ov.out::before { display: none; }
 .chat-ov.sl .chat { will-change: transform; box-shadow: -14px 0 44px rgba(0, 0, 0, .5); }
 .chat-ov.out { pointer-events: none; }
 .cbdg:not([hidden]) { animation: cbPop .32s cubic-bezier(.2, 1.4, .4, 1); }
@@ -1668,7 +1664,6 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-in { background: none; }
 .ch-hd::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 22px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--cbg) 78%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 60%, transparent); } /* oben genauso weich: Nachrichten hinter dem Kopf stören nicht (ging mit V443 verloren) */
 .chat.pin .ch-hd::before { height: calc(100% + 76px); }
-.chat.kbd .ch-in::before { display: none; } /* Tastatur offen: kein dunkler Streifen zwischen Leiste und Tastatur, das Muster geht durch */
 .ch-in::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--cbg) 72%, transparent), color-mix(in srgb, var(--cbg) 45%, transparent) 55%, transparent); } /* weicher Übergang: Text hinter der Leiste stört nicht, das Muster bleibt sichtbar */
 .ch-ms { margin-bottom: calc(-1 * var(--cin, 60px)); padding-bottom: calc(var(--cin, 60px) + 8px); }
 .ch-dr .dr-it { background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
@@ -8499,7 +8494,7 @@ function chatBuild() {
     const full = Math.round(fullH); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     if (same) return; fitSig = sig;
-    c.style.height = h + "px"; c.style.top = t + "px"; chatOv.style.setProperty("--cbgy", t + "px"); chatCin(); chatScroll();
+    c.style.height = h + "px"; c.style.top = t + "px"; chatCin(); chatScroll();
     if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, kb && !pre ? 25 : 0); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
