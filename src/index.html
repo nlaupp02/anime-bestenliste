@@ -1559,11 +1559,6 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-t { float: right; position: relative; top: 5px; margin: 0 -2px 0 10px; font-size: 11px; line-height: 1.3; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; opacity: .62; }
 .ch-st { display: block; font-style: normal; } .ch-st:empty { display: none; }
 .ch-ck { width: 19px; height: 12px; display: block; flex: none; }
-/* V450: Sichtschutz für die App-Übersicht (wie Signal): nur das App-Symbol auf dunklem Grund */
-.priv-cv { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: var(--cbg, #0B0D16); pointer-events: none; }
-.priv-cv[hidden] { display: none; }
-html.prisc .priv-cv { background: #130A11; }
-.priv-cv img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
 .ch-b.pic .ch-t { --ck: #262626; } /* gelesen auf Fotos: der Haken im gefüllten Kreis dunkel statt in Blasenfarbe */
 /* Gelöscht */
 .ch-b.del { background: none; border: 1.5px solid var(--line); color: var(--muted); display: flex; align-items: center; gap: 7px; padding-bottom: 8px; }
@@ -2431,7 +2426,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V450</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V451</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4284,22 +4279,6 @@ function goView(v) {
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => goView(b.dataset.view)));
 $("#pfSvAll").addEventListener("click", () => goView("saved")); // V440: Gemerkt ganz geöffnet (aus dem Profil)
 $("#vBack").addEventListener("click", () => goView("seen"));
-// V450: Wie bei Signal – wechselst du die App (oder ziehst die Mitteilungszentrale herunter), sieht man in der App-Übersicht
-// nicht deine Chats, sondern nur das App-Symbol. Gilt, solange ein Chat, die Chat-Liste oder die Freunde offen sind.
-// Ob das iPhone das Bild erst danach aufnimmt, entscheidet iOS – bei Web-Apps klappt es nicht in jedem Fall.
-(() => {
-  const cv = document.createElement("div"); cv.className = "priv-cv"; cv.hidden = true; cv.setAttribute("aria-hidden", "true");
-  cv.innerHTML = '<img src="icon-192.png" alt="" draggable="false">'; document.body.append(cv);
-  const priv = () => { try { return (chatOv && !chatOv.hidden) || state.view === "chats" || !$("#frListOv").hidden || !$("#frOv").hidden; } catch (e) { return false; } };
-  let t = 0;
-  const on = () => { if (!priv()) return; cv.hidden = false; clearInterval(t); t = setInterval(() => { if (document.visibilityState === "visible" && document.hasFocus()) off(); }, 800); };
-  const off = () => { clearInterval(t); if (!cv.hidden) cv.hidden = true; };
-  window.addEventListener("blur", e => { if (e.target === window) on(); });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") on(); else if (document.hasFocus()) off(); });
-  window.addEventListener("pagehide", on);
-  window.addEventListener("focus", off); window.addEventListener("pageshow", off);
-  document.addEventListener("pointerdown", off, true); document.addEventListener("touchstart", off, { capture: true, passive: true }); // nie hängen bleiben: jede Berührung nimmt es weg
-})();
 // V447: In „Gemerkt“ vom linken Rand nach rechts wischen = zurück zum Profil (wie „‹ Profil“). Nur in der App: in Safari gehört der Rand dem Browser.
 if (document.documentElement.classList.contains("standalone")) (() => {
   let g = null;
