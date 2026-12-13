@@ -2452,6 +2452,9 @@ html:not(.app) .dt-tag { margin: 1px 0 12px; } /* PC: der Würfel steht im Kopf 
 /* schmale iPhones: Knöpfe etwas enger */
 @container dt (max-width: 318px) { .dt-btn { padding: 0 11px; gap: 6px; } }
 .dt-btn.q[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+/* V496: Knöpfe im Tipp des Tages wie in der Liste (Crunchyroll orange, Netflix rot, Ansehen weiß umrandet, Trailer und Merken gleich) */
+.dt-b.foot { margin-top: 15px; }
+.dt-b.foot .btn.save { margin-left: auto; border-radius: 6px; }
 /* V389: Würfel wieder mit Text „Anderer Tipp“ oben rechts in der Tipp-Karte (Handy), passend zur ruhigen Karte. Am PC bleibt der große Knopf im Kopf. */
 .pick-s { display: none; }
 #dayTip > .pick-btn { position: absolute; z-index: 2; right: 14px; top: 12px; width: auto; max-width: none; display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px 0 7px; border-radius: 999px; border: 1px solid rgba(232, 234, 243, .4); background: none; color: var(--ink); font-size: 12.5px; font-weight: 700; }
@@ -2601,7 +2604,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V495</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V496</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5222,13 +5225,14 @@ function renderDayTip() {
     if (sig !== dtSig) {
       dtSig = sig; box.classList.toggle("nocv", !u); box.dataset.open = it.id;
       const isSeen = seen.has(it.id), isSaved = saved.has(it.id);
+      box.classList.toggle("has-tr", !!TRAILER[it.key]);
       body.innerHTML = (u ? `<i class="dt-bg" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>` : "") + `<div class="dt-in">
         <span class="dt-tag">${prisc ? "💘 TIPP DES TAGES" : "TIPP DES TAGES"}</span>
         <div class="dt-l"><h3 class="dt-t">${splitT(it.title)}</h3>
           <span class="dt-g">${it.genres.map(esc).join(" · ")}</span>
           <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
         ${u ? `<span class="dt-cv"><img${coverAttrs(u, "88px")} alt="" decoding="async" draggable="false" data-cv="dt"></span>` : ""}
-        <div class="dt-b">${onBoth(it) ? `<button type="button" class="dt-btn w" data-act="watch">${ICON.out}Ansehen</button>` : `<a class="dt-btn w" href="${watchUrl(it)}" target="_blank" rel="noopener">${ICON.out}Ansehen</a>`}${TRAILER[it.key] ? `<button type="button" class="dt-btn o" data-act="trailer" aria-label="Trailer">${V_PLAY}<span>Trailer</span></button>` : ""}${isSeen ? "" : `<button type="button" class="dt-btn q" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Gemerkt" : "Merken"}">${V_BM}</button>`}</div>
+        <div class="dt-b foot">${pfBtns(it)}${TRAILER[it.key] ? `<button type="button" class="btn trl" data-id="${it.id}" data-act="trailer" aria-label="Trailer ansehen">${V_PLAY}</button>` : ""}${isSeen ? "" : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}">${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>`}</div>
       </div>`;
     }
   }
