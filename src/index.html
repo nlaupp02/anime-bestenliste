@@ -1374,6 +1374,9 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .app:not(.standalone) #sc:not(.kb) .pf-sw { top: calc(200px + env(safe-area-inset-top, 0px)); } /* V492: in Safari steht die Seite intern 200px weit „gerollt“ (OFF) – sonst klebte der Umschalter 200px über dem Bildschirm */
 .pf-sw::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: env(safe-area-inset-top, 0px); background: var(--paper); opacity: 0; pointer-events: none; } .pf-sw.stuck::before { opacity: 1; } /* fest oben: Fläche bis unter die Uhr, wie eine iPhone-Leiste */ /* V487: bleibt beim Runterrollen oben stehen – Umschalten ohne Zurückrollen */
 .pf-sw .fp-seg button { padding: 9px 6px; font-size: 14px; }
+/* V498: Fest oben stehend zeichnete das iPhone den klebenden Umschalter im Rollbereich unscharf. Dann liegt eine scharfe Kopie fest darüber
+   (außerhalb des Rollbereichs, wie die Leiste unten). Sie ist nur Bild: Tippen und Wischen gehen durch sie hindurch an den echten Umschalter. */
+.pf-swfix { position: fixed; margin: 0; z-index: 6; pointer-events: none; transition: none; box-shadow: none !important; } /* Schatten kommt vom echten Umschalter darunter */
 .pf-none { color: var(--muted); font-size: 14px; margin: 0; }
 .pf-none[hidden] { display: none; }
 /* Reiter Chats: Liste der Gespräche */
@@ -2608,7 +2611,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V499</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V500</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4641,6 +4644,19 @@ $("#vBack").addEventListener("click", () => { if (state.view === "seen" && pfAll
 $("#pfSeenAll").addEventListener("click", () => pfAllSet(true));
 const pfSwTop = sw => (SC ? SC.getBoundingClientRect().top : 0) + (parseFloat(getComputedStyle(sw).top) || 0);
 function pfSwStuck() { const sw = $("#pfSw"); if (sw.hidden) return; sw.classList.toggle("stuck", getY() > 0 && sw.getBoundingClientRect().top <= pfSwTop(sw) + .5); }
+const pfSwFix = SC ? (() => {
+  const o = $("#pfSw"), f = document.createElement("div");
+  f.className = "pf-sw stuck pf-swfix"; f.hidden = true; f.setAttribute("aria-hidden", "true"); SC.after(f);
+  const sync = () => { f.innerHTML = o.innerHTML; f.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); f.querySelectorAll("button").forEach(b => { b.tabIndex = -1; }); };
+  const show = () => {
+    const on = !o.hidden && o.classList.contains("stuck");
+    if (on) { const r = o.getBoundingClientRect(); f.style.top = pfSwTop(o) + "px"; f.style.left = r.left + "px"; f.style.width = r.width + "px"; }
+    if (f.hidden === on) f.hidden = !on;
+  };
+  new MutationObserver(ms => { if (ms.some(m => m.target !== o || m.type !== "attributes")) sync(); show(); }).observe(o, { attributes: true, childList: true, subtree: true, characterData: true });
+  addEventListener("resize", show);
+  sync(); return { show };
+})() : null;
 $("#pfSw").addEventListener("click", e => {
   const b = e.target.closest("[data-pft]"); if (!b || b.dataset.pft === pfTabNow()) return;
   // V487: steht der Umschalter oben fest, beginnt die neue Liste direkt darunter (er bleibt an seinem Platz)
