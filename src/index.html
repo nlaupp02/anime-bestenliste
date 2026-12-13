@@ -1559,6 +1559,7 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-t { float: right; position: relative; top: 5px; margin: 0 -2px 0 10px; font-size: 11px; line-height: 1.3; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; opacity: .62; }
 .ch-st { display: block; font-style: normal; } .ch-st:empty { display: none; }
 .ch-ck { width: 19px; height: 12px; display: block; flex: none; }
+.ch-b.pic .ch-t { --ck: #262626; } /* gelesen auf Fotos: der Haken im gefüllten Kreis dunkel statt in Blasenfarbe */
 /* Gelöscht */
 .ch-b.del { background: none; border: 1.5px solid var(--line); color: var(--muted); display: flex; align-items: center; gap: 7px; padding-bottom: 8px; }
 .ch-b.del > svg { width: 16px; height: 16px; flex: none; }
@@ -2425,7 +2426,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V448</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V449</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8004,9 +8005,19 @@ var chatBody = (m, quote) => !m ? "" : m.t === "sys" ? "Schlüssel ist neu" : m.
 var chatPrev = m => chatBody(m);
 // Gesendet (ein Kreis), zugestellt (zwei Kreise), gelesen (zwei gefüllte Kreise)
 var chatStat = (c, m) => m.q || m.fail ? -1 : m.at <= (c.rThem || 0) ? (chatPf.rr ? 2 : 1) : m.at <= (c.dThem || 0) ? 1 : 0; // Lesebestätigungen aus: höchstens „angekommen“
-var chatMark = st => st < 0 ? '<svg class="ch-ck" viewBox="0 0 22 14" aria-label="Wird gesendet"><circle cx="15" cy="7" r="5.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M15 4.3V7l1.9 1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : `<svg class="ch-ck" viewBox="0 0 22 14" aria-label="${["Gesendet", "Zugestellt", "Gelesen"][st]}">` + (st === 2
-  ? '<circle cx="7" cy="7" r="5.6" fill="currentColor"/><circle cx="15" cy="7" r="5.6" fill="currentColor" stroke="var(--ck, #000)" stroke-width="1.2"/><path d="M12.4 7.2l1.8 1.8 3.2-3.7" fill="none" stroke="var(--ck, #000)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
-  : (st === 1 ? '<circle cx="7" cy="7" r="5.3" fill="none" stroke="currentColor" stroke-width="1.3"/>' : "") + `<circle cx="15" cy="7" r="5.3" fill="${st === 1 ? "var(--ck, none)" : "none"}" stroke="currentColor" stroke-width="1.3"/><path d="M12.4 7.2l1.8 1.8 3.2-3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`) + "</svg>";
+// V449: wie bei Signal – gesendet: ein Kreis mit Haken; zugestellt: zwei Kreise mit Haken, der rechte liegt mit einer kleinen Lücke über dem linken;
+// gelesen: beide Kreise gefüllt. Die Lücke ist ausgeschnitten (durchsichtig), passt also auf jede Blase, auch auf Fotos.
+var chatMark = st => {
+  const L = 6.6, Rx = 13, ck = x => `M${(x - 2.2).toFixed(2)} 6.2L${(x - .7).toFixed(2)} 7.65L${(x + 2.25).toFixed(2)} 4.45`, sw = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const lbl = st < 0 ? "Wird gesendet" : ["Gesendet", "Zugestellt", "Gelesen"][st], o = `<svg class="ch-ck" viewBox="0 0 19 12" aria-label="${lbl}">`;
+  if (st < 0) return o + `<circle cx="${L}" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M${L} 3.4V6l1.9 1.3" stroke="currentColor" stroke-width="1.4" ${sw}/></svg>`;
+  if (st === 0) return o + `<circle cx="${L}" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="${ck(L)}" stroke="currentColor" stroke-width="1.35" ${sw}/></svg>`;
+  const lc = 'M4.25 6.15L5.05 6.95'; // vom linken Haken schaut nur der Anfang hervor
+  if (st === 1) return o + `<path d="M7.369 .807A5.25 5.25 0 1 0 7.369 11.193" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="${lc}" stroke="currentColor" stroke-width="1.35" ${sw}/>`
+    + `<circle cx="${Rx}" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="${ck(Rx)}" stroke="currentColor" stroke-width="1.35" ${sw}/></svg>`;
+  return o + `<path d="M8.539 .502A5.83 5.83 0 1 0 8.539 11.498A7.08 7.08 0 0 1 8.539 .502Z" fill="currentColor"/><path d="${lc}" stroke="var(--ck, #000)" stroke-width="1.4" ${sw}/>`
+    + `<circle cx="${Rx}" cy="6" r="5.83" fill="currentColor"/><path d="${ck(Rx)}" stroke="var(--ck, #000)" stroke-width="1.45" ${sw}/></svg>`;
+};
 var chatFileIc = n => { const e = ((/\.([a-z0-9]{1,5})$/i.exec(n || "") || [])[1] || "").toLowerCase(); const c = e === "pdf" ? "pdf" : /^(docx?|txt|rtf|pages|odt)$/.test(e) ? "doc" : /^(xlsx?|csv|numbers|ods)$/.test(e) ? "xls" : /^(jpe?g|png|gif|webp|heic|heif|svg|mp4|mov|m4v)$/.test(e) ? "img" : /^(zip|rar|7z|gz|tar)$/.test(e) ? "zip" : ""; return `<span class="ch-fi ${c}" aria-hidden="true">${esc((e || "datei").slice(0, 4).toUpperCase())}</span>`; };
 // Profil: kleiner roter Punkt am Reiter, rote Zahl am Knopf „Freunde“; die Freundesliste zeigt die letzte Nachricht (oder den Entwurf)
 // Zahl am App-Symbol (ungelesene Nachrichten). Geht in der App vom Home-Bildschirm, sobald Mitteilungen erlaubt sind.
