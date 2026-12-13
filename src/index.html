@@ -1055,9 +1055,10 @@ html.prisc .avr.fr-l { background: linear-gradient(135deg, #FF8FC4, #FF6FA8); co
 /* Profil eines Freundes: kompakt, nicht höher als nötig (auch am iPhone mit Abstand zur Uhr oben) */
 #frCard { position: relative; gap: 14px; max-height: min(calc(100% - 40px), calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 140px)); }
 .fp-x { position: absolute; top: 12px; right: 12px; z-index: 1; }
-/* V477: Freundes-Profil – direkt in den Chat */
-.fp-msg { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 14px 0 0; height: 44px; border-radius: 22px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.fp-msg svg { width: 19px; height: 19px; } .fp-msg:active { filter: brightness(1.2); }
+/* V481: Freundes-Profil – „Nachricht“ als kleiner Knopf neben dem Titel (vorher eigene breite Zeile: das Blatt wurde zu hoch, „Als Freund entfernen“ rutschte unten raus) */
+.fp-head .fp-who { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 0; } .fp-head .fp-who > .fp-name, .fp-head .fp-who > .fp-rank { flex: 0 0 100%; min-width: 0; }
+.fp-chat { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 6px 0 0; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); cursor: pointer; -webkit-tap-highlight-color: transparent; } /* nur das Symbol, rund wie die Titel-Plakette daneben */
+.fp-chat svg { width: 16px; height: 16px; flex: none; } .fp-chat:active { filter: brightness(1.2); }
 .fp-head { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding: 2px 40px 0 2px; }
 .fp-av { position: relative; width: 64px; height: 64px; }
 .fp-av .avr { box-shadow: 0 0 0 2.5px var(--sheet), 0 0 0 5px var(--rc); }
@@ -2543,7 +2544,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V480</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V481</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7147,8 +7148,7 @@ function frShow(uid) {
   $("#frCard").innerHTML = `
     <button type="button" class="inst-x fp-x" data-close aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div class="fp-head frk rt${st.rt}"><span class="fp-av">${frFace(f)}<span class="fr-kj" aria-hidden="true">${st.kj}</span></span>
-      <div class="fp-who"><b class="fp-name" id="fpName">${nm}</b><div class="fp-rank">${esc(st.rank)} <small>· ${st.n} ${prisc ? "Romanzen" : "gesehen"}</small></div></div></div>
-    ${CHAT_ON === true ? `<button type="button" class="fp-msg" data-chat="${esc(uid)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c4.8 0 8.5 3.3 8.5 7.6s-3.7 7.6-8.5 7.6c-1.1 0-2.2-.2-3.2-.5L4.5 20l1.2-3.6C4.4 15 3.5 13.3 3.5 11.4c0-4.3 3.7-7.6 8.5-7.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Nachricht</button>` : ""}
+      <div class="fp-who"><b class="fp-name" id="fpName">${nm}</b><div class="fp-rank">${esc(st.rank)} <small>· ${st.n} ${prisc ? "Romanzen" : "gesehen"}</small></div>${CHAT_ON === true ? `<button type="button" class="fp-chat" data-chat="${esc(uid)}" aria-label="Nachricht an ${nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c4.8 0 8.5 3.3 8.5 7.6s-3.7 7.6-8.5 7.6c-1.1 0-2.2-.2-3.2-.5L4.5 20l1.2-3.6C4.4 15 3.5 13.3 3.5 11.4c0-4.3 3.7-7.6 8.5-7.6z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></button>` : ""}</div></div>
     <div class="fp-stats"><div><b>${st.n}</b><small>${prisc ? "Romanzen" : "Gesehen"}</small></div><div><b>${hrs}</b><small>Stunden</small></div><div><b>${fav ? esc(favName(fav[0])) : "–"}</b><small>${favWord()}</small></div></div>
     <div class="fp-sw"><small class="fp-lb" aria-hidden="true">Von ${esc(f.name.trim().split(/\s+/)[0])}</small><div class="fp-seg" role="tablist" aria-label="Gesehen von ${nm}">${tab("new", "<i>Für dich neu</i>", `Von ${nm} gesehen, von dir noch nicht`)}${tab("both", "<i>Gemeinsam</i>", "Von euch beiden gesehen")}</div></div>
     <p class="fp-none"${show.length ? " hidden" : ""}>${none}</p>
