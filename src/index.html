@@ -1445,6 +1445,38 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .ci-th { display: flex; gap: 4px; flex: none; }
 .ci-th img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; background: var(--chip); display: block; }
 .ci-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin: 14px -24px 0; }
+/* V464: Medien, Links und Doks (wie bei WhatsApp) */
+.ci-grid.m4 { grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.ci-ph { position: relative; }
+.ci-ph.vd { background: #1a1c28; }
+.ci-vd { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 6px 4px; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); color: #fff; font-size: 11.5px; font-weight: 700; pointer-events: none; }
+.ci-vd svg { width: 16px; height: 16px; }
+.ci-vd em { font-style: normal; }
+.ci-ck { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: rgba(0, 0, 0, .28); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); pointer-events: none; }
+.ci-ck svg { width: 14px; height: 14px; opacity: 0; }
+.ci-ph.on .ci-ck { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.ci-ph.on .ci-ck svg { opacity: 1; }
+.ci-ph.on img { opacity: .78; }
+.ci-cnt { margin: 18px 0 4px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+.ci-seg { align-self: center; display: flex; gap: 2px; margin-top: 12px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .07); }
+.ci-seg button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 7px 18px; border-radius: 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-seg button.on { background: rgba(255, 255, 255, .15); color: var(--ink); }
+.su-hd .su-hr { position: absolute; right: 0; top: 0; height: 44px; padding: 0 4px; border: 0; background: none; color: var(--gold); font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-none { text-align: center; margin-top: 40px; }
+.ci-ls { margin-top: 12px; }
+.ci-ln, .ci-dk { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-ln .ic, .ci-dk .ic { width: 40px; height: 40px; border-radius: 11px; background: rgba(255, 255, 255, .08); display: grid; place-items: center; color: var(--muted); overflow: hidden; }
+.ci-ln .ic svg { width: 21px; height: 21px; }
+.ci-ln b, .ci-dk b { display: block; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-ln small, .ci-dk small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-ln time, .ci-dk time { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ci-bar { position: sticky; bottom: calc(-1 * (env(safe-area-inset-bottom, 0px) + 18px)); margin: auto -24px calc(-1 * (env(safe-area-inset-bottom, 0px) + 18px)); padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 12px); display: flex; justify-content: space-between; gap: 12px; background: color-mix(in srgb, var(--cbg) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); z-index: 2; }
+.ci-bar button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: rgba(255, 255, 255, .1); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-bar button svg { width: 20px; height: 20px; }
+.ci-bar button.dg { color: var(--hanko); }
+.ci-bar button:disabled { opacity: .4; cursor: default; }
+.ci-th i.vd { width: 32px; height: 32px; border-radius: 8px; background: #1a1c28; display: block; }
+.su.pics .ci-grid.m4 { margin-top: 14px; }
 .ci-ph { aspect-ratio: 1; padding: 0; border: 0; background: var(--chip); overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ci-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .chat.hs .ci-av { width: 84px; height: 84px; margin-top: 10px; } .chat.hs .ci-av .avr { width: 84px; height: 84px; }
@@ -2457,7 +2489,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V463</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V464</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8498,7 +8530,12 @@ function chatBuild() {
     if (t.closest("#suBellOn")) { const b = $("#suBellOn"); b.disabled = true; chatBellTap().then(chatSuFin); return; } // beim Einrichten: einschalten (das iPhone fragt dabei nach der Erlaubnis), dann weiter zum Chat
     if (t.closest("#suBellNo")) { chatSuFin(); return; }
     if (t.closest("[data-cipf]")) { chatOv.style.zIndex = 39; frListOv.classList.add("under"); frShow(chatUid); return; } // der Chat rückt so lange eine Ebene nach hinten: Profil, Titel, Erfolge und Rückfragen liegen wie sonst darüber
-    if (t.closest("[data-cipics]")) { chatSuGo("pics"); return; }
+    if (t.closest("[data-cipics]")) { chatMed = { tab: "m", sel: null, scr: 1 }; chatSuGo("pics"); return; }
+    { const tb = t.closest("[data-citab]"); if (tb) { chatMed.tab = tb.dataset.citab; chatMed.sel = null; chatMed.scr = 1; chatSuRender(); $("#chatSu").scrollTop = 0; return; } }
+    if (t.closest("[data-cisel]")) { const el = $("#chatSu"), y = el.scrollTop; chatMed.sel = chatMed.sel ? null : new Set(); chatSuRender(); el.scrollTop = y; return; }
+    if (t.closest("[data-cishare]")) { chatMedShare(); return; }
+    if (t.closest("[data-cidel]")) { const sl = chatMed.sel; if (sl && sl.size) { const P = chatMedia(chatConv(chatUid)).filter(q => sl.has(q.k)), v = P.filter(q => q.x.v).length; chatDelSheet([...sl], chatMedCnt(P.length - v, v)); } return; }
+    { const dk = t.closest("[data-cidk]"); if (dk) { const m = chatMsg(dk.dataset.cidk); if (m) chatSaveMsg(m); return; } }
     if (t.closest("[data-cimute]")) { chatSuGo("mute"); return; }
     if (t.closest("[data-cifind]")) { chatSuClose(true); chatFindOpen(); return; }
     const mu = t.closest("[data-mu]"); if (mu) { chatMute(+mu.dataset.mu); chatSuBack(); return; }
@@ -8506,7 +8543,10 @@ function chatBuild() {
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
     if (t.closest("[data-cimem]")) { chatSuGo("mem"); return; }
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
-    const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
+    const ph = t.closest("[data-cik]"); if (ph) {
+      if (chatMed.sel && chatSu.mode === "pics") { const k = ph.dataset.cik, el = $("#chatSu"), y = el.scrollTop; if (chatMed.sel.has(k)) chatMed.sel.delete(k); else chatMed.sel.add(k); chatSuRender(); el.scrollTop = y; return; } // Auswahl: je Nachricht (mehrere Fotos einer Nachricht gehören zusammen)
+      chatView(ph.dataset.cik, +ph.dataset.cii); return;
+    }
   });
   su.addEventListener("input", e => { if (e.target.id !== "suPin") return; if ($("#suHint").classList.contains("err")) chatSuStep(); else chatSuUpd(); });
   su.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "suPin") { e.preventDefault(); chatSuNext(); } });
@@ -9017,17 +9057,42 @@ function chatSuRender() {
   if (s.mode === "ci" || s.mode === "pics") {
     const f = chatF(); if (!f) { el.hidden = true; el.innerHTML = ""; s.mode = ""; return; }
     const pics = chatPics(chatConv(chatUid));
-    if (s.mode === "pics") {
-      el.className = "su pics";
-      el.innerHTML = hdT("Fotos") + (pics.length ? `<div class="ci-grid">${pics.map(p => `<button type="button" class="ci-ph" data-cik="${esc(p.k)}" data-cii="${p.i}" aria-label="Foto ansehen"><img${chatImTag(p.x)} alt="" draggable="false"></button>`).join("")}</div>` : `<p class="su-note" style="text-align:center;margin-top:40px">Noch keine Fotos in diesem Chat.</p>`);
-      chatImgs(el); return;
+    if (s.mode === "pics") { // V464: Medien, Links und Doks (wie bei WhatsApp)
+      const c = chatConv(chatUid), M = chatMed, med = chatMedia(c), sel = M.tab === "m" && med.length ? M.sel : null; if (!sel) M.sel = null;
+      const ck = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      const cam = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3z"/></svg>';
+      const nSel = sel ? med.filter(p => sel.has(p.k)).length : 0;
+      const hd0 = hdT(sel ? (nSel ? `${nSel} ausgewählt` : "Auswählen") : "");
+      const hd1 = M.tab === "m" && med.length ? hd0.slice(0, -6) + `<button type="button" class="su-hr" data-cisel>${sel ? "Fertig" : "Auswählen"}</button></div>` : hd0;
+      const seg = sel ? "" : `<div class="ci-seg" role="tablist">${[["m", "Medien"], ["l", "Links"], ["d", "Doks"]].map(([v, t]) => `<button type="button" role="tab" aria-selected="${M.tab === v}" class="${M.tab === v ? "on" : ""}" data-citab="${v}">${t}</button>`).join("")}</div>`;
+      let body = "";
+      if (M.tab === "m") {
+        const nV = med.filter(p => p.x.v).length;
+        body = med.length ? `<div class="ci-grid m4">${med.map(p => { const on = sel && sel.has(p.k); return `<button type="button" class="ci-ph${p.x.v ? " vd" : ""}${on ? " on" : ""}" data-cik="${esc(p.k)}" data-cii="${p.i}" aria-label="${p.x.v ? "Video" : "Foto"} ${sel ? (on ? "abwählen" : "auswählen") : "ansehen"}"${sel ? ` aria-pressed="${!!on}"` : ""}>${chatImTag(p.x) ? `<img${chatImTag(p.x)} alt="" draggable="false">` : ""}${p.x.v ? `<span class="ci-vd">${cam}<em>${p.x.d ? chatDur(p.x.d) : ""}</em></span>` : ""}${sel ? `<i class="ci-ck">${ck}</i>` : ""}</button>`; }).join("")}</div><p class="ci-cnt">${chatMedCnt(med.length - nV, nV)}</p>`
+          : `<p class="su-note ci-none">Noch keine Fotos oder Videos in diesem Chat.</p>`;
+        if (sel) body += `<div class="ci-bar"><button type="button" data-cishare${nSel ? "" : " disabled"}>${I.save}<span>Teilen</span></button><button type="button" class="dg" data-cidel${nSel ? "" : " disabled"}>${I.trash}<span>Löschen</span></button></div>`;
+      } else if (M.tab === "l") {
+        const L = chatLinks(c), lnk = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M14 10.5a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/></svg>';
+        body = L.length ? `<div class="ci-ls">${L.map(l => { let h = l.url; try { h = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) {} return `<a class="ci-ln" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer nofollow"><span class="ic">${lnk}</span><span><b>${esc(h)}</b><small>${esc(l.url)}</small></span><time>${esc(chatDay(l.at))}</time></a>`; }).join("")}</div>`
+          : `<p class="su-note ci-none">Noch keine Links in diesem Chat.</p>`;
+      } else {
+        const D = chatDocs(c);
+        body = D.length ? `<div class="ci-ls">${D.map(m => `<button type="button" class="ci-dk" data-cidk="${esc(m.k)}"><span class="ic">${chatFileIc(m.f.n)}</span><span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s || 0)}</small></span><time>${esc(chatDay(m.at))}</time></button>`).join("")}</div>`
+          : `<p class="su-note ci-none">Noch keine Dokumente in diesem Chat.</p>`;
+      }
+      el.className = "su pics" + (sel ? " sel" : "");
+      el.innerHTML = hd1 + seg + body;
+      chatImgs(el);
+      if (M.scr) { M.scr = 0; if (M.tab === "m") requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); } // wie bei WhatsApp: unten stehen die neuesten
+      return;
     }
     const st = frStat(f); chatMemLoad(chatUid);
+    const c0 = chatConv(chatUid), medL = chatMedia(c0), medN = medL.length + chatLinks(c0).length + chatDocs(c0).length;
     el.className = "su ci";
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
       <div class="ci-acts"><button type="button" data-cimute class="${chatMuted(chatUid) ? "on" : ""}"><span>${chatMuted(chatUid) ? CHAT_IC.belloff : CHAT_IC.bell}</span>${chatMuted(chatUid) ? "Stumm an" : "Stumm"}</button><button type="button" data-cifind><span>${CHAT_IC.find}</span>Suchen</button></div>
-      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-cimem>${ic(CHAT_MEM_IC)}<span>Speicher</span><small id="ciMem">${(u => u ? chatMB(u.b + u.db) : "…")(chatMemNow(chatUid))}</small><em aria-hidden="true">›</em></button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small class="xs-off">Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small class="xs-off">Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
+      <div class="su-set"><button type="button" data-cipics${medN ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Medien</span><span class="ci-th">${medL.slice(-3).map(p => chatImTag(p.x) ? `<img${chatImTag(p.x)} alt="">` : `<i class="vd"></i>`).join("")}</span><small>${medL.length || (medN ? "Links, Doks" : "Keine")}</small>${medN ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-cimem>${ic(CHAT_MEM_IC)}<span>Speicher</span><small id="ciMem">${(u => u ? chatMB(u.b + u.db) : "…")(chatMemNow(chatUid))}</small><em aria-hidden="true">›</em></button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small class="xs-off">Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small class="xs-off">Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
     chatImgs(el); return;
   }
   if (s.mode === "mem") { // Speicher dieses Chats
@@ -9587,11 +9652,12 @@ function chatSelTap(k) { if (!chatSel || !chatMsg(k)) return; if (chatSel.has(k)
 function chatSelAsk() { if (!chatSel) return; chatSelUpd(); if (chatSel.size) chatDelSheet([...chatSel]); }
 // V442: Löschen wie bei Signal – direkt aus dem Menü, aus der Foto-Ansicht oder aus der Auswahl
 var chatDelKs = null;
-function chatDelSheet(ks) {
+var chatDelWhat = ""; // V464: aus „Medien“ gelöscht: z. B. „2 Fotos, 1 Video“ statt „2 Nachrichten“
+function chatDelSheet(ks, what) {
   const f = chatF(), nm = f ? f.name : "deinem Freund", L = ks.map(chatMsg).filter(Boolean), n = L.length; if (!n) return;
-  chatDelKs = L.map(m => m.k);
-  const all = L.every(m => m.from === "me" && !m.del), w = n === 1 ? "diese Nachricht" : `diese ${n} Nachrichten`;
-  $("#shT").textContent = all ? `Für wen möchtest du ${w} löschen?` : n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
+  chatDelKs = L.map(m => m.k); chatDelWhat = what || "";
+  const all = L.every(m => m.from === "me" && !m.del), w = what || (n === 1 ? "diese Nachricht" : `diese ${n} Nachrichten`);
+  $("#shT").textContent = all ? `Für wen möchtest du ${w} löschen?` : what ? `${what} löschen?` : n === 1 ? "Nachricht löschen?" : `${n} Nachrichten löschen?`;
   const tx = $("#shTx"); tx.hidden = all; tx.textContent = `Bei ${nm} ${n === 1 ? "bleibt sie" : "bleiben sie"} stehen.`;
   const sh = $("#chatSh"); sh.querySelector("[data-sh=me]").hidden = false; sh.querySelector("[data-sh=all]").hidden = !all; sh.querySelector("[data-sh=clr]").hidden = true;
   chatShAt = Date.now(); sh.hidden = false;
@@ -9600,12 +9666,13 @@ function chatSelDo(how) {
   if (!chatUid) return;
   $("#chatSh").hidden = true;
   if (how === "clr") { chatDelKs = null; chatClear(); return; }
-  const ks = (chatDelKs || []).filter(k => chatMsg(k)), n = ks.length; chatDelKs = null;
+  const ks = (chatDelKs || []).filter(k => chatMsg(k)), n = ks.length, what = chatDelWhat; chatDelKs = null; chatDelWhat = "";
   if (chatSel) chatSelEnd(); if (!n) return;
   if (chatVwK && ks.includes(chatVwK)) chatVwClose();
   if (how === "all") ks.forEach(k => chatDelete(k, true)); else chatDeleteMe(ks);
   chatSave(); chatRender(); chatListUpd();
-  toast(n === 1 ? "Nachricht gelöscht" : `${n} Nachrichten gelöscht`);
+  if (chatSu && chatSu.mode === "pics" && !$("#chatSu").hidden) { if (chatMed.sel) chatMed.sel = null; chatSuRender(); } // aus „Medien“ gelöscht: Seite neu
+  toast(what ? what + " gelöscht" : n === 1 ? "Nachricht gelöscht" : `${n} Nachrichten gelöscht`);
 }
 // „Für mich löschen“: die Nachrichten verschwinden nur hier (und auf den eigenen anderen Geräten), beim Freund bleiben sie stehen
 function chatDeleteMe(ks) {
@@ -9680,7 +9747,27 @@ function chatCopy(x) {
   try { navigator.clipboard.writeText(x).then(ok, old); } catch (e) { old(); }
 }
 // Foto, Video oder Datei sichern: über das Teilen-Menü des iPhones („In Fotos sichern“, „In Dateien sichern“), sonst als Download
-async function chatSaveMsg(m, only) {
+// V464: Medien, Links und Doks eines Chats (wie bei WhatsApp)
+var chatMed = { tab: "m", sel: null, scr: 0 };
+var chatMedia = c => c.m.filter(m => m.t === "img" && !m.del && m.im).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x }))).filter(p => p.x.v || chatImTag(p.x)); // Fotos und Videos
+var chatLinkRe = /\b((?:https?:\/\/|www\.)[^\s<>"']*[^\s<>"'.,;:!?)\]»“])/gi;
+var chatLinks = c => { const L = []; c.m.forEach(m => { if (m.del || !m.x || (m.t !== "txt" && m.t !== "img")) return; (m.x.match(chatLinkRe) || []).forEach(u => { const url = /^www\./i.test(u) ? "https://" + u : u; if (/^https?:\/\//i.test(url)) L.push({ k: m.k, url, at: m.at, from: m.from }); }); }); return L.reverse(); }; // neueste zuerst
+var chatDocs = c => c.m.filter(m => m.t === "file" && !m.del && m.f).reverse();
+var chatMedCnt = (nF, nV) => [nF ? `${nF} ${nF === 1 ? "Foto" : "Fotos"}` : "", nV ? `${nV} ${nV === 1 ? "Video" : "Videos"}` : ""].filter(Boolean).join(", ");
+async function chatShareFiles(L) {
+  if (!L.length) { toast("Das ist auf diesem Gerät nicht mehr gespeichert."); return; }
+  try { if (navigator.canShare && navigator.canShare({ files: L })) { await navigator.share({ files: L }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { L.forEach(f => { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }); } catch (e) { toast("Sichern geht hier leider nicht."); }
+}
+// Ausgewählte Medien teilen (Original, in der Reihenfolge des Chats)
+async function chatMedShare() {
+  const sel = chatMed.sel; if (!sel || !sel.size) return;
+  const ks = chatConv(chatUid).m.filter(m => sel.has(m.k)).map(m => m.k), L = [];
+  for (const k of ks) { const m = chatMsg(k); if (m) L.push(...await chatFilesOf(m)); }
+  await chatShareFiles(L);
+}
+async function chatSaveMsg(m, only) { await chatShareFiles(await chatFilesOf(m, only)); }
+async function chatFilesOf(m, only) {
   const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp", "image/heic": "heic", "image/svg+xml": "svg", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm" };
   const L = [];
   if (m.t === "img") {
@@ -9691,9 +9778,7 @@ async function chatSaveMsg(m, only) {
       if (b) L.push(new File([b], x.n || `${x.v ? "Video" : "Foto"}${ims.length > 1 ? "-" + (i + 1) : ""}.${EXT[b.type] || (x.v ? "mp4" : "jpg")}`, { type: b.type || (x.v ? "video/mp4" : "image/jpeg") }));
     }
   } else if (m.t === "file" && m.f) { const b = await chatBlobs.get(m.f.k); if (b) L.push(new File([b], m.f.n, { type: m.f.ty || b.type || "application/octet-stream" })); }
-  if (!L.length) { toast("Das ist auf diesem Gerät nicht mehr gespeichert."); return; }
-  try { if (navigator.canShare && navigator.canShare({ files: L })) { await navigator.share({ files: L }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-  try { L.forEach(f => { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }); } catch (e) { toast("Sichern geht hier leider nicht."); }
+  return L;
 }
 // Fotos und Videos: Das Original bleibt unverändert. Nur für die Blase im Chat entsteht eine kleine Vorschau (höchstens 1280 px).
 function chatThumb(src, W, H) {
