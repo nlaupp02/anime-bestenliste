@@ -43,8 +43,8 @@ new_sqlite_classes = ["Room", "User", "Quota", "Files"]
 tag = "v2"
 new_sqlite_classes = ["Push"]
 
-# Später möglich (mehr Platz für Fotos, 10 GB statt 5 GB): R2-Speicher anschließen.
-# Dann diese drei Zeilen ohne das # davor:
-# [[r2_buckets]]
-# binding = "BLOBS"
-# bucket_name = "anime-chat"
+# R2-Speicher für Fotos und Dateien: bis 10 GB kostenlos. Neue Fotos kommen hierhin, bis 9 GB belegt sind,
+# danach wieder in den eingebauten Speicher (Durable Objects, 5 GB). Ältere Fotos bleiben, wo sie sind.
+[[r2_buckets]]
+binding = "BLOBS"
+bucket_name = "anime-chat-fotos"

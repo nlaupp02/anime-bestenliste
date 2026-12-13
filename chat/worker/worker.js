@@ -15,6 +15,8 @@ const MAX_ROOM_DAY = 30 * 1048576;     // Nachrichten-Bytes je Raum und Tag
 const MAX_ROOM_BLOB = 3 * 1073741824;  // Fotos und Dateien je Raum (3 GB)
 const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und Tag
 const DAY_BLOB = 600 * 1048576;        // hochgeladene Bytes je Internet-Anschluss und Tag
+const R2_MAX = 9e9;                    // R2 ist bis 10 GB kostenlos: bis 9 GB kommen neue Fotos dorthin, danach wieder in den eingebauten Speicher
+const R2_SUM = "~r2-gesamt";           // Zähler für alles, was in R2 liegt (kein gültiger Name für einen Anschluss, von außen nicht erreichbar)
 const PIN_TRIES = 10, PIN_LOCK = 24 * 3600 * 1000;
 const CHUNK = 1048576;                 // Fotos liegen in Stücken von 1 MB
 const MAX_SUBS = 6;                    // Geräte mit Mitteilungen je Raum
@@ -82,34 +84,37 @@ async function route(req, env) {
     const room = env.ROOM.get(env.ROOM.idFromName(p[2])), ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
     if (p[3] === "b") {
       if (!RE_ID.test(p[4] || "")) return json({ err: "id" }, 400);
-      const key = "r/" + p[2] + "/" + p[4], files = env.BLOBS ? null : env.FILES.get(env.FILES.idFromName(key));
+      // Mit R2 (BLOBS): neue Fotos kommen nach R2, solange dort weniger als R2_MAX liegt, sonst in den eingebauten Speicher (FILES).
+      // Fotos von vor R2 liegen weiter in FILES. Beim Holen und Löschen wird deshalb zuerst R2 und dann FILES gefragt.
+      const key = "r/" + p[2] + "/" + p[4], r2 = env.BLOBS || null, files = env.FILES.get(env.FILES.idFromName(key));
       const count = d => room.fetch("https://do/blob?d=" + d + "&ip=" + ip, { method: "POST" });
+      const sum = (n, max) => env.QUOTA.get(env.QUOTA.idFromName(R2_SUM)).fetch("https://do/sum?n=" + n + "&max=" + (max || 0), { method: "POST" });
       if (M === "GET") {
-        if (files) return files.fetch("https://do/");
-        const o = await env.BLOBS.get(key);
-        return o ? new Response(o.body, { headers: { "content-type": "application/octet-stream", "content-length": String(o.size) } }) : json({ err: "gone" }, 404);
+        if (r2) { const o = await r2.get(key); if (o) return new Response(o.body, { headers: { "content-type": "application/octet-stream", "content-length": String(o.size) } }); }
+        return files.fetch("https://do/");
       }
       if (M === "DELETE") {
-        let n = 0;
-        if (files) n = (await (await files.fetch("https://do/", { method: "DELETE" })).json()).size || 0;
-        else { const o = await env.BLOBS.head(key); if (o) { n = o.size; await env.BLOBS.delete(key); } }
+        let n = 0, inR2 = false;
+        if (r2) { const o = await r2.head(key); if (o) { n = o.size; inR2 = true; await r2.delete(key); await sum(-n); } }
+        if (!inR2) n = (await (await files.fetch("https://do/", { method: "DELETE" })).json()).size || 0;
         if (n) await count(-n);
         return json({ ok: true });
       }
       if (M === "PUT") {
         const n = +(req.headers.get("content-length") || 0);
         if (!n || n > MAX_BLOB) return json({ err: "size" }, 413);
-        if (files ? (await files.fetch("https://do/", { method: "HEAD" })).status === 200 : await env.BLOBS.head(key)) return json({ err: "exists" }, 409);
+        if ((r2 && await r2.head(key)) || (await files.fetch("https://do/", { method: "HEAD" })).status === 200) return json({ err: "exists" }, 409); // nichts überschreiben, auch keine alten Fotos
         const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=blob&n=" + n + "&max=" + DAY_BLOB);
         if (q.status !== 200) return json({ err: "quota" }, 429);
         const a = await count(n);
         if (a.status !== 200) return json({ err: a.status === 429 ? "quota" : "full" }, a.status);
+        const inR2 = !!r2 && (await sum(n, +env.R2_MAX || R2_MAX)).status === 200; // Platz in R2 vormerken – ist R2 voll, geht das Foto in den eingebauten Speicher
         let ok = false;
         try {
-          if (files) ok = (await files.fetch("https://do/?n=" + n, { method: "PUT", body: req.body })).status === 200;
-          else { const o = await env.BLOBS.put(key, req.body); ok = !!o && o.size === n; if (o && !ok) await env.BLOBS.delete(key); }
+          if (inR2) { const o = await r2.put(key, req.body); ok = !!o && o.size === n; if (o && !ok) await r2.delete(key); }
+          else ok = (await files.fetch("https://do/?n=" + n, { method: "PUT", body: req.body })).status === 200;
         } catch (e) { ok = false; }
-        if (!ok) { await count(-n); return json({ err: "size" }, 400); }
+        if (!ok) { await count(-n); if (inR2) await sum(-n); return json({ err: "size" }, 400); }
         return json({ ok: true });
       }
       return json({ err: "method" }, 405);
@@ -360,7 +365,7 @@ export class Room {
   webSocketError() {}
 }
 
-// ===== Ein Foto oder eine Datei: verschlüsselt, in Stücken von 1 MB (wird nur genutzt, wenn kein R2-Speicher angeschlossen ist) =====
+// ===== Ein Foto oder eine Datei: verschlüsselt, in Stücken von 1 MB (ohne R2, für Fotos von vor R2 und wenn R2 voll ist) =====
 export class Files {
   constructor(ctx) { this.ctx = ctx; this.sql = ctx.storage.sql; }
   init() { this.sql.exec("CREATE TABLE IF NOT EXISTS c (i INTEGER PRIMARY KEY, d BLOB NOT NULL)"); this.sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)"); }
@@ -490,6 +495,13 @@ export class Quota {
       const L = (await this.ctx.storage.get("log")) || []; L.push({ t: +e.t || Date.now(), why: String(e.why || "").slice(0, 12), st: +e.st || 0, ty: String(e.ty || "").slice(0, 40), len: +e.len || 0, hops: +e.hops || 0, f: String(e.f || "").slice(0, 5) });
       await this.ctx.storage.put("log", L.slice(-12));
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 26 * 3600e3);
+      return json({ ok: true });
+    }
+    if (u.pathname === "/sum") { // Gesamtzähler ohne Ablauf (alles, was in R2 liegt) – nur für R2_SUM, hier läuft nie ein Aufräum-Wecker
+      if (req.method !== "POST") return json({ sum: (await this.ctx.storage.get("sum")) || 0 });
+      const cur = (await this.ctx.storage.get("sum")) || 0;
+      if (n > 0 && cur + n > max) return json({ err: "full" }, 507);
+      await this.ctx.storage.put("sum", Math.max(0, cur + n));
       return json({ ok: true });
     }
     const cur = (await this.ctx.storage.get(k)) || 0;

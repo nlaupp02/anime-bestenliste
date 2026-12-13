@@ -19,17 +19,17 @@ const token = (sub, o = {}, key = privateKey, kid = "k1") => {
 };
 const room = () => b64u(crypto.randomBytes(32));
 const id = () => b64u(crypto.randomBytes(16));
-let mf, mfR2;
+let mf, mfR2, mfR2v;
 const call = (p, o = {}) => mf.dispatchFetch("http://chat.test" + p, o);
 const auth = (uid, o) => ({ authorization: "Bearer " + token(uid, o) });
-const opts = r2 => ({
+const opts = (r2, extra = {}) => ({
   modules: true, scriptPath: path.join(dir, "../worker/worker.js"), compatibilityDate: "2025-09-01",
   durableObjects: { ROOM: { className: "Room", useSQLite: true }, USER: { className: "User", useSQLite: true }, QUOTA: { className: "Quota", useSQLite: true }, FILES: { className: "Files", useSQLite: true } },
   ...(r2 ? { r2Buckets: ["BLOBS"] } : {}),
-  bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "https://nlaupp02.github.io", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }) },
+  bindings: { FB_PROJECT: "anime-bestenliste", ORIGINS: "https://nlaupp02.github.io", FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), ...extra },
 });
-before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); await mf.ready; await mfR2.ready; });
-after(async () => { await mf.dispose(); await mfR2.dispose(); });
+before(async () => { mf = new Miniflare(opts(false)); mfR2 = new Miniflare(opts(true)); mfR2v = new Miniflare(opts(true, { R2_MAX: String(5 * 1048576) })); await mf.ready; await mfR2.ready; await mfR2v.ready; });
+after(async () => { await mf.dispose(); await mfR2.dispose(); await mfR2v.dispose(); });
 
 test("Ping, unbekannte Wege, CORS", async () => {
   let r = await call("/v1/ping"); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, v: 1 });
@@ -125,6 +125,25 @@ for (const [name, get] of [["eingebauter Speicher", () => mf], ["R2-Speicher", (
     assert.equal((await c(`/v1/r/${R}/b/${id()}`, { method: "PUT", body: new Uint8Array(0), headers: { "content-length": "0" } })).status, 413);
   });
 }
+
+test("R2 voll: Fotos kommen in den eingebauten Speicher, alte Fotos bleiben auffindbar, nichts wird überschrieben", async () => {
+  const c = (p, o = {}) => mfR2v.dispatchFetch("http://chat.test" + p, o), bucket = await mfR2v.getR2Bucket("BLOBS");
+  const put = (r, i, d) => c(`/v1/r/${r}/b/${i}`, { method: "PUT", body: d, headers: { "content-length": String(d.length) } });
+  const R = room(), A = id(), B = id(), C = id(), a = crypto.randomBytes(3 * 1048576), b = crypto.randomBytes(3 * 1048576), cc = crypto.randomBytes(2 * 1048576);
+  assert.equal((await put(R, A, a)).status, 200); assert.ok(await bucket.head(`r/${R}/${A}`), "A liegt in R2");
+  assert.equal((await put(R, B, b)).status, 200); assert.equal(await bucket.head(`r/${R}/${B}`), null, "B passt nicht mehr in R2 (Grenze 5 MB)");
+  assert.ok(Buffer.from(await (await c(`/v1/r/${R}/b/${A}`)).arrayBuffer()).equals(a), "A aus R2");
+  assert.ok(Buffer.from(await (await c(`/v1/r/${R}/b/${B}`)).arrayBuffer()).equals(b), "B aus dem eingebauten Speicher");
+  assert.equal((await put(R, B, cc)).status, 409, "altes Foto im eingebauten Speicher wird nicht überschrieben, obwohl R2 Platz hätte");
+  assert.equal((await put(R, A, cc)).status, 409, "Foto in R2 wird nicht überschrieben");
+  assert.equal((await c(`/v1/r/${R}/b/${A}`, { method: "DELETE" })).status, 200); assert.equal(await bucket.head(`r/${R}/${A}`), null);
+  assert.equal((await c(`/v1/r/${R}/b/${A}`)).status, 404);
+  assert.equal((await put(R, C, cc)).status, 200); assert.ok(await bucket.head(`r/${R}/${C}`), "nach dem Löschen ist in R2 wieder Platz");
+  assert.equal((await c(`/v1/r/${R}/b/${B}`, { method: "DELETE" })).status, 200); assert.equal((await c(`/v1/r/${R}/b/${B}`)).status, 404, "Löschen im eingebauten Speicher");
+  assert.equal((await c(`/v1/r/${R}/b/${C}`, { method: "DELETE" })).status, 200);
+  const D = id(), d = crypto.randomBytes(5 * 1048576);                         // alles gelöscht: der Zähler ist wieder bei 0, also passen genau 5 MB
+  assert.equal((await put(R, D, d)).status, 200); assert.ok(await bucket.head(`r/${R}/${D}`), "Zähler stimmt nach dem Löschen");
+});
 
 test("Schlüssel eines Kontos: nur mit gültiger Anmeldung ablegen, jeder darf lesen", async () => {
   const pub = crypto.randomBytes(65).toString("base64");
