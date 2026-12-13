@@ -606,6 +606,8 @@ html.prisc .prog.max .ring svg { filter: drop-shadow(0 0 4px rgba(246, 196, 83, 
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pf-fr.none { padding-left: 12px; }
 .pf-fr[hidden] { display: none; }
+.prog .pf-fr { top: 8px; left: 8px; height: 32px; gap: 6px; padding: 0 11px 0 5px; } /* V485: etwas kleiner, damit die Freunde nie über dem Profilbild liegen */
+@media (max-width: 359px) { .prog .pf-fr { top: 6px; left: 6px; font-size: 12px; padding-right: 9px; } .prog .pf-fr .pf-stack .avr:nth-child(n+3) { display: none; } }
 .pf-stack { display: flex; align-items: center; }
 .pf-stack .avr { width: 24px; height: 24px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); margin-left: -8px; display: grid; }
 .pf-stack .avr:first-child { margin-left: 0; }
@@ -1360,6 +1362,9 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .shelf.pf-row { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; margin: 0 -16px; padding: 8px 16px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .shelf.pf-row[hidden] { display: none; } .shelf.pf-row::-webkit-scrollbar { display: none; }
 .shelf.pf-row li { flex: none; width: 104px; }
+/* V485: Gemerkt | Gesehen als Umschalter, darunter alle Cover */
+.pf-sw { margin: 26px 0 16px; } .pf-sw[hidden] { display: none; }
+.pf-sw .fp-seg button { padding: 9px 6px; font-size: 14px; }
 .pf-none { color: var(--muted); font-size: 14px; margin: 0; }
 .pf-none[hidden] { display: none; }
 /* Reiter Chats: Liste der Gespräche */
@@ -2593,7 +2598,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V485</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V486</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2657,7 +2662,8 @@ html.app .counts { padding-bottom: 8px; }
       <div class="ach-test" id="achTest" hidden><small>🧪 Nur im Artifact: zum Ausprobieren</small><div><button type="button" data-t="ban">Erfolg-Banner</button><button type="button" data-t="info">Alte Erfolge</button><button type="button" data-t="rank">Rang-Fenster</button><button type="button" data-t="all">Alle freischalten</button><button type="button" data-t="friend">Freund (Beispiel)</button><button type="button" data-t="tip">Tipp bekommen (Beispiel)</button><button type="button" data-t="tipSend">Tipp schicken (Beispiel)</button><button type="button" data-t="chat">💬 Chat (Beispiel)</button><button type="button" data-t="chatReset">Chat + PIN zurücksetzen</button><button type="button" data-t="prisc">Priscilla an/aus</button><button type="button" data-t="reset">Zurücksetzen</button></div></div>
       <button type="button" class="pf-fr" id="pfFr" hidden></button>
     </section>
-    <section class="pfsv" id="pfSaved" hidden aria-label="Gemerkt"><div class="pf-sh"><b>GEMERKT<i id="pfSvN"></i></b><button type="button" id="pfSvAll">Alle ›</button></div><ul class="shelf pf-row" id="pfSvRow"></ul><p class="pf-none" id="pfSvNone" hidden>Noch nichts gemerkt. Tippe bei einem Anime auf das Lesezeichen.</p></section>
+    <div class="pf-sw" id="pfSw" hidden><div class="fp-seg" role="tablist" aria-label="Meine Listen"><button type="button" role="tab" data-pft="sv" aria-selected="true"><span><i>Gemerkt</i></span><em id="pfSwSv">0</em></button><button type="button" role="tab" data-pft="seen" aria-selected="false"><span><i>Gesehen</i></span><em id="pfSwSeen">0</em></button></div></div>
+    <section class="pfsv" id="pfSaved" hidden aria-label="Gemerkt"><div class="pf-sh"><b>GEMERKT<i id="pfSvN"></i></b><button type="button" id="pfSvAll">Alle ›</button></div><ul class="shelf" id="pfSvRow"></ul><p class="pf-none" id="pfSvNone" hidden>Noch nichts gemerkt. Tippe bei einem Anime auf das Lesezeichen.</p></section>
     <div class="pf-sh" id="pfSeenH" hidden><b>GESEHEN<i id="pfSeenN"></i></b><button type="button" id="pfSeenAll">Alle ›</button></div>
     <p class="favg" id="favg" hidden></p>
     <div class="gbar" id="gbar" hidden><button type="button" class="gback" id="gback">← Alle Genres</button><h3 id="gtitle"></h3></div>
@@ -4434,7 +4440,16 @@ const memKey = () => state.view === "genres" ? "genres:" + (state.g2 || "") : st
 const isAppMode = () => document.documentElement.classList.contains("app");
 // V414: auch „Alle ›“ bei Gemerkt im Profil und „‹ Profil“ wechseln so die Ansicht
 // V477: Profil = Karte, Gemerkt- und Gesehen-Reihe (ohne Suche/Filter). „Alle ›“ bei Gesehen öffnet die ganze Liste mit Suche (pfAll).
-var pfAll = false, PF_ROW = 24;
+var pfAll = false, PF_ROW = 24, pfSwN = [0, 0], pfTab = (() => { try { return localStorage.getItem("cr-top100-pftab") || ""; } catch (e) { return ""; } })();
+// V485: im Profil Gemerkt | Gesehen als Umschalter – darunter alle Cover der gewählten Liste als Raster (wie früher, ohne „Alle ›“)
+const pfTabNow = () => pfTab === "seen" || pfTab === "sv" ? pfTab : (pfSwN[0] || !pfSwN[1] ? "sv" : "seen");
+function pfSwApply() {
+  const on = pfp(), sw = $("#pfSw"); sw.hidden = !on; if (!on) return;
+  const tab = pfTabNow();
+  $("#pfSwSv").textContent = pfSwN[0]; $("#pfSwSeen").textContent = pfSwN[1];
+  sw.querySelectorAll("[data-pft]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.pft === tab)));
+  $("#pfSaved").hidden = tab !== "sv"; $("#shelf").hidden = tab !== "seen" || !shelfList.length; $("#goneBox").hidden = tab !== "seen" || !goneSeen().length;
+}
 const pfp = () => state.view === "seen" && !pfAll;
 function pfAllSet(on) { if (on) scrollMem.seen = getY(); pfAll = !!on; if (!on) { $("#panel").hidden = true; $("#filterBtn").setAttribute("aria-expanded", "false"); } headFor(); render(); setY(on ? 0 : (scrollMem.seen || 0)); } // „Alle“ beginnt oben, zurück ins Profil an der alten Stelle
 function goView(v) {
@@ -4471,6 +4486,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
 $("#pfSvAll").addEventListener("click", () => goView("saved")); // V440: Gemerkt ganz geöffnet (aus dem Profil)
 $("#vBack").addEventListener("click", () => { if (state.view === "seen" && pfAll) pfAllSet(false); else goView("seen"); });
 $("#pfSeenAll").addEventListener("click", () => pfAllSet(true));
+$("#pfSw").addEventListener("click", e => { const b = e.target.closest("[data-pft]"); if (!b || b.dataset.pft === pfTabNow()) return; pfTab = b.dataset.pft; try { localStorage.setItem("cr-top100-pftab", pfTab); } catch (er) {} render(); });
 // V447: In „Gemerkt“ vom linken Rand nach rechts wischen = zurück zum Profil (wie „‹ Profil“). Nur in der App: in Safari gehört der Rand dem Browser.
 if (document.documentElement.classList.contains("standalone")) (() => {
   let g = null;
@@ -5578,28 +5594,31 @@ function shelfLi(it, li, eager) {
   if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u, SHELF_SIZES)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="keep">`;
   return li;
 }
-const goneSeen = () => state.view !== "seen" || !pfAll || state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
+const goneSeen = () => state.view !== "seen" || (pfAll && (state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]))) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
 // V440: Gemerkt im Profil unter der Profilkarte als Reihe zum Wischen (Cover bleiben stehen wie im Regal); Suche und Filter gelten auch hier
 function pfSvRender() {
   if (state.view !== "seen") return;
   if (pfAll) { $("#pfSaved").hidden = true; return; } // ganze Gesehen-Liste: nur Gesehen
   const act = false; // V477: im Profil ohne Suche und Filter – immer alles Gemerkte
   const sv = byMine.filter(it => saved.has(it.id) && (!prisc || isRom(it))), row = $("#pfSvRow");
-  const haveS = new Map([...row.children].map(li => [li.dataset.id, li])), wantS = new Set(sv.slice(0, PF_ROW).map(it => it.id));
+  pfSwN[0] = sv.length;
+  if (pfTabNow() === "sv") { // nur der sichtbare Reiter wird aufgebaut – der andere bleibt stehen, bis man umschaltet
+  const haveS = new Map([...row.children].map(li => [li.dataset.id, li])), wantS = new Set(sv.map(it => it.id));
   haveS.forEach((li, id) => { if (!wantS.has(id)) li.remove(); });
   let pv = null;
-  sv.slice(0, PF_ROW).forEach((it, i) => { const li = shelfLi(it, haveS.get(it.id), i < 4); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
+  sv.forEach((it, i) => { const li = shelfLi(it, haveS.get(it.id), i < 9); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
+  }
   const mins = sv.reduce((a, it) => a + minutesOf(it), 0);
   $("#pfSvN").textContent = sv.length ? `${sv.length}${mins ? ` · ${Math.max(1, Math.round(mins / 60))} Std.` : ""}` : "";
   $("#pfSvAll").hidden = !sv.length; row.hidden = !sv.length; $("#pfSvNone").hidden = !!sv.length; $("#pfSaved").hidden = act && !sv.length;
+  $("#pfSaved").querySelector(".pf-sh").hidden = true; // Überschrift steht im Umschalter
 }
 function renderShelf(list) {
   const on = state.view === "seen";
   // Außerhalb von Gesehen nur ausblenden: die Cover bleiben stehen, so ist das Regal beim Zurückwechseln sofort da
-  if (!on) { shelfList = []; $("#shelf").hidden = true; $("#favg").hidden = true; $("#goneBox").hidden = true; $("#pfSaved").hidden = true; $("#pfSeenH").hidden = true; return; }
+  if (!on) { shelfList = []; $("#shelf").hidden = true; $("#favg").hidden = true; $("#goneBox").hidden = true; $("#pfSaved").hidden = true; $("#pfSeenH").hidden = true; $("#pfSw").hidden = true; return; }
   pfSvRender();
-  $("#pfSeenH").hidden = pfAll || !(list.length + goneSeen().length); $("#pfSeenN").textContent = list.length + goneSeen().length;
-  $("#shelf").classList.toggle("pf-row", !pfAll); // V477: im Profil eine Reihe zum Wischen wie bei Gemerkt, „Alle ›“ zeigt das Raster
+  $("#pfSeenH").hidden = true; $("#pfSeenN").textContent = pfSwN[1] = list.length + goneSeen().length; // V485: Überschrift steht im Umschalter
   // V399: entfernte, aber gesehene Titel unten in eigenem Bereich (nicht antippbar, nur bei leerer Suche und ohne Filter)
   const gl = goneSeen(), gb = $("#goneBox"), gsig = gl.map(it => it.id).join();
   gb.hidden = !gl.length;
@@ -5612,16 +5631,18 @@ function renderShelf(list) {
   $("#shelf").hidden = !list.length;
   // Vorhandene Cover bleiben stehen (kein Neuladen, kein Aufblitzen): nur Fehlendes ergänzen, Entferntes herausnehmen
   const box = $("#shelf"), have = new Map([...box.children].map(li => [li.dataset.id, li]));
-  const showL = pfAll ? shelfList : shelfList.slice(0, PF_ROW); // V477: im Profil nur die ersten in der Reihe – der Rest unter „Alle ›“ (Profil öffnet so auch bei 300 Gesehenen flott)
-  const want = new Set(showL.map(it => it.id));
+  if (pfAll || pfTabNow() === "seen") { // V485: Reiter Gemerkt offen → Gesehen-Raster erst beim Umschalten aufbauen
+  const want = new Set(shelfList.map(it => it.id));
   have.forEach((li, id) => { if (!want.has(id)) li.remove(); });
   let prev = null;
-  showL.forEach(it => {
+  shelfList.forEach(it => {
     const li = shelfLi(it, have.get(it.id), false);
     const at = prev ? prev.nextElementSibling : box.firstElementChild;
     if (at !== li) box.insertBefore(li, at);
     prev = li;
   });
+  }
+  pfSwApply();
   const mine = withGone.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
   // Lieblingsgenre: jeder Anime zählt nur einmal, bei seinem Hauptgenre. Im Priscilla-Modus: Lieblingsthema.
   const top = favTop(mine);
