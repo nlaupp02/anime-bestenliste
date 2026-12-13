@@ -126,6 +126,18 @@ for (const [name, get] of [["eingebauter Speicher", () => mf], ["R2-Speicher", (
   });
 }
 
+test("Speicher eines Chats: Zahlen für Fotos/Dateien und Nachrichten", async () => {
+  const R = room(), big = crypto.randomBytes(2 * 1048576), msg = crypto.randomBytes(3000);
+  let r = await call(`/v1/r/${R}/s`); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { b: 0, db: 0, n: 0, max: 3 * 1073741824 });
+  assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: msg })).status, 200);
+  assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: msg })).status, 200);
+  const I = id(); assert.equal((await call(`/v1/r/${R}/b/${I}`, { method: "PUT", body: big, headers: { "content-length": String(big.length) } })).status, 200);
+  let j = await (await call(`/v1/r/${R}/s`)).json(); assert.equal(j.b, big.length); assert.equal(j.db, 6000); assert.equal(j.n, 2);
+  assert.equal((await call(`/v1/r/${R}/b/${I}`, { method: "DELETE" })).status, 200);
+  j = await (await call(`/v1/r/${R}/s`)).json(); assert.equal(j.b, 0, "nach dem Löschen wieder frei");
+  assert.equal((await call(`/v1/r/x/s`)).status, 404); assert.equal((await call(`/v1/r/${R}/s`, { method: "POST" })).status, 404);
+});
+
 test("R2 voll: Fotos kommen in den eingebauten Speicher, alte Fotos bleiben auffindbar, nichts wird überschrieben", async () => {
   const c = (p, o = {}) => mfR2v.dispatchFetch("http://chat.test" + p, o), bucket = await mfR2v.getR2Bucket("BLOBS");
   const put = (r, i, d) => c(`/v1/r/${r}/b/${i}`, { method: "PUT", body: d, headers: { "content-length": String(d.length) } });

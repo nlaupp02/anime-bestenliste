@@ -10,7 +10,7 @@
 const VER = 1;
 const MAX_MSG = 65536;                 // größtes Nachrichten-Paket (Bytes)
 const MAX_BLOB = 60 * 1048576;         // größtes Foto/Datei-Paket
-const MAX_ROOM_MSGS = 200000;          // Pakete je Raum
+const MAX_ROOM_MSGS = 1000000;         // Pakete je Raum (Nachrichten, Reaktionen …; eine Million sind höchstens etwa 0,5 GB)
 const MAX_ROOM_DAY = 30 * 1048576;     // Nachrichten-Bytes je Raum und Tag
 const MAX_ROOM_BLOB = 3 * 1073741824;  // Fotos und Dateien je Raum (3 GB)
 const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und Tag
@@ -119,6 +119,7 @@ async function route(req, env) {
       }
       return json({ err: "method" }, 405);
     }
+    if (p[3] === "s" && M === "GET") return room.fetch("https://do/s"); // Speicher-Anzeige in der Chat-Info
     if (p[3] === "p" && RE_ID.test(p[4] || "") && (M === "PUT" || M === "DELETE")) return room.fetch(new Request("https://do/p/" + p[4] + "?ip=" + ip, { method: M, headers: { "content-type": "application/json" }, body: M === "PUT" ? await req.text() : undefined })); // Gerät für Mitteilungen an- oder abmelden
     if (p[3] === "ws" || p[3] === "m") { const h = new Headers(req.headers); h.set("x-ip", ip); h.set("x-room", p[2]); return room.fetch(new Request("https://do/" + p[3] + u.search, { method: M, headers: h, body: M === "POST" ? req.body : undefined })); }
     return json({ err: "not found" }, 404);
@@ -345,6 +346,10 @@ export class Room {
       if (!have.some(x => x.id === id) && have.length >= MAX_SUBS) this.sql.exec("DELETE FROM p WHERE id = ?", have[0].id); // das älteste Gerät macht Platz
       this.sql.exec("INSERT INTO p (id, side, sub, t) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET side = excluded.side, sub = excluded.sub, t = excluded.t", id, b.side, JSON.stringify({ endpoint: b.endpoint, p256dh: b.p256dh, auth: b.auth, mu: Number.isFinite(+b.mu) && +b.mu > 0 ? Math.floor(+b.mu) : 0 }), Date.now()); // mu: dieses Gerät hat den Chat bis dahin stummgeschaltet
       return json({ ok: true });
+    }
+    if (u.pathname === "/s" && req.method === "GET") { // Speicher dieses Chats: Fotos/Dateien und Nachrichten (nur Zahlen)
+      const r = this.sql.exec("SELECT COALESCE(SUM(LENGTH(d)), 0) AS db, COUNT(*) AS n FROM m").one();
+      return json({ b: this.meta("b"), db: r.db, n: r.n, max: MAX_ROOM_BLOB });
     }
     if (u.pathname === "/blob" && req.method === "POST") { // Platz für Fotos/Dateien im Raum mitzählen
       const d = +u.searchParams.get("d") || 0, cur = this.meta("b");

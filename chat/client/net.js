@@ -408,6 +408,10 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
+  // Speicher eines Chats beim Dienst: { b: Fotos/Dateien, db: Nachrichten } in Bytes – oder null (offline, alter Dienst)
+  async function usage(uid) {
+    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0) }; } catch (e) { return null; }
+  }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };
 })();

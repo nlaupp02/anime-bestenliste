@@ -1449,6 +1449,12 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .su-set > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .su-set > button:first-child { border-top: 0; }
 .su-set > button em { font-style: normal; color: var(--muted); font-size: 20px; }
+/* Speicher eines Chats: Balken und zwei Zeilen */
+.mem-bar { height: 10px; margin: 22px 2px 0; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.mem-bar i { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
+.mem-ls > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 16px; border-top: 1px solid var(--line); color: var(--ink); font-size: 16px; font-weight: 600; }
+.mem-ls > div:first-child { border-top: 0; }
+.mem-ls > div small { color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
 .su-sw i { position: relative; flex: none; width: 48px; height: 29px; border-radius: 15px; background: #3A3F52; transition: background .2s; }
 .su-sw i::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); transition: transform .2s cubic-bezier(.3, 1.3, .5, 1); }
 .su-sw[aria-checked="true"] i { background: var(--gold); }
@@ -2429,7 +2435,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V459</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V460</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8475,6 +8481,7 @@ function chatBuild() {
     const mu = t.closest("[data-mu]"); if (mu) { chatMute(+mu.dataset.mu); chatSuBack(); return; }
     if (t.closest("[data-ciclr]")) { chatClrAsk(); return; } // V442: Chat leeren wie bei WhatsApp in der Chat-Info
     if (t.closest("[data-ciinfo]")) { chatSuGo("info"); return; }
+    if (t.closest("[data-cimem]")) { chatSuGo("mem"); return; }
     if (t.closest("[data-cinum]")) { chatSuGo("num"); return; }
     const ph = t.closest("[data-cik]"); if (ph) { chatView(ph.dataset.cik, +ph.dataset.cii); return; }
   });
@@ -8966,6 +8973,7 @@ var chatPinClear = () => { try { localStorage.removeItem(KEY_CPIN); } catch (e) 
 var chatPf = { rr: true, ty: true }; // Lesebestätigungen und „schreibt …“ sind immer an (die Schalter gibt es nicht mehr)
 var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false, st: [] }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
 var CHAT_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+var CHAT_MEM_IC = '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>';
 var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function chatSuOpen(mode) {
   chatBuild();
@@ -8989,13 +8997,22 @@ function chatSuRender() {
       el.innerHTML = hdT("Fotos") + (pics.length ? `<div class="ci-grid">${pics.map(p => `<button type="button" class="ci-ph" data-cik="${esc(p.k)}" data-cii="${p.i}" aria-label="Foto ansehen"><img${chatImTag(p.x)} alt="" draggable="false"></button>`).join("")}</div>` : `<p class="su-note" style="text-align:center;margin-top:40px">Noch keine Fotos in diesem Chat.</p>`);
       chatImgs(el); return;
     }
-    const st = frStat(f);
+    const st = frStat(f); chatMemLoad(chatUid);
     el.className = "su ci";
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
       <div class="ci-acts"><button type="button" data-cimute class="${chatMuted(chatUid) ? "on" : ""}"><span>${chatMuted(chatUid) ? CHAT_IC.belloff : CHAT_IC.bell}</span>${chatMuted(chatUid) ? "Stumm an" : "Stumm"}</button><button type="button" data-cifind><span>${CHAT_IC.find}</span>Suchen</button></div>
-      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small class="xs-off">Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small class="xs-off">Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
+      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-cimem>${ic(CHAT_MEM_IC)}<span>Speicher</span><small id="ciMem">${(u => u ? chatMB(u.b + u.db) : "…")(chatMemNow(chatUid))}</small><em aria-hidden="true">›</em></button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small class="xs-off">Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small class="xs-off">Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
     chatImgs(el); return;
+  }
+  if (s.mode === "mem") { // Speicher dieses Chats
+    const f = chatF(); if (!f) { chatSuPop(); return; }
+    chatMemLoad(chatUid); const u = chatMemNow(chatUid), tot = u ? u.b + u.db : 0, pct = Math.min(100, tot / CHAT_MEM_MAX * 100);
+    el.className = "su ci mem";
+    el.innerHTML = hdT("Speicher") + `<span class="su-ring">${ic(CHAT_MEM_IC)}</span><h3 class="su-h">${u ? chatMB(tot) : "…"}</h3><p class="su-sub">von 3 GB für diesen Chat</p>
+      <div class="mem-bar" role="img" aria-label="${u ? chatMB(tot) : "…"} von 3 GB belegt"><i style="width:${tot ? Math.max(pct, 1.5) : 0}%"></i></div>
+      <div class="su-set mem-ls"><div><span>Fotos und Dateien</span><small>${u ? chatMB(u.b) : "…"}</small></div><div><span>Nachrichten</span><small>${u ? chatMB(u.db) : "…"}</small></div></div>`;
+    return;
   }
   if (s.mode === "mute") { // Chat stummschalten: keine Mitteilung, keine Leiste, kein Ton – die Nachrichten kommen weiter an
     const f = chatF(), on = chatMuted(chatUid), c = chatConv(chatUid), till = on ? (c.mu > chatNow() + 300 * 864e5 ? "immer" : "bis " + chatDay(c.mu).replace(/^Heute$/, "heute") + ", " + hm(c.mu)) : "";
@@ -9123,6 +9140,20 @@ function chatSuBack() {
   chatSuClose(false);
 }
 // alle Fotos eines Chats (neueste zuletzt)
+// Speicher eines Chats (Chat-Info → Speicher). Echter Chat: Zahlen vom Dienst. Ohne Verbindung oder in der Demo: grob aus den Nachrichten geschätzt.
+var CHAT_MEM_MAX = 3 * 1073741824, chatMemC = {};
+var chatMB = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace(".", ",") + " GB" : b >= 10 * 1048576 ? Math.round(b / 1048576) + " MB" : b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : b > 0 ? Math.max(1, Math.round(b / 1024)) + " KB" : "0 MB";
+var chatMemLoc = uid => { const c = chatConv(uid); let b = 0, n = 0; c.m.forEach(m => { if (m.del) return; n++; (m.im || []).forEach(x => { b += x.s || Math.round((x.w || 600) * (x.h || 450) * .35); }); if (m.f) b += m.f.s || 0; }); return { b, db: n * 520 }; };
+var chatMemNow = uid => (chatMemC[uid] && chatMemC[uid].u) || (CHAT_REAL ? null : chatMemLoc(uid));
+function chatMemLoad(uid) {
+  const o = chatMemC[uid] || (chatMemC[uid] = {}); if (o.p || (o.t && Date.now() - o.t < 15000)) return;
+  if (!CHAT_REAL || !chatNet.usage) return;
+  o.p = chatNet.usage(uid).then(u => {
+    o.p = null; o.t = Date.now(); o.u = u || o.u || chatMemLoc(uid);
+    if (chatUid !== uid || !chatSu || $("#chatSu").hidden) return;
+    if (chatSu.mode === "mem") chatSuRender(); else if (chatSu.mode === "ci") { const e = $("#ciMem"); if (e) e.textContent = chatMB(o.u.b + o.u.db); }
+  });
+}
 var chatPics = c => c.m.filter(m => m.t === "img" && !m.del).flatMap(m => m.im.map((x, i) => ({ k: m.k, i, x })).filter(p => !p.x.v && chatImTag(p.x)));
 // V442: „Chat leeren“ in der Chat-Info: fragt in einem Blatt von unten nach, ein versehentlicher Doppel-Tipp löscht nichts
 function chatClrAsk() {
@@ -10274,8 +10305,12 @@ var chatNet = (() => {
   const num = uid => { const p = pairs.get(uid); return p ? p.num : ""; };
   async function check(uid) { if (state !== "on") return false; const before = num(uid); const p = await pairOf(uid, true); return !!p && p.num !== before; } // Schlüssel des Freundes sofort neu holen (statt höchstens alle 5 Minuten)
   const ready = uid => !!pairs.get(uid);
+  // Speicher eines Chats beim Dienst: { b: Fotos/Dateien, db: Nachrichten } in Bytes – oder null (offline, alter Dienst)
+  async function usage(uid) {
+    try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0) }; } catch (e) { return null; }
+  }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
