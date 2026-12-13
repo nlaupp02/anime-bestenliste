@@ -1322,10 +1322,6 @@ html.prisc .ttl-more { background: #3A1A2C; }
 .ttl-more b { flex: 1; color: var(--ink); font-size: 13px; font-weight: 700; }
 .ttl-more i { font-style: normal; font-size: 18px; }
 .ttl-lk { width: 20px; height: 20px; flex: none; color: var(--muted); }
-/* V516: Ring um offene Münzen (Stufe + Fortschritt) */
-.ach-cw { position: relative; display: block; line-height: 0; }
-.ach-cw > svg { display: block; }
-.ach-cw > .ach-rg { position: absolute; inset: 0; }
 /* Banner oben, wenn ein Erfolg freigeschaltet wird */
 .ach-ban { position: fixed; z-index: 60; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: 12px;
   padding: 10px 14px 10px 10px; border-radius: 20px; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
@@ -2652,7 +2648,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V517</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V518</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -7800,10 +7796,7 @@ var ACHM = (() => {
     const cell = a => {
       const [h, need] = pg[a.id] || [0, 1], ok = has(a.id);
       if (!ok && a.sec) return `<div class="ach-b" data-id="${a.id}">${seal(a.t === "pk")}<b style="color:#6B7194">???</b></div>`;
-      // V516: Offene Münzen bekommen einen dünnen Ring in ihrer Stufenfarbe: blass = Stufe, kräftig = wie weit du schon bist
-      const fr = Math.min(h, need) / need, rc = MET[a.t] && MET[a.t][1];
-      const ring = !ok && !fv && rc ? `<svg class="ach-rg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" fill="none" stroke="${rc}" stroke-width="2.6" opacity=".22"/>${fr > 0 ? `<circle cx="50" cy="50" r="48.4" fill="none" stroke="${rc}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${(fr * 304.1).toFixed(1)} 400" transform="rotate(-90 50 50)"/>` : ""}</svg>` : "";
-      return `<div class="ach-b${ok ? "" : " off"}" data-id="${a.id}">${ring ? `<span class="ach-cw">${pic(a, true)}${ring}</span>` : pic(a, !ok)}<b>${esc(SHY[a.n] || a.n)}</b>${ok || fv ? "" : `<span class="ach-pg" aria-label="${Math.min(h, need)} von ${need}">${Math.min(h, need)}/${need}</span>`}</div>`; // Beschreibung steht beim Antippen
+      return `<div class="ach-b${ok ? "" : " off"}" data-id="${a.id}">${pic(a, !ok)}<b>${esc(SHY[a.n] || a.n)}</b>${ok || fv ? "" : `<span class="ach-pg" aria-label="${Math.min(h, need)} von ${need}">${Math.min(h, need)}/${need}</span>`}</div>`; // Beschreibung steht beim Antippen
     };
     const grp = (lbl, l) => `<div class="ach-gl">${lbl}</div><div class="ach-grid">${l.map(cell).join("")}</div>`;
     // Oben alles Geschaffte, darunter die offenen nach Seltenheit, die geheimen ganz unten.
