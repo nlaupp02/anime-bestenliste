@@ -520,6 +520,27 @@ html:not(.prisc) .pick-btn { background: #F47521; }
 .plabel { width: 100%; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .panel .toggle, .panel .seg { background: var(--paper); }
 .panel .toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* V519: Filter wie der Umschalter im Profil – jede Reihe über die volle Breite, die gewählte Option hebt sich als Fläche ab;
+   „Nur deutsche Synchro“ und „Gesehene ausblenden“ als iPhone-Schalter in einer Box */
+.panel { padding: 14px; border-radius: 16px; gap: 14px; }
+.panel .prow { gap: 7px; }
+.panel .plabel { font-size: 12px; letter-spacing: .04em; padding-left: 2px; }
+.panel .seg { display: flex; width: 100%; padding: 3px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.panel .seg button { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 14px; font-weight: 700; color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 6px; white-space: nowrap; }
+.panel .seg button + button { border-left: 0; }
+.panel .seg button[aria-pressed="true"], html.prisc .panel .seg button[aria-pressed="true"] { background: var(--chip); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.panel .seg .pc, .panel .seg [aria-pressed="true"] .pc { font-size: 12px; font-weight: 700; color: inherit; opacity: .7; }
+@media (max-width: 359px) { .panel .seg [data-plat] { flex-direction: column; align-items: center; gap: 0; padding: 6px 4px; } } /* schmale iPhones: Zahl unter dem Namen */
+.panel .tgl { display: grid; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; }
+.panel .tgl .toggle, .panel .tgl .toggle[aria-pressed="true"], html.prisc .panel .tgl .toggle[aria-pressed="true"] { position: relative; display: flex; align-items: center; width: 100%; min-height: 48px; background: none; border: 0; border-radius: 0; padding: 10px 60px 10px 0; font-size: 15px; color: var(--ink); text-align: left; }
+.panel .tgl .toggle[hidden] { display: none; }
+.panel .tgl .toggle + .toggle { border-top: 1px solid var(--line); }
+.panel .tgl .toggle:active { transform: none; filter: none; opacity: .7; }
+.panel .tgl .toggle::after { content: ""; position: absolute; right: 0; top: 50%; width: 46px; height: 28px; margin-top: -14px; border-radius: 999px; background: var(--line); transition: background .2s; }
+.panel .tgl .toggle::before { content: ""; position: absolute; right: 20px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); z-index: 1; transition: transform .2s; }
+.panel .tgl .toggle[aria-pressed="true"]::after { background: var(--gold); }
+.panel .tgl .toggle[aria-pressed="true"]::before { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .panel .tgl .toggle::before, .panel .tgl .toggle::after { transition: none; } }
 .share-btn {
   font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--chip);
   border: 1px solid var(--line); border-radius: 999px; height: 26px; padding: 0 12px; cursor: pointer;
@@ -2648,7 +2669,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V518</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V519</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2693,10 +2714,10 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
           <button type="button" data-plat="nf" aria-pressed="false">Netflix</button>
         </div>
       </div>
-      <div class="prow"><span class="plabel" id="tonLabel">Ton und Gesehenes</span>
+      <div class="prow"><div class="tgl">
         <button type="button" class="toggle" id="onlyDe" aria-pressed="false">Nur deutsche Synchro</button>
         <button type="button" class="toggle" id="hideSeen" aria-pressed="false">Gesehene ausblenden</button>
-      </div>
+      </div></div>
     </div>
     <div class="status"><span id="status" aria-live="polite"></span><button type="button" class="whybtn" id="whyBtn" aria-label="So entsteht die Wertung"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg></button><button type="button" class="reset" id="reset" hidden>Filter zurücksetzen</button><button type="button" class="newbtn" id="newBtn" hidden><i></i><b id="newTxt"></b><span>›</span></button></div>
     <div class="prisbar" id="prisBar" hidden><span>💘 Priscilla-Modus · nur Romanzen</span><button type="button" id="prisOff">Beenden</button></div>
@@ -4722,7 +4743,6 @@ function sync() {
   if (typeof placeLens === "function") placeLens();
   $("#hideSeen").hidden = state.view === "seen";
   $("#sortRow").hidden = state.view === "seen";
-  $("#tonLabel").textContent = state.view === "seen" ? "Ton" : "Ton und Gesehenes";
   const nf = activeKeys().filter(k => state[k] !== DEFAULTS[k]).length;
   $("#fcount").textContent = nf; $("#fcount").hidden = !nf;
   saveFilters();
