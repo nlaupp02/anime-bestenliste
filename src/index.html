@@ -2528,7 +2528,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V475</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V476</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8825,7 +8825,7 @@ var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
 // - Schließen: Die Tastatur fuhr 27 ms nach dem Loslassen des Felds los (✓), 40 ms nach einem Tipp auf ＋ (passte schon fast genau: 2 ms Unterschied).
 // - Wichtig: Eine Animation, die erst später beginnen soll (Vorlauf), schickt das iPhone erst bei ihrem Start los – das erste Bild kam dann 2–5 Bilder
 //   zu spät und die Fahrt sprang. Jetzt läuft sie sofort an und hält am Anfang still (der Vorlauf steckt in der Kurve selbst).
-var KB_UNBLOCK = 5, KB_VV_IN = 21, KB_VV_OUT = 22, KB_SYS = 27, KB_TAPOUT = 40, KB_OWN = 35, KB_ATT = 33;
+var KB_UNBLOCK = 5, KB_VV_IN = 21, KB_VV_OUT = 22, KB_SYS = 36, KB_TAPOUT = 40, KB_OWN = 35, KB_ATT = 33; // V475: ✓ gemessen 27 und 39 ms → 36 (beim Schließen lieber einen Hauch hinter der Tastatur)
 // V473: Gemessen (Aufnahme 18:15): Jetzt fuhr die Leiste auf 3–11 ms genau mit. Nur beim ersten Mal nach dem Start der App wartete sie ein Bild zu lange
 // (auf die Bestätigung) – die Tastatur schob sich kurz über das Feld. Jetzt fährt sie immer gleich nach der Pause los, aber bis zur Bestätigung höchstens
 // bis 45 % (KB_CAP): Kommt doch noch eine zweite Pause, steht sie dann nur ein Stück vor und wartet, bis die Tastatur sie eingeholt hat.
