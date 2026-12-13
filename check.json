@@ -1,12 +1,31 @@
 {
- "t": 1797127436,
+ "t": 1797184315,
  "serien": 554,
- "auto": [],
+ "auto": [
+  {
+   "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
+   "alt": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 36 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Overgeared",
+   "alt": "12 Folgen, läuft gerade",
+   "neu": "12 Folgen",
+   "grund": "Staffel ist zu Ende"
+  }
+ ],
  "pruefen": [
   {
    "k": "A Wild Last Boss Appeared!",
    "text": "2 Staffeln, Staffel 2 läuft gerade",
    "grund": "Staffel bei AniList beendet (12 Folgen)"
+  },
+  {
+   "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
+   "text": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 36 Folgen",
+   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
   },
   {
    "k": "JoJo's Bizarre Adventure",
