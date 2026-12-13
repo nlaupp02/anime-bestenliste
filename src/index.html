@@ -1433,7 +1433,8 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .ci-pf svg { width: 19px; height: 19px; }
 .su-set + .su-set { margin-top: 14px; }
 .su-set > button > svg { width: 21px; height: 21px; color: var(--muted); flex: none; }
-.su-set > button > span:first-of-type { flex: 1; min-width: 0; }
+.su-set > button > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 359px) { .su-set > button small.xs-off { display: none; } } /* V456: schmale iPhones – sonst lag „Ende-zu-Ende“ über „Verschlüsselung“ */
 .su-set > button small { color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
 .su-set > button:disabled { opacity: .6; cursor: default; }
 .su-set > button.ci-red, .su-set > button.ci-red > svg { color: var(--hanko); }
@@ -1773,6 +1774,11 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-att[hidden], .ch-att > [hidden] { display: none; }
 .standalone .ch-att { animation: none; } /* V447: in der App fährt das Fach mit der Leiste (chatAttMove), nicht für sich */
 .ch-att.go { position: absolute; left: 0; right: 0; z-index: 1; }
+/* V456: wie bei Signal – beim Öffnen erscheinen die Knöpfe im Fach kurz nacheinander (blenden ein, wachsen ein Stück), während das Fach hochfährt */
+.ch-att.in > * { animation: attIn .22s cubic-bezier(.2, .8, .2, 1) both; }
+.ch-att.in > :nth-child(2) { animation-delay: .03s; } .ch-att.in > :nth-child(3) { animation-delay: .06s; } .ch-att.in > :nth-child(4) { animation-delay: .09s; }
+@keyframes attIn { from { opacity: 0; transform: scale(.84); } }
+@media (prefers-reduced-motion: reduce) { .ch-att.in > * { animation: none; } }
 .ch-att > * { display: grid; justify-items: center; align-content: start; gap: 7px; border: 0; background: none; padding: 0; margin: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .ch-att span { width: 100%; height: 60px; border-radius: 20px; background: var(--chip); display: grid; place-items: center; }
 .ch-att span svg { width: 26px; height: 26px; }
@@ -1828,7 +1834,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .mn-em { display: flex; gap: 2px; padding: 5px 7px; border-radius: 27px; }
 .mn-em button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: none; font-size: 25px; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mn-em button.on { background: rgba(255, 255, 255, .17); }
-.mn-ac { min-width: 214px; border-radius: 16px; overflow: hidden; display: grid; }
+.mn-ac { min-width: 214px; border-radius: 16px; overflow: hidden; display: grid; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .mn-ac button { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 15px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .08); background: none; color: var(--ink); font: inherit; font-size: 16px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mn-ac button:last-child { border-bottom: 0; } .mn-ac button:active { background: rgba(255, 255, 255, .08); }
 .mn-ac button svg { width: 19px; height: 19px; flex: none; } .mn-ac button.dg { color: #FF6B62; }
@@ -2423,7 +2429,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V458</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V459</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8086,7 +8092,7 @@ function chatTimes() {
 }
 setInterval(() => { if ((chatOv && !chatOv.hidden) || !frListOv.hidden || state.view === "chats") { chatTimes(); if (chatOv && !chatOv.hidden) chatFoot(); } }, 20000);
 // Oberfläche (einmal anlegen)
-var chatOv = null, chatPick = null, chatFit = () => {};
+var chatOv = null, chatPick = null, chatFit = () => {}, chatKbAway = () => false;
 function chatBuild() {
   if (chatOv) return;
   const I = CHAT_IC;
@@ -8325,6 +8331,15 @@ function chatBuild() {
   }, { passive: true });
   ms.addEventListener("touchend", () => tpEnd(true), { passive: true });
   ms.addEventListener("touchcancel", () => tpEnd(false), { passive: true });
+  // V456: wie bei Signal – zieht man die Nachrichten bei offener Tastatur bis an die Leiste herunter, geht die Tastatur zu (Leiste fährt gleich mit)
+  { let kd = null;
+    ms.addEventListener("touchstart", e => { const ci = $("#chatIn"); kd = e.touches.length === 1 && chatOv.firstElementChild.classList.contains("kbd") && document.activeElement === ci ? { y: e.touches[0].clientY } : null; }, { passive: true });
+    ms.addEventListener("touchmove", e => {
+      if (!kd || !e.touches[0]) return; const y = e.touches[0].clientY, top = chatOv.querySelector(".ch-in").getBoundingClientRect().top;
+      if (y - kd.y > 10 && y > top - 6) { kd = null; $("#chatIn").blur(); chatKbAway(); }
+    }, { passive: true });
+    ms.addEventListener("touchend", () => { kd = null; }, { passive: true });
+  }
   // Fotos vor dem Senden / Foto groß: wischen wechselt das Bild
   $("#pvMain").addEventListener("scroll", e => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== chatPvI && chatPvL[i]) { chatPvI = i; chatPvMark(); } }, { passive: true });
   let vwT = 0;
@@ -8483,7 +8498,8 @@ function chatBuild() {
     // Tipp ins Eingabefeld (App): Die Tastatur kommt gleich. Mit der gemerkten Höhe fährt die Leiste schon jetzt los, statt erst nach der Meldung des iPhones –
     // sonst verdeckte die Tastatur das Feld für einen Moment. Kommt die echte Höhe, gilt sie.
     let pre = false;
-    if (chatKbPre) { if (fullH - vh > 120 || Date.now() > chatKbPre.until) chatKbPre = null; else { vh = chatKbPre.h; pre = true; } }
+    // V456: Auch beim Schließen, wenn die App selbst die Tastatur wegnimmt (＋, Wischen nach unten): Die Leiste fährt sofort los, nicht erst auf die Meldung hin
+    if (chatKbPre) { const open = fullH - vh > 120; if ((chatKbPre.close ? !open : open) || Date.now() > chatKbPre.until) chatKbPre = null; else { vh = chatKbPre.h; pre = true; } }
     const c = chatOv.firstElementChild, h = Math.round(vh), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     // Tastatur kommt oder geht, und das iPhone hat die Seite dabei nicht verschoben (oben gleich geblieben): Leiste und Nachrichten fahren mit.
     // Dafür vorher merken, wo sie stehen (eine laufende Fahrt zählt mit) – nachher geht es von dort an den neuen Platz.
@@ -8491,17 +8507,38 @@ function chatBuild() {
     const kb = fullH - vh > 120, sig = h + "|" + t, same = sig === fitSig && !!c.style.height;
     if (kb && !pre && chatGlideOk) { const k = Math.round(fullH - vh), o = load(KEY_KBH, null); if (!o || o.w !== innerWidth || Math.abs(o.k - k) > 1) store(KEY_KBH, { w: innerWidth, k }); } // Höhe der Tastatur merken (für den Start beim nächsten Tipp ins Feld)
     const glide = !same && chatGlideOk && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
-    let gIn = null, gMs = null, gLast = null, y0 = 0, a0 = 0, near0 = false;
-    if (glide) { gIn = c.querySelector(".ch-in"); gMs = c.querySelector(".ch-ms"); gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top; near0 = chatNear(); a0 = gLast ? gLast.getBoundingClientRect().bottom : 0; }
+    const gIn = c.querySelector(".ch-in"), gMs = c.querySelector(".ch-ms"), att = $("#chatAtt");
+    let gLast = null, y0 = 0, a0 = 0, cont = 0, gap0 = 0;
+    // Stand vorher: Platz plus das Stück, das eine laufende Fahrt noch fehlt (aus der Zeit berechnet), dann die Fahrt anhalten
+    const oIn = chatGlideOff(gIn), oMs = chatGlideOff(gMs), sign0 = chatGl ? chatGl.amp : 0; if (glide && chatGl) cont = chatGlideT();
     if (!same) chatGlideStop();
+    if (glide) { gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top + oIn; a0 = gLast ? gLast.getBoundingClientRect().bottom + oMs : 0; }
+    const near0 = chatNear(); gap0 = gMs.scrollHeight - gMs.scrollTop - gMs.clientHeight; // V456: weiter oben gelesen? Dann bleibt die Stelle stehen, statt nach unten zu springen
     c.classList.toggle("kbd", kb);
-    if (chatAttPend === 1 && !kb) { chatAttPend = 0; clearTimeout(chatAttT); $("#chatAtt").hidden = false; } // Tastatur geht: das Fach steht an ihrer Stelle (fährt mit der Leiste in einer Bewegung)
-    else if (chatAttPend === -1 && kb) { chatAttPend = 0; clearTimeout(chatAttT); $("#chatAtt").hidden = true; chatAttFlag(false); } // Tastatur kommt: das Fach macht ihr Platz
+    // Fach ↔ Tastatur: Das Fach hängt unter der Leiste und fährt mit ihr – die Tastatur schiebt sich darüber bzw. gibt es frei (keine Lücke dazwischen)
+    let attIn = false, attOut = false;
+    if (chatAttPend === 1 && !kb) { chatAttPend = 0; clearTimeout(chatAttT); att.hidden = false; att.classList.toggle("in", glide); attIn = glide; } // Tastatur geht: das Fach steht an ihrer Stelle
+    else if (chatAttPend === -1 && kb) { chatAttPend = 0; clearTimeout(chatAttT); chatAttFlag(false); if (glide && !att.hidden) { attOut = true; att.classList.add("go"); } else att.hidden = true; } // Tastatur kommt: das Fach macht ihr Platz
     const full = Math.round(fullH); // „kleines Handy“ nach der ganzen Bildschirmhöhe, nicht nach dem Rest über der Tastatur – sonst springt alles um, sobald die Tastatur kommt
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
-    if (same) return; fitSig = sig;
-    c.style.height = h + "px"; c.style.top = t + "px"; chatCin(); chatScroll();
-    if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, pre ? 0 : kb ? 25 : 33); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf. V448: Beim Schließen meldet das iPhone sich etwa zwei Bilder zu spät – die Leiste hing sonst sichtbar hinter der Tastatur her
+    if (same) { if (attOut) { att.classList.remove("go"); att.hidden = true; } return; } fitSig = sig;
+    c.style.height = h + "px"; c.style.top = t + "px"; chatCin();
+    if (near0) chatScroll(); else gMs.scrollTop = gMs.scrollHeight - gMs.clientHeight - gap0;
+    if (attOut) att.style.bottom = -att.offsetHeight + "px";
+    if (glide) {
+      // Tastatur kam ohne Vorwarnung (Meldung des iPhones): sie ist schon ein Stück unterwegs, die Leiste holt das auf. Beim Schließen meldet sich das iPhone etwa zwei Bilder zu spät.
+      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { cont, sign: sign0, ahead: pre ? 0 : kb ? KB_AHEAD_IN : KB_AHEAD_OUT });
+      const g = chatGl;
+      if (g && (attIn || attOut)) chatGlideAdd(att, g.amp);
+      if (attOut) { const e0 = g && g.end; const done = () => { att.classList.remove("go"); att.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) att.hidden = true; }; if (g) g.end = () => { if (e0) e0(); done(); }; else done(); }
+    } else if (attOut) { att.classList.remove("go"); att.style.bottom = ""; att.hidden = true; }
+  };
+  chatKbAway = () => { // die App nimmt die Tastatur selbst weg: Leiste (und ggf. Fach) fahren gleich mit ihr nach unten
+    const c = chatOv.firstElementChild;
+    if (!chatGlideOk || chatOv.hidden || !c.classList.contains("kbd") || !fullH) return false;
+    chatKbPre = { h: fullH, until: Date.now() + 700, close: true }; chatFit();
+    setTimeout(() => { if (chatKbPre && chatKbPre.close) { chatKbPre = null; chatFit(); } }, 720); // kam keine Meldung: so lassen, wie es wirklich ist
+    return true;
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
   addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true }); addEventListener("resize", chatGifFit);
@@ -8583,9 +8620,18 @@ function cpSdFit() { // mit Tastatur sitzt das Blatt über ihr
 var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // ---- Leiste und Nachrichten fahren mit der Tastatur mit, statt zu springen (nur in der App auf dem Home-Bildschirm) ----
 // Die Kurve ist an der iPhone-Tastatur gemessen: ein Wert je Bild (1/60 s), 0 = alter Platz, 1 = neuer Platz. Sie startet schnell und läuft weich aus.
-var KB_CURVE = [.032, .147, .286, .422, .546, .652, .735, .803, .855, .892, .921, .943, .959, .971, .978, .984, .989, .992, .994, .996, .998, .999, 1];
-var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof requestAnimationFrame === "function";
+// V456: So fährt die iPhone-Tastatur – Bild für Bild aus Bildschirmaufnahmen von Signal und dieser App gemessen: eine gedämpfte Feder
+// (ω = 23,45 je Sekunde, Dämpfung 1, nach 0,4 s am Ziel). Leiste, Nachrichten und Fach fahren genau diese Kurve als fertige Animation
+// des Browsers: Sie läuft neben der Seite her, ruckelt also nicht, wenn das iPhone gerade beschäftigt ist, und darf so flüssig laufen
+// wie die Tastatur selbst.
+var KB_W = 23.45, KB_MS = 400;
+var kbP = t => t <= 0 ? 0 : t >= KB_MS ? 1 : 1 - (1 + KB_W * t / 1000) * Math.exp(-KB_W * t / 1000);
+function kbFrames(dy) { const L = []; for (let t = 0; t < KB_MS; t += 8) L.push({ offset: t / KB_MS, transform: "translate3d(0," + (dy * (1 - kbP(t))).toFixed(2) + "px,0)" }); L.push({ offset: 1, transform: "translate3d(0,0,0)" }); return L; }
+var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
 var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
+// Vorsprung der Tastatur, wenn die Leiste erst auf die Meldung des iPhones reagiert (Millisekunden). Beim Tipp ins Feld startet die Leiste dagegen
+// zusammen mit der Tastatur (gemessen: die Tastatur fährt mit dem ersten Bild nach dem Tipp los).
+var KB_AHEAD_IN = 25, KB_AHEAD_OUT = 33; // wie bisher auf dem iPhone abgestimmt (V448): Beim Öffnen lieber einen Hauch voraus, beim Schließen nie vor der Tastatur
 // V447: Fenster nach unten wegwischen wie bei iOS – am Kopf immer, in der Liste nur, wenn sie ganz oben steht. Das X bleibt.
 // Das Fenster folgt dem Finger; weit genug oder mit Schwung losgelassen geht es zu, sonst federt es zurück.
 function sheetDrag(card, o) { // o: { grab: Kopf (Selektor, leer = überall), list: () => Liste, close, bg: () => Hintergrund, ok: () => darf gerade }
@@ -8630,34 +8676,42 @@ function sheetDrag(card, o) { // o: { grab: Kopf (Selektor, leer = überall), li
   card.addEventListener("touchcancel", () => end(false), { passive: true });
 }
 function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endgültigen Platz
-  const g = chatGl; if (!g) return; chatGl = null;
-  cancelAnimationFrame(g.raf); g.els.forEach(x => { x[0].style.transform = ""; }); if (g.end) g.end();
+  const g = chatGl; if (!g) return; chatGl = null; clearTimeout(g.tm);
+  g.an.forEach(x => { try { x.a.cancel(); } catch (e) {} }); if (g.end) g.end();
   if (chatOv) chatOv.firstElementChild.classList.remove("gl");
 }
-// dyIn / dyMs: so weit standen Leiste und Nachrichten vorher tiefer (+) oder höher (–) als jetzt. ahead: die Tastatur ist schon unterwegs (Millisekunden Vorsprung).
-// Der Stand wird in jedem Bild selbst gesetzt. Als fertige Animation des Browsers verschwand die Leiste am iPhone zu Beginn für zwei Bilder.
-function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
+// Wie weit die laufende Fahrt ist (Millisekunden auf der Kurve) und wie weit ein Teil gerade noch von seinem Platz weg ist – aus der Zeit der Animation
+// berechnet, nicht gemessen (das gemessene Bild kann bei einer Animation des Browsers einen Moment hinterherhängen)
+function chatGlideT() { const g = chatGl, x = g && g.an[0]; if (!x) return 0; const t = (x.a.currentTime == null ? g.ahead : x.a.currentTime) - g.delay; return Math.max(0, Math.min(KB_MS, t)); }
+function chatGlideOff(el) { const g = chatGl; if (!g) return 0; const x = g.an.find(y => y.el === el); return x ? x.dy * (1 - kbP(chatGlideT())) : 0; }
+// dyIn / dyMs: so weit standen Leiste und Nachrichten vorher tiefer (+) oder höher (–) als jetzt.
+// o.ahead: die Tastatur ist schon so viele Millisekunden unterwegs (die Fahrt holt das auf). o.cont: eine laufende Fahrt geht ohne Ruck weiter.
+// Ohne ahead beginnt die Fahrt mit dem nächsten Bild – beim Tipp ins Feld fährt die Tastatur genau dann los (gemessen).
+function chatGlide(inEl, ms, dyIn, dyMs, o) {
+  o = o || {};
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
-  const g = { els: [], end: null, raf: 0, f: 0, t0: performance.now() - (ahead || 0), s0: 0, first: 0 }, N = KB_CURVE.length - 1;
+  const t0 = o.cont > 0 && o.cont < KB_MS * .8 && (!o.sign || Math.sign(o.sign) === Math.sign(dyIn || dyMs)) ? o.cont : 0, k = t0 ? 1 / Math.max(.05, 1 - kbP(t0)) : 1; // weiter auf der Kurve (gleiche Richtung): Ausschlag so, dass der Stand gleich bleibt
+  const g = { an: [], end: null, ahead: t0 || Math.max(0, o.ahead || 0), delay: 0, k, at: t0 || o.ahead ? performance.now() - (t0 || o.ahead) : null, tm: 0, amp: dyIn * k };
+  chatGl = g; inEl.parentElement.classList.add("gl");
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
-    if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; g.end = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
-    g.els.push([ms, dyMs]);
+    if (dyMs > 0) { const ext = Math.round(dyMs * k), st = ms.scrollTop; ms.style.marginTop = -ext + "px"; ms.scrollTop = st - ext; g.end = () => { const s2 = ms.scrollTop; ms.style.marginTop = ""; ms.scrollTop = s2 + ext; }; } // oben länger, Inhalt bleibt stehen
+    chatGlideAdd(ms, dyMs * k);
   }
-  if (Math.abs(dyIn) >= 2) g.els.push([inEl, dyIn]);
-  chatGl = g; inEl.parentElement.classList.add("gl");
-  const step = now => {
-    if (chatGl !== g) return;
-    // V448: Kommt das erste echte Bild spät (das iPhone ist beim Tipp ins Feld kurz mit der Tastatur beschäftigt), beginnt die Fahrt erst dort –
-    // sonst fehlte ihr Anfang und die Leiste sprang in einem Bild fast ganz nach oben, noch bevor die Tastatur zu sehen war.
-    if (g.first === 1) { g.first = 2; const late = performance.now() - g.s0; if (!ahead && late > 45) g.t0 += late - 17; } // gemessen mit der Uhr, nicht mit der Zeitmarke des Bildes: die zeigt nach so einer Pause noch die alte Zeit
-    const f = g.f = Math.max(g.f, (now - g.t0) * .06), i = Math.floor(f); // Bilder seit dem Start (60 je Sekunde). Nie zurück: die Zeitmarke eines Bildes kann ein paar Millisekunden vor dem Start liegen
-    if (i >= N) { chatGlideStop(); return; }
-    const p = KB_CURVE[i] + (KB_CURVE[i + 1] - KB_CURVE[i]) * (f - i);
-    g.els.forEach(x => { x[0].style.transform = "translate3d(0," + (x[1] * (1 - p)).toFixed(2) + "px,0)"; });
-    g.raf = requestAnimationFrame(step);
-  };
-  g.s0 = performance.now(); step(g.s0); g.first = 1; // der erste Stand steht im selben Bild wie der Umbau: nichts springt, nichts verschwindet
+  if (Math.abs(dyIn) >= 2) chatGlideAdd(inEl, dyIn * k);
+  // Ende: wenn die Animationen fertig sind (Sicherheitsnetz: Uhr), dann steht alles ohne Animation an seinem Platz
+  const fin = () => { if (chatGl === g) chatGlideStop(); };
+  Promise.all(g.an.map(x => x.a.finished)).then(fin, () => {});
+  g.tm = setTimeout(fin, KB_MS + 900);
+}
+function chatGlideAdd(el, dy) { // ein Teil fährt mit (gleiche Kurve, gleicher Start)
+  const g = chatGl; if (!g || Math.abs(dy) < 1) return;
+  let a = null;
+  try {
+    a = el.animate(kbFrames(dy), { duration: KB_MS, fill: "both" });
+    if (g.at != null) a.startTime = g.at; // Vorsprung der Tastatur: die Fahrt beginnt rechnerisch schon früher (holt auch eine kurze Pause des iPhones auf)
+  } catch (e) { return; }
+  g.an.push({ el, dy, a });
 }
 var chatNear = () => { const b = $("#chatMs"); return !b || b.scrollHeight - b.scrollTop - b.clientHeight < 90; };
 var chatScroll = () => { const b = $("#chatMs"); if (!b) return; b.scrollTop = b.scrollHeight; const dn = $("#chatDn"); if (dn) { dn.hidden = true; dn.querySelector("i").hidden = true; } };
@@ -8680,26 +8734,27 @@ function chatAttSet(on, how) {
   if (chatAttPend) { clearTimeout(chatAttT); const was = chatAttPend; chatAttPend = 0; if (was === 1 && !on) { chatAttFlag(false); return; } if (was === -1 && on) return; }
   if (p.hidden === !on) return;
   const glide = chatGlideOk && how !== "now" && !chatOv.hidden && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
-  if (glide && on && c.classList.contains("kbd")) { chatAttPend = 1; chatAttFlag(true); $("#chatIn").blur(); chatAttT = setTimeout(() => { if (chatAttPend === 1) { chatAttPend = 0; chatAttMove(true, true); } }, 800); return; }
+  if (glide && on && c.classList.contains("kbd")) { chatAttPend = 1; chatAttFlag(true); $("#chatIn").blur(); chatAttT = setTimeout(() => { if (chatAttPend === 1) { chatAttPend = 0; chatAttMove(true, true); } }, 800); chatKbAway(); return; } // V456: sofort losfahren (die Tastatur geht im selben Moment)
   if (glide && !on && how === "kb") { chatAttPend = -1; chatAttT = setTimeout(() => { if (chatAttPend === -1) { chatAttPend = 0; chatAttMove(false, true); } }, 800); return; }
   if (on) $("#chatIn").blur();
   chatAttMove(on, glide);
 }
 function chatAttMove(on, glide) {
   const p = $("#chatAtt"), c = chatOv.firstElementChild, inEl = c.querySelector(".ch-in"), ms = $("#chatMs"), near = chatNear();
-  let y0 = 0, a0 = 0, last = null;
-  if (glide) { chatGlideStop(); y0 = inEl.getBoundingClientRect().top; last = ms.lastElementChild; a0 = last ? last.getBoundingClientRect().bottom : 0; }
-  const ph = on ? 0 : p.offsetHeight;
-  p.hidden = !on; chatAttFlag(on); chatCin(); if (near) chatScroll();
+  let y0 = 0, a0 = 0, last = null, cont = 0, sign = 0;
+  if (glide) { // Stand vorher (eine laufende Fahrt zählt mit), dann anhalten
+    const oIn = chatGlideOff(inEl), oMs = chatGlideOff(ms); sign = chatGl ? chatGl.amp : 0; cont = chatGl ? chatGlideT() : 0;
+    chatGlideStop(); y0 = inEl.getBoundingClientRect().top + oIn; last = ms.lastElementChild; a0 = last ? last.getBoundingClientRect().bottom + oMs : 0;
+  }
+  const ph = on ? 0 : p.offsetHeight, gap = ms.scrollHeight - ms.scrollTop - ms.clientHeight;
+  p.hidden = !on; p.classList.toggle("in", on && glide); chatAttFlag(on); chatCin(); if (near) chatScroll(); else ms.scrollTop = ms.scrollHeight - ms.clientHeight - gap;
   if (!glide) return;
-  chatGlide(inEl, ms, y0 - inEl.getBoundingClientRect().top, near && last ? a0 - last.getBoundingClientRect().bottom : 0, 0);
-  const g = chatGl; if (!g) return;
-  // V453: Das Fach bekommt seinen Startplatz sofort – sonst stand es für ein Bild schon oben (bzw. beim Schließen schon ganz unten) und sprang dann
-  const at = d => { p.style.transform = "translate3d(0," + (d * (1 - KB_CURVE[Math.min(KB_CURVE.length - 1, Math.floor(g.f))])).toFixed(2) + "px,0)"; g.els.push([p, d]); };
-  if (on) { at(p.offsetHeight); return; } // das Fach fährt von unten mit hoch
-  // zu: das Fach fährt mit nach unten weg (liegt dafür kurz frei unten im Fenster)
-  p.hidden = false; p.classList.add("go"); p.style.bottom = -ph + "px"; at(-ph);
-  const e0 = g.end; g.end = () => { if (e0) e0(); p.classList.remove("go"); p.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) p.hidden = true; };
+  if (!on) { p.hidden = false; p.classList.add("go"); p.style.bottom = -ph + "px"; } // zu: das Fach fährt mit nach unten weg (liegt dafür kurz frei unten im Fenster)
+  chatGlide(inEl, ms, y0 - inEl.getBoundingClientRect().top, last ? a0 - last.getBoundingClientRect().bottom : 0, { cont, sign });
+  const g = chatGl;
+  if (!g) { if (!on) { p.classList.remove("go"); p.style.bottom = ""; p.hidden = true; } return; }
+  chatGlideAdd(p, g.amp); // das Fach hängt unter der Leiste: gleicher Weg, gleiche Kurve
+  if (!on) { const e0 = g.end; g.end = () => { if (e0) e0(); p.classList.remove("go"); p.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) p.hidden = true; }; }
 }
 // Bild-Quelle: Demo-Bild direkt, sonst aus der Datenbank (Vorschau für die Blase, Original erst in der großen Ansicht)
 var chatImTag = x => x.u ? ` src="${esc(x.u)}"` : x.p || !x.v ? ` data-ik="${esc(x.p || x.k)}"` : "";
@@ -8882,9 +8937,10 @@ function chatOpen(uid) {
   c.rMe = chatNow(); chatSave(); if (CHAT_REAL) chatNet.read(uid);
   const was = chatOv.hidden || chatOv.classList.contains("out"), su = $("#chatSu"); su.hidden = true; su.innerHTML = ""; chatSu.mode = ""; // „out“: schließt gerade noch → neu hereinschieben
   chatOv.classList.remove("out", "solo");
+  $("#chatMs").innerHTML = ""; // V456: zuerst leeren – sonst rechnet das iPhone beim Öffnen erst noch das alte Gespräch durch (spürbar langsamer)
   chatOv.hidden = false; chatOv.firstElementChild.style.height = ""; chatFit();
   chatMenuClose(); chatAttSet(false, "now"); chatPvClose(); chatVwClose();
-  $("#chatMs").innerHTML = ""; $("#chatIn").value = c.dr || ""; chatGrow(); chatGoUpd(); chatDraftRender(); // angefangene Nachricht steht wieder da
+  $("#chatIn").value = c.dr || ""; chatGrow(); chatGoUpd(); chatDraftRender(); // angefangene Nachricht steht wieder da
   chatRender(true); chatBadges();
   { const nw = $("#chatMs .ch-new"), ms = $("#chatMs"); if (nw) { const y = nw.offsetTop - Math.round(ms.clientHeight * .3); if (y < ms.scrollTop) ms.scrollTop = Math.max(0, y); } } // viele neue: bei der Linie anfangen
   if (was) chatSlide(true);
@@ -8938,7 +8994,7 @@ function chatSuRender() {
     el.innerHTML = hdT("Chat-Info") + `<span class="ci-av">${frFace(f)}</span><h3 class="su-h ci-n">${esc(f.name)}</h3><p class="su-sub ci-rk"><b>${esc(st.rank)}</b> · ${st.n} gesehen</p>
       <button type="button" class="ci-pf" data-cipf>${ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}Profil ansehen</button>
       <div class="ci-acts"><button type="button" data-cimute class="${chatMuted(chatUid) ? "on" : ""}"><span>${chatMuted(chatUid) ? CHAT_IC.belloff : CHAT_IC.bell}</span>${chatMuted(chatUid) ? "Stumm an" : "Stumm"}</button><button type="button" data-cifind><span>${CHAT_IC.find}</span>Suchen</button></div>
-      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small>Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small>Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
+      <div class="su-set"><button type="button" data-cipics${pics.length ? "" : " disabled"}>${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17l4.8-4.3 3.5 3 2.700-2.200 4 3.500"/>')}<span>Fotos</span><span class="ci-th">${pics.slice(-3).map(p => `<img${chatImTag(p.x)} alt="">`).join("")}</span><small>${pics.length || "Keine"}</small>${pics.length ? `<em aria-hidden="true">›</em>` : ""}</button><button type="button" data-ciinfo>${CHAT_LOCK}<span>Verschlüsselung</span><small class="xs-off">Ende-zu-Ende</small><em aria-hidden="true">›</em></button>${CHAT_REAL && chatNet.num(chatUid) ? `<button type="button" data-cinum>${ic('<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/><path d="M9 12l2.200 2.200 4-4.200"/>')}<span>Sicherheitsnummer</span><small class="xs-off">Vergleichen</small><em aria-hidden="true">›</em></button>` : ""}</div><div class="su-set"><button type="button" class="ci-red" data-ciclr><span>Chat leeren</span></button></div>`;
     chatImgs(el); return;
   }
   if (s.mode === "mute") { // Chat stummschalten: keine Mitteilung, keine Leiste, kein Ton – die Nachrichten kommen weiter an
@@ -9541,6 +9597,10 @@ function chatMenu(k) {
   let ay = Math.min(bb + 8, bot0 - ah), ey = by - eh - 8;
   if (ey < top0) ey = Math.max(top0, Math.min(by + 8, ay - eh - 8));
   if (ay < ey + eh + 8) ey = Math.max(top0, ay - eh - 8);
+  // V456: Wenig Platz (kleines iPhone, Safari, Tastatur offen): Emojis oben, Menü direkt darunter – nichts überlappt, nichts ragt oben hinaus.
+  // Reicht der Platz dann noch nicht für alle Punkte, lässt sich das Menü in sich scrollen.
+  if (ay < ey + eh + 8) ay = ey + eh + 8;
+  ac.style.maxHeight = ay + ah > bot0 ? Math.max(132, bot0 - ay) + "px" : "";
   em.style.top = Math.round(ey) + "px"; ac.style.top = Math.round(ay) + "px";
   [em, ac].forEach(el => { el.style.left = mine ? "auto" : "12px"; el.style.right = mine ? "12px" : "auto"; });
 }
@@ -9810,7 +9870,7 @@ var KEY_CNET = "cr-top100-chatnet"; // { uid, id: { priv, pub }, ok: Schlüssel 
 var KEY_CPUSH = "cr-top100-chatpush"; // { on, id: Kennung dieses Geräts, ep: Adresse beim Mitteilungs-Dienst, rooms: { Raum: wann angemeldet } }
 // V445: Hintergrund mit den Skizzen schon beim Start laden und fertig entpacken – beim Öffnen eines Chats ist er sofort da (vorher erst leer, dann das Muster)
 var chatBgIm = (() => { try { const im = new Image(); im.decoding = "async"; im.src = "chat-bg.webp"; if (im.decode) im.decode().catch(() => {}); return im; } catch (e) { return null; } })();
-var CHAT_W0 = 60, chatWin = CHAT_W0, chatNoIn = false, chatOldT = 0; // erst nur die letzten 60 zeichnen (öffnet und sendet schneller), ältere kommen beim Hochscrollen dazu
+var CHAT_W0 = 40, chatWin = CHAT_W0, chatNoIn = false, chatOldT = 0; // erst nur die letzten 40 zeichnen (öffnet und sendet schneller), ältere kommen beim Hochscrollen dazu
 var chatKey = p => CHAT_REAL ? E2E.id() : p + chatRnd() + chatRnd();
 var chatRk = () => CHAT_REAL ? E2E.b64u(crypto.getRandomValues(new Uint8Array(32))) : undefined;
 var chatNet = (() => {
