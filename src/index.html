@@ -1363,7 +1363,9 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .shelf.pf-row[hidden] { display: none; } .shelf.pf-row::-webkit-scrollbar { display: none; }
 .shelf.pf-row li { flex: none; width: 104px; }
 /* V485: Gemerkt | Gesehen als Umschalter, darunter alle Cover */
-.pf-sw { margin: 26px 0 16px; } .pf-sw[hidden] { display: none; }
+.pf-sw { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; margin: 18px -16px 8px; padding: 8px 16px; background: var(--paper); transition: box-shadow .2s; } .pf-sw[hidden] { display: none; }
+.pf-sw.stuck { box-shadow: 0 10px 14px -10px rgba(0, 0, 0, .7); }
+.pf-sw::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: env(safe-area-inset-top, 0px); background: var(--paper); opacity: 0; pointer-events: none; } .pf-sw.stuck::before { opacity: 1; } /* fest oben: Fläche bis unter die Uhr, wie eine iPhone-Leiste */ /* V487: bleibt beim Runterrollen oben stehen – Umschalten ohne Zurückrollen */
 .pf-sw .fp-seg button { padding: 9px 6px; font-size: 14px; }
 .pf-none { color: var(--muted); font-size: 14px; margin: 0; }
 .pf-none[hidden] { display: none; }
@@ -2598,7 +2600,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V488</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V489</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4486,7 +4488,16 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
 $("#pfSvAll").addEventListener("click", () => goView("saved")); // V440: Gemerkt ganz geöffnet (aus dem Profil)
 $("#vBack").addEventListener("click", () => { if (state.view === "seen" && pfAll) pfAllSet(false); else goView("seen"); });
 $("#pfSeenAll").addEventListener("click", () => pfAllSet(true));
-$("#pfSw").addEventListener("click", e => { const b = e.target.closest("[data-pft]"); if (!b || b.dataset.pft === pfTabNow()) return; pfTab = b.dataset.pft; try { localStorage.setItem("cr-top100-pftab", pfTab); } catch (er) {} render(); });
+const pfSwTop = sw => (SC ? SC.getBoundingClientRect().top : 0) + (parseFloat(getComputedStyle(sw).top) || 0);
+function pfSwStuck() { const sw = $("#pfSw"); if (sw.hidden) return; sw.classList.toggle("stuck", getY() > 0 && sw.getBoundingClientRect().top <= pfSwTop(sw) + .5); }
+$("#pfSw").addEventListener("click", e => {
+  const b = e.target.closest("[data-pft]"); if (!b || b.dataset.pft === pfTabNow()) return;
+  // V487: steht der Umschalter oben fest, beginnt die neue Liste direkt darunter (er bleibt an seinem Platz)
+  const sw = $("#pfSw"), pv = sw.previousElementSibling, nat = sw.classList.contains("stuck") && pv ? getY() + pv.getBoundingClientRect().bottom + Math.max(parseFloat(getComputedStyle(sw).marginTop) || 0, parseFloat(getComputedStyle(pv).marginBottom) || 0) - pfSwTop(sw) : -1; // Ränder fallen zusammen: der größere zählt
+  pfTab = b.dataset.pft; try { localStorage.setItem("cr-top100-pftab", pfTab); } catch (er) {} render();
+  if (nat >= 0 && getY() > nat) setY(nat);
+  pfSwStuck();
+});
 // V447: In „Gemerkt“ vom linken Rand nach rechts wischen = zurück zum Profil (wie „‹ Profil“). Nur in der App: in Safari gehört der Rand dem Browser.
 if (document.documentElement.classList.contains("standalone")) (() => {
   let g = null;
@@ -6117,7 +6128,7 @@ let topLastScroll = 0;
 // Pfeil erscheint, sobald der Zufallsknopf aus dem Bild ist
 // Kein Pfeil in der Genre-Übersicht und bei leeren Listen (Gemerkt/Gesehen ohne Titel)
 let arrowOff = false;
-const onScroll = () => { const h = arrowOff || getY() < 300; if (totop.hidden !== h) totop.hidden = h; topLastScroll = Date.now(); };
+const onScroll = () => { const h = arrowOff || getY() < 300; if (totop.hidden !== h) totop.hidden = h; topLastScroll = Date.now(); if (state.view === "seen") pfSwStuck(); };
 scrollEl.addEventListener("scroll", onScroll, { passive: true });
 const goTop = () => scrollEl.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 totop.addEventListener("click", goTop);
@@ -6964,7 +6975,7 @@ function frCards() {
   if (sig === frCardSig) return;
   frCardSig = sig;
   const by = new Map();
-  friends.forEach(f => f.seen.forEach(id => { const l = by.get(id); if (l) l.push(f); else by.set(id, [f]); }));
+  friends.forEach(f => new Set(f.seen).forEach(id => { const l = by.get(id); if (l) l.push(f); else by.set(id, [f]); })); // jeder Freund nur einmal pro Titel
   // Die Seite soll dabei nicht springen: die Karte oben im Bild bleibt, wo sie ist
   const a = document.elementFromPoint(innerWidth / 2, 90), anchor = a && a.closest("#list .card"), top0 = anchor ? anchor.getBoundingClientRect().top : 0;
   cardEls.forEach((el, id) => {
@@ -11010,7 +11021,7 @@ function chatDemoSetup() {
   if (!CHAT_DEMO || friends.length) return;
   const rom = byMine.filter(isRom), act = byMine.filter(it => it.genres.includes("Action"));
   const demo = [
-    { uid: "d-pia", name: "Pia", av: "mitsuri", seen: rom.slice(0, 40).map(i => i.id).concat(byMine.slice(0, 12).map(i => i.id)), ach: ["romance", "tears", "gold", "marathon", "comedy"], ttl: "romance", achP: [] },
+    { uid: "d-pia", name: "Pia", av: "mitsuri", seen: [...new Set(rom.slice(0, 40).map(i => i.id).concat(byMine.slice(0, 12).map(i => i.id)))], ach: ["romance", "tears", "gold", "marathon", "comedy"], ttl: "romance", achP: [] },
     { uid: "d-tom", name: "Tom", av: "tengen", seen: act.slice(0, 30).map(i => i.id), ach: ["action", "adventure", "sport", "films"], ttl: "action", achP: [] },
     { uid: "d-lena", name: "Lena", av: "", seen: byMine.slice(5, 20).map(i => i.id), ach: ["fresh"], achP: [] }];
   demo.forEach(f => friends.push(f));
