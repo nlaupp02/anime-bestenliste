@@ -2425,7 +2425,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V447</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V448</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8495,7 +8495,7 @@ function chatBuild() {
     c.classList.toggle("hs", full < 760); c.classList.toggle("hxs", full < 650);
     if (same) return; fitSig = sig;
     c.style.height = h + "px"; c.style.top = t + "px"; chatCin(); chatScroll();
-    if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, kb && !pre ? 25 : 0); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf
+    if (glide) chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, near0 && gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, pre ? 0 : kb ? 25 : 33); // Tastatur kam ohne Vorwarnung: sie ist schon ein Stück oben, die Leiste holt das auf. V448: Beim Schließen meldet das iPhone sich etwa zwei Bilder zu spät – die Leiste hing sonst sichtbar hinter der Tastatur her
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
   addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true }); addEventListener("resize", chatGifFit);
@@ -8630,7 +8630,7 @@ function chatGlideStop() { // laufende Fahrt beenden: alles steht sofort am endg
 // Der Stand wird in jedem Bild selbst gesetzt. Als fertige Animation des Browsers verschwand die Leiste am iPhone zu Beginn für zwei Bilder.
 function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
-  const g = { els: [], end: null, raf: 0, f: 0, t0: performance.now() - (ahead || 0) }, N = KB_CURVE.length - 1;
+  const g = { els: [], end: null, raf: 0, f: 0, t0: performance.now() - (ahead || 0), s0: 0, first: 0 }, N = KB_CURVE.length - 1;
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
     if (dyMs > 0) { ms.style.marginTop = -Math.round(dyMs) + "px"; ms.scrollTop = ms.scrollHeight; g.end = () => { ms.style.marginTop = ""; ms.scrollTop = ms.scrollHeight; }; }
@@ -8640,13 +8640,16 @@ function chatGlide(inEl, ms, dyIn, dyMs, ahead) {
   chatGl = g; inEl.parentElement.classList.add("gl");
   const step = now => {
     if (chatGl !== g) return;
+    // V448: Kommt das erste echte Bild spät (das iPhone ist beim Tipp ins Feld kurz mit der Tastatur beschäftigt), beginnt die Fahrt erst dort –
+    // sonst fehlte ihr Anfang und die Leiste sprang in einem Bild fast ganz nach oben, noch bevor die Tastatur zu sehen war.
+    if (g.first === 1) { g.first = 2; const late = performance.now() - g.s0; if (!ahead && late > 45) g.t0 += late - 17; } // gemessen mit der Uhr, nicht mit der Zeitmarke des Bildes: die zeigt nach so einer Pause noch die alte Zeit
     const f = g.f = Math.max(g.f, (now - g.t0) * .06), i = Math.floor(f); // Bilder seit dem Start (60 je Sekunde). Nie zurück: die Zeitmarke eines Bildes kann ein paar Millisekunden vor dem Start liegen
     if (i >= N) { chatGlideStop(); return; }
     const p = KB_CURVE[i] + (KB_CURVE[i + 1] - KB_CURVE[i]) * (f - i);
     g.els.forEach(x => { x[0].style.transform = "translate3d(0," + (x[1] * (1 - p)).toFixed(2) + "px,0)"; });
     g.raf = requestAnimationFrame(step);
   };
-  step(performance.now()); // der erste Stand steht im selben Bild wie der Umbau: nichts springt, nichts verschwindet
+  g.s0 = performance.now(); step(g.s0); g.first = 1; // der erste Stand steht im selben Bild wie der Umbau: nichts springt, nichts verschwindet
 }
 var chatNear = () => { const b = $("#chatMs"); return !b || b.scrollHeight - b.scrollTop - b.clientHeight < 90; };
 var chatScroll = () => { const b = $("#chatMs"); if (!b) return; b.scrollTop = b.scrollHeight; const dn = $("#chatDn"); if (dn) { dn.hidden = true; dn.querySelector("i").hidden = true; } };
