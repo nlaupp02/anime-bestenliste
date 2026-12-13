@@ -152,13 +152,15 @@ h1 .red { color: var(--hanko); }
 .why-body b.r { color: var(--hanko); }
 /* Am PC: kleine Stempel wie auf den Karten. Auf dem Handy (ⓘ-Fenster) bleibt die Textzeile. */
 .why summary:focus:not(:focus-visible) { outline: none; }
-.why-body .scale2 { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.why-body .scale2 span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-.why-body .mini { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--hanko); font-family: var(--f-display); font-style: normal; font-size: 11px; color: var(--hanko); }
-.why-body .mini.top { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
-.why-body .mini.mid { background: var(--hanko-soft); }
-.why-body .mini.low { border-color: var(--muted); color: var(--muted); }
-.why-body .scale2 { display: none; }
+/* V515: Skala mit denselben Stempeln wie auf den Karten (9 gold, 8 rot, 7 grau), darunter „Nicht in der Liste“ */
+.why-body .wsc { list-style: none; margin: 2px 0 0; padding: 2px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; display: grid; }
+.why-body .wsc li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.why-body .wsc li:last-child { border-bottom: 0; }
+.why-body .wsc .stamp { flex: none; width: 34px; height: 34px; font-size: 13px; border-width: 2px; font-style: normal; }
+.why-body .wsc b { flex: 1; min-width: 0; color: var(--ink); font-size: 15px; font-weight: 700; }
+.why-body .wsc span { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.why-body .wsc li.no .stamp { border-style: dashed; border-color: var(--line); background: none; }
+.why-body .wsc li.no b { color: var(--muted); font-weight: 400; }
 .counts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .counts b { font-weight: 700; color: var(--ink); margin-right: 4px; }
 
@@ -307,7 +309,7 @@ html.covers #list > .card .cbody > .frw .pf-stack { margin-left: 0; }
 .app .whybtn { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -4px 0 -4px -6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .whybtn svg { width: 16px; height: 16px; }
 .whybtn[hidden] { display: none !important; }
-.why-card .why-body { margin: 0; border: 0; padding: 0; font-size: 14px; color: var(--muted); }
+.why-card .why-body { margin: 0; border: 0; padding: 0; font-size: 14px; color: var(--muted); gap: 12px; }
 
 /* Wertungen */
 .score { grid-column: 2; grid-row: 1 / span 3; display: grid; justify-items: center; gap: 6px; align-self: start; }
@@ -2642,11 +2644,11 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V514</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V515</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-    <details class="why"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg>So entsteht die Wertung<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="why-body"><p>Basiert auf <b>MyAnimeList</b> und <b>IMDb</b>. Eine KI prüft Story, Figuren, Animation und Ende sowie Füllerfolgen und Längen.</p><p class="scale-txt">Ab 9 herausragend · ab 8 sehr gut · ab 7 gut</p><div class="scale2"><span><i class="mini top">9</i>herausragend</span><span><i class="mini mid">8</i>sehr gut</span><span><i class="mini low">7</i>gut</span></div></div></details>
+    <details class="why"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg>So entsteht die Wertung<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="why-body"><p>Ausgangspunkt sind <b>MyAnimeList</b> und <b>IMDb</b>. Dann bewertet eine KI Story, Figuren, Animation und Ende. Füllerfolgen und Längen ziehen ab.</p><ul class="wsc"><li><i class="stamp top" aria-hidden="true">9</i><b>Herausragend</b><span>ab 9</span></li><li><i class="stamp mid" aria-hidden="true">8</i><b>Sehr gut</b><span>ab 8</span></li><li><i class="stamp low" aria-hidden="true">7</i><b>Gut</b><span>ab 7</span></li><li class="no"><i class="stamp low" aria-hidden="true"></i><b>Nicht in der Liste</b><span>unter 7</span></li></ul></div></details>
   </header>
 
   <div class="bar">
