@@ -2677,7 +2677,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V526</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V527</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -11330,6 +11330,11 @@ if (CHAT_REAL) {
   if (CHAT_TEST) { (CHAT_TEST.friends || []).forEach(f => friends.push(f)); chatNet.boot(); }
   else if (user || (acct && acct.uid)) chatNet.boot(); // schon beim Öffnen der App: mit dem Schlüssel auf dem Gerät ist der Chat sofort bereit
 }
+</script>
+<script>
+// V527: Hintergrund-Dienst (sw.js) für alle anmelden – er hält eine Kopie der App bereit, damit sie auch bei schwachem Netz sofort startet.
+// Erst 3 s nach dem Start, damit er dem Aufbau der App nichts wegnimmt. Wo es nicht geht (z. B. Vorschau in Claude), passiert einfach nichts.
+try { if ("serviceWorker" in navigator && window.isSecureContext && window.self === window.top) setTimeout(() => { navigator.serviceWorker.register("sw.js").catch(() => {}); }, 3000); } catch (e) {}
 </script>
 <script>
 // Start des großen Skripts (steht oben als Text bereit). In der Home-Bildschirm-App läuft es erst, wenn das Startbild

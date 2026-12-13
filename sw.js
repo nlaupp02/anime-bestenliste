@@ -1,4 +1,4 @@
-// Hintergrund-Dienst der App: zeigt Mitteilungen für neue Chat-Nachrichten. Er lädt und speichert sonst nichts (kein Zwischenspeicher für die Seite).
+// Hintergrund-Dienst der App: zeigt Mitteilungen für neue Chat-Nachrichten und hält die App selbst (index.html) als Kopie auf dem Gerät bereit.
 // Die Nachricht kommt verschlüsselt an und wird erst hier auf dem Gerät geöffnet – mit dem Schlüssel, den die App für jeden Freund abgelegt hat.
 importScripts("chat/client/e2e.js");
 const db = () => new Promise(res => { try { const r = indexedDB.open("cr-top100-chat", 1); r.onupgradeneeded = () => { try { r.result.createObjectStore("b"); } catch (e) {} }; r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null); } catch (e) { res(null); } });
@@ -25,7 +25,37 @@ async function bump() {
     if (n && self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(n);
   } catch (e) {}
 }
-self.addEventListener("install", () => self.skipWaiting());
+// V527: Start ohne Warten aufs Netz. Die App (index.html) liegt als Kopie auf dem Gerät. Beim Öffnen wird zuerst die neueste Fassung
+// geholt; ist sie nicht innerhalb von 1,5 s ganz da (schwaches Netz, Keller, Funkloch, GitHub gerade beim Hochladen), startet die
+// gespeicherte Kopie sofort und die neue Fassung wird im Hintergrund für den nächsten Start gespeichert. Vorher blieb der Bildschirm
+// so lange dunkel, bis über 300 KB angekommen waren (erst dann erscheint das Startbild), oder die App lud gar nicht.
+// Andere Dateien (Bilder, news.json, Chat) gehen wie bisher direkt übers Netz.
+const SHELL = "app-shell-1", WAIT = 1500;
+const shellKey = () => new URL("./", self.registration.scope).href;
+async function shellFetch(req) {
+  const cache = await caches.open(SHELL), key = shellKey(), old = await cache.match(key);
+  const net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(async r => {
+    if (!r || !r.ok || r.type === "opaque") throw new Error("net " + (r && r.status));
+    const buf = await r.arrayBuffer(), init = { status: r.status, statusText: r.statusText, headers: r.headers }; // ganz angekommen
+    cache.put(key, new Response(buf, init)).catch(() => {}); // Kopie im Hintergrund erneuern
+    return new Response(buf, init);
+  });
+  if (!old) return net.catch(() => fetch(req)); // erster Start: wie bisher übers Netz
+  const timeout = new Promise(res => setTimeout(() => res(null), WAIT));
+  try { const r = await Promise.race([net, timeout]); if (r) return r; } catch (e) {}
+  net.catch(() => {}); // läuft im Hintergrund weiter und speichert die neue Fassung
+  return old;
+}
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || r.mode !== "navigate") return;
+  let u; try { u = new URL(r.url); } catch (x) { return; }
+  if (u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
+  const path = u.pathname.slice(new URL(self.registration.scope).pathname.length);
+  if (path !== "" && path !== "index.html") return; // nur die App selbst
+  e.respondWith(shellFetch(r).catch(() => fetch(r)));
+});
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.match(shellKey()).then(m => m || c.add(new Request(shellKey(), { cache: "no-cache" })))).catch(() => {})); }); // gleich eine Kopie anlegen
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", e => {
   e.waitUntil((async () => {
