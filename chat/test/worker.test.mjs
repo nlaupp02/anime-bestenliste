@@ -128,7 +128,7 @@ for (const [name, get] of [["eingebauter Speicher", () => mf], ["R2-Speicher", (
 
 test("Speicher eines Chats: Zahlen für Fotos/Dateien und Nachrichten", async () => {
   const R = room(), big = crypto.randomBytes(2 * 1048576), msg = crypto.randomBytes(3000);
-  let r = await call(`/v1/r/${R}/s`); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { b: 0, db: 0, n: 0, max: 3 * 1073741824 });
+  let r = await call(`/v1/r/${R}/s`); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { b: 0, db: 0, n: 0, max: 15 * 1073741824 });
   assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: msg })).status, 200);
   assert.equal((await call(`/v1/r/${R}/m`, { method: "POST", body: msg })).status, 200);
   const I = id(); assert.equal((await call(`/v1/r/${R}/b/${I}`, { method: "PUT", body: big, headers: { "content-length": String(big.length) } })).status, 200);

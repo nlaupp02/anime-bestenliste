@@ -236,14 +236,34 @@ var chatNet = (() => {
     if (m.f) e.fl = { b: m.f.k, kk: m.f.rk, n: m.f.n, s: m.f.s, ty: m.f.ty };
     return e;
   };
+  // Fortschritt (0…1) großer Fotos, Videos und Dateien: beim Senden je Nachricht, beim Laden je Foto/Video. Die Seite zeigt ihn als Ring.
+  const progM = new Map(), PROG_MIN = 2e6;
+  const prog = (k, f) => { if (f == null) progM.delete(k); else progM.set(k, Math.max(0, Math.min(1, f))); if (typeof chatProgUpd === "function") { try { chatProgUpd(k, f == null ? null : progM.get(k)); } catch (e) {} } };
+  const progress = k => progM.has(k) ? progM.get(k) : null;
+  // Hochladen mit Fortschritt (fetch kann den Upload-Fortschritt nicht melden)
+  const putProg = (path, data, onp) => new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open("PUT", base() + "/v1" + path);
+    x.upload.onprogress = e => { if (e.lengthComputable && e.total) onp(e.loaded / e.total); };
+    x.onload = () => res({ status: x.status }); x.onerror = x.onabort = x.ontimeout = () => rej(new Error("net"));
+    x.send(data);
+  });
   async function uploads(p, m) { // Fotos und Dateien zuerst verschlüsselt hochladen
     const L = []; (m.im || []).forEach(x => { if (x.rk && !x.up) L.push([x, "k", "rk", "up"]); if (x.p && x.rp && !x.upp) L.push([x, "p", "rp", "upp"]); }); if (m.f && m.f.rk && !m.f.up) L.push([m.f, "k", "rk", "up"]);
-    for (const [o, kf, rf, flag] of L) {
-      const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad";
-      let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
-      try { const r = await api("/r/" + p.room + "/b/" + o[kf], { method: "PUT", body: data }); if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net"; } catch (e) { return "net"; }
-    }
-    return "";
+    const B = []; for (const [o, kf] of L) { const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad"; B.push(blob); }
+    const tot = B.reduce((a, b) => a + b.size, 0), big = tot > PROG_MIN && typeof XMLHttpRequest === "function"; let done = 0;
+    if (big) prog(m.k, 0);
+    try {
+      for (let i = 0; i < L.length; i++) {
+        const [o, kf, rf, flag] = L[i], blob = B[i], path = "/r/" + p.room + "/b/" + o[kf];
+        let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
+        try {
+          const r = big ? await putProg(path, data, f => prog(m.k, (done + f * blob.size) / tot)) : await api(path, { method: "PUT", body: data });
+          if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net";
+        } catch (e) { return "net"; }
+        done += blob.size; if (big) prog(m.k, done / tot);
+      }
+      return "";
+    } finally { if (big) prog(m.k, null); }
   }
   async function flush() {
     if (flushing || state !== "on" || !chatDB) return; flushing = true; let fail = false;
@@ -301,7 +321,13 @@ var chatNet = (() => {
       try {
         const p = await pairOf(ref.uid); if (!p) return null;
         const r = await api("/r/" + p.room + "/b/" + k); if (r.status !== 200) return null;
-        const blob = new Blob([await E2E.openBlob(ref.key, await r.arrayBuffer())], { type: ref.ty || "application/octet-stream" });
+        const n = +r.headers.get("content-length") || 0; let buf;
+        if (n > PROG_MIN && r.body && r.body.getReader) { // großes Foto/Video: Stück für Stück, mit Fortschritt
+          const rd = r.body.getReader(), u = new Uint8Array(n); let o = 0; prog(k, 0);
+          try { for (;;) { const { done, value } = await rd.read(); if (done) break; if (o + value.length > n) throw new Error("len"); u.set(value, o); o += value.length; prog(k, o / n); } } finally { prog(k, null); }
+          if (o !== n) return null; buf = u.buffer;
+        } else buf = await r.arrayBuffer();
+        const blob = new Blob([await E2E.openBlob(ref.key, buf)], { type: ref.ty || "application/octet-stream" });
         await chatBlobs.put(k, blob); return blob;
       } catch (e) { return null; } finally { pulls.delete(k); }
     })();
@@ -414,5 +440,5 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, progress, get state() { return state; } };
 })();

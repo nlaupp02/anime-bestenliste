@@ -1983,6 +1983,24 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .pv-pg { position: relative; }
 .pv-pg video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
 .pv-info { margin: 0; text-align: center; font-size: 12.5px; color: #B9BDCC; }
+/* Vorschau: „Mit Ton / Ohne Ton“ bei Videos */
+.pv-tools { display: flex; justify-content: center; margin-bottom: 8px; }
+.pv-tools[hidden] { display: none; }
+.pv-mu { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 11px; border-radius: 18px; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pv-mu svg { width: 20px; height: 20px; }
+.pv-mu.on { background: rgba(255, 255, 255, .92); color: #111; }
+.pv-mu:active { transform: scale(.96); }
+/* Fortschritt beim Senden und Laden großer Fotos und Videos */
+.ch-pr { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; display: grid; place-items: center; pointer-events: none; z-index: 2; }
+.ch-pr svg { position: absolute; inset: 4px; width: 50px; height: 50px; transform: rotate(-90deg); }
+.ch-pr circle { fill: none; stroke-width: 3; }
+.ch-pr .bg { stroke: rgba(255, 255, 255, .25); }
+.ch-pr .fg { stroke: #fff; stroke-linecap: round; transition: stroke-dasharray .25s linear; }
+.ch-pr b { position: relative; font-size: 12px; font-weight: 800; }
+.ch-im:has(.ch-pr) .pl { display: none; }
+.pv-pg > .ch-pr { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.pv-pg > .ch-pr svg { inset: 5px; width: 62px; height: 62px; }
+.pv-pg > .ch-pr b { font-size: 13.5px; }
 .pv-info:empty { display: none; }
 @keyframes ruFill { to { background-position: 0 0; } }
 /* Test-Knöpfe (nur im Artifact) */
@@ -2435,7 +2453,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V461</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V462</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8125,12 +8143,12 @@ function chatBuild() {
       <button type="button" data-att="tip"><span class="gd">${I.star}</span>Anime-Tipp</button>
     </div>
     <input type="file" class="ch-file" id="chatFP" accept="image/*,video/*" multiple tabindex="-1" aria-hidden="true">
-    <input type="file" class="ch-file" id="chatFC" accept="image/*,video/*" capture="environment" tabindex="-1" aria-hidden="true">
+    <input type="file" class="ch-file" id="chatFC" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
     <input type="file" class="ch-file" id="chatFF" tabindex="-1" aria-hidden="true">
     <div class="ch-pv" id="chatPv" hidden>
       <div class="pv-top"><button type="button" class="pv-b" data-pvx aria-label="Abbrechen">${I.x}</button><button type="button" class="pv-b" id="pvDel" hidden aria-label="Dieses entfernen">${I.trash}</button><span class="pv-to" id="pvTo"></span></div>
       <div class="pv-main" id="pvMain"></div>
-      <div class="pv-bot"><p class="pv-info" id="pvInfo"></p><div class="pv-th" id="pvTh"></div><div class="pv-line"><input type="text" id="pvCap" maxlength="500" placeholder="Bildunterschrift …" autocomplete="off" enterkeyhint="send" aria-label="Bildunterschrift"><button type="button" class="ch-go" id="pvGo" aria-label="Senden">${I.send}</button></div></div>
+      <div class="pv-bot"><div class="pv-tools" id="pvTools" hidden><button type="button" class="pv-mu" id="pvMu" aria-pressed="false"></button></div><p class="pv-info" id="pvInfo"></p><div class="pv-th" id="pvTh"></div><div class="pv-line"><input type="text" id="pvCap" maxlength="500" placeholder="Bildunterschrift …" autocomplete="off" enterkeyhint="send" aria-label="Bildunterschrift"><button type="button" class="ch-go" id="pvGo" aria-label="Senden">${I.send}</button></div></div>
     </div>
     <div class="ch-vw" id="chatVw" hidden>
       <div class="pv-top vw-top"><button type="button" class="pv-b" data-vwx aria-label="Zurück">${I.back}</button><div class="vw-pill"><b id="vwWho"></b><small id="vwN"></small></div><button type="button" class="pv-b" id="vwMore" aria-label="Mehr">${I.more}</button></div>
@@ -8279,6 +8297,7 @@ function chatBuild() {
     if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
     const pi = t.closest("[data-pvi]"); if (pi) { chatPvGo(+pi.dataset.pvi); return; }
     if (t.closest("#pvGo")) { chatPvSend(); return; }
+    if (t.closest("#pvMu")) { const p = chatPvL[chatPvI]; if (p && p.v && !chatPvBusy) { p.mute = !p.mute; chatPvMark(); } return; }
     if (t.closest("[data-vwx]")) { chatVwClose(); return; }
     if (t.closest("#vwRe")) { const k = chatVwK; chatVwClose(); chatReply(k); return; } // V442: Antworten direkt aus der Foto-Ansicht
     if (t.closest("#vwMore")) { $("#vwMn").hidden = false; return; }
@@ -8802,8 +8821,8 @@ function chatMsgHTML(m, f) {
   if (m.re) q = `<div class="ch-q" role="button" tabindex="0" data-goto="${esc(m.re.k)}"><span><b>${m.re.from === "me" ? "Du" : esc(f.name)}</b><small>${esc(m.re.x)}</small></span>${m.re.im && chatImTag(m.re.im) ? `<img${chatImTag(m.re.im)} alt="">` : ""}</div>`;
   const txt = m.x ? `<span class="ch-x">${chatTxt(m.x)}</span>` : "";
   if (m.t === "img") {
-    const n = m.im.length;
-    const g = `<div class="ch-g n${Math.min(n, 4)}"${n === 1 ? ` style="--ar:${Math.max(.62, Math.min(1.9, (m.im[0].w || 4) / (m.im[0].h || 3))).toFixed(3)}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d ? `<em>${chatDur(x.d)}</em>` : ""}` : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
+    const n = m.im.length, pr = m.from === "me" && m.q && CHAT_REAL && m.im.reduce((a, x) => a + (x.s || 0), 0) > 2e6 ? (chatNet.progress(m.k) || 0) : null; // großes Foto/Video wird gerade gesendet: Ring mit Prozent
+    const g = `<div class="ch-g n${Math.min(n, 4)}"${n === 1 ? ` style="--ar:${Math.max(.62, Math.min(1.9, (m.im[0].w || 4) / (m.im[0].h || 3))).toFixed(3)}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d || x.s ? `<em>${[x.d ? chatDur(x.d) : "", x.s ? chatSize(x.s) : ""].filter(Boolean).join(" · ")}</em>` : ""}` : ""}${i === 0 && pr != null ? chatPrRing(m.k, pr) : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
     return q || txt ? `<div class="ch-b ${r} cap">${q}${g}<div class="ch-cx">${txt}${meta}</div>${rx}</div>` : `<div class="ch-b ${r} pic">${g}${meta}${rx}</div>`;
   }
   if (m.t === "tip") {
@@ -8973,6 +8992,8 @@ var chatPinClear = () => { try { localStorage.removeItem(KEY_CPIN); } catch (e) 
 var chatPf = { rr: true, ty: true }; // Lesebestätigungen und „schreibt …“ sind immer an (die Schalter gibt es nicht mehr)
 var chatSu = { mode: "", step: 1, alpha: false, first: "", solo: false, st: [] }, chatSuPrev = "all", chatSuAfter = "", chatSuT = 0;
 var CHAT_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+var CHAT_SPK_ON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+var CHAT_SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 var CHAT_MEM_IC = '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>';
 var CHAT_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function chatSuOpen(mode) {
@@ -9142,7 +9163,7 @@ function chatSuBack() {
 }
 // alle Fotos eines Chats (neueste zuletzt)
 // Speicher eines Chats (Chat-Info → Speicher). Echter Chat: Zahlen vom Dienst. Ohne Verbindung oder in der Demo: grob aus den Nachrichten geschätzt.
-var CHAT_MEM_MAX = 3 * 1073741824, CHAT_VID_MAX = 90 * 1048576, chatMemC = {};
+var CHAT_MEM_MAX = 15 * 1073741824, CHAT_VID_MAX = 90 * 1048576, chatMemC = {};
 var chatMB = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace(".", ",") + " GB" : b >= 10 * 1048576 ? Math.round(b / 1048576) + " MB" : b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : b > 0 ? Math.max(1, Math.round(b / 1024)) + " KB" : "0 MB";
 var chatMemLoc = uid => { const c = chatConv(uid); let b = 0, n = 0; c.m.forEach(m => { if (m.del) return; n++; (m.im || []).forEach(x => { b += x.s || Math.round((x.w || 600) * (x.h || 450) * .35); }); if (m.f) b += m.f.s || 0; }); return { b, db: n * 520 }; };
 var chatMemNow = uid => (chatMemC[uid] && chatMemC[uid].u) || (CHAT_REAL ? null : chatMemLoc(uid));
@@ -9750,6 +9771,65 @@ async function chatVidClean(file) {
     return hit ? new File([file.slice(0, moov[0]), b, file.slice(moov[0] + moov[1])], file.name || "Video.mov", { type: file.type || "video/quicktime" }) : file;
   } catch (e) { return file; }
 }
+// Fortschritts-Ring (beim Senden in der Blase, beim Laden in der Großansicht)
+var chatPrRing = (k, f) => `<span class="ch-pr" data-pr="${esc(k)}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="16" pathLength="100"/><circle class="fg" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="${(f * 100).toFixed(1)} 100"/></svg><b>${Math.round(f * 100)} %</b></span>`;
+function chatPrSet(el, f) { const p = Math.round(f * 100); el.setAttribute("aria-valuenow", p); const c = el.querySelector(".fg"); if (c) c.setAttribute("stroke-dasharray", (f * 100).toFixed(1) + " 100"); const b = el.querySelector("b"); if (b) b.textContent = p + " %"; }
+// Meldung von chatNet: k = Nachricht (beim Senden) oder Foto/Video (beim Laden), f = 0…1 oder null (fertig)
+function chatProgUpd(k, f) {
+  if (f != null) { const el = document.querySelector('#chatMs [data-pr="' + CSS.escape(k) + '"]'); if (el) chatPrSet(el, f); }
+  const vw = $("#chatVw"); if (!vw || vw.hidden || !chatVwK) return;
+  if (f == null) { vw.querySelectorAll('#vwMain [data-pr="' + CSS.escape(k) + '"]').forEach(e => e.remove()); return; }
+  const m = chatMsg(chatVwK), x = m && m.im && m.im[chatVwI], pg = $("#vwMain").children[chatVwI]; if (!x || x.k !== k || !pg) return;
+  let o = pg.querySelector(":scope > .ch-pr");
+  if (f == null) { if (o) o.remove(); return; }
+  if (!o) { pg.insertAdjacentHTML("beforeend", chatPrRing(k, f)); return; }
+  chatPrSet(o, f);
+}
+// Video „ohne Ton“: die Tonspur(en) werden unsichtbar gemacht (aus „trak“ wird „free“) und die Ton-Daten mit Nullen überschrieben.
+// Das Bild wird nicht neu gerechnet, alle Positionen in der Datei bleiben gleich. Gibt null zurück, wenn es nicht sicher geht.
+async function chatVidMute(file) {
+  try {
+    const N = file.size; let o = 0, mv = null;
+    for (let k = 0; k < 64 && o + 8 <= N; k++) {
+      const h = new DataView(await file.slice(o, Math.min(N, o + 16)).arrayBuffer());
+      let len = h.getUint32(0), hl = 8; const t = String.fromCharCode(h.getUint8(4), h.getUint8(5), h.getUint8(6), h.getUint8(7));
+      if (len === 1) { if (h.byteLength < 16) return null; len = h.getUint32(8) * 4294967296 + h.getUint32(12); hl = 16; } else if (len === 0) len = N - o;
+      if (len < hl || o + len > N) return null;
+      if (t === "moov") { mv = [o, len, hl]; break; }
+      o += len;
+    }
+    if (!mv || mv[1] > 64 * 1048576) return null;
+    const b = new Uint8Array(await file.slice(mv[0], mv[0] + mv[1]).arrayBuffer());
+    const u32 = i => (b[i] << 24 | b[i + 1] << 16 | b[i + 2] << 8 | b[i + 3]) >>> 0, ty = i => String.fromCharCode(b[i + 4], b[i + 5], b[i + 6], b[i + 7]);
+    const kids = (s, e) => { const L = []; let i = s; while (i + 8 <= e) { let len = u32(i), hl = 8; if (len === 1) { len = u32(i + 8) * 4294967296 + u32(i + 12); hl = 16; } else if (len === 0) len = e - i; if (len < hl || i + len > e) throw new Error("box"); L.push({ t: ty(i), o: i, s: i + hl, e: i + len }); i += len; } return L; };
+    const one = (bx, t) => bx && kids(bx.s, bx.e).find(x => x.t === t);
+    const R = []; let hit = 0;
+    for (const tr of kids(mv[2], b.length).filter(x => x.t === "trak")) {
+      const md = one(tr, "mdia"), hd = one(md, "hdlr"); if (!hd) continue;
+      const h = hd.s + 8; if (String.fromCharCode(b[h], b[h + 1], b[h + 2], b[h + 3]) !== "soun") continue;
+      const st = one(one(md, "minf"), "stbl"), sz = one(st, "stsz"), sc = one(st, "stsc"), co = one(st, "stco") || one(st, "co64");
+      if (!sz || !sc || !co) return null; // z. B. „stz2“: lieber nicht senden als mit Ton
+      const fix = u32(sz.s + 4), nS = u32(sz.s + 8), nE = u32(sc.s + 4), nC = u32(co.s + 4), w = co.t === "co64" ? 8 : 4;
+      let si = 0, ei = 0;
+      for (let c = 0; c < nC && si < nS; c++) {
+        while (ei + 1 < nE && u32(sc.s + 8 + (ei + 1) * 12) <= c + 1) ei++;
+        const per = u32(sc.s + 8 + ei * 12 + 4), at = co.s + 8 + c * w, off = w === 8 ? u32(at) * 4294967296 + u32(at + 4) : u32(at);
+        let len = 0; for (let k = 0; k < per && si < nS; k++, si++) len += fix || u32(sz.s + 12 + si * 4);
+        if (off + len > N) return null; if (len) R.push([off, len]);
+      }
+      b.set([0x66, 0x72, 0x65, 0x65], tr.o + 4); hit++; // „trak“ → „free“: Player sehen keine Tonspur mehr
+    }
+    if (!hit) return file; // hat keinen Ton
+    R.sort((a, c) => a[0] - c[0]);
+    const zero = new Uint8Array(R.reduce((a, r) => Math.max(a, r[1]), 0)), P = [{ at: mv[0], d: b }];
+    for (const [off, len] of R) { if (off < mv[0] + mv[1] && off + len > mv[0]) return null; P.push({ at: off, d: zero.subarray(0, len) }); }
+    P.sort((a, c) => a.at - c.at); const parts = []; let pos = 0;
+    for (const x of P) { if (x.at < pos) return null; parts.push(file.slice(pos, x.at), x.d); pos = x.at + x.d.length; }
+    parts.push(file.slice(pos));
+    const out = new File(parts, file.name || "Video.mov", { type: file.type || "video/quicktime" });
+    return out.size === N ? out : null;
+  } catch (e) { return null; }
+}
 var chatCrcT = null;
 function chatCrc(a) { // CRC-32 für PNG-Stücke
   if (!chatCrcT) { chatCrcT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; chatCrcT[n] = c >>> 0; } }
@@ -9834,7 +9914,9 @@ function chatPvGo(i, now) { const el = $("#pvMain"); chatPvI = Math.max(0, Math.
 function chatPvMark() {
   const p = chatPvL[chatPvI];
   $("#pvTh").querySelectorAll("[data-pvi]").forEach((b, k) => b.classList.toggle("on", k === chatPvI));
-  $("#pvInfo").textContent = p ? `${p.v ? "Video im Original" : p.anim || (p.blob && p.blob.type === "image/gif") ? "GIF" : "Foto im Original"} · ${p.v ? (p.d ? chatDur(p.d) + " · " : "") : `${p.w} × ${p.h} · `}${chatSize(p.s)}` : "";
+  const tl = $("#pvTools"); tl.hidden = !(p && p.v);
+  if (p && p.v) { const mu = $("#pvMu"); mu.setAttribute("aria-pressed", p.mute ? "true" : "false"); mu.classList.toggle("on", !!p.mute); mu.innerHTML = (p.mute ? CHAT_SPK_OFF : CHAT_SPK_ON) + `<span>${p.mute ? "Ohne Ton" : "Mit Ton"}</span>`; mu.setAttribute("aria-label", p.mute ? "Ton wieder an" : "Ton aus"); }
+  $("#pvInfo").textContent = p ? `${p.v ? "Video im Original" + (p.mute ? " · ohne Ton" : "") : p.anim || (p.blob && p.blob.type === "image/gif") ? "GIF" : "Foto im Original"} · ${p.v ? (p.d ? chatDur(p.d) + " · " : "") : `${p.w} × ${p.h} · `}${chatSize(p.s)}` : "";
 }
 function chatPvClose() {
   const pv = $("#chatPv"); if (!pv) return;
@@ -9842,8 +9924,16 @@ function chatPvClose() {
   if (pv.hidden) return;
   pv.hidden = true; $("#pvMain").innerHTML = ""; $("#pvTh").innerHTML = ""; $("#pvCap").blur();
 }
-function chatPvSend() {
-  if (!chatPvL.length || !chatUid) return;
+var chatPvBusy = false;
+async function chatPvSend() {
+  if (!chatPvL.length || !chatUid || chatPvBusy) return;
+  if (chatPvL.some(p => p.v && p.mute && !p.muted)) { // „Ohne Ton“: die Tonspur vor dem Senden entfernen (das Bild bleibt im Original)
+    chatPvBusy = true; $("#pvGo").disabled = true;
+    try {
+      for (const p of chatPvL) if (p.v && p.mute && !p.muted) { const b = await chatVidMute(p.blob); if (!b) { toast("Den Ton konnte ich bei diesem Video nicht entfernen."); return; } p.blob = b; p.muted = 1; }
+    } finally { chatPvBusy = false; const g = $("#pvGo"); if (g) g.disabled = false; }
+    if (!chatPvL.length || !chatUid) return;
+  }
   const cap = $("#pvCap").value.replace(/\s+/g, " ").trim().slice(0, 500);
   const im = chatPvL.map(p => {
     const k = chatKey("o"), o = { k, w: p.w, h: p.h, s: p.s };
@@ -9881,6 +9971,7 @@ function chatVwSet(i) {
   $("#vwCap").innerHTML = m.x ? esc(m.x) : ""; // V442: Name, Zeit und Größe stehen oben bzw. unter „…“
   if (!x.k || !pg) return;
   const tok = chatVwK + ":" + i, cur = () => chatVwK + ":" + chatVwI === tok;
+  if (x.v && x.p) { const v0 = pg.querySelector("video"); if (v0 && !v0.poster) chatBlobs.load(x.p).then(u => { if (u && cur() && !v0.poster) v0.poster = u; }); } // beim Laden schon das Vorschaubild zeigen
   chatBlobs.load(x.k).then(u => {
     if (!u || !cur()) return;
     const v = pg.querySelector("video");
@@ -10157,14 +10248,34 @@ var chatNet = (() => {
     if (m.f) e.fl = { b: m.f.k, kk: m.f.rk, n: m.f.n, s: m.f.s, ty: m.f.ty };
     return e;
   };
+  // Fortschritt (0…1) großer Fotos, Videos und Dateien: beim Senden je Nachricht, beim Laden je Foto/Video. Die Seite zeigt ihn als Ring.
+  const progM = new Map(), PROG_MIN = 2e6;
+  const prog = (k, f) => { if (f == null) progM.delete(k); else progM.set(k, Math.max(0, Math.min(1, f))); if (typeof chatProgUpd === "function") { try { chatProgUpd(k, f == null ? null : progM.get(k)); } catch (e) {} } };
+  const progress = k => progM.has(k) ? progM.get(k) : null;
+  // Hochladen mit Fortschritt (fetch kann den Upload-Fortschritt nicht melden)
+  const putProg = (path, data, onp) => new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open("PUT", base() + "/v1" + path);
+    x.upload.onprogress = e => { if (e.lengthComputable && e.total) onp(e.loaded / e.total); };
+    x.onload = () => res({ status: x.status }); x.onerror = x.onabort = x.ontimeout = () => rej(new Error("net"));
+    x.send(data);
+  });
   async function uploads(p, m) { // Fotos und Dateien zuerst verschlüsselt hochladen
     const L = []; (m.im || []).forEach(x => { if (x.rk && !x.up) L.push([x, "k", "rk", "up"]); if (x.p && x.rp && !x.upp) L.push([x, "p", "rp", "upp"]); }); if (m.f && m.f.rk && !m.f.up) L.push([m.f, "k", "rk", "up"]);
-    for (const [o, kf, rf, flag] of L) {
-      const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad";
-      let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
-      try { const r = await api("/r/" + p.room + "/b/" + o[kf], { method: "PUT", body: data }); if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net"; } catch (e) { return "net"; }
-    }
-    return "";
+    const B = []; for (const [o, kf] of L) { const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad"; B.push(blob); }
+    const tot = B.reduce((a, b) => a + b.size, 0), big = tot > PROG_MIN && typeof XMLHttpRequest === "function"; let done = 0;
+    if (big) prog(m.k, 0);
+    try {
+      for (let i = 0; i < L.length; i++) {
+        const [o, kf, rf, flag] = L[i], blob = B[i], path = "/r/" + p.room + "/b/" + o[kf];
+        let data; try { data = (await E2E.sealBlob(await blob.arrayBuffer(), o[rf])).data; } catch (e) { return "bad"; }
+        try {
+          const r = big ? await putProg(path, data, f => prog(m.k, (done + f * blob.size) / tot)) : await api(path, { method: "PUT", body: data });
+          if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net";
+        } catch (e) { return "net"; }
+        done += blob.size; if (big) prog(m.k, done / tot);
+      }
+      return "";
+    } finally { if (big) prog(m.k, null); }
   }
   async function flush() {
     if (flushing || state !== "on" || !chatDB) return; flushing = true; let fail = false;
@@ -10222,7 +10333,13 @@ var chatNet = (() => {
       try {
         const p = await pairOf(ref.uid); if (!p) return null;
         const r = await api("/r/" + p.room + "/b/" + k); if (r.status !== 200) return null;
-        const blob = new Blob([await E2E.openBlob(ref.key, await r.arrayBuffer())], { type: ref.ty || "application/octet-stream" });
+        const n = +r.headers.get("content-length") || 0; let buf;
+        if (n > PROG_MIN && r.body && r.body.getReader) { // großes Foto/Video: Stück für Stück, mit Fortschritt
+          const rd = r.body.getReader(), u = new Uint8Array(n); let o = 0; prog(k, 0);
+          try { for (;;) { const { done, value } = await rd.read(); if (done) break; if (o + value.length > n) throw new Error("len"); u.set(value, o); o += value.length; prog(k, o / n); } } finally { prog(k, null); }
+          if (o !== n) return null; buf = u.buffer;
+        } else buf = await r.arrayBuffer();
+        const blob = new Blob([await E2E.openBlob(ref.key, buf)], { type: ref.ty || "application/octet-stream" });
         await chatBlobs.put(k, blob); return blob;
       } catch (e) { return null; } finally { pulls.delete(k); }
     })();
@@ -10335,7 +10452,7 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, usage, progress, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
