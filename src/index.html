@@ -331,7 +331,7 @@ html.covers .cv { display: block; grid-column: 1; grid-row: 1 / span 4; align-se
 .imdb b { font-size: 15px; }
 .imdb .v { display: block; font-size: 10.5px; color: var(--muted); }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; } /* V496: gleicher Abstand wie die Cover im Profil */
 html.prisc .tiles { grid-auto-rows: 1fr; }
 .tile {
   text-align: left; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line);
@@ -774,7 +774,10 @@ html.prisc .rankup.rt3 .ru-card { --rc: #FF4D6D; } html.prisc .rankup.rt4 .ru-ca
 #rankSheet .ov-btn.main, #ruOk, #instSheet .ov-btn.main, #whySheet .ov-btn.main { background: var(--chip); border-color: var(--line); color: var(--ink); }
 /* Abstände (App und Safari): keine Trennlinie über der Liste, schmale Priscilla-Leiste, etwas mehr Luft zwischen den Karten */
 .app .bar { border-bottom: 0; padding-bottom: 4px; }
-.app main { padding-top: 6px; }
+.app main { padding-top: 12px; } /* V496: überall 16px zwischen Suchleiste/Schalter und erster Kachel (vorher 10px) */
+.app .top.pfp + .bar { padding-block: 0; } /* Profil: leere Leiste nimmt keinen Platz – Karte steht 16px unter dem Titel wie die Suchleiste in den anderen Tabs */
+.app .top.pfp + .bar > #prisBar { margin-block: 6px 10px; }
+.app .top.pfp + .bar + main { padding-top: 6px; } /* Kopf hat im Profil 10px Luft unten → 16px bis zur Karte */
 .app .status { min-height: 26px; }
 .status.still { display: none; } /* V454: Genres, News, Profil ohne Zahlenzeile (beim Suchen/Filtern wieder da) */
 .prisbar { margin-top: 2px; padding: 5px 5px 5px 12px; font-size: 13px; border-radius: 999px; }
@@ -1366,6 +1369,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .shelf.pf-row li { flex: none; width: 104px; }
 /* V485: Gemerkt | Gesehen als Umschalter, darunter alle Cover */
 .pf-sw { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; margin: 18px -16px 8px; padding: 8px 16px; background: var(--paper); transition: box-shadow .2s; } .pf-sw[hidden] { display: none; }
+.prog:has(+ .pf-sw:not([hidden])) { margin-bottom: 8px; } .prog + .pf-sw { margin-top: 8px; } /* V496: Karte → Umschalter → Cover je 16px (8px Rand + 8px Leiste) wie oben */
 .pf-sw.stuck { box-shadow: 0 10px 14px -10px rgba(0, 0, 0, .7); }
 .app:not(.standalone) #sc:not(.kb) .pf-sw { top: calc(200px + env(safe-area-inset-top, 0px)); } /* V492: in Safari steht die Seite intern 200px weit „gerollt“ (OFF) – sonst klebte der Umschalter 200px über dem Bildschirm */
 .pf-sw::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: env(safe-area-inset-top, 0px); background: var(--paper); opacity: 0; pointer-events: none; } .pf-sw.stuck::before { opacity: 1; } /* fest oben: Fläche bis unter die Uhr, wie eine iPhone-Leiste */ /* V487: bleibt beim Runterrollen oben stehen – Umschalten ohne Zurückrollen */
@@ -2604,7 +2608,7 @@ html.app .counts { padding-bottom: 8px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V497</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V498</span></span></div>
     <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
