@@ -2029,6 +2029,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-im em { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 11px; background: rgba(0, 0, 0, .46); font-style: normal; font-size: 11px; line-height: 1.3; color: #fff; }
 .pv-pg { position: relative; }
 .pv-pg video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.pv-pg.on .pl { display: none; } /* V470: Video läuft in der Vorschau */
 .pv-info { margin: 0; text-align: center; font-size: 12.5px; color: #B9BDCC; }
 /* Vorschau: „Mit Ton / Ohne Ton“ bei Videos */
 .pv-tools { display: flex; justify-content: center; margin-bottom: 8px; }
@@ -2500,7 +2501,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V469</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V470</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8359,9 +8360,10 @@ function chatBuild() {
     if (at) { if (at.dataset.att === "tip") { chatAttSet(false); $("#chatIn").blur(); $("#cpQ").value = ""; cpSdClose(); chatPickRender(); chatPick.hidden = false; $("#cpList").scrollTop = 0; $("#cpList").querySelectorAll(".cp-rs").forEach(r => { r.scrollLeft = 0; }); chatGifFit(); } else setTimeout(() => chatAttSet(false), 200); return; } // die Auswahl des iPhones öffnet die Beschriftung selbst
     const dx = t.closest("[data-drx]"); if (dx) { if (dx.dataset.drx === "ed") { chatEdEnd(); return; } if (dx.dataset.drx === "re") chatDraft.re = ""; else chatDraft.file = null; chatDraftRender(); return; }
     if (t.closest("[data-pvx]")) { const q = chatPvGif; chatPvClose(); if (q != null) chatGifOpen(q); return; }
-    if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
+    if (t.closest("#pvDel")) { const p = chatPvL.splice(chatPvI, 1)[0]; if (p && p.u) URL.revokeObjectURL(p.u); if (p && p.vu) URL.revokeObjectURL(p.vu); if (chatPvL.length) chatPvShow(Math.min(chatPvI, chatPvL.length - 1)); else chatPvClose(); return; }
     const pi = t.closest("[data-pvi]"); if (pi) { chatPvGo(+pi.dataset.pvi); return; }
     if (t.closest("#pvGo")) { chatPvSend(); return; }
+    { const pg = t.closest("#pvMain .pv-pg.vd"), v = pg && pg.querySelector("video"); if (v) { const p = chatPvL[[...pg.parentNode.children].indexOf(pg)]; if (v.paused) { v.muted = !!(p && p.mute); const r = v.play(); if (r && r.catch) r.catch(() => {}); } else v.pause(); return; } } // V470: Video in der Vorschau abspielen (wie bei Signal)
     if (t.closest("#pvMu")) { const p = chatPvL[chatPvI]; if (p && p.v && !chatPvBusy) { p.mute = !p.mute; chatPvMark(); } return; }
     if (t.closest("[data-vwx]")) { chatVwClose(); return; }
     if (t.closest("#vwRe")) { const k = chatVwK; chatVwClose(); chatReply(k); return; } // V442: Antworten direkt aus der Foto-Ansicht
@@ -10055,27 +10057,71 @@ function chatExifSeg(rot) {
   const d = [0xFF, 0xE1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4D, 0x4D, 0, 0x2A, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, rot, 0, 0, 0, 0, 0, 0];
   return new Uint8Array(d);
 }
-function chatMediaPrep(file) {
+// V470: Größe, Drehung und Länge eines Videos direkt aus der Datei („moov“) – sofort da, ohne dass das iPhone das Video erst laden muss
+async function chatVidInfo(file) {
+  try {
+    const N = file.size; let o = 0, moov = null;
+    for (let k = 0; k < 64 && o + 8 <= N; k++) {
+      const h = new DataView(await file.slice(o, Math.min(N, o + 16)).arrayBuffer());
+      let len = h.getUint32(0), hl = 8; const t = String.fromCharCode(h.getUint8(4), h.getUint8(5), h.getUint8(6), h.getUint8(7));
+      if (len === 1) { if (h.byteLength < 16) break; len = h.getUint32(8) * 4294967296 + h.getUint32(12); hl = 16; } else if (len === 0) len = N - o;
+      if (len < hl || o + len > N) break;
+      if (t === "moov") { moov = [o, len]; break; }
+      o += len;
+    }
+    if (!moov || moov[1] > 64 * 1048576) return null;
+    const b = new Uint8Array(await file.slice(moov[0], moov[0] + moov[1]).arrayBuffer()), dv = new DataView(b.buffer);
+    const kids = (s, e) => { const L = []; for (let i = s; i + 8 <= e;) { let len = dv.getUint32(i), hl = 8; const t = String.fromCharCode(b[i + 4], b[i + 5], b[i + 6], b[i + 7]); if (len === 1) { if (i + 16 > e) break; len = dv.getUint32(i + 8) * 4294967296 + dv.getUint32(i + 12); hl = 16; } else if (len === 0) len = e - i; if (len < hl || i + len > e) break; L.push({ t, s: i + hl, e: i + len }); i += len; } return L; };
+    const top = kids(dv.getUint32(0) === 1 ? 16 : 8, b.length), mv = top.find(x => x.t === "mvhd");
+    let d = 0;
+    if (mv) { const v1 = b[mv.s] === 1, ts = dv.getUint32(mv.s + (v1 ? 20 : 12)), du = v1 ? dv.getUint32(mv.s + 24) * 4294967296 + dv.getUint32(mv.s + 28) : dv.getUint32(mv.s + 16); d = ts ? du / ts : 0; }
+    for (const tr of top.filter(x => x.t === "trak")) {
+      const tk = kids(tr.s, tr.e), th = tk.find(x => x.t === "tkhd"), md = tk.find(x => x.t === "mdia"); if (!th || !md || th.e - th.s < 84) continue;
+      const hd = kids(md.s, md.e).find(x => x.t === "hdlr"); if (!hd || String.fromCharCode(b[hd.s + 8], b[hd.s + 9], b[hd.s + 10], b[hd.s + 11]) !== "vide") continue;
+      let w = Math.round(dv.getUint32(th.e - 8) / 65536), h = Math.round(dv.getUint32(th.e - 4) / 65536);
+      const ma = dv.getInt32(th.e - 44), mb = dv.getInt32(th.e - 40);
+      if (ma === 0 && Math.abs(mb) === 65536) [w, h] = [h, w]; // hochkant gefilmt: das Video ist gedreht gespeichert
+      if (w > 0 && h > 0) return { w, h, d: isFinite(d) && d > 0 && d < 36000 ? d : 0 };
+    }
+  } catch (e) {}
+  return null;
+}
+// Erstes Bild eines Videos als Vorschaubild. Am iPhone lädt ein Video nur, wenn es auf der Seite steht (winzig, unsichtbar);
+// „#t=0.1“ sagt ihm, welches Bild. Klappt das nicht, hilft kurz Abspielen (stumm). Nach höchstens ms ist Schluss.
+function chatVidGrab(file, ms) {
+  return new Promise(res => {
+    const u = URL.createObjectURL(file), v = document.createElement("video"); let fin = false, tried = false;
+    const end = async ok => {
+      if (fin) return; fin = true; clearTimeout(to);
+      const W = v.videoWidth, H = v.videoHeight, d = isFinite(v.duration) ? v.duration : 0; let pv = null;
+      if (ok && W && v.readyState >= 2) { try { pv = await chatThumb(v, W, H); } catch (e) {} }
+      try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+      v.remove(); URL.revokeObjectURL(u); res({ pv, w: W, h: H, d });
+    };
+    const to = setTimeout(() => end(true), ms), grab = () => requestAnimationFrame(() => requestAnimationFrame(() => end(true)));
+    v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.playsInline = true; v.preload = "auto";
+    v.style.cssText = "position:fixed;left:0;top:0;width:4px;height:4px;opacity:.01;pointer-events:none;z-index:-1";
+    v.addEventListener("loadeddata", () => { if (v.currentTime > 0) grab(); else try { v.currentTime = Math.min(.1, (v.duration || 1) / 2); } catch (e) { grab(); } });
+    v.addEventListener("seeked", grab);
+    v.addEventListener("loadedmetadata", () => setTimeout(() => { if (fin || v.readyState >= 2 || tried) return; tried = true; try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }, 700));
+    v.addEventListener("playing", () => { try { v.pause(); } catch (e) {} grab(); });
+    v.addEventListener("error", () => end(false));
+    document.body.append(v); v.src = u + "#t=0.1"; try { v.load(); } catch (e) {}
+  });
+}
+async function chatMediaPrep(file) {
   const isV = /^video\//.test(file.type) || /\.(mp4|mov|m4v|webm)$/i.test(file.name || "");
+  if (isV) { // V470: Vorschau geht sofort auf, das Vorschaubild kommt nach (vorher bis zu 6 Sek. Warten am iPhone)
+    const base = { blob: file, s: file.size, n: file.name || "", v: 1 }, inf = await chatVidInfo(file);
+    if (inf) return Object.assign(base, inf, { pv: null, pvP: chatVidGrab(file, 8000).then(r => r.pv) });
+    const r = await chatVidGrab(file, 8000); // andere Formate: Angaben vom Video selbst
+    if (!r.w && !r.pv) throw new Error("video");
+    return Object.assign(base, { w: r.w || 16, h: r.h || 9, d: r.d || 0, pv: r.pv });
+  }
   return new Promise((res, rej) => {
     const u = URL.createObjectURL(file);
     const done = o => { URL.revokeObjectURL(u); res(Object.assign({ blob: file, s: file.size, n: file.name || "" }, o)); };
-    if (isV) {
-      const v = document.createElement("video"); let fin = false, to = 0;
-      const end = async ok => {
-        if (fin) return; fin = true; clearTimeout(to);
-        const W = v.videoWidth || 16, H = v.videoHeight || 9, d = isFinite(v.duration) ? v.duration : 0; let pv = null;
-        if (ok && v.videoWidth) { try { pv = await chatThumb(v, W, H); } catch (e) {} }
-        try { v.removeAttribute("src"); v.load(); } catch (e) {}
-        done({ v: 1, w: W, h: H, d, pv });
-      };
-      to = setTimeout(() => end(false), 6000);
-      v.muted = true; v.playsInline = true; v.preload = "auto";
-      v.addEventListener("loadeddata", () => { try { v.currentTime = Math.min(.1, (v.duration || 1) / 2); } catch (e) { end(true); } });
-      v.addEventListener("seeked", () => end(true));
-      v.addEventListener("error", () => { if (fin) return; fin = true; clearTimeout(to); URL.revokeObjectURL(u); rej(new Error("video")); });
-      v.src = u; try { v.load(); } catch (e) {}
-    } else {
+    {
       const im = new Image();
       im.onload = async () => { const W = im.naturalWidth, H = im.naturalHeight; let pv = null; const anim = file.type === "image/gif" || file.anim === true; if (!anim && (Math.max(W, H) > 1280 || file.size > 4e5)) { try { pv = await chatThumb(im, W, H); } catch (e) {} } done({ w: W, h: H, pv, anim }); }; // GIFs (auch als bewegtes WebP aus der GIF-Suche) ohne stehende Vorschau: sie laufen dann auch in der Blase
       im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); };
@@ -10093,7 +10139,11 @@ async function chatPhotos(files) {
   for (const f of L.slice(0, Math.max(0, room))) {
     const v = isV(f);
     if (f.size > (v ? CHAT_VID_MAX : 50 * 1048576)) { if (v) bigV++; else big++; continue; }
-    try { const p = await chatMediaPrep(v ? await chatVidClean(f) : await chatClean(f)); p.u = p.pv ? URL.createObjectURL(p.pv) : p.v ? "" : URL.createObjectURL(p.blob); chatPvL.push(p); } catch (e) { bad++; }
+    try {
+      const p = await chatMediaPrep(v ? await chatVidClean(f) : await chatClean(f)); p.u = p.pv ? URL.createObjectURL(p.pv) : p.v ? "" : URL.createObjectURL(p.blob);
+      if (p.v) { p.vu = URL.createObjectURL(p.blob); if (p.pvP) p.pvP.then(pv => chatPvThumb(p, pv)); } // das Video selbst zeigt in der Vorschau sein erstes Bild, bis das Vorschaubild da ist
+      chatPvL.push(p);
+    } catch (e) { bad++; }
   }
   if (!chatUid) { chatPvClose(); return; }
   if (L.length > room) toast("Höchstens 10 auf einmal.");
@@ -10106,7 +10156,10 @@ async function chatPhotos(files) {
 function chatPvShow(i) {
   const pv = $("#chatPv"), f = chatF(); if (!f) return;
   $("#pvTo").textContent = "an " + f.name;
-  $("#pvMain").innerHTML = chatPvL.map(p => `<div class="pv-pg">${p.u ? `<img src="${p.u}" alt="" draggable="false">` : ""}${p.v ? `<span class="pl">${CHAT_IC.play}</span>` : ""}</div>`).join("");
+  $("#pvMain").innerHTML = chatPvL.map(p => `<div class="pv-pg${p.v ? " vd" : ""}">${p.v && p.vu ? `<video src="${p.vu}#t=0.001" muted playsinline preload="auto"${p.u ? ` poster="${p.u}"` : ""}></video>` : p.u ? `<img src="${p.u}" alt="" draggable="false">` : ""}${p.v ? `<span class="pl">${CHAT_IC.play}</span>` : ""}</div>`).join("");
+  $("#pvMain").querySelectorAll(".pv-pg").forEach((pg, k) => { const v = pg.querySelector("video"), p = chatPvL[k]; if (!v) return;
+    v.addEventListener("loadeddata", () => { if (!p.pv && !p.pvT && v.videoWidth) { p.pvT = 1; chatThumb(v, v.videoWidth, v.videoHeight).then(b => chatPvThumb(p, b), () => {}); } }); // Ersatz: Vorschaubild aus dem sichtbaren Video
+    v.addEventListener("play", () => pg.classList.add("on")); v.addEventListener("pause", () => pg.classList.remove("on")); v.addEventListener("ended", () => pg.classList.remove("on")); });
   $("#pvTh").innerHTML = (chatPvL.length > 1 ? chatPvL.map((p, k) => `<button type="button" data-pvi="${k}" aria-label="${p.v ? "Video" : "Foto"} ${k + 1}">${p.u ? `<img src="${p.u}" alt="">` : ""}</button>`).join("") : "") + (chatPvL.length < 10 ? `<label for="chatFP" role="button" tabindex="0" class="pv-add" aria-label="Weitere hinzufügen">+</label>` : "");
   if (chatPvL.length !== 1) chatPvGif = null;
   const gif = chatPvGif != null, xb = pv.querySelector("[data-pvx]"); xb.innerHTML = gif ? CHAT_IC.back : CHAT_IC.x; xb.setAttribute("aria-label", gif ? "Zurück zur GIF-Suche" : "Abbrechen"); // aus der GIF-Suche: Pfeil zurück statt ✕, kein „weitere hinzufügen“
@@ -10119,14 +10172,23 @@ function chatPvShow(i) {
 function chatPvGo(i, now) { const el = $("#pvMain"); chatPvI = Math.max(0, Math.min(chatPvL.length - 1, i)); el.scrollTo({ left: chatPvI * el.clientWidth, behavior: now ? "auto" : "smooth" }); chatPvMark(); }
 function chatPvMark() {
   const p = chatPvL[chatPvI];
+  $("#pvMain").querySelectorAll(".pv-pg").forEach((pg, k) => { const v = pg.querySelector("video"); if (!v) return; if (k !== chatPvI && !v.paused) v.pause(); if (k === chatPvI && p) v.muted = !!p.mute; });
   $("#pvTh").querySelectorAll("[data-pvi]").forEach((b, k) => b.classList.toggle("on", k === chatPvI));
   const tl = $("#pvTools"); tl.hidden = !(p && p.v);
   if (p && p.v) { const mu = $("#pvMu"); mu.setAttribute("aria-pressed", p.mute ? "true" : "false"); mu.classList.toggle("on", !!p.mute); mu.innerHTML = (p.mute ? CHAT_SPK_OFF : CHAT_SPK_ON) + `<span>${p.mute ? "Ohne Ton" : "Mit Ton"}</span>`; mu.setAttribute("aria-label", p.mute ? "Ton wieder an" : "Ton aus"); }
   $("#pvInfo").textContent = p ? `${p.v ? "Video im Original" + (p.mute ? " · ohne Ton" : "") : p.anim || (p.blob && p.blob.type === "image/gif") ? "GIF" : "Foto im Original"} · ${p.v ? (p.d ? chatDur(p.d) + " · " : "") : `${p.w} × ${p.h} · `}${chatSize(p.s)}` : "";
 }
+// Vorschaubild eines Videos ist da (kommt nach): in der Vorschau und unten in der Leiste eintragen
+function chatPvThumb(p, pv) {
+  if (!pv || p.pv) return; p.pv = pv;
+  const i = chatPvL.indexOf(p); if (i < 0) return;
+  if (p.u) URL.revokeObjectURL(p.u); p.u = URL.createObjectURL(pv);
+  const pg = $("#pvMain").children[i], v = pg && pg.querySelector("video"); if (v) v.poster = p.u;
+  const tb = $("#pvTh").querySelector(`[data-pvi="${i}"]`); if (tb) tb.innerHTML = `<img src="${p.u}" alt="">`;
+}
 function chatPvClose() {
   const pv = $("#chatPv"); if (!pv) return;
-  chatPvL.forEach(p => { if (p.u) URL.revokeObjectURL(p.u); }); chatPvL = []; chatPvI = 0; chatPvGif = null;
+  chatPvL.forEach(p => { if (p.u) URL.revokeObjectURL(p.u); if (p.vu) URL.revokeObjectURL(p.vu); }); chatPvL = []; chatPvI = 0; chatPvGif = null;
   if (pv.hidden) return;
   pv.hidden = true; $("#pvMain").innerHTML = ""; $("#pvTh").innerHTML = ""; $("#pvCap").blur();
 }
@@ -10140,12 +10202,19 @@ async function chatPvSend() {
     } finally { chatPvBusy = false; const g = $("#pvGo"); if (g) g.disabled = false; }
     if (!chatPvL.length || !chatUid) return;
   }
+  const wait = chatPvL.filter(p => p.v && !p.pv && p.pvP);
+  if (wait.length) { // Vorschaubild noch nicht fertig: kurz darauf warten (höchstens 1,5 Sek.), damit der Freund nicht nur ein schwarzes Feld sieht
+    chatPvBusy = true; $("#pvGo").disabled = true;
+    try { await Promise.race([Promise.all(wait.map(p => p.pvP.then(pv => chatPvThumb(p, pv)))), new Promise(r => setTimeout(r, 1500))]); } finally { chatPvBusy = false; const g = $("#pvGo"); if (g) g.disabled = false; }
+    if (!chatPvL.length || !chatUid) return;
+  }
   const cap = $("#pvCap").value.replace(/\s+/g, " ").trim().slice(0, 500);
   const im = chatPvL.map(p => {
     const k = chatKey("o"), o = { k, w: p.w, h: p.h, s: p.s };
     if (CHAT_REAL) { o.rk = chatRk(); o.ty = p.blob.type || "image/jpeg"; }
     chatBlobs.put(k, p.blob);
     if (p.pv) { o.p = CHAT_REAL ? E2E.id() : k + "p"; if (CHAT_REAL) o.rp = chatRk(); chatBlobs.put(o.p, p.pv); chatBlobs.adopt(o.p, p.u); } else if (p.u) chatBlobs.adopt(k, p.u);
+    if (p.vu) { if (p.v && !p.muted && !chatBlobs.url(k)) chatBlobs.adopt(k, p.vu); else URL.revokeObjectURL(p.vu); } // das Video selbst: gleich zum Ansehen bereit (ohne Ton: das alte mit Ton weg)
     if (p.v) { o.v = 1; o.d = Math.round(p.d || 0); }
     if (p.n) o.n = p.n.slice(0, 80);
     return o;
