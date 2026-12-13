@@ -8973,7 +8973,7 @@ function chatSuRender() {
     return;
   }
   const li = (a, b) => `<div class="su-li"><i>${CHAT_OK}</i><div><b>${a}</b><span>${b}</span></div></div>`;
-  const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos seht nur ihr beide.</p><div class="su-ls">${li("Ohne Handynummer", "Dein Konto reicht, kein Adressbuch nötig.")}${li("AES-256 verschlüsselt", "Schon auf deinem Handy, bevor etwas gesendet wird.")}${li("Kein Meta, keine Werbung", "Kein Konzern dahinter, keine KI im Chat.")}${li("Kein Zugriff für Dritte", "Der Server kann nichts lesen und speichert keine Namen.")}</div>`;
+  const about = `<span class="su-ring">${CHAT_LOCK}</span><h3 class="su-h" id="suH">Ende-zu-Ende verschlüsselt</h3><p class="su-sub" id="suSub">Nachrichten und Fotos seht nur ihr beide.</p><div class="su-ls">${li("Ohne Handynummer", "Hier reicht dein Konto, kein Adressbuch.")}${li("AES-256 verschlüsselt, kein Meta, keine Werbung", "Kein Konzern dahinter, keine KI.")}${li("Kein Zugriff für Dritte", "Server weiß nichts. Er kann nichts lesen und speichert keine Namen.")}</div>`;
   if (s.mode === "bell") { // einmal nach dem Einrichten: Mitteilungen einschalten?
     el.className = "su";
     el.innerHTML = hd + `<span class="su-ring">${ic('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/>')}</span><h3 class="su-h">Mitteilungen einschalten?</h3><p class="su-sub">Dann siehst du sofort, wenn dir jemand schreibt – auch wenn die App zu ist.</p><div class="su-pin su-bell"><button type="button" class="su-go" id="suBellOn">Einschalten</button><button type="button" class="su-alt su-fg" id="suBellNo">Später</button></div>`;
