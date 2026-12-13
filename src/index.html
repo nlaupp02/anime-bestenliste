@@ -2616,7 +2616,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V504</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V505</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5077,9 +5077,15 @@ const CR_TIME = {
   213658: ["Sun 09:00 UTC", "2027-01-10"], // Ace of the Diamond, Stand 11.12.2026
   178868: ["Wed 15:15 UTC", "2026-12-16"] // Magic Knight Rayearth (2026), Teil 1 endete am 9.12., Teil 2 ab 6.1.2027: Zeit erst eintragen, wenn bestätigt, Stand 11.12.2026
 };
+// V503: Netflix-Zeiten der Titel, die es nur auf Netflix gibt (NF_ONLY), gleicher Aufbau wie CR_TIME und von denselben geplanten
+// Aufgaben gepflegt. Netflix stellt eine Folge weltweit zur selben Zeit ein, mit Untertiteln. Stand 13.12.2026.
+const NF_TIME = {
+  189123: ["Sun 08:00 UTC", "2027-01-10"], // Blue Box (Staffel 2), Stand 13.12.2026
+  213805: ["Thu 15:30 UTC", "2027-01-07"] // The Ramparts of Ice (Staffel 2), Stand 13.12.2026
+};
 const WD_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 function crAt(at, mid) {
-  const c = CR_TIME[mid]; if (!c || at > Date.parse(c[1] + "T00:00:00Z")) return 0;
+  const c = CR_TIME[mid] || NF_TIME[mid]; if (!c || at > Date.parse(c[1] + "T00:00:00Z")) return 0;
   const [wd, hhmm, tz] = c[0].split(" "); if (tz !== "UTC" || !hhmm) return 0;
   const [h, mi] = hhmm.split(":").map(Number), base = at - 3600e3, d = new Date(base);
   for (let k = 0; k < 3; k++) {
