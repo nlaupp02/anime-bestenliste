@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary">
 <!-- V417: Suchmaschinen sollen die App nicht aufnehmen – sie ist nur für Leute mit dem Link. Die Vorschau beim Teilen (WhatsApp) bleibt, die kommt aus den og:-Angaben oben -->
 <meta name="robots" content="noindex, nofollow">
-<title>Die besten Animes auf Crunchyroll</title>
+<title>Die besten Animes</title>
 <!-- Mit den Cover-Servern schon beim Start verbinden: die ersten Cover kommen schneller -->
 <link rel="preconnect" href="https://s4.anilist.co">
 <link rel="preconnect" href="https://cdn.myanimelist.net">
@@ -2501,6 +2501,39 @@ html:not(.app) .dt { max-width: 560px; }
 .nw-sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
 .nw-sw[aria-checked="true"] i { background: var(--gold); border-color: var(--gold); }
 .nw-sw[aria-checked="true"] i::after { transform: translateX(18px); background: var(--on-gold); }
+
+/* V485: Netflix – Knöpfe je Plattform in der App-Farbe, Punkte in der Zahlenzeile oben */
+.pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #F47521; margin-right: 6px; vertical-align: 1px; flex: none; }
+.pdot.nf { background: #E50914; }
+.foot .btn.pcr, .foot .btn.pnf { font-weight: 700; }
+.foot .btn.pcr { color: #FF8F45; background: rgba(244,117,33,.13); border-color: rgba(244,117,33,.55); }
+.foot .btn.pnf { color: #FF5A62; background: rgba(229,9,20,.14); border-color: rgba(229,9,20,.6); }
+@media (hover: hover) { .foot .btn.pcr:hover { background: rgba(244,117,33,.2); color: #FF8F45; } .foot .btn.pnf:hover { background: rgba(229,9,20,.2); color: #FF5A62; } }
+/* Auswahl für Titel auf beiden Plattformen */
+.ws-ov { position: fixed; inset: 0; z-index: 9000; }
+.ws-ov[hidden] { display: none; }
+.ws-bg { position: absolute; inset: 0; background: rgba(5, 6, 12, .55); opacity: 0; transition: opacity .25s ease; }
+.ws-sh { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 40px rgba(0, 0, 0, .45); transform: translateY(105%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+html:not(.app) .ws-sh { max-width: 520px; margin: 0 auto; }
+.ws-ov.on .ws-bg { opacity: 1; } .ws-ov.on .ws-sh { transform: none; }
+.ws-grab { display: block; width: 38px; height: 5px; border-radius: 3px; background: var(--line); margin: 2px auto 14px; }
+.ws-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.ws-hd img, .ws-hd .ph { width: 46px; height: 65px; border-radius: 7px; object-fit: cover; flex: none; background: var(--chip); }
+.ws-hd b { display: block; font-size: 18px; color: var(--ink); line-height: 1.25; }
+.ws-hd small { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.ws-row { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 14px; background: var(--chip); color: var(--ink); text-decoration: none; margin-bottom: 10px; -webkit-tap-highlight-color: transparent; }
+.ws-row:active { opacity: .7; }
+.ws-row b { flex: 1; font-size: 16.5px; }
+.ws-ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+.ws-ic svg { width: 17px; height: 17px; }
+.ws-row.c .ws-ic { background: rgba(244, 117, 33, .16); color: #FF8F45; }
+.ws-row.n .ws-ic { background: rgba(229, 9, 20, .16); color: #FF5A62; }
+.ws-go { font-size: 14px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); }
+.ws-cx { display: block; width: 100%; margin-top: 2px; padding: 13px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+/* Kopf: ohne „auf Crunchyroll“ ist die Überschrift einzeilig – der Stempel steht neben der Zahlenzeile */
+html.app h1 .seal { width: 34px; height: 46px; font-size: 15px; bottom: -47px; }
+html.app .counts { padding-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -2560,8 +2593,8 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V484</span></span></div>
-    <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V485</span></span></div>
+    <h1>Die besten Animes<span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     <details class="why"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg>So entsteht die Wertung<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="why-body"><p>Basiert auf <b>MyAnimeList</b> und <b>IMDb</b>. Eine KI prüft Story, Figuren, Animation und Ende sowie Füllerfolgen und Längen.</p><p class="scale-txt">Ab 9 herausragend · ab 8 sehr gut · ab 7 gut</p><div class="scale2"><span><i class="mini top">9</i>herausragend</span><span><i class="mini mid">8</i>sehr gut</span><span><i class="mini low">7</i>gut</span></div></div></details>
@@ -2866,7 +2899,7 @@ const DATA = [
 ["Death Note","S","Thriller|Mystery|Krimi",8.7,8.9,504,"de","37 Folgen","Der Schüler Light Yagami findet ein Notizbuch: Wessen Namen man hineinschreibt, der stirbt. Light will damit die Welt von Verbrechern befreien, doch der geniale Detektiv L kommt ihm auf die Spur. Ein packendes Duell zweier Genies.","Die erste Hälfte ist am stärksten.","death note light yagami","dn","Death Note"],
 ["Mob Psycho 100", "S", "Action|Comedy", 8.8, 8.5, 73, "de", "3 Staffeln · 37 Folgen", "Mob ist ein schüchterner Junge mit gewaltigen Psychokräften, die er lieber unterdrückt. Er jobbt für einen Hochstapler, der sich als Geisterjäger ausgibt. Wilde Animation und überraschend viel Herz.", "Vom Autor von One Punch Man.", "mob psycho", "herz", "Mob Psycho 100"],
 ["Re:Zero", "S", "Isekai|Fantasy|Thriller", 8.5, 8.3, 99, "de", "4 Staffeln · 85 Folgen", "Subaru landet in einer Fantasywelt und stellt fest, dass er nach jedem Tod an einen früheren Punkt zurückgesetzt wird. Er muss immer wieder sterben, um die Menschen zu retten, die ihm wichtig sind. Hart und psychologisch.", "Teils sehr brutal.", "re zero rezero", "dn", "Re:Zero"],
-["One Piece", "S", "Abenteuer|Action|Comedy", 8.5, 9, 370, "sub", "über 1.180 Folgen", "Ruffy will König der Piraten werden und sammelt eine bunte Crew um sich. Ein gigantisches Abenteuer mit großem Herz und starkem Weltenbau.", "Ein paar zähe Stellen und Füller. Spätestens ab Folge 31 bist du drin.", "one piece ruffy", "", "One Piece"],
+["One Piece","S","Abenteuer|Action|Comedy",8.5,9,370,"teil","über 1.180 Folgen","Ruffy will König der Piraten werden und sammelt eine bunte Crew um sich. Ein gigantisches Abenteuer mit großem Herz und starkem Weltenbau.","Ein paar zähe Stellen und Füller. Spätestens ab Folge 31 bist du drin. Auf Netflix die ersten Staffeln mit deutschem Ton, dort gibt es auch das Special „Fan Letter“ (25 Minuten, nur mit Untertiteln) – sehr sehenswert.","one piece ruffy","","One Piece"],
 ["Fruits Basket","S","Drama|Romance|Fantasy",8.8,8.5,14,"de","3 Staffeln · 63 Folgen","Die Waise Tohru zieht bei der Familie Soma ein. Deren Mitglieder verwandeln sich in Tiere des chinesischen Tierkreises, wenn man sie umarmt. Hinter dem Fluch steckt ein schweres Familiendrama.","Gemeint ist die Neuverfilmung von 2019. Staffel 1 nur mit Untertiteln, ab Staffel 2 auf Deutsch.","fruits basket","herz","Fruits Basket"],
 ["Demon Slayer: Kimetsu no Yaiba","S","Action|Fantasy",8.5,8.5,240,"de","5 Staffeln · 63 Folgen","Dämonen haben Tanjiros Familie getötet und seine Schwester Nezuko in einen Dämon verwandelt. Er wird Dämonenjäger, um sie zu retten. Die Kampfszenen gehören zum Spektakulärsten, was Anime zu bieten hat.","Danach geht es mit dem Film Infinity Castle weiter.","kimetsu no yaiba","","Demon Slayer"],
 ["Demon Slayer: Infinity Castle","F","Action|Fantasy",8.7,8.3,88,"de","Film · 2 Std. 35 Min.","Der Auftakt zum Finale: Die Dämonenjäger werden in die endlose Festung der Oberdämonen gezogen. Die Kämpfe gehören zum Besten, was je animiert wurde.","Setzt die Serie voraus.","kimetsu no yaiba film","kurz","Demon Slayer Infinity Castle"],
@@ -2887,7 +2920,7 @@ const DATA = [
 ["One Punch Man","S","Action|Comedy",7.7,8.6,232,"de","3 Staffeln · 36 Folgen","Saitama besiegt jeden Gegner mit einem einzigen Schlag und langweilt sich deshalb zu Tode. Eine Parodie auf Superhelden mit einigen der besten Kämpfe überhaupt.","Staffel 1 ist die beste.","one punch man saitama","","One Punch Man"],
 ["Grand Blue Dreaming", "S", "Comedy", 8.4, 7.9, 7.4, "sub", "3 Staffeln · 36 Folgen", "Iori will ein entspanntes Studentenleben und landet in einem Tauchclub, der vor allem trinkt und sich auszieht. Eine der lustigsten Comedys überhaupt.", "Viel nackte Haut, aber nur als Gag.", "grand blue", "chill", "Grand Blue"],
 ["Mushoku Tensei","S","Isekai|Fantasy|Abenteuer",8.4,8.2,66,"de","3 Staffeln · 63 Folgen","Ein gescheiterter Mann wird als Rudeus in eine Fantasywelt wiedergeboren und nimmt sich vor, dieses Leben nicht zu verschwenden. Riesiger, detailreicher Weltenbau.","Der Hauptcharakter ist anfangs oft unangenehm. Das ist gewollt, schreckt aber manche ab.","jobless reincarnation","","Mushoku Tensei"],
-["JoJo's Bizarre Adventure", "S", "Action|Abenteuer", 8.4, 8.6, 58, "de", "Teil 1 bis 5 · 155 Folgen", "Generationen der Familie Joestar kämpfen gegen übernatürliche Feinde, später mit Geisterwesen namens Stands. Exzentrisch, kreativ und voller cleverer Kämpfe.", "Teil 1 wirkt altmodisch, ab Teil 2 geht es richtig los. Golden Wind (Teil 5) nur mit Untertiteln, Stone Ocean fehlt auf Crunchyroll.", "jojo", "", "JoJo's Bizarre Adventure"],
+["JoJo's Bizarre Adventure","S","Action|Abenteuer",8.4,8.6,58,"de","Teil 1 bis 5 · 155 Folgen","Generationen der Familie Joestar kämpfen gegen übernatürliche Feinde, später mit Geisterwesen namens Stands. Exzentrisch, kreativ und voller cleverer Kämpfe.","Teil 1 wirkt altmodisch, ab Teil 2 geht es richtig los. Golden Wind (Teil 5) nur mit Untertiteln, Teil 6 (Stone Ocean) und Teil 7 (Steel Ball Run) gibt es auf Netflix, beide auf Deutsch.","jojo","","JoJo's Bizarre Adventure"],
 ["Lord of the Mysteries","S","Mystery|Fantasy|Horror",8.4,8.6,17,"de","13 Folgen","Ein Mann erwacht im Körper von Klein Moretti in einer viktorianischen Steampunk-Welt. Mit Zaubertränken erlangt er Kräfte und gerät zwischen Geheimbünde und kosmischen Horror.","","guimi zhi zhu","dn|kurz","Lord of the Mysteries"],
 ["Nichijou – Das ganz normale Leben","S","Comedy|Slice of Life",8.3,8.3,4.7,"sub","26 Folgen","Alltag von Schülerinnen, einem Roboter-Mädchen und einer sprechenden Katze. Banale Situationen eskalieren in völlig übertriebene Action.","Auf Crunchyroll nur mit englischen Untertiteln. Absurder Humor, der nicht jedem liegt.","nichijou my ordinary life","chill","Nichijou"],
 ["To Your Eternity", "S", "Fantasy|Drama", 8.1, 8.2, 13, "de", "3 Staffeln · 62 Folgen", "Ein unsterbliches Wesen wird auf die Erde geschickt. Es lernt, indem es die Gestalt der Menschen annimmt, die es trifft und wieder verliert. Tieftraurig und philosophisch.", "Staffel 1 ist die stärkste.", "fumetsu no anata e", "herz", "To Your Eternity"],
@@ -2903,8 +2936,8 @@ const DATA = [
 ["Konosuba", "S", "Comedy|Isekai", 8.1, 7.8, 23, "de", "3 Staffeln · 31 Folgen", "Kazuma stirbt auf peinliche Weise und landet in einer Fantasywelt mit der nutzlosesten Heldentruppe, die man sich vorstellen kann. Sehr witzige Parodie auf Isekai-Geschichten.", "Der Film Legend of Crimson spielt zwischen Staffel 2 und 3 und ist auch auf Crunchyroll. Staffel 3 nur mit Untertiteln.", "kono subarashii sekai", "chill", "Konosuba"],
 ["Aoashi","S","Sport|Drama",8.1,8.1,4.9,"de","2 Staffeln, Staffel 2 läuft gerade","Der talentierte, aber ungeschliffene Ashito wird in die Jugendakademie eines Profiklubs geholt. Ein Fußball-Anime, der echte Taktik erklärt.","","ao ashi fussball","","Aoashi"],
 ["Horimiya", "S", "Romance|Slice of Life", 8.1, 8.0, 28, "de", "2 Staffeln · 26 Folgen", "Die beliebte Hori und der stille Miyamura entdecken die geheime Seite des jeweils anderen. Eine schnell erzählte Liebesgeschichte ohne künstliches Drama.", "Staffel 2 zeigt Szenen, die in Staffel 1 fehlten.", "horimiya", "chill|herz", "Horimiya"],
-["My Teen Romantic Comedy SNAFU","S","Romance|Comedy|Drama",8.1,8,14,"sub","3 Staffeln · 38 Folgen","Der zynische Einzelgänger Hachiman muss einem Schulclub beitreten, der anderen Schülern hilft. Klug geschriebenes Drama über Freundschaft und Selbstbetrug.","Staffel 2 und 3 werden deutlich besser.","oregairu","","My Teen Romantic Comedy SNAFU"],
-["Naruto Shippuden", "S", "Action|Abenteuer", 7.8, 8.7, 233, "sub", "500 Folgen", "Naruto kehrt nach zwei Jahren Training zurück, um seinen Freund Sasuke zurückzuholen und sein Ninja-Dorf zu schützen.", "Erst Naruto schauen. Rund 200 Folgen sind Füller, die kannst du überspringen.", "naruto", "", "Naruto Shippuden"],
+["My Teen Romantic Comedy SNAFU","S","Romance|Comedy|Drama",8.1,8,14,"de","3 Staffeln · 38 Folgen","Der zynische Einzelgänger Hachiman muss einem Schulclub beitreten, der anderen Schülern hilft. Klug geschriebenes Drama über Freundschaft und Selbstbetrug.","Staffel 2 und 3 werden deutlich besser. Auf Netflix alle drei Staffeln auf Deutsch.","oregairu","","My Teen Romantic Comedy SNAFU"],
+["Naruto Shippuden","S","Action|Abenteuer",7.8,8.7,233,"teil","500 Folgen","Naruto kehrt nach zwei Jahren Training zurück, um seinen Freund Sasuke zurückzuholen und sein Ninja-Dorf zu schützen.","Erst Naruto schauen. Rund 200 Folgen sind Füller, die kannst du überspringen. Auf Netflix mit deutschem Ton.","naruto","","Naruto Shippuden"],
 ["Hell's Paradise","S","Action|Fantasy|Horror",8.1,8.1,34,"de","2 Staffeln · 25 Folgen","Der zum Tode verurteilte Ninja Gabimaru bekommt eine Chance auf Begnadigung: Er soll auf einer mysteriösen Insel das Elixier des ewigen Lebens finden. Dort warten Monster und andere Verurteilte.","Sehr blutig und brutal.","jigokuraku","","Hell's Paradise"],
 ["Food Wars!","S","Comedy",7.8,8.0,15,"de","4 Staffeln · 62 Folgen","Soma will den Imbiss seines Vaters übernehmen und landet an einer Elite-Kochschule, an der Kochduelle über alles entscheiden.","Die Reaktionen auf das Essen sind sehr freizügig inszeniert. Staffel 3 fehlt auf Crunchyroll.","shokugeki no soma","chill","Food Wars"],
 ["Kill la Kill","S","Action|Comedy",8,7.8,20,"sub","24 Folgen","Ryuko sucht den Mörder ihres Vaters an einer Schule, an der Uniformen Superkräfte verleihen. Überdreht, laut und völlig übertrieben.","Auf Crunchyroll nur mit englischen Untertiteln. Viel bewusst überzogener Fanservice.","kill la kill","","Kill la Kill"],
@@ -2952,7 +2985,7 @@ const EXTRA = [
 ["Free!", "S", "Sport|Drama|Comedy", 7.4, 7.3, 4.4, "de", "3 Staffeln · 38 Folgen", "Haruka lebt fürs Schwimmen und gründet mit alten Freunden einen Schwimmclub an seiner Oberschule. Locker, freundschaftlich und mit viel Wasser.", "Die ersten beiden Staffeln nur mit Untertiteln, Staffel 3 auf Deutsch.", "free schwimmen iwatobi", "", "Free!", "GRDQV2VWY/free"],
 ["SK8 the Infinity", "S", "Sport|Comedy|Action", 8.0, 8.0, 6.5, "sub", "13 Folgen", "Reki bringt dem Neuen Langa das Skateboarden bei. Bald fahren beide bei illegalen Nachtrennen auf einer verlassenen Mine mit. Bunt, schnell und gut gelaunt.", "", "sk8 skateboard", "chill|kurz", "SK8 the Infinity", "G5PHNM434/sk8-the-infinity"],
 ["Captain Tsubasa", "S", "Sport|Drama", 7.8, 8.1, 3.1, "de", "39 Folgen (nur Staffel 2)", "Das Fußballwunder Tsubasa will Weltmeister werden. Die Neuauflage von 2018 des Klassikers, den viele als „Die tollen Fußballstars“ kennen.", "Auf Crunchyroll gibt es nur die zweite Staffel von 2023 (Junior-Youth-Arc), die 52 Folgen der ersten fehlen.", "captain tsubasa fussball die tollen fussballstars", "", "Captain Tsubasa", "GZJH3D7G9/captain-tsubasa-2018"],
-["EyeShield 21", "S", "Sport|Comedy|Action", 7.8, 7.5, 1, "sub", "145 Folgen", "Der schüchterne Laufbursche Sena ist unglaublich schnell und wird deshalb heimlich zum Star eines American-Football-Teams. Klassiker mit viel Humor.", "Auf Crunchyroll nur mit englischen Untertiteln.", "eyeshield 21 american football", "", "EyeShield 21", "GRE5KGN36/eyeshield-21"],
+["EyeShield 21","S","Sport|Comedy|Action",7.8,7.5,1,"teil","145 Folgen","Der schüchterne Laufbursche Sena ist unglaublich schnell und wird deshalb heimlich zum Star eines American-Football-Teams. Klassiker mit viel Humor.","Auf Crunchyroll nur mit englischen Untertiteln. Auf Netflix die ersten 36 Folgen mit deutschem Ton.","eyeshield 21 american football","","EyeShield 21","GRE5KGN36/eyeshield-21"],
 ["Oblivion Battery", "S", "Sport|Comedy", 7.5, 7.5, 0.45, "sub", "12 Folgen", "Ein einst gefürchtetes Baseball-Duo landet an einer ganz normalen Schule. Der Fänger hat sein Gedächtnis verloren und benimmt sich seitdem wie ein Komiker.", "", "boukyaku battery baseball", "chill|kurz", "Oblivion Battery", "GXJHM3GDX/oblivion-battery"],
 ["Moriarty the Patriot", "S", "Krimi|Historie|Thriller", 8.1, 8.0, 6.1, "sub", "2 Staffeln · 25 Folgen", "Im viktorianischen England plant der junge William James Moriarty Verbrechen gegen eine korrupte Oberschicht. Die Welt von Sherlock Holmes aus Sicht seines berühmtesten Gegners.", "Für Death-Note-Fans: ein genialer Verbrecher als Hauptfigur.", "yuukoku no moriarty sherlock", "dn", "Moriarty the Patriot", "GXJHM379D/moriarty-the-patriot"],
 ["Bungou Stray Dogs", "S", "Action|Krimi|Mystery", 7.8, 7.8, 14, "sub", "4 Staffeln · 49 Folgen", "Der verstoßene Waise Atsushi landet bei einer Detektei, deren Mitglieder übernatürliche Kräfte haben, alle benannt nach berühmten Schriftstellern. Kriminalfälle, Mafia und schräger Humor.", "Staffel 3 fehlt auf Crunchyroll.", "bungo stray dogs", "", "Bungou Stray Dogs", "GR5VXQ8PR/bungo-stray-dogs"],
@@ -2976,7 +3009,7 @@ const EXTRA = [
 ["Laid-Back Camp", "S", "Slice of Life|Comedy", 8.2, 8.1, 2.5, "sub", "3 Staffeln · 37 Folgen", "Rin zeltet am liebsten allein im Winter, bis die quirlige Nadeshiko auftaucht. Zelten, Kochen und schöne Landschaften: pure Entspannung.", "Danach gibt es noch einen Film.", "yuru camp", "chill", "Laid-Back Camp", "GRWEW95KR/laid-back-camp"],
 ["Skip and Loafer", "S", "Slice of Life|Romance|Comedy", 8.2, null, null, "sub", "12 Folgen", "Mitsumi kommt vom Land an eine Elite-Oberschule in Tokio und will alles perfekt planen. Stattdessen findet sie chaotische, liebenswerte Freunde. Herzerwärmend und lustig.", "", "skip to loafer", "chill|herz|kurz", "Skip and Loafer", "G9VHN9185/skip-and-loafer"],
 ["Bocchi the Rock!", "S", "Comedy|Slice of Life", 8.7, 8.3, 9.7, "sub", "12 Folgen", "Hitori spielt fantastisch Gitarre, ist aber so schüchtern, dass sie kaum mit Menschen reden kann. Dann landet sie in einer Schülerband. Eine der witzigsten Serien der letzten Jahre.", "", "bocchi the rock band", "chill|kurz", "Bocchi the Rock", "GXJHM3P19/bocchi-the-rock"],
-["My Love Story with Yamada-kun at Lv999", "S", "Romance|Comedy", 7.7, 7.6, 7.4, "sub", "13 Folgen", "Nach einer Trennung lernt die Studentin Akane in ihrem Online-Spiel den wortkargen Profispieler Yamada kennen. Süße, ruhige Liebeskomödie.", "", "yamada-kun lv999 koi wo suru", "chill|kurz", "Yamada-kun Lv999", "GNVHKNPQ7/my-love-story-with-yamada-kun-at-lv999"],
+["My Love Story with Yamada-kun at Lv999","S","Romance|Comedy",7.7,7.6,7.4,"de","13 Folgen","Nach einer Trennung lernt die Studentin Akane in ihrem Online-Spiel den wortkargen Profispieler Yamada kennen. Süße, ruhige Liebeskomödie.","Auf Netflix auf Deutsch, auf Crunchyroll nur mit Untertiteln.","yamada-kun lv999 koi wo suru","chill|kurz","Yamada-kun Lv999","GNVHKNPQ7/my-love-story-with-yamada-kun-at-lv999"],
 ["The Ancient Magus' Bride", "S", "Fantasy|Romance|Drama", 7.8, 7.6, 5.3, "de", "2 Staffeln · 48 Folgen", "Die einsame Chise wird auf einer Auktion von einem Magier mit Tierschädel gekauft, der sie zu seiner Schülerin und Braut machen will. Düsteres, märchenhaftes England.", "", "mahoutsukai no yome", "herz", "Ancient Magus Bride", "GRZXQJJ8Y/the-ancient-magus-bride"],
 ["Tomodachi Game", "S", "Thriller|Mystery|Drama", 7.7, 7.6, 7, "sub", "12 Folgen", "Fünf Freunde werden in ein Spiel gezwungen, weil einer von ihnen riesige Schulden hat. Doch wer hat sie verraten? Fies und spannend.", "", "tomodachi game", "dn|kurz", "Tomodachi Game", "GJ0H7QX0Z/tomodachi-game"],
 ["The Rising of the Shield Hero", "S", "Isekai|Fantasy|Action", 7.3, 7.6, 24, "de", "4 Staffeln · 62 Folgen", "Naofumi wird als Held des Schildes in eine Fantasywelt gerufen, aber gleich verraten und fälschlich beschuldigt. Allein muss er sich wieder hocharbeiten.", "Staffel 1 ist mit Abstand die beste.", "tate no yuusha shield hero", "", "Shield Hero", "G6W4QKX0R/the-rising-of-the-shield-hero"],
@@ -2991,7 +3024,7 @@ const EXTRA = [
 ["Sentenced to Be a Hero", "S", "Action|Fantasy", 8.0, null, null, "de", "12 Folgen", "In dieser Welt ist „Held“ eine Strafe: Verurteilte kämpfen an vorderster Front gegen Dämonen und werden nach jedem Tod wiederbelebt. Der frühere Kommandant Xylo, verurteilt für den Mord an einer Göttin, trifft auf die junge Göttin Teoritta, die ihn zu ihrem Ritter macht. Düster und actionreich.", "", "yuusha-kei ni shosu", "kurz", "Sentenced to Be a Hero", "GT00356809/sentenced-to-be-a-hero"],
 ["Takopi und die Sache mit dem Glück", "S", "Drama|Thriller|Sci-Fi", 8.6, 8.7, 30, "sub", "6 Folgen", "Das Alien Takopi landet auf der Erde, um Menschen glücklich zu machen. Doch die verschlossene Schülerin Shizuka wird zu Hause und in der Schule gequält, und Takopis Wunderhelfer machen alles nur schlimmer. Kurz, verstörend und unglaublich stark.", "Sehr düster, es geht um Mobbing, Gewalt und Suizid. Nichts für nebenbei.", "takopi no genzai takopis original sin", "dn|kurz", "Takopi", "GKEH2G0X4/takopis-original-sin"],
 ["TO BE HERO X", "S", "Action|Sci-Fi|Drama", 8.4, 8.5, 11, "de", "24 Folgen", "In dieser Welt bekommen Helden ihre Kräfte vom Vertrauen der Menschen. Wer die Fans verliert, verliert auch seine Macht. Alle zwei Jahre wird der größte Held gesucht, „X“, und der Weg dorthin fordert große Opfer.", "Jede Heldengeschichte hat ihren eigenen Zeichenstil, mal 2D, mal 3D. Das ist Absicht.", "to be hero x", "", "TO BE HERO X", "GQWH0M1J3/to-be-hero-x"],
-["Naruto", "S", "Action|Abenteuer", 7.6, 8.4, 176, "sub", "220 Folgen", "Der Waisenjunge Naruto trägt einen gefährlichen Fuchsdämon in sich und wird im Dorf gemieden. Er will Hokage werden, der stärkste Ninja des Dorfes. Der Anfang der großen Geschichte, die mit Naruto Shippuden weitergeht.", "Ab Folge 136 fast nur Füller, dann direkt mit Shippuden weiter.", "naruto ninja", "", "Naruto", "GY9PJ5KWR/naruto"],
+["Naruto","S","Action|Abenteuer",7.6,8.4,176,"de","220 Folgen","Der Waisenjunge Naruto trägt einen gefährlichen Fuchsdämon in sich und wird im Dorf gemieden. Er will Hokage werden, der stärkste Ninja des Dorfes. Der Anfang der großen Geschichte, die mit Naruto Shippuden weitergeht.","Ab Folge 136 fast nur Füller, dann direkt mit Shippuden weiter. Auf Netflix komplett auf Deutsch.","naruto ninja","","Naruto","GY9PJ5KWR/naruto"],
 ["Ranking of Kings", "S", "Fantasy|Abenteuer|Drama", 8.5, 8.3, 17, "de", "23 Folgen", "Prinz Bojji ist taub, klein und schwach, und niemand traut ihm zu, König zu werden. Mit Kage, einem Schattenwesen, findet er seinen ersten echten Freund. Herzlich und mutig, mit überraschend dunklen Wendungen.", "Der Kinderbuch-Look täuscht: Es wird stellenweise ziemlich düster.", "ousama ranking bojji kage", "herz", "Ranking of Kings", "G79H23W70/ranking-of-kings"],
 ["Berserk: Das Goldene Zeitalter – Memorial Edition", "S", "Action|Fantasy|Drama", 8.2, 8.3, 2.8, "sub", "13 Folgen", "Der Söldner Guts schließt sich der Bande der Falken an, angeführt vom charismatischen Griffith. Zwischen Schlachten, Freundschaft und Ehrgeiz bahnt sich ein Verrat an, der alles zerstört. Ein Klassiker der düsteren Fantasy.", "Sehr brutal. Zeigt nur den ersten großen Teil der Geschichte.", "berserk ougon jidai hen golden age", "kurz", "Berserk", "G24H1N8XX/berserk-the-golden-age-arc---memorial-edition"],
 ["Planetes", "S", "Sci-Fi|Drama", 8.3, 8.1, 4.5, "sub", "26 Folgen", "Im Jahr 2075 sammelt eine kleine Crew Weltraummüll ein, der Satelliten und Raumschiffe bedroht. Die Neue, Ai, prallt auf den mürrischen Hachimaki, der von einem eigenen Raumschiff träumt. Realistische Raumfahrt mit viel Menschlichkeit.", "Startet gemächlich, wird ab der Mitte richtig stark.", "planetes weltraummuell", "herz", "Planetes", "G9VHN9Q14/planetes"],
@@ -3238,7 +3271,7 @@ const EXTRA = [
 ["Bofuri: I Don't Want to Get Hurt, so I'll Max Out My Defense","S","Comedy|Fantasy|Abenteuer",7.4,null,null,"de","2 Staffeln · 24 Folgen","Maple spielt zum ersten Mal ein Online-Rollenspiel und steckt aus Angst vor Schmerz alle Punkte in Verteidigung. Durch Zufall wird sie damit zur unbesiegbaren Monstrosität. Gute Laune ohne jedes Drama.","Staffel 2 nur mit Untertiteln.","bofuri maple itai no wa iya","chill","Bofuri","GKEH2G428/bofuri-i-dont-want-to-get-hurt-so-ill-max-out-my-defense"],
 ["Parallel World Pharmacy","S","Isekai|Fantasy|Drama",7.5,null,null,"de","12 Folgen","Ein Pharmaforscher stirbt an Überarbeitung und wird als Adelsjunge Falma wiedergeboren, in einer Welt, in der nur Reiche Medizin bekommen. Er eröffnet eine Apotheke für alle. Ruhiger Isekai mit Herz statt Kämpfen.","","isekai yakkyoku falma","chill|herz|kurz","Parallel World Pharmacy","G24H1NJJD/parallel-world-pharmacy"],
 ["Handyman Saitou in Another World","S","Isekai|Fantasy|Comedy",7.3,null,null,"sub","12 Folgen","Der unscheinbare Handwerker Saito landet in einer Fantasywelt und ist dort plötzlich unverzichtbar: Er öffnet Schlösser, repariert Rüstungen und hält eine Abenteurergruppe voller Chaoten zusammen. Kurze Sketche, die sich zu einer Geschichte fügen.","","benriya saitou san isekai ni iku","chill|kurz","Handyman Saitou","GMEHME849/handyman-saitou-in-another-world"],
-["The Misfit of Demon King Academy","S","Action|Fantasy",7.2,null,null,"sub","2 Staffeln · 37 Folgen","Der Dämonenkönig Anos wird nach 2000 Jahren wiedergeboren und an der Akademie, die seinen Nachfolger sucht, als Versager eingestuft. Dabei zerlegt er jeden Gegner nebenbei. Power-Fantasy mit Augenzwinkern.","Anos ist so übermächtig, dass es schon wieder lustig ist.","maou gakuin no futekigousha anos","","Misfit of Demon King Academy","GY243NN0R/the-misfit-of-demon-king-academy"],
+["The Misfit of Demon King Academy","S","Action|Fantasy",7.2,null,null,"teil","2 Staffeln · 37 Folgen","Der Dämonenkönig Anos wird nach 2000 Jahren wiedergeboren und an der Akademie, die seinen Nachfolger sucht, als Versager eingestuft. Dabei zerlegt er jeden Gegner nebenbei. Power-Fantasy mit Augenzwinkern.","Anos ist so übermächtig, dass es schon wieder lustig ist. Staffel 1 auf Netflix auf Deutsch.","maou gakuin no futekigousha anos","","Misfit of Demon King Academy","GY243NN0R/the-misfit-of-demon-king-academy"],
 ["Dragon Ball DAIMA","S","Action|Abenteuer|Fantasy",7.3,null,null,"sub","20 Folgen","Ein Dämonenkönig verwandelt Goku und seine Freunde in Kinder. Um den Fluch zu brechen, reisen sie ins Dämonenreich. Die letzte Serie, an der Akira Toriyama selbst mitgearbeitet hat, leicht und verspielt.","Spielt nach dem Buu-Arc, Dragon-Ball-Wissen hilft.","dragon ball daima goku","","Dragon Ball DAIMA","GG5H5XQ35/dragon-ball-daima"],
 ["KONOSUBA: An Explosion on This Wonderful World!","S","Comedy|Fantasy|Isekai",7.1,null,null,"de","12 Folgen","Die Vorgeschichte von Megumin: Wie das Mädchen aus dem Dorf der Crimson Demons beschloss, ihr Leben nur dem Explosionszauber zu widmen. Spin-off mit demselben Humor wie die Hauptserie.","Am besten nach Konosuba schauen.","konosuba bakuen megumin","chill|kurz","Konosuba Explosion","GJ0H7Q5V7/konosuba---an-explosion-on-this-wonderful-world"],
 ["The Slime Diaries","S","Comedy|Slice of Life|Isekai",7.3,null,null,"de","12 Folgen","Der Alltag in Rimurus Monsterstadt ohne große Kämpfe: Feste, Streiche und kleine Katastrophen zwischen den Staffeln der Hauptserie. Gemütliches Spin-off für Fans.","Setzt die Hauptserie voraus.","tensura nikki slime diaries rimuru","chill|kurz","Slime Diaries","GG5H5X7JV/the-slime-diaries"],
@@ -3506,7 +3539,7 @@ const EXTRA = [
 
 
 const GENRES = ["Action","Abenteuer","Comedy","Drama","Fantasy","Historie","Horror","Isekai","Krimi","Mystery","Romance","Sci-Fi","Slice of Life","Sport","Thriller"];
-const DUB = { de: "Deutsch", teil: "Deutsch?", sub: "Nur Untertitel", unk: "Ton: keine Angabe" };
+const DUB = { de: "Deutsch", teil: "Teils Deutsch", sub: "Nur Untertitel", unk: "Ton: keine Angabe" };
 
 // Merken und Gesehen hängen am Titel, nicht an der Position in der Liste
 const slug = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -4176,12 +4209,27 @@ const CR = {
 };
 const crLinkOf = it => CR[it.key] || it.crLink;
 const crUrl = it => { const c = crLinkOf(it); return c ? c.startsWith("http") ? c : (c.startsWith("watch/") ? "https://www.crunchyroll.com/de/" + c : CR_BASE + c) : "https://www.crunchyroll.com/de/search?q=" + encodeURIComponent(it.cr); };
+// V485: Netflix. Nummer der Titelseite je Titel: netflix.com/title/NUMMER (ohne /de/) öffnet am iPhone die Netflix-App auf der Serienseite und spielt nicht ab
+const NF = {"Black Clover": 80238012, "Blue Lock": 81640753, "Dandadan": 81736884, "Das Band der Unterwelt": 82719204, "Death Note": 70204970, "Demon Slayer: Infinity Castle": 82723106, "Demon Slayer: Kimetsu no Yaiba": 81091393, "Die Tagebücher der Apothekerin": 81712068, "Dorohedoro": 80991903, "Dr. Stone": 81046193, "Dragon Ball DAIMA": 81943491, "Dragon Ball Super: Beerus": 83189604, "EyeShield 21": 81422700, "Fire Force": 81143589, "Frieren – Nach dem Ende der Reise": 81726714, "Great Teacher Onizuka": 80124041, "Haikyu!!": 80090673, "Hell's Paradise": 81574246, "Horimiya": 81020819, "JoJo's Bizarre Adventure": 80179831, "Jujutsu Kaisen": 81278456, "KONOSUBA: An Explosion on This Wonderful World!": 81684552, "Kill Blue": 82757009, "Konosuba": 80131674, "Meine Wiedergeburt als Schleim in einer anderen Welt": 81028712, "Mob Psycho 100": 80179798, "Mushoku Tensei": 80987039, "My Dress-Up Darling": 81569754, "My Hero Academia": 80135674, "My Hero Academia: Heroes Rising": 81398907, "My Hero Academia: Two Heroes": 81051689, "My Hero Academia: Vigilantes": 82036361, "My Hero Academia: World Heroes' Mission": 81642996, "My Hero Academia: You're Next": 82036353, "My Love Story with Yamada-kun at Lv999": 81685150, "My Love Story!!": 81409988, "My Teen Romantic Comedy SNAFU": 81465193, "Naruto": 70205012, "Naruto Shippuden": 80000603, "One Piece": 80107103, "One Piece Film: Red": 81700392, "Oshi no Ko – Mein Star": 81684733, "Rascal Does Not Dream of Bunny Girl Senpai": 81228009, "SHIBOYUGI: Playing Death Games to Put Food on the Table": 82047155, "Shangri-La Frontier": 81727242, "Snowball Earth": 82746480, "Spy x Family": 81511410, "Suzume": 81696498, "Sword Art Online": 70302573, "TOUGEN ANKI": 81969861, "The Misfit of Demon King Academy": 81299326, "The Promised Neverland": 81145640, "The Rising of the Shield Hero": 81058649, "Vinland Saga": 81249833, "Witch Watch": 81991687};
+// Titel, die es nur auf Netflix gibt (nicht auf Crunchyroll DE): kein Crunchyroll-Knopf
+const NF_ONLY = new Set([]);
+const nfUrl = it => "https://www.netflix.com/title/" + NF[it.key];
+const onNf = it => !!NF[it.key], onCr = it => !NF_ONLY.has(it.key), onBoth = it => onCr(it) && onNf(it);
+// Teilen und „Ansehen“: Crunchyroll, wenn der Titel dort läuft (WhatsApp zeigt so sicher das Cover), sonst Netflix
+const watchUrl = it => onCr(it) ? crUrl(it) : nfUrl(it);
+// Läuft der Titel nur auf einer Plattform: ein Knopf in deren Farbe (Crunchyroll orange, Netflix rot), öffnet direkt. Keine Logos.
+// Läuft er auf beiden: ein Knopf „Ansehen“, der eine kleine Auswahl öffnet – so bleibt die Knopfzeile so ruhig wie bisher.
+const pfBtns = it => onBoth(it) ? `<button type="button" class="btn cr pany" data-id="${it.id}" data-act="watch">${ICON.out}<span>Ansehen</span></button>`
+  : onCr(it) ? `<a class="btn cr pcr" href="${crUrl(it)}" target="_blank" rel="noopener">${ICON.out}<span><span class="crl">Auf </span>Crunchyroll<span class="crv"> ${crLinkOf(it) ? "öffnen" : "suchen"}</span></span></a>`
+  : `<a class="btn cr pnf" href="${nfUrl(it)}" target="_blank" rel="noopener">${ICON.out}<span><span class="crl">Auf </span>Netflix<span class="crv"> öffnen</span></span></a>`;
 
 // Kopfzahlen
 const topList = items;
 function renderCounts() {
-  const l = prisc ? topList.filter(isRom) : topList, s = l.filter(i => i.type === "S").length, de = l.filter(i => i.dub === "de").length;
-  $("#counts").innerHTML = `<span><b>${s}</b>Serien</span><span><b>${l.length - s}</b>Filme</span><span><b>${de}</b>auf Deutsch</span>`;
+  const l = prisc ? topList.filter(isRom) : topList;
+  // V485: nur die Zahl je Plattform (Titel auf beiden zählen bei beiden), sonst nichts – oben soll nicht zu viel stehen
+  const cr = l.filter(onCr).length, nf = l.filter(onNf).length;
+  $("#counts").innerHTML = `<span><i class="pdot" aria-hidden="true"></i><b>${cr}</b>Crunchyroll</span><span><i class="pdot nf" aria-hidden="true"></i><b>${nf}</b>Netflix</span>`;
 }
 renderCounts();
 
@@ -4486,7 +4534,7 @@ function card(it) {
       ${it.note ? `<p class="note"><b>Tipp:</b> ${esc(it.note)}</p>` : ""}
       </div>
       <div class="foot">
-        <a class="btn cr" href="${crUrl(it)}" target="_blank" rel="noopener">${ICON.out}<span><span class="crl">Auf </span>Crunchyroll<span class="crv"> ${crLinkOf(it) ? "öffnen" : "suchen"}</span></span></a>
+        ${pfBtns(it)}
         ${TRAILER[it.key] ? `<button type="button" class="btn trl" data-id="${it.id}" data-act="trailer" aria-label="Trailer ansehen">${V_PLAY}</button>` : ""}
         <button type="button" class="btn shr" data-id="${it.id}" data-act="share" aria-label="Teilen">${ICON.share}</button>
         <button type="button" class="btn seen" id="v-${it.id}" data-id="${it.id}" data-act="seen" aria-pressed="${isSeen}">${ICON.seen}<span class="bt">${isSeen ? "Gesehen" : "Schon gesehen"}</span></button>
@@ -5011,9 +5059,9 @@ function renderDayTip() {
         <span class="dt-tag">${prisc ? "💘 TIPP DES TAGES" : "TIPP DES TAGES"}</span>
         <div class="dt-l"><h3 class="dt-t">${splitT(it.title)}</h3>
           <span class="dt-g">${it.genres.map(esc).join(" · ")}</span>
-          <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
+          <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
         ${u ? `<span class="dt-cv"><img${coverAttrs(u, "88px")} alt="" decoding="async" draggable="false" data-cv="dt"></span>` : ""}
-        <div class="dt-b"><a class="dt-btn w" href="${crUrl(it)}" target="_blank" rel="noopener">${ICON.out}Ansehen</a>${TRAILER[it.key] ? `<button type="button" class="dt-btn o" data-act="trailer" aria-label="Trailer">${V_PLAY}<span>Trailer</span></button>` : ""}${isSeen ? "" : `<button type="button" class="dt-btn q" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Gemerkt" : "Merken"}">${V_BM}</button>`}</div>
+        <div class="dt-b">${onBoth(it) ? `<button type="button" class="dt-btn w" data-act="watch">${ICON.out}Ansehen</button>` : `<a class="dt-btn w" href="${watchUrl(it)}" target="_blank" rel="noopener">${ICON.out}Ansehen</a>`}${TRAILER[it.key] ? `<button type="button" class="dt-btn o" data-act="trailer" aria-label="Trailer">${V_PLAY}<span>Trailer</span></button>` : ""}${isSeen ? "" : `<button type="button" class="dt-btn q" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Gemerkt" : "Merken"}">${V_BM}</button>`}</div>
       </div>`;
     }
   }
@@ -5071,12 +5119,31 @@ function v369Refresh() {
   renderDayTip(); updNewsDot();
 }
 const IT369 = new Map(items.map(it => [it.id, it]));
+// V485: Auswahl „Wo möchtest du schauen?“ für Titel auf Crunchyroll und Netflix – Blatt von unten, Tippen daneben schließt
+let pfOv = null, pfClose = null;
+function pfOpen(id) {
+  const it = IT369.get(id); if (!it) return;
+  if (!pfOv) {
+    pfOv = document.createElement("div"); pfOv.className = "ws-ov"; pfOv.hidden = true; document.body.append(pfOv);
+    pfOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) pfClose(); else if (e.target.closest("a")) setTimeout(pfClose, 350); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && pfOv && !pfOv.hidden) pfClose(); });
+    pfClose = () => { pfOv.classList.remove("on"); setTimeout(() => { if (!pfOv.classList.contains("on")) pfOv.hidden = true; }, 260); };
+  }
+  const c = coverOf(it);
+  pfOv.innerHTML = `<div class="ws-bg" data-close></div><div class="ws-sh" role="dialog" aria-modal="true" aria-labelledby="pfT"><i class="ws-grab" aria-hidden="true"></i>
+    <div class="ws-hd">${c ? `<img${coverAttrs(c, "46px")} alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b id="pfT">${esc(it.title.split(" – ")[0])}</b><small>Läuft auf Crunchyroll und Netflix</small></span></div>
+    <a class="ws-row c" href="${crUrl(it)}" target="_blank" rel="noopener"><span class="ws-ic">${ICON.out}</span><b>Crunchyroll</b><span class="ws-go">Öffnen</span></a>
+    <a class="ws-row n" href="${nfUrl(it)}" target="_blank" rel="noopener"><span class="ws-ic">${ICON.out}</span><b>Netflix</b><span class="ws-go">Öffnen</span></a>
+    <button type="button" class="ws-cx" data-close>Abbrechen</button></div>`;
+  pfOv.hidden = false; void pfOv.offsetHeight; pfOv.classList.add("on");
+}
 $("#dayTip").addEventListener("click", e => {
   const id = $("#dayTip").dataset.open; if (!id || e.target.closest(".pick-btn")) return;
   if (e.target.closest("a")) return; // „Ansehen“ ist ein Link zur Serie auf Crunchyroll: nur die Seite öffnen, kein Fenster
   const b = e.target.closest("button[data-act]");
   if (b) { // dieselben Knöpfe wie in der Liste
     const act = b.dataset.act;
+    if (act === "watch") { pfOpen(id); return; }
     if (act === "trailer") { const it = IT369.get(id); if (it) trOpen(it.key); return; }
     if (act === "share") { tipOrShare(id); return; }
     const on = !(act === "seen" ? seen : saved).has(id);
@@ -5460,7 +5527,7 @@ function render() {
   if (state.q && !list.length && (qOk(items[0]), qMode === "none")) {
     const raw = $("#q").value.trim();
     e.dataset.ic = "find";
-    e.innerHTML = `<b class="eq-t">„${esc(raw)}“ ist nicht in der Liste</b>Entweder unter 7 Punkten oder nicht auf Crunchyroll DE.<br><a class="eq-a eq-app" href="crunchyroll://">${ICON.out}<span>In der Crunchyroll-App suchen</span></a><a class="eq-a eq-web" href="https://www.crunchyroll.com/de/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Crunchyroll suchen</span></a>`;
+    e.innerHTML = `<b class="eq-t">„${esc(raw)}“ ist nicht in der Liste</b>Entweder unter 7 Punkten oder weder auf Crunchyroll noch auf Netflix.<br><a class="eq-a eq-app" href="crunchyroll://">${ICON.out}<span>In der Crunchyroll-App suchen</span></a><a class="eq-a eq-web" href="https://www.crunchyroll.com/de/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Crunchyroll suchen</span></a><a class="eq-a eq-nf" href="https://www.netflix.com/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Netflix suchen</span></a>`;
   }
   nvDays(list);
   renderShelf(list);
@@ -5687,6 +5754,7 @@ shelfOv.addEventListener("click", e => {
     m.firstChild.textContent = open ? "Weniger" : "Mehr lesen"; m.setAttribute("aria-expanded", String(open)); return; }
   const b = e.target.closest("button[data-act]"); if (!b) return;
   const id = b.dataset.id, act = b.dataset.act;
+  if (act === "watch") { pfOpen(id); return; }
   if (act === "trailer") { const it = IT369.get(id); if (it) trOpen(it.key); return; }
   if (act === "share") { tipOrShare(id); return; }
   if (act === "seen" && seen.has(id)) { closeShelf(); askUnseen(id); return; }
@@ -5759,6 +5827,7 @@ $("#list").addEventListener("click", e => {
     return;
   }
   // V370: Trailer-Knopf startet den Trailer in einem eigenen Fenster
+  if (b.dataset.act === "watch") { pfOpen(b.dataset.id); return; }
   if (b.dataset.act === "trailer") { const it = IT369.get(b.dataset.id); if (it) trOpen(it.key); return; }
   if (b.dataset.act === "share") { tipOrShare(b.dataset.id); return; }
   const id = b.dataset.id, act = b.dataset.act, on = !(act === "seen" ? seen : saved).has(id);
@@ -6087,13 +6156,13 @@ async function shareText(text, copied) {
 // Eine Serie teilen (Knopf auf der Karte): mit dem vollen Link samt Namen – nur dann zeigt WhatsApp das Cover (am iPhone getestet)
 // „⭐ 9,4 · Film · Fantasy · Deutsch“: Ton nur, wenn sicher. Kurz, damit die Zeile auch auf kleinen iPhones in WhatsApp nicht umbricht
 function infoOf(it, serie) {
-  const ton = { de: "Deutsch", sub: "Untertitel" }[it.dub];
+  const ton = { de: "Deutsch", teil: "Teils Deutsch", sub: "Untertitel" }[it.dub];
   return [`${prisc ? "💘" : "⭐"} ${fmt(it.mine)}`, it.type === "F" ? "Film" : serie ? "Serie" : "", MAIN_G[it.key] || it.genres[0], ton].filter(Boolean).join(" · ");
 }
 function shareOne(id) {
   const it = items.find(x => x.id === id); if (!it) return;
   const info = infoOf(it);
-  shareText(`Schau dir das an: *${it.title.split(" – ")[0]}*\n${info}\n${crUrl(it)}`, "Link kopiert. Jetzt in WhatsApp einfügen.");
+  shareText(`Schau dir das an: *${it.title.split(" – ")[0]}*\n${info}\n${watchUrl(it)}`, "Link kopiert. Jetzt in WhatsApp einfügen.");
 }
 // V410: „Merkliste teilen“ entfernt (Wunsch vom 10.12.2026)
 $("#shareclose").addEventListener("click", () => { $("#sharebox").hidden = true; });
@@ -9058,6 +9127,11 @@ var chatCrIdx = null;
 function chatLp(x) {
   if (!x || !/https?:\/\/|www\./i.test(x)) return "";
   for (const u of x.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || []) {
+    const n = /^(?:https?:\/\/)?(?:www\.)?netflix\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?title\/(\d{5,9})/i.exec(u);
+    if (n) {
+      const it = items.find(x => NF[x.key] === +n[1]);
+      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c, "46px")} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>netflix.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
+    }
     const m = /^(?:https?:\/\/)?(?:www\.)?crunchyroll\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?series\/([A-Z0-9]{6,})/i.exec(u);
     if (m) {
       if (!chatCrIdx) { chatCrIdx = new Map(); items.forEach(it => { const c = crLinkOf(it), k = c && /^(?:series\/)?([A-Z0-9]{6,})(?:\/|$)/i.exec(c); if (k && !chatCrIdx.has(k[1].toUpperCase())) chatCrIdx.set(k[1].toUpperCase(), it); }); }
