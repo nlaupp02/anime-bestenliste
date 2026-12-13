@@ -2427,7 +2427,7 @@ html:not(.app) .dt { max-width: 560px; }
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V452</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: November 2026 <span class="ver">· V453</span></span></div>
     <h1>Die besten Animes auf <span class="red">Crunchyroll</span><span class="seal" aria-hidden="true"></span></h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8517,7 +8517,9 @@ function chatBuild() {
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
   addEventListener("resize", chatFit); addEventListener("scroll", chatFit, { passive: true }); addEventListener("resize", chatGifFit);
-  chatOv.addEventListener("pointerdown", () => chatSnd("prime"), { passive: true, once: true }); // damit der Ton beim Empfangen auch ohne vorheriges Senden geht
+  // damit der Ton beim Empfangen auch ohne vorheriges Senden geht. V453: erst kurz nach dem ersten Tipp – das Einschalten des Tons kostet das iPhone einen Moment,
+  // und beim ersten Tipp (ins Feld oder auf ＋) fährt gerade die Leiste hoch. Das iPhone lässt das innerhalb einer Sekunde nach dem Tipp noch zu.
+  chatOv.addEventListener("pointerup", () => setTimeout(() => chatSnd("prime"), 700), { passive: true, once: true });
   // App verlassen: das Eingabefeld loslassen. Sonst steht beim Zurückkommen nur die Leiste der Tastatur da – mitten über dem Eingabefeld.
   const chatLeave = () => { if (chatOv.hidden) return; const a = document.activeElement; if (a && a !== document.body && chatOv.contains(a) && a.blur) a.blur(); };
   document.addEventListener("visibilitychange", () => { chatVisAt = Date.now(); if (document.hidden) chatLeave(); else if (!chatOv.hidden) { chatFit(); setTimeout(chatFit, 150); setTimeout(chatFit, 450); } });
@@ -8704,9 +8706,11 @@ function chatAttMove(on, glide) {
   if (!glide) return;
   chatGlide(inEl, ms, y0 - inEl.getBoundingClientRect().top, near && last ? a0 - last.getBoundingClientRect().bottom : 0, 0);
   const g = chatGl; if (!g) return;
-  if (on) { g.els.push([p, p.offsetHeight]); return; } // das Fach fährt von unten mit hoch
+  // V453: Das Fach bekommt seinen Startplatz sofort – sonst stand es für ein Bild schon oben (bzw. beim Schließen schon ganz unten) und sprang dann
+  const at = d => { p.style.transform = "translate3d(0," + (d * (1 - KB_CURVE[Math.min(KB_CURVE.length - 1, Math.floor(g.f))])).toFixed(2) + "px,0)"; g.els.push([p, d]); };
+  if (on) { at(p.offsetHeight); return; } // das Fach fährt von unten mit hoch
   // zu: das Fach fährt mit nach unten weg (liegt dafür kurz frei unten im Fenster)
-  p.hidden = false; p.classList.add("go"); p.style.bottom = -ph + "px"; g.els.push([p, -ph]);
+  p.hidden = false; p.classList.add("go"); p.style.bottom = -ph + "px"; at(-ph);
   const e0 = g.end; g.end = () => { if (e0) e0(); p.classList.remove("go"); p.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) p.hidden = true; };
 }
 // Bild-Quelle: Demo-Bild direkt, sonst aus der Datenbank (Vorschau für die Blase, Original erst in der großen Ansicht)
