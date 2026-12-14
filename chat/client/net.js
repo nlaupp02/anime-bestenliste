@@ -22,9 +22,51 @@ var chatNet = (() => {
   const isOpen = uid => chatUid === uid && !!chatOv && !chatOv.hidden;
 
   // ---- auf dem Gerät sichern (Gespräche liegen in der Datenbank des Browsers, nicht im kleinen Seitenspeicher) ----
-  function touch(uid) { if (!S) return; if (uid) dirty.add(uid); clearTimeout(saveT); saveT = setTimeout(persist, 400); }
-  function persist() { clearTimeout(saveT); if (!S || !chatDB) return; dirty.forEach(u => { if (chatDB.c[u]) chatBlobs.putRaw("c:" + S.uid + ":" + u, chatDB.c[u]); }); dirty.clear(); chatBlobs.putRaw("q:" + S.uid, chatDB.q || []); }
-  async function convs() { for (const f of chatFriends()) if (!chatDB.c[f.uid]) { const c = await chatBlobs.getRaw("c:" + S.uid + ":" + f.uid); if (c && Array.isArray(c.m) && !chatDB.c[f.uid]) chatDB.c[f.uid] = c; } }
+  // V540: Ein Gespräch liegt in Abschnitten auf dem Gerät. Ältere Nachrichten in festen Blöcken zu je SEG („ks:…:0“, „ks:…:1“ …), die neuesten
+  // (höchstens 2 × SEG) zusammen mit allem Übrigen (Lesestand, Entwurf, Fixiertes …) in „k:…“. Kommt eine Nachricht dazu oder ändert sich nur
+  // der Lesestand, wird nur „k:…“ geschrieben – das dauert bei 100 Nachrichten so lang wie bei 100.000. Vorher wurde bei jeder Änderung das
+  // ganze Gespräch neu geschrieben (bei langen Chats ein spürbarer Ruckler kurz nach jeder Nachricht).
+  // Regeln: touch(uid) ohne zweite Angabe heißt wie bisher „alles neu schreiben“ (sicherer Normalfall für alles, was eine ältere Nachricht
+  // ändern kann: Reaktion, Löschen, Bearbeiten, Leeren). touch(uid, 1) heißt „nur das Ende/der Lesestand hat sich geändert“ – das nutzen nur
+  // die häufigen Wege (senden, empfangen, Haken, Entwurf). Ändert so ein Weg doch eine ältere Nachricht, meldet er es mit segOld(uid, m).
+  // Beim Schreiben wird geprüft, ob der Aufbau noch stimmt (die letzte Block-Nachricht liegt noch an ihrer Stelle), sonst alles neu.
+  // Ein Gespräch wird immer in einem Rutsch geschrieben (eine Transaktion: ganz oder gar nicht).
+  // Umzug: Der alte Stand „c:…“ (bis V537) wird einmal gelesen und im selben Rutsch, in dem die neue Ablage geschrieben wird, entfernt
+  // (ganz oder gar nicht). Er bleibt nicht daneben liegen: sonst stünden geleerte oder gelöschte Nachrichten weiter auf dem Gerät.
+  const SEG = 500, segs = new Map(); // uid → { a: so viele Nachrichten liegen in Blöcken, last: die letzte davon, full: alles neu schreiben, n: Blöcke auf dem Gerät }
+  const segOf = uid => segs.get(uid) || (segs.set(uid, { a: 0, last: null, full: true, n: 0 }), segs.get(uid));
+  const segOld = (uid, m) => { const g = segs.get(uid), c = chatDB && chatDB.c[uid]; if (g && c && m && Math.max(g.a, g.p || 0) && c.m.lastIndexOf(m) < Math.max(g.a, g.p || 0)) g.full = true; }; // m liegt in einem Block (g.p: auch in einem, der gerade geschrieben wird): beim nächsten Sichern alles neu
+  function touch(uid, tail) { if (!S) return; if (uid) { dirty.add(uid); if (!tail) segOf(uid).full = true; } clearTimeout(saveT); saveT = setTimeout(persist, 400); }
+  function segSave(u, c) {
+    const pre = S.uid + ":" + u, g = segOf(u), len = c.m.length;
+    const full = g.full || (g.a > 0 && (len < g.a || c.m[g.a - 1] !== g.last));
+    let a = full ? Math.max(0, Math.floor((len - SEG) / SEG)) * SEG : g.a; while (len - a >= 2 * SEG) a += SEG;
+    const put = [], del = [];
+    for (let i = full ? 0 : g.a / SEG; i < a / SEG; i++) put.push(["ks:" + pre + ":" + i, c.m.slice(i * SEG, (i + 1) * SEG)]);
+    for (let i = a / SEG; i < Math.max(g.n, g.a / SEG); i++) del.push("ks:" + pre + ":" + i); // Blöcke, die es nicht mehr gibt (Chat geleert, Nachrichten herausgenommen)
+    put.push(["k:" + pre, Object.assign({}, c, { m: c.m.slice(a), sg: a })]);
+    if (g.mig) del.push("c:" + pre); // Umzug: der alte Eintrag geht im selben Rutsch
+    const last = a ? c.m[a - 1] : null; g.full = false; g.p = a;
+    chatBlobs.putAll(put, del).then(ok => { if (ok) { g.a = a; g.last = last; g.n = a / SEG; g.mig = false; } else g.full = true; }); // nicht geschrieben (Speicher voll?): beim nächsten Mal alles neu
+  }
+  function persist() { clearTimeout(saveT); saveT = 0; if (!S || !chatDB) return; dirty.forEach(u => { if (chatDB.c[u]) segSave(u, chatDB.c[u]); }); dirty.clear(); chatBlobs.putRaw("q:" + S.uid, chatDB.q || []); }
+  async function segLoad(u) {
+    const pre = S.uid + ":" + u, h = await chatBlobs.getRaw("k:" + pre);
+    if (h && Array.isArray(h.m)) {
+      const a = Math.max(0, Math.floor(+h.sg || 0)), parts = []; let ok = a % SEG === 0;
+      for (let i = 0; i < a / SEG; i++) { const p = await chatBlobs.getRaw("ks:" + pre + ":" + i); if (Array.isArray(p) && p.length === SEG) parts.push(p); else ok = false; } // fehlt einer, bleiben die übrigen trotzdem
+      const c = Object.assign({}, h); delete c.sg; c.m = [].concat(...parts, h.m);
+      // ok: alles da. Sonst fehlt ein Block (sollte nie vorkommen): mit dem weiter, was da ist, und gleich sauber neu ablegen (move)
+      return { c, g: ok ? { a, last: a ? c.m[a - 1] : null, full: false, n: a / SEG } : { a: 0, last: null, full: true, n: Math.ceil(a / SEG) }, move: !ok };
+    }
+    const c = await chatBlobs.getRaw("c:" + pre); // Stand bis V537: einmal umziehen (gleich neu ablegen, dabei geht der alte Eintrag)
+    return c && Array.isArray(c.m) ? { c, g: { a: 0, last: null, full: true, n: 0, mig: true }, move: true } : null;
+  }
+  async function convs() {
+    let moved = false;
+    for (const f of chatFriends()) if (!chatDB.c[f.uid]) { const r = await segLoad(f.uid); if (r && !chatDB.c[f.uid]) { chatDB.c[f.uid] = r.c; segs.set(f.uid, r.g); if (r.move) { dirty.add(f.uid); moved = true; } } }
+    if (moved && !saveT) saveT = setTimeout(persist, 1500); // Umzug: kurz nach dem Start einmal in der neuen Form ablegen
+  }
 
   // ---- Start: Gespräche laden, eigenen Schlüssel prüfen ----
   function boot() {
@@ -35,7 +77,7 @@ var chatNet = (() => {
   }
   // Gespräche und Postausgang dieses Kontos vom Gerät laden
   async function local(uid) {
-    if (!chatDB || chatDB.uid !== uid) { chatDB = { v: 2, uid, c: {}, q: [] }; const q = await chatBlobs.getRaw("q:" + uid); if (Array.isArray(q)) chatDB.q = q; }
+    if (!chatDB || chatDB.uid !== uid) { chatDB = { v: 2, uid, c: {}, q: [] }; segs.clear(); dirty.clear(); const q = await chatBlobs.getRaw("q:" + uid); if (Array.isArray(q)) chatDB.q = q; }
     await convs(); chatBadges();
   }
   async function start() {
@@ -136,8 +178,8 @@ var chatNet = (() => {
     const c = chatConv(uid), mine = !!ev.mine, from = mine ? "me" : uid, now = chatNow(), find = k => typeof k === "string" ? c.m.find(x => x.k === k) : null;
     if (ev.t === "m") {
       if (!OKID.test(ev.i || "")) return 0;
-      const old = find(ev.i);
-      if (old) { if (seq && old.from === from) { old.sq = seq; delete old.q; } return 0; } // eigenes Echo oder doppelt
+      const was = find(ev.i);
+      if (was) { if (seq && was.from === from && (was.sq !== seq || was.q)) { was.sq = seq; delete was.q; segOld(uid, was); } return 0; } // eigenes Echo oder doppelt
       const ts = +ev.ts || now, kind = ["txt", "tip", "img", "file"].includes(ev.k) ? ev.k : "txt";
       const m = { k: ev.i, from, t: kind, x: String(ev.x == null ? "" : ev.x).slice(0, 4000), at: Math.min(ts, now) }; if (ts > now) m.ts = ts; if (seq) m.sq = seq;
       if (!mine && m.at <= (c.rMe || 0)) m.rt = now; // V537: älter als mein letzter Blick in den Chat, aber erst jetzt angekommen (ohne Netz geschrieben) → zählt trotzdem als neu (siehe chatNewAt in der App)
@@ -156,13 +198,13 @@ var chatNet = (() => {
       c.m.push(m); if (!mine && chatTyping === uid) chatTyping = "";
       return mine ? 0 : 1;
     }
-    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { m.rx = m.rx || {}; const had = m.rx[from]; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from];
+    if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { segOld(uid, m); m.rx = m.rx || {}; const had = m.rx[from]; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from];
       if (!mine && seq && m.from === "me" && m.rx[from] && m.rx[from] !== had) rxNote = { uid, x: chatRxText(m.rx[from], chatBody(m, true)) }; } // der Freund hat auf eine eigene Nachricht reagiert: oben anzeigen (siehe done)
       return 0; }
-    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { segOld(uid, m); chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
     if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
-      if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
+      if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { segOld(uid, m); m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
       return 0; }
     if (ev.t === "fx") { if (typeof ev.r === "string") chatFxApply(c, from, { r: ev.r, on: ev.on, u: ev.u, ts: Math.min(+ev.ts || now, now + 6e5) }); return 0; } // fixiert oder gelöst: je Nachricht zählt die neueste Angabe
     if (ev.t === "pn") { // aus V430 (nur eine fixierte Nachricht): als Fixieren der einen und Lösen der übrigen lesen
@@ -170,11 +212,11 @@ var chatNet = (() => {
       Object.keys(c.fx || {}).forEach(k => { if (k !== ev.r && c.fx[k].on) chatFxApply(c, from, { r: k, on: 0, ts }); });
       if (typeof ev.r === "string" && ev.r) chatFxApply(c, from, { r: ev.r, on: 1, u: 0, ts });
       return 0; }
-    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) { c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); c.m.forEach(x => { if (x.rt && (x.ts || x.at) <= at) delete x.rt; }); } else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; } // V537 (rt): auf meinem anderen Gerät gelesen → auch spät Angekommenes gilt hier als gelesen
+    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) { c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); c.m.forEach(x => { if (x.rt && (x.ts || x.at) <= at) { segOld(uid, x); delete x.rt; } }); } else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; } // V537 (rt): auf meinem anderen Gerät gelesen → auch spät Angekommenes gilt hier als gelesen
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
-    if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; delete c.nt; delete c.fx; } return 0; }   // auf einem anderen eigenen Gerät geleert
+    if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; delete c.nt; delete c.fx; segOf(uid).full = true; } return 0; }   // auf einem anderen eigenen Gerät geleert
     if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen
-      if (mine && Array.isArray(ev.r)) { const ks = new Set(ev.r.filter(x => typeof x === "string").slice(0, 100)), gone = c.m.filter(m => ks.has(m.k)); if (gone.length) { gone.forEach(chatDrop); c.m = c.m.filter(m => !ks.has(m.k)); } }
+      if (mine && Array.isArray(ev.r)) { const ks = new Set(ev.r.filter(x => typeof x === "string").slice(0, 100)), gone = c.m.filter(m => ks.has(m.k)); if (gone.length) { gone.forEach(chatDrop); c.m = c.m.filter(m => !ks.has(m.k)); segOf(uid).full = true; } }
       return 0; }
     if (ev.t === "ty") { if (!mine && !seq) { chatTyping = uid; clearTimeout(tyT); tyT = setTimeout(() => { if (chatTyping === uid) { chatTyping = ""; if (isOpen(uid)) chatRender(); } }, 5000); } return 0; }
     return 0;
@@ -189,7 +231,7 @@ var chatNet = (() => {
       if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
       else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); } // stumm: keine Leiste, kein Ton
     }
-    touch(uid);
+    touch(uid, 1); // V540: nur das Ende – hat ein Paket eine ältere Nachricht geändert, hat apply das mit segOld gemeldet
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
     chatListUpd();
   }
@@ -226,7 +268,7 @@ var chatNet = (() => {
   }
 
   // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
-  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid); ensure(uid); flushSoon(0); }
+  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid, 1); ensure(uid); flushSoon(0); }
   function ev(uid, e, rm, pn) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; if (pn) it.pn = 1; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); } // pn: löst beim Freund eine Mitteilung aus (Reaktion auf seine Nachricht)
   const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
   const evOf = (m, p) => {
@@ -308,14 +350,14 @@ var chatNet = (() => {
           if (r.status === 200) seq = (await r.json()).seq; else if (r.status === 429 || r.status >= 500) { fail = true; break; } else { bad(m); continue; }
         } catch (x) { fail = true; break; }
         drop();
-        if (m) { delete m.q; m.sq = seq; }
+        if (m) { delete m.q; m.sq = seq; segOld(it.u, m); }
         if (it.mk && c.mk && c.mk[it.mk]) { const mk = c.mk[it.mk]; if (mk.s) api("/r/" + p.room + "/m?s=" + mk.s, { method: "DELETE" }).catch(() => {}); mk.s = seq; }
         if (!m && e && e.t === "ed") { // beim Dienst bleibt nur die neueste Fassung liegen: ältere werden entfernt
           const tm = c.m.find(x => x.k === e.r);
-          if (tm && tm.from === "me") { const old = tm.es || []; tm.es = [seq]; old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
+          if (tm && tm.from === "me") { const old = tm.es || []; tm.es = [seq]; segOld(it.u, tm); old.forEach(s2 => api("/r/" + p.room + "/m?s=" + s2, { method: "DELETE" }).catch(() => {})); }
         }
         if (it.rm) chatDB.q.push({ u: it.u, del: 1, rm: it.rm });
-        touch(it.u); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
+        touch(it.u, 1); if (m) { if (isOpen(it.u)) chatMarks(); chatBadges(); }
       }
       if (skip.size) { skip.forEach(ensure); if (!fail) flushSoon(20000); }  // wartet auf einen Freund ohne Schlüssel: später wieder versuchen
     } finally { flushing = false; }
@@ -425,11 +467,11 @@ var chatNet = (() => {
   function wake() {
     if (state !== "on") { waitN = 0; clearTimeout(waitT); if (state === "wait") state = "off"; boot(); return; }
     rooms().then(flush);
-    if (chatUid && isOpen(chatUid)) { const c = chatConv(chatUid); c.rMe = chatNow(); read(chatUid); touch(chatUid); chatBadges(); }
+    if (chatUid && isOpen(chatUid)) { const c = chatConv(chatUid); c.rMe = chatNow(); read(chatUid); touch(chatUid, 1); chatBadges(); }
   }
   function stop(wipe) {
     clearTimeout(saveT); clearTimeout(flushT); clearTimeout(waitT);
-    if (wipe && S) { chatFriends().forEach(f => chatBlobs.del("c:" + S.uid + ":" + f.uid)); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); if (P.on) pushOff(); } else persist();
+    if (wipe && S) { chatFriends().forEach(f => { chatBlobs.del("c:" + S.uid + ":" + f.uid); chatBlobs.del("k:" + S.uid + ":" + f.uid); chatBlobs.delAll("ks:" + S.uid + ":" + f.uid + ":"); }); segs.clear(); chatBlobs.del("q:" + S.uid); store(KEY_CNET, null); if (P.on) pushOff(); } else persist();
     socks.forEach((ws, uid) => { socks.delete(uid); try { ws.close(); } catch (e) {} });
     pairs.clear(); dirty.clear(); S = null; chatDB = null; state = "off";
   }
