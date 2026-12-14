@@ -50,20 +50,6 @@
   // noch 200px zu tief (siehe OFF im Skript) und die Zahlen fehlen, in der App kommt die Höhe der Statusleiste erst etwas später.
   // Deshalb bleibt die Seite vom Startbild verdeckt, bis das große Skript fertig ist und sich nichts mehr bewegt.
   const t0 = Date.now(); let last = "", same = 0, shown = false;
-  // V539: Die Cover, die direkt nach dem Start zu sehen sein können (Alle oben, Genres, News, Profil), merkt sich die App vom letzten Mal.
-  // Sie werden angefordert, noch bevor die App rechnet. So sind sie meist schon da, wenn die App fertig ist. In der Home-Bildschirm-App in
-  // dem Moment, in dem das Startbild gezeichnet ist (__warmPre, siehe Skript am Startbild – so kommt das Startbild selbst keinen Augenblick
-  // später) und die Seite geladen ist (so ändert sich am „load“ der Seite nichts). In Safari gleich hier – dort wartet das „load“ ohnehin
-  // schon auf die sichtbaren Cover.
-  let wAt = t0; window.__warmTick = () => { wAt = Date.now(); };
-  let preRan = false;
-  const pre = () => { if (preRan) return; preRan = true; try { const l = JSON.parse(localStorage.getItem("cr-top100-warm") || "[]"), W = window.__warm = new Map(); if (Array.isArray(l)) l.slice(0, 90).forEach(u => { if (typeof u === "string" && /^https:\/\/[a-z0-9.-]+\//.test(u) && !W.has(u)) { const im = new Image(); im.decoding = "async"; im.addEventListener("load", window.__warmTick); im.addEventListener("error", window.__warmTick); im.src = u; W.set(u, im); } }); } catch (e) {} };
-  window.__warmPre = () => { if (document.readyState === "complete") pre(); else addEventListener("load", pre, { once: true }); };
-  if (!app) pre();
-  // Das Startbild blendet erst aus, wenn diese Cover fertig sind (die App meldet das mit __warmOk, siehe warmMust). Es darf nach dem Start
-  // nichts nachladen – dafür bleibt das Startbild notfalls länger stehen. Grenzen, damit die App nie hängt: höchstens bis 3 s nach dem Öffnen;
-  // und kommt 0,7 s lang gar kein Cover mehr an (kein oder totes Netz), schon ab 1,5 s.
-  const warm = () => { const n = Date.now(); return window.__warmOk === true || n - t0 > 3000 || (n - t0 > 1500 && n - wAt > 700); };
   try { if (JSON.parse(localStorage.getItem("cr-top100-priscilla")) === true) d.classList.add("prisc"); } catch (e) {}
   // Startbild auf dem Handy (App und Safari) wie in der Fitness-App: App-Symbol, Name und Lade-Kreis, bis die App fertig ist, dann kurz ausblenden
   const show = () => {
@@ -72,9 +58,9 @@
     // V364: Die Start-Klasse (schaltet Übergänge ab) schon jetzt wegnehmen, solange das Startbild noch alles verdeckt. Das Wegnehmen
     // lässt das iPhone die ganze Seite neu durchrechnen. Passierte das erst beim Ausblenden, fehlte dessen Anfang (es sprang).
     d.classList.remove("boot"); void d.offsetHeight; // gleich hier durchrechnen lassen, nicht erst mit dem nächsten Bild
-    // V537: Was fürs erste Bild nicht gebraucht wird (der Inhalt der Karten weiter unten, V539: weitere Cover im Hintergrund), wartet in
-    // window.__bootQ und startet erst hier, sobald das Ausblenden läuft (zwei Bilder später, damit dessen Anfang nicht hängt). Vorher lief
-    // das unter dem Startbild und hielt die Freigabe der App auf.
+    // V537: Was fürs erste Bild nicht gebraucht wird (der Inhalt der Karten weiter unten), wartet in window.__bootQ und startet erst hier,
+    // sobald das Ausblenden läuft (zwei Bilder später, damit dessen Anfang nicht hängt). Vorher lief das unter dem Startbild und hielt die
+    // Freigabe der App auf.
     let ran = false;
     const later = () => { if (ran) return; ran = true; const q = window.__bootQ || []; window.__bootQ = { push: f => { try { f(); } catch (e) { console.error(e); } } }; q.forEach(f => { try { f(); } catch (e) { console.error(e); } }); };
     const go = () => { if (s) { s.classList.add("off"); setTimeout(() => s.remove(), 240); } requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(later, 0))); setTimeout(later, 300); }; // nur das Startbild blendet aus (V415: in 0,18 s statt 0,3 s)
@@ -88,19 +74,19 @@
   const check = () => {
     if (shown || !d.classList.contains("boot")) return;
     const t = Date.now() - t0, h = document.querySelector("header.top"), h1 = document.querySelector("h1"), sc = document.getElementById("sc");
-    if (t > (up() ? 1200 : 6000) && warm()) return show();
+    if (t > (up() ? 1200 : 6000)) return show();
     if (up() && h && h1 && document.readyState === "complete") {
       const pad = parseFloat(getComputedStyle(h).paddingTop) || 0;
       const sig = [innerWidth, innerHeight, scrollY, sc ? sc.scrollTop : 0, pad, Math.round(h1.getBoundingClientRect().top)].join();
       same = sig === last ? same + 1 : 0; last = sig;
       // erst zeigen, wenn 4 Bilder lang alles stillstand; in der App außerdem erst, wenn die Statusleiste bekannt ist
       // (Abstand oben größer als die 36px ohne Statusleiste)
-      if (same >= 4 && warm() && (!app || pad > 36.5 || t > 500) && (!document.fonts || document.fonts.status === "loaded")) return show();
+      if (same >= 4 && (!app || pad > 36.5 || t > 500) && (!document.fonts || document.fonts.status === "loaded")) return show();
     }
     requestAnimationFrame(check);
   };
   requestAnimationFrame(check);
-  const safe = () => { if ((up() && warm()) || Date.now() - t0 > 6000) show(); else setTimeout(safe, 100); };
+  const safe = () => { if (up() || Date.now() - t0 > 6000) show(); else setTimeout(safe, 100); };
   setTimeout(safe, 1500); // Sicherung
 })();
 </script>
@@ -2658,7 +2644,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
   if (!(saved >= 0 && saved < 200)) saved = NaN;
   if (alone && saved >= 0) b.style.setProperty("--bsat", saved + "px");
   let font = !(document.fonts && document.fonts.load), img = !l, done = false;
-  const painted = () => { if (B.shown) return; B.shown = true; b.dataset.fx = Date.now(); if (window.__warmPre) window.__warmPre(); if (B.go) B.go(); }; // ab hier zählen die 0,9 s (V539: jetzt die gemerkten Cover anfordern)
+  const painted = () => { if (B.shown) return; B.shown = true; b.dataset.fx = Date.now(); if (B.go) B.go(); }; // ab hier zählen die 0,9 s
   const tryShow = force => {
     if (done || !b.isConnected) return;
     if (!force && !(font && img && (!alone || saved >= 0))) return;
@@ -2696,7 +2682,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V541</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V542</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5409,14 +5395,14 @@ function renderNews(pre) {
   // V534: Die ersten 10 Zeilen laden ihr Cover sofort (auch im noch versteckten Reiter), erst die weiteren beim Hinscrollen. Vorher lud jedes Cover erst,
   // wenn man den Reiter öffnete – die Bilder tauchten sichtbar nach und nach auf.
   let thN = 0;
-  const th = it => { const u = coverOf(it); return `<span class="th">${u ? `<img${coverAttrs(u)} alt="" loading="${thN++ < 10 ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="rm">` : ""}</span>`; };
+  const th = it => { const u = coverOf(it), e = u && thN++ < 10; return `<span class="th">${u ? `<img${coverAttrs(u)} alt="" loading="${e ? "eager" : "lazy"}" decoding="${e ? "sync" : "async"}" draggable="false" data-cv="rm">` : ""}</span>`; }; // V542: die ersten sofort zeichnen
   const st = it => `<span class="stamp ${tier(it.mine)}" title="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></span>`; // V386: Wertung rechts wie bei „Gemerkt“
   // V405: Zur angezeigten Zeit kommt die neue Folge mit Untertiteln, die deutsche Fassung erst später – deshalb hier immer „Untertitel“
   const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))}${x.tm ? " " + hm(x.at) : ""}<span class="${x.first || !x.tm ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span></small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · Untertitel</span></span>${st(x.it)}</button>`;
   const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
   let h = "";
   if (big) { const u = coverOf(big.it);
-    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i><img${coverAttrs(u)} alt="" decoding="async" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
+    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
   // Überschrift „Nächste 7 Tage“ (vorher „Diese Woche“ – stimmte nicht, wenn ein Termin erst in der nächsten Kalenderwoche lag)
   if (week.length) h += `<h3 class="nw-h">Nächste 7 Tage</h3>` + week.map(rowEp).join("");
   if (dated.length) h += `<h3 class="nw-h">Bald</h3>` + dated.slice(0, 12).map(rowSoon).join("");
@@ -6003,7 +5989,7 @@ function shelfLi(it, li, eager) {
     li.innerHTML = `<div class="sc"></div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div><div class="tt">${esc(shortT(it.title))}</div>`;
   }
   const sc = li.firstElementChild;
-  if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="keep">`;
+  if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" draggable="false" data-cv="keep">`; // V542: die ersten sofort zeichnen
   return li;
 }
 const goneSeen = () => state.view !== "seen" || (pfAll && (state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]))) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
@@ -6132,21 +6118,17 @@ function prewarmShelf() {
 }
 // V536: Auf dem Handy gleich beim Start (vorher erst nach 2,5 s). Wer direkt nach dem Start auf Genres oder News tippte, sah die Cover dort
 // eins nach dem anderen kommen (Bildschirmaufnahme: Genres 0,5 s nach dem Start, Cover brauchten noch 0,15 s).
-// V539: Es darf nach dem Start nichts nachladen. Deshalb auf dem Handy:
-// 1. warmMust (gleich nach dem Aufbau, noch unter dem Startbild): Genres, Profil und News vorbereiten und alle Cover anfordern, die man direkt
-//    nach dem Start zu sehen bekommen kann – was gerade im Bild ist, alle Genre-Kacheln, im Profil die ersten 12 von Gesehen und von Gemerkt,
-//    in den News die große Kachel und die ersten 10 Zeilen. Das Startbild blendet erst aus, wenn sie fertig sind (__warmOk, siehe Kopf der
-//    Seite; höchstens bis 3 s nach dem Öffnen). Die Liste wird gemerkt und beim nächsten Start schon ganz am Anfang angefordert.
-// 2. warmMore (sobald das Startbild ausblendet): die nächsten Cover im Hintergrund – die ersten Karten jedes Genres, Profil ganz, Alle und
-//    News weiter unten, danach alle übrigen (nur solange sie schnell vom Gerät kommen; übers Netz holt coverAll den Rest wie bisher).
-// Am PC (kein Startbild) bleibt es bei der Vorbereitung nach 2,5 s.
+// V542: Auf dem Handy gleich nach dem Aufbau, noch unter dem Startbild (wie V536): Genres, Profil und News vorbereiten und ihre Cover
+// anfordern – dazu jetzt auch die ersten Cover von Gemerkt und Gesehen im Profil (Gemerkt war bisher nie vorbereitet).
+// Zwei Versuche dazwischen sind wieder heraus, weil sie auf dem iPhone nicht hielten: V538 bereitete erst beim Ausblenden vor (Cover kamen
+// nach), V539 ließ das Startbild auf die Cover warten und lud danach alle 777 im Hintergrund (Start langsam, Cover kamen trotzdem nach).
+// Damit ein Cover im selben Bild erscheint wie sein Reiter, werden die ersten Cover in Profil und News außerdem sofort gezeichnet statt
+// nachgereicht (decoding="sync" an shelfLi, pfSvRender, News). Am PC (kein Startbild) bleibt es bei der Vorbereitung nach 2,5 s.
 var tileIms = [];
-const KEY_WARM = "cr-top100-warm";
-var warmIms = new Map(); // Adresse → Bild. Bleibt gemerkt, damit das iPhone die Cover nicht gleich wieder vergisst.
+var warmIms = new Map(); // Adresse → Bild. Bleibt gemerkt, damit die Cover im Speicher bleiben.
 function warmImg(u) {
-  let im = warmIms.get(u) || (window.__warm && window.__warm.get(u));
-  if (!im) { im = new Image(); im.decoding = "async"; im.src = u; }
-  warmIms.set(u, im);
+  let im = warmIms.get(u);
+  if (!im) { im = new Image(); im.decoding = "async"; im.src = u; warmIms.set(u, im); }
   return im;
 }
 // Profil: die Titel in der Reihenfolge, in der Gesehen und Gemerkt sie zeigen
@@ -6156,53 +6138,15 @@ function profLists() {
   try { list = filtered(); } finally { state.view = v; neuView = nv; }
   return [list, byMine.filter(it => saved.has(it.id) && (!prisc || isRom(it)))];
 }
-function warmMust() {
-  const urls = [], add = u => { if (u && typeof u === "string" && /^https:/.test(u) && !urls.includes(u)) urls.push(u); };
-  const bgOf = el => { const m = el && /url\(["']?(.+?)["']?\)/.exec(el.style.backgroundImage); return m ? m[1] : ""; };
+function warmStart() {
   const step = f => { try { f(); } catch (e) { console.error(e); } };
-  // was gerade im Bild und knapp darunter ist (Karten, Tipp des Tages, der offene Reiter)
-  step(() => { const H = innerHeight * 2; (SC || document).querySelectorAll("img[src]").forEach(im => {
-    if (!im.offsetParent) return; const r = im.getBoundingClientRect(); if (r.bottom < -200 || r.top > H) return;
-    const u = im.getAttribute("src"); add(bigOf(u) ? coverBg(u) : im.currentSrc || im.src); }); });
-  step(() => { if (state.view !== "genres") renderTiles(); document.querySelectorAll("#tiles .gcv").forEach(i => add(bgOf(i))); });
-  step(() => { shelfWarm = true; prewarmShelf(); profLists().forEach(l => l.slice(0, 12).forEach(it => { const u = coverOf(it); if (u) add(coverBg(u)); })); });
-  step(() => { if (state.view !== "news") { newsWarm = true; renderNews(true); newsWarmImgs(); }
-    const box = $("#news"); add(bgOf(box.querySelector(".nw-ban .bg")));
-    box.querySelectorAll('.nw-ban img, .th img[loading="eager"]').forEach(im => { const u = im.getAttribute("src"); if (u) add(coverBg(u)); }); });
-  store(KEY_WARM, urls.slice(0, 90));
-  const tick = () => { if (window.__warmTick) window.__warmTick(); }; // im Kopf der Seite: es kommt noch etwas an
-  const ready = im => (im.decode ? im.decode().catch(() => {}) : new Promise(res => { if (im.complete) res(); else im.onload = im.onerror = () => res(); })).then(tick);
-  Promise.all(urls.map(u => ready(warmImg(u)))).then(() => { window.__warmOk = true; }, () => { window.__warmOk = true; });
+  const bgOf = el => { const m = el && /url\(["']?(.+?)["']?\)/.exec(el.style.backgroundImage); return m ? m[1] : ""; };
+  step(() => { if (state.view !== "genres") renderTiles(); document.querySelectorAll("#tiles .gcv").forEach(i => { const u = bgOf(i); if (u) { const im = warmImg(u); if (im.decode) im.decode().catch(() => {}); } }); });
+  step(() => { shelfWarm = true; prewarmShelf(); profLists().forEach(l => l.slice(0, 12).forEach(it => { const u = coverOf(it); if (u) warmImg(coverBg(u)); })); });
+  step(() => { if (state.view !== "news") { newsWarm = true; renderNews(true); newsWarmImgs(); } });
+  try { localStorage.removeItem("cr-top100-warm"); } catch (e) {} // die gemerkte Cover-Liste von V539 wird nicht mehr gebraucht
 }
-function warmMore() {
-  if (navigator.connection && navigator.connection.saveData) return;
-  const q = [], addU = u => { const b = u && coverBg(u); if (b && /^https:/.test(b) && !warmIms.has(b) && !q.includes(b)) q.push(b); }, add = it => addU(it && coverOf(it));
-  let prio = 0;
-  try {
-    (prisc ? THEME_KEYS.map(k => byMine.filter(it => THEMES[k](it) && passes(it))) : GENRES.map(g => inG(g).filter(passes))).forEach(l => l.slice(0, 6).forEach(add)); // ein Genre geöffnet: die ersten Karten
-    const [sn, sv] = profLists();
-    sv.slice(0, 60).forEach(add); sn.slice(0, 48).forEach(add); // Profil: Gemerkt ganz, Gesehen die nächsten Reihen
-    byMine.filter(it => (!prisc || isRom(it)) && passes(it)).slice(0, 40).forEach(add); // Alle: weiter unten
-    [...$("#news").querySelectorAll(".th img")].slice(0, 40).forEach(im => addU(im.getAttribute("src"))); // News: weiter unten
-    prio = q.length;
-    byMine.forEach(add); // danach alle übrigen, solange sie schnell vom Gerät kommen
-  } catch (e) { console.error(e); }
-  let i = 0, slow = 0, stop = false;
-  const run = () => {
-    if (stop || i >= q.length) return;
-    // Der große Rest nur, wenn die Cover vom Gerät kommen (schnell). Kommen sie übers Netz (langsam), ohne Netz oder im Hintergrund: aufhören –
-    // den Rest holt coverAll wie bisher in Ruhe.
-    if (i >= prio && (slow >= 3 || document.visibilityState !== "visible" || navigator.onLine === false)) { stop = true; return; }
-    const im = warmImg(q[i++]), t0 = performance.now();
-    const nx = () => { im.onload = im.onerror = null; if (performance.now() - t0 > 250) slow++; else if (slow) slow--; run(); };
-    if (im.complete) setTimeout(nx, 0); else im.onload = im.onerror = nx;
-  };
-  for (let k = 0; k < 6; k++) run();
-}
-if (document.getElementById("boot")) {
-  setTimeout(() => { try { warmMust(); } catch (e) { console.error(e); window.__warmOk = true; } }, 0);
-  afterBoot(warmMore);
-} else { window.__warmOk = true; setTimeout(() => prewarmTabs(0), 2500); }
+if (document.getElementById("boot")) setTimeout(warmStart, 0); else setTimeout(() => prewarmTabs(0), 2500);
 // Antippen eines Covers: die normale Karte erscheint als Fenster (die Karte selbst wird kurz dorthin verschoben)
 const shelfOv = $("#shelfOv");
 let shelfPh = null, shelfEl = null;
