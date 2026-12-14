@@ -1,0 +1,25 @@
+# Einmalige Cover-Prüfung – läuft nur auf dem Zweig cover-check (nicht auf main, ändert die App nicht)
+name: Cover prüfen
+on:
+  push:
+    branches: [cover-check]
+permissions:
+  contents: write
+concurrency: cover-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: cd cover-check && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null
+      - run: node cover-check/check.js
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "cover-check"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f cover-check/out
+          git commit -m "Cover-Prüfung: Ergebnis" && git push
