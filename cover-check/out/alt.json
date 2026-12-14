@@ -1,0 +1,971 @@
+[
+ {
+  "t": "Aggretsuko",
+  "n": 24,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b101571-7vzCaj13jkGS.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101571-7vzCaj13jkGS.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 325,
+    "kb": 34,
+    "sharp": 631,
+    "contrast": 72
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/41204/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/41204/large.jpg",
+    "kitsu": "41204",
+    "w": 1520,
+    "h": 2150,
+    "kb": 1273,
+    "sharp": 1387,
+    "contrast": 76
+   }
+  ]
+ },
+ {
+  "t": "Bartender: Glass of God",
+  "n": 70,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b155890-PN3wsgVDofhB.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155890-PN3wsgVDofhB.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 327,
+    "kb": 19,
+    "sharp": 184,
+    "contrast": 76
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/46644/poster_image/98c6b1dca5eb19b3c9342b79bf1d2898.jpg",
+    "large": "https://media.kitsu.app/anime/46644/poster_image/large-0f238c5a6e79a9c0fcd5fe5fc33a3f9a.jpeg",
+    "kitsu": "46644",
+    "w": 460,
+    "h": 651,
+    "kb": 66,
+    "sharp": 960,
+    "contrast": 88
+   }
+  ]
+ },
+ {
+  "t": "Brave Story",
+  "n": 93,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b1681-G12LPkws93Ub.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b1681-G12LPkws93Ub.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 329,
+    "kb": 41,
+    "sharp": 636,
+    "contrast": 70
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/1510/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/1510/large.jpg",
+    "kitsu": "1510",
+    "w": 225,
+    "h": 300,
+    "kb": 33,
+    "sharp": 228,
+    "contrast": 54
+   }
+  ]
+ },
+ {
+  "t": "Dandelion",
+  "n": 128,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b208352-KUuXI4sVbtYV.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b208352-KUuXI4sVbtYV.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 322,
+    "kb": 31,
+    "sharp": 700,
+    "contrast": 55
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/50657/poster_image/211e9bdd3e54126354cf0cc8229425cb.jpg",
+    "large": "https://media.kitsu.app/anime/50657/poster_image/large-e1a27fdca91186099e24ab3e518b3167.jpeg",
+    "kitsu": "50657",
+    "w": 460,
+    "h": 575,
+    "kb": 92,
+    "sharp": 1557,
+    "contrast": 55
+   }
+  ]
+ },
+ {
+  "t": "Dead Dead Demons Dededede Destruction",
+  "n": 139,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b177697-EWgIqtwm5ABh.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b177697-EWgIqtwm5ABh.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 329,
+    "kb": 120,
+    "sharp": 446,
+    "contrast": 75
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/48892/poster_image/950f5f7930a11460487e9d8c9ce54fa4.jpg",
+    "large": "https://media.kitsu.app/anime/48892/poster_image/large-648994931c40aeaa2dde201cbc7a8c93.jpeg",
+    "kitsu": "48892",
+    "w": 225,
+    "h": 338,
+    "kb": 84,
+    "sharp": 1592,
+    "contrast": 93
+   }
+  ]
+ },
+ {
+  "t": "Detektiv Conan: Das 14. Ziel",
+  "n": 156,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b780-hxqAnXzg8DX4.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b780-hxqAnXzg8DX4.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 345,
+    "kb": 136,
+    "sharp": 923,
+    "contrast": 91
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/697/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/697/large.jpg",
+    "kitsu": "697",
+    "w": 225,
+    "h": 294,
+    "kb": 47,
+    "sharp": 1806,
+    "contrast": 82
+   }
+  ]
+ },
+ {
+  "t": "Detektiv Conan: Das Phantom der Baker Street",
+  "n": 157,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b1365-FLEpMCC8Ghhk.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b1365-FLEpMCC8Ghhk.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 315,
+    "kb": 29,
+    "sharp": 652,
+    "contrast": 78
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/1219/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/1219/large.jpg",
+    "kitsu": "1219",
+    "w": 225,
+    "h": 321,
+    "kb": 51,
+    "sharp": 1201,
+    "contrast": 82
+   }
+  ]
+ },
+ {
+  "t": "Die Legende der Prinzessin Kaguya",
+  "n": 176,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/16664-Wakrc8rbBkor.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/16664-Wakrc8rbBkor.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 345,
+    "kb": 29,
+    "sharp": 372,
+    "contrast": 65
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/7486/poster_image/19a158e41a5881434872ab439020fd12.jpg",
+    "large": "https://media.kitsu.app/anime/7486/poster_image/large-5a1263bf17638521881febddfe69e7de.jpeg",
+    "kitsu": "7486",
+    "w": 300,
+    "h": 429,
+    "kb": 11,
+    "sharp": 552,
+    "contrast": 53
+   }
+  ]
+ },
+ {
+  "t": "Digimon Data Squad",
+  "n": 182,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/859-bjjZXdawvrJW.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/859-bjjZXdawvrJW.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 316,
+    "kb": 51,
+    "sharp": 1177,
+    "contrast": 62
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/761/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/761/large.jpg",
+    "kitsu": "761",
+    "w": 225,
+    "h": 315,
+    "kb": 50,
+    "sharp": 1060,
+    "contrast": 63
+   }
+  ]
+ },
+ {
+  "t": "Fairy Tail",
+  "n": 204,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b6702-KI4qgSMyI8Pm.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6702-KI4qgSMyI8Pm.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 345,
+    "kb": 138,
+    "sharp": 1711,
+    "contrast": 73
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/4676/poster_image/ac0554969a6aee1fc2e21d2de916d46d.png",
+    "large": "https://media.kitsu.app/anime/4676/poster_image/large-d761d48a72e02e5433d70b8521cea862.jpeg",
+    "kitsu": "4676",
+    "w": 460,
+    "h": 690,
+    "kb": 473,
+    "sharp": 3164,
+    "contrast": 75
+   }
+  ]
+ },
+ {
+  "t": "Fist of the North Star",
+  "n": 219,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/n967-84jNBaInec98.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/n967-84jNBaInec98.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 335,
+    "kb": 177,
+    "sharp": 1741,
+    "contrast": 103
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/857/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/857/large.jpg",
+    "kitsu": "857",
+    "w": 225,
+    "h": 329,
+    "kb": 46,
+    "sharp": 467,
+    "contrast": 93
+   }
+  ]
+ },
+ {
+  "t": "GARO -VANISHING LINE-",
+  "n": 235,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b99796-rzZSKHBRIn6E.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b99796-rzZSKHBRIn6E.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 327,
+    "kb": 128,
+    "sharp": 776,
+    "contrast": 63
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/13730/poster_image/87a8346dad77b44fd0936672e23c56ef.jpg",
+    "large": "https://media.kitsu.app/anime/13730/poster_image/large-21d1b018603dcd38ca6e1af015dc34a5.jpeg",
+    "kitsu": "13730",
+    "w": 400,
+    "h": 500,
+    "kb": 177,
+    "sharp": 2398,
+    "contrast": 69
+   }
+  ]
+ },
+ {
+  "t": "Kakegurui – Das Leben ist ein Spiel",
+  "n": 317,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b98314-TSJykxVwCCQN.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 320,
+    "kb": 31,
+    "sharp": 602,
+    "contrast": 68
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/13252/original.png",
+    "large": "https://media.kitsu.app/anime/poster_images/13252/large.jpg",
+    "kitsu": "13252",
+    "w": 1965,
+    "h": 2734,
+    "kb": 3200,
+    "sharp": 1956,
+    "contrast": 75
+   }
+  ]
+ },
+ {
+  "t": "Kill la Kill",
+  "n": 330,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b18679-lbkq7iYESoFW.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 327,
+    "kb": 150,
+    "sharp": 1947,
+    "contrast": 71
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/7712/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/7712/large.jpg",
+    "kitsu": "7712",
+    "w": 800,
+    "h": 1210,
+    "kb": 493,
+    "sharp": 4040,
+    "contrast": 79
+   }
+  ]
+ },
+ {
+  "t": "Lupin III. vs. Detektiv Conan",
+  "n": 375,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/6115.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/6115.jpg",
+    "err": "HTTP 404",
+    "w": 225,
+    "h": 350,
+    "kb": 49,
+    "sharp": 1175,
+    "contrast": 83
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/4431/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/4431/large.jpg",
+    "kitsu": "4431",
+    "w": 225,
+    "h": 350,
+    "kb": 49,
+    "sharp": 1175,
+    "contrast": 83
+   }
+  ]
+ },
+ {
+  "t": "Megalo Box",
+  "n": 395,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b100298-A5VQUcw7ZC64.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100298-A5VQUcw7ZC64.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 326,
+    "kb": 23,
+    "sharp": 652,
+    "contrast": 95
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/13949/original.png",
+    "large": "https://media.kitsu.app/anime/poster_images/13949/large.jpg",
+    "kitsu": "13949",
+    "w": 1392,
+    "h": 1920,
+    "kb": 3069,
+    "sharp": 3623,
+    "contrast": 100
+   }
+  ]
+ },
+ {
+  "t": "Mobile Suit Gundam Wing",
+  "n": 418,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b90-umBjF3yaeIdo.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b90-umBjF3yaeIdo.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 323,
+    "kb": 147,
+    "sharp": 592,
+    "contrast": 88
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/69/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/69/large.jpg",
+    "kitsu": "69",
+    "w": 1222,
+    "h": 1740,
+    "kb": 539,
+    "sharp": 1173,
+    "contrast": 73
+   }
+  ]
+ },
+ {
+  "t": "Nobunaga Concerto",
+  "n": 471,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/20717.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20717.jpg",
+    "err": "HTTP 404",
+    "w": 225,
+    "h": 337,
+    "kb": 33,
+    "sharp": 957,
+    "contrast": 40
+   }
+  ]
+ },
+ {
+  "t": "Ōoku: The Inner Chambers",
+  "n": 480,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b163137-KBXHcaCBf1ZF.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b163137-KBXHcaCBf1ZF.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 329,
+    "kb": 119,
+    "sharp": 1108,
+    "contrast": 77
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/47241/poster_image/5e233dbad0a1891d31d8d0a5fe4d3690.jpg",
+    "large": "https://media.kitsu.app/anime/47241/poster_image/large-699caa88ff2134a935603a9008ceef36.jpeg",
+    "kitsu": "47241",
+    "w": 460,
+    "h": 575,
+    "kb": 81,
+    "sharp": 1341,
+    "contrast": 78
+   }
+  ]
+ },
+ {
+  "t": "Penguin Highway",
+  "n": 491,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b101249-GN52PNw4RiM6.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101249-GN52PNw4RiM6.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 343,
+    "kb": 50,
+    "sharp": 960,
+    "contrast": 86
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/41007/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/41007/large.jpg",
+    "kitsu": "41007",
+    "w": 1920,
+    "h": 2027,
+    "kb": 745,
+    "sharp": 2544,
+    "contrast": 87
+   }
+  ]
+ },
+ {
+  "t": "Polar Bear Cafe",
+  "n": 499,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/12815.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/12815.jpg",
+    "err": "HTTP 404",
+    "w": 225,
+    "h": 350,
+    "kb": 28,
+    "sharp": 551,
+    "contrast": 56
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/6821/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/6821/large.jpg",
+    "kitsu": "6821",
+    "w": 225,
+    "h": 350,
+    "kb": 28,
+    "sharp": 551,
+    "contrast": 56
+   }
+  ]
+ },
+ {
+  "t": "Tegami Bachi: Letter Bee",
+  "n": 612,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b6444-Eiizf1cvuOg5.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6444-Eiizf1cvuOg5.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 325,
+    "kb": 66,
+    "sharp": 1007,
+    "contrast": 90
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/4564/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/4564/large.jpg",
+    "kitsu": "4564",
+    "w": 225,
+    "h": 317,
+    "kb": 46,
+    "sharp": 851,
+    "contrast": 81
+   }
+  ]
+ },
+ {
+  "t": "The Disastrous Life of Saiki K.: Reawakened",
+  "n": 630,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b112625-5Qi2PEQqITCa.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b112625-5Qi2PEQqITCa.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 322,
+    "kb": 20,
+    "sharp": 517,
+    "contrast": 73
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/42623/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/42623/large.jpg",
+    "kitsu": "42623",
+    "w": 678,
+    "h": 960,
+    "kb": 329,
+    "sharp": 2107,
+    "contrast": 72
+   }
+  ]
+ },
+ {
+  "t": "The Ogre's Bride",
+  "n": 661,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b194219-56EhyK775lga.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b194219-56EhyK775lga.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 329,
+    "kb": 34,
+    "sharp": 893,
+    "contrast": 77
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/49978/poster_image/1e5bb1e269debd869abeb72413b98ffd.jpg",
+    "large": "https://media.kitsu.app/anime/49978/poster_image/large-9a9854e8fcbdf86202ae7e4f04d5dfaa.jpeg",
+    "kitsu": "49978",
+    "w": 460,
+    "h": 650,
+    "kb": 90,
+    "sharp": 1581,
+    "contrast": 59
+   }
+  ]
+ },
+ {
+  "t": "Tokyo Ghoul",
+  "n": 704,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b20605-k665mVkSug8D.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20605-k665mVkSug8D.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 325,
+    "kb": 50,
+    "sharp": 563,
+    "contrast": 66
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/8271/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/8271/large.jpg",
+    "kitsu": "8271",
+    "w": 490,
+    "h": 710,
+    "kb": 112,
+    "sharp": 1538,
+    "contrast": 68
+   }
+  ]
+ },
+ {
+  "t": "Yotsuiro Biyori",
+  "n": 765,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b100727-GYoFpP6jtjT6.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100727-GYoFpP6jtjT6.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 323,
+    "kb": 33,
+    "sharp": 842,
+    "contrast": 76
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/13932/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/13932/large.jpg",
+    "kitsu": "13932",
+    "w": 428,
+    "h": 600,
+    "kb": 133,
+    "sharp": 1961,
+    "contrast": 79
+   }
+  ]
+ },
+ {
+  "t": "Arcane",
+  "n": 47,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg",
+    "small": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg",
+    "w": 210,
+    "h": 295,
+    "kb": 13,
+    "sharp": 189,
+    "contrast": 60
+   },
+   {
+    "id": "X1",
+    "src": "extra",
+    "url": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+    "w": 1000,
+    "h": 1500,
+    "kb": 107,
+    "sharp": 441,
+    "contrast": 60
+   }
+  ]
+ },
+ {
+  "t": "Chihiros Reise ins Zauberland",
+  "n": 112,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199-sWefXJvXkDOb.jpg",
+    "w": 460,
+    "h": 656,
+    "kb": 104,
+    "sharp": 1038,
+    "contrast": 61
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/176/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/176/large.jpg",
+    "kitsu": "176",
+    "w": 490,
+    "h": 710,
+    "kb": 174,
+    "sharp": 1558,
+    "contrast": 61
+   }
+  ]
+ },
+ {
+  "t": "Sonny Boy",
+  "n": 582,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132126-4ugVjXMQLAps.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx132126-4ugVjXMQLAps.png",
+    "w": 460,
+    "h": 650,
+    "kb": 197,
+    "sharp": 1285,
+    "contrast": 81
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/44501/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/44501/large.jpg",
+    "kitsu": "44501",
+    "w": 400,
+    "h": 566,
+    "kb": 126,
+    "sharp": 1433,
+    "contrast": 81
+   }
+  ]
+ },
+ {
+  "t": "Talentless Nana",
+  "n": 609,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx117343-NgCLZTaxallv.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117343-NgCLZTaxallv.jpg",
+    "w": 460,
+    "h": 651,
+    "kb": 91,
+    "sharp": 2125,
+    "contrast": 91
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/43534/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/43534/large.jpg",
+    "kitsu": "43534",
+    "w": 350,
+    "h": 500,
+    "kb": 48,
+    "sharp": 3091,
+    "contrast": 69
+   }
+  ]
+ },
+ {
+  "t": "Das Königreich der Katzen",
+  "n": 134,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx597-Prw5pUyYwcFO.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx597-Prw5pUyYwcFO.png",
+    "w": 460,
+    "h": 690,
+    "kb": 489,
+    "sharp": 685,
+    "contrast": 59
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/552/poster_image/62204668a2f8d531776fc2240335cd4b.png",
+    "large": "https://media.kitsu.app/anime/552/poster_image/large-78fde49d30002bcfed1f41cb84b70662.jpeg",
+    "kitsu": "552",
+    "w": 460,
+    "h": 690,
+    "kb": 489,
+    "sharp": 685,
+    "contrast": 59
+   }
+  ]
+ },
+ {
+  "t": "Kizumonogatari: Koyomi Vamp",
+  "n": 335,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181970-dqNqPsJcBk5I.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181970-dqNqPsJcBk5I.jpg",
+    "w": 460,
+    "h": 650,
+    "kb": 47,
+    "sharp": 664,
+    "contrast": 54
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/47927/poster_image/05a7e335a45e47535bdd3e7a7a4ff053.jpg",
+    "large": "https://media.kitsu.app/anime/47927/poster_image/large-e5963165049e38da0f75a6a90365bd38.jpeg",
+    "kitsu": "47927",
+    "w": 1698,
+    "h": 2400,
+    "kb": 203,
+    "sharp": 441,
+    "contrast": 24
+   }
+  ]
+ },
+ {
+  "t": "She and Her Cat: Everything Flows",
+  "n": 559,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21577-yHXqitJ8v3Vq.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21577-yHXqitJ8v3Vq.jpg",
+    "w": 460,
+    "h": 690,
+    "kb": 54,
+    "sharp": 198,
+    "contrast": 80
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/poster_images/11737/original.png",
+    "large": "https://media.kitsu.app/anime/poster_images/11737/large.jpg",
+    "kitsu": "11737",
+    "w": 1064,
+    "h": 1542,
+    "kb": 2751,
+    "sharp": 430,
+    "contrast": 72
+   }
+  ]
+ }
+]
