@@ -205,6 +205,22 @@ async function stageTr(list) {
   bad.forEach(r => console.log("  ", r.s, r.t, "|", r.cands.filter(c => c.s === 200).length, "Ersatz"));
 }
 
-const trFile = path.join(__dirname, "trailer.json");
+// Stufe MISC (misc.json): Firebase-Dateien bei Google mit der npm-Fassung vergleichen; prüfen, ob Domains schon vergeben sind (DNS)
+async function stageMisc(m) {
+  const crypto = require("crypto"), dns = require("dns").promises, out = { files: {}, domains: {} };
+  for (const [n, want] of Object.entries(m.files || {})) {
+    try { const b = await get(`https://www.gstatic.com/firebasejs/${m.ver}/firebase-${n}.js`); const h = crypto.createHash("sha256").update(b).digest("hex"); out.files[n] = { same: h === want, gstatic: h, bytes: b.length }; }
+    catch (e) { out.files[n] = { err: e.message }; }
+  }
+  for (const d of m.domains || []) {
+    const r = {};
+    try { r.ns = await dns.resolveNs(d); } catch (e) { r.ns = e.code; }
+    try { r.a = await dns.resolve4(d); } catch (e) { r.a = e.code; }
+    out.domains[d] = r;
+  }
+  fs.writeFileSync(path.join(OUT, "misc.json"), JSON.stringify(out, null, 1)); console.log(JSON.stringify(out));
+}
+
+const trFile = path.join(__dirname, "trailer.json"), miscFile = path.join(__dirname, "misc.json");
 const pickFile = path.join(__dirname, "pick.json"), finFile = path.join(__dirname, "final.json");
-(fs.existsSync(trFile) ? stageTr(JSON.parse(fs.readFileSync(trFile, "utf8"))) : fs.existsSync(finFile) ? stage3(JSON.parse(fs.readFileSync(finFile, "utf8"))) : fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
+(fs.existsSync(miscFile) ? stageMisc(JSON.parse(fs.readFileSync(miscFile, "utf8"))) : fs.existsSync(trFile) ? stageTr(JSON.parse(fs.readFileSync(trFile, "utf8"))) : fs.existsSync(finFile) ? stage3(JSON.parse(fs.readFileSync(finFile, "utf8"))) : fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
