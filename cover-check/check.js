@@ -84,22 +84,24 @@ async function stage1() {
 async function stage2(pick) {
   const prev = JSON.parse(fs.readFileSync(path.join(OUT, "report.json"), "utf8")), byT = {}; prev.forEach(r => { byT[r.t] = r; });
   const res = [];
-  for (const t of pick) {
-    const r = byT[t]; if (!r) { console.log("Unbekannt:", t); continue; }
-    const alts = [{ id: "A", src: "jetzt", url: r.big }];
-    if (r.idMal) {
-      try { const js = await getJson(`https://api.jikan.moe/v4/anime/${r.idMal}/pictures`); (js.data || []).slice(0, 8).forEach((p, i) => alts.push({ id: "M" + (i + 1), src: "MAL", url: p.jpg.large_image_url || p.jpg.image_url, base: p.jpg.image_url })); } catch (e) { console.log("Jikan", t, e.message); }
-      await sleep(1200);
+  for (const pk of pick) {
+    const t = typeof pk === "string" ? pk : pk.t, r = byT[t]; if (!r) { console.log("Unbekannt:", t); continue; }
+    const idMal = (pk && pk.mal) || r.idMal;
+    const alts = [{ id: "A", src: "jetzt", url: r.big, small: r.u }];
+    ((pk && pk.urls) || []).forEach((u, i) => alts.push({ id: "X" + (i + 1), src: "extra", url: u }));
+    if (idMal) {
+      try { const js = await getJson(`https://api.jikan.moe/v4/anime/${idMal}/pictures`); (js.data || []).slice(-7).forEach((p, i) => alts.push({ id: "M" + (i + 1), src: "MAL", url: p.jpg.large_image_url || p.jpg.image_url, base: p.jpg.image_url })); } catch (e) { console.log("Jikan", t, e.message); }
+      await sleep(1300);
     }
-    if (r.aid) {
+    if (idMal || r.aid) {
       try {
-        const js = await getJson(`https://kitsu.app/api/edge/mappings?filter[externalSite]=anilist/anime&filter[externalId]=${r.aid}&include=item`);
+        const js = await getJson(`https://kitsu.app/api/edge/mappings?filter[externalSite]=${idMal ? "myanimelist" : "anilist"}/anime&filter[externalId]=${idMal || r.aid}&include=item`);
         const it = (js.included || [])[0], p = it && it.attributes && it.attributes.posterImage;
-        if (p) alts.push({ id: "K", src: "Kitsu", url: p.original || p.large, large: p.large });
+        if (p) alts.push({ id: "K", src: "Kitsu", url: p.original || p.large, large: p.large, kitsu: it.id });
       } catch (e) { console.log("Kitsu", t, e.message); }
       await sleep(400);
     }
-    for (const a of alts) { try { a.buf = await get(a.url); Object.assign(a, await measure(a.buf)); } catch (e) { a.err = e.message; } }
+    for (const a of alts) { try { a.buf = await get(a.url); Object.assign(a, await measure(a.buf)); } catch (e) { a.err = e.message; if (a.small) { try { a.buf = await get(a.small); Object.assign(a, await measure(a.buf)); } catch (e2) {} } } }
     res.push({ t, n: r.n, alts });
   }
   const TW = 200, TH = 283, LH = 20, HEAD = 22;
@@ -112,7 +114,7 @@ async function stage2(pick) {
       for (let j = 0; j < p.alts.length; j++) {
         const a = p.alts[j], x = j * (TW + 6);
         if (a.buf) comp.push({ input: await thumb(a.buf, TW, TH), left: x, top: y + HEAD });
-        comp.push({ input: label([`${a.id} ${a.w ? a.w + "×" + a.h : a.err || "?"}`], TW, LH, [a.id === "A" ? "#ff9b9b" : "#fff"]), left: x, top: y + HEAD + TH });
+        comp.push({ input: label([`${a.id} ${a.w ? a.w + "×" + a.h + " s" + a.sharp : a.err || "?"}`], TW, LH, [a.id === "A" ? "#ff9b9b" : "#fff"]), left: x, top: y + HEAD + TH });
       }
     }
     await sharp({ create: { width: W, height: part.length * RH, channels: 3, background: "#000" } }).composite(comp).jpeg({ quality: 82 }).toFile(path.join(OUT, `alt-${String(s / 4 + 1).padStart(2, "0")}.jpg`));
