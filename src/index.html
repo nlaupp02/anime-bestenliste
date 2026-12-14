@@ -1998,7 +1998,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-vw > .vw-top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 36px); background: linear-gradient(to bottom, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0)); pointer-events: none; z-index: -1; }
 .ch-vw .vw-sk { background: rgba(16, 17, 24, .62); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12); }
 .ch-vw .vw-bp { background: rgba(16, 17, 24, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.ch-vw.bare .vw-top, .ch-vw.bare .vw-foot { opacity: 0; } .ch-vw.bare .vw-top *, .ch-vw.bare .vw-foot * { pointer-events: none; }
+.ch-vw.bare .vw-top, .ch-vw.bare .vw-foot { opacity: 0; pointer-events: none; } .ch-vw.bare .vw-top *, .ch-vw.bare .vw-foot * { pointer-events: none; } /* V550: auch die (unsichtbaren) Leisten selbst lassen den Finger durch – sonst ließ sich ein gezoomtes Foto oben und unten nicht verschieben */
 .vw-mn { position: absolute; inset: 0; z-index: 3; } .vw-mn[hidden] { display: none; }
 .vw-mbg { position: absolute; inset: 0; }
 .vw-mc { position: absolute; right: 12px; top: calc(var(--ctop, 12px) + 54px); min-width: 236px; border-radius: 18px; background: rgba(44, 47, 64, .97); overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, .55); animation: ovIn .14s ease-out; }
@@ -2010,6 +2010,10 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .pv-main::-webkit-scrollbar { display: none; }
 .pv-pg { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
 .pv-pg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* V550: Foto groß zoomen wie bei Signal (zwei Finger, doppelt tippen). Gezoomt steht das Bild frei in seiner Seite: Breite/Höhe und Lage setzt chatZm. */
+.pv-pg.zm { overflow: hidden; }
+.pv-pg.zm img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+.ch-vw.zm > .pv-main { overflow-x: hidden; touch-action: none; } /* gezoomt: kein Blättern, der Finger verschiebt das Bild */
 .pv-bot { flex: none; padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .chat.kbd .pv-bot { padding-bottom: 10px; }
 .pv-th { display: flex; gap: 6px; justify-content: center; padding: 2px; } .pv-th:empty { display: none; }
@@ -2687,7 +2691,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V549</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V550</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9072,7 +9076,7 @@ function chatBuild() {
     if (t.closest("[data-vwmx]")) { $("#vwMn").hidden = true; return; }
     { const vm = t.closest("[data-vwm]"); if (vm) { const k = chatVwK; $("#vwMn").hidden = true; if (vm.dataset.vwm === "del") chatDelSheet([k]); else { chatVwClose(); if (chatSu.mode === "ci" || chatSu.mode === "pics") chatSuClose(); chatGo(k); } return; } } // V537: „Im Chat zeigen“ aus der Medien-Übersicht schließt jetzt die Übersicht (vorher blieb sie davor stehen – es sah aus, als passiere nichts), und chatGo holt ältere Nachrichten erst dazu (vorher: „Die Nachricht ist nicht mehr da.“, obwohl es sie gab)
     if (t.closest("#vwPP") || t.closest("#vwMain .vw-bp")) { chatVwToggle(); return; }
-    if (t.closest("#vwMain")) { $("#chatVw").classList.toggle("bare"); return; } // Tippen aufs Foto oder Video blendet Knöpfe und Text aus (wie bei Signal)
+    if (t.closest("#vwMain")) { chatVwTap(e); return; } // Tippen aufs Foto oder Video blendet Knöpfe und Text aus (wie bei Signal) · V550: zweimal tippen zoomt
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
   });
   chatPick.addEventListener("click", e => {
@@ -9173,12 +9177,18 @@ function chatBuild() {
     tr.addEventListener("pointerup", e => up(e, true)); tr.addEventListener("pointercancel", e => up(e, false));
   }
   // V447: Foto groß – nach unten wischen schließt es wie bei Signal (das Bild folgt dem Finger, der Chat erscheint dahinter). Seitwärts blättert weiter.
-  { const vw = $("#chatVw"), vm = $("#vwMain"); let s = null;
+  // V550: Zoomen wie bei Signal – zwei Finger auseinanderziehen, zweimal tippen (hin und zurück), gezoomt mit einem Finger verschieben. g = laufende Zoom-Geste.
+  { const vw = $("#chatVw"), vm = $("#vwMain"); let s = null, g = null;
     vm.addEventListener("touchstart", e => {
-      s = null; if (e.touches.length !== 1 || !$("#vwMn").hidden || (window.visualViewport && visualViewport.scale > 1.01)) return;
+      s = null; if (!$("#vwMn").hidden) { g = null; return; }
+      if (e.touches.length === 2) { g = chatZmPinch(e); return; }
+      if (e.touches.length !== 1) return;
+      if (chatZm) { g = chatZmPan(e.touches[0], e.timeStamp); return; } // gezoomt: der Finger verschiebt das Bild (kein Wegwischen, kein Blättern)
+      g = null; if (window.visualViewport && visualViewport.scale > 1.01) return;
       const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, on: false, dy: 0, pts: [[t.clientY, e.timeStamp]] };
     }, { passive: true });
     vm.addEventListener("touchmove", e => {
+      if (g) { if (!chatZmMove(g, e)) g = null; return; }
       if (!s) return; const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
       if (!s.on) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (dy <= 0 || Math.abs(dx) * 1.2 > Math.abs(dy)) { s = null; return; } s.on = true; vm.style.transition = "none"; vm.style.willChange = "transform"; vw.classList.add("drag"); }
       if (e.cancelable) e.preventDefault();
@@ -9200,8 +9210,10 @@ function chatBuild() {
         setTimeout(() => { if (!s) clean(); }, 280);
       }
     };
-    vm.addEventListener("touchend", () => vEnd(true), { passive: true });
-    vm.addEventListener("touchcancel", () => vEnd(false), { passive: true });
+    const zEnd = e => { if (!g) return false; g = chatZmEnd(g, e); return true; };
+    vm.addEventListener("touchend", e => { if (!zEnd(e)) vEnd(true); }, { passive: true });
+    vm.addEventListener("touchcancel", e => { if (!zEnd(e)) vEnd(false); }, { passive: true });
+    addEventListener("resize", () => { if (chatZm) chatZmDrop(); }); // Fenster ändert die Größe (z. B. gedreht): zurück auf „ganz zu sehen“
   }
   // Vom linken Rand nach rechts wischen = zurück (das Fenster folgt dem Finger, wie in WhatsApp)
   let eg = null;
@@ -11021,7 +11033,7 @@ async function chatPvSend() {
 // Foto oder Video groß: zuerst die Vorschau, das Original lädt für das gerade gezeigte Bild nach
 function chatView(k, i) {
   const m = chatMsg(k); if (!m || m.t !== "img" || m.del) return;
-  chatVwK = k; chatVwI = -1;
+  chatZmDrop(); chatVwK = k; chatVwI = -1;
   const el = $("#vwMain");
   el.innerHTML = m.im.map(x => `<div class="pv-pg${x.v ? " vd" : ""}">${x.v ? `<video playsinline preload="auto"></video><button type="button" class="vw-bp" aria-label="Abspielen">${CHAT_IC.play}</button>` : `<img${chatImTag(x)} alt="" draggable="false">`}</div>`).join("");
   chatImgs(el);
@@ -11032,6 +11044,7 @@ function chatView(k, i) {
 function chatVwSet(i) {
   const m = chatMsg(chatVwK); if (!m || i === chatVwI || !m.im[i]) return;
   const pages = [...$("#vwMain").children], old = pages[chatVwI], ox = m.im[chatVwI];
+  if (chatZm && chatZm.pg !== pages[i]) chatZmDrop();
   if (old && ox) { const v = old.querySelector("video"); if (v) { try { v.pause(); } catch (e) {} } else if (ox.p && chatBlobs.url(ox.p)) { const im = old.querySelector("img"); if (im) im.src = chatBlobs.url(ox.p); } } // spart Arbeitsspeicher
   chatVwI = i;
   const x = m.im[i], pg = pages[i], f = chatF();
@@ -11069,9 +11082,109 @@ function chatVwUi() {
 function chatVwBind(v) { if (v._b) return; v._b = 1; ["play", "playing", "pause", "ended", "loadedmetadata", "durationchange", "seeked", "timeupdate"].forEach(n => v.addEventListener(n, () => { if (v === chatVwVid()) chatVwUi(); })); }
 function chatVwToggle() { const v = chatVwVid(); if (!v) return; if (v.paused || v.ended) { if (v.ended) v.currentTime = 0; chatVwPlay(v); } else v.pause(); chatVwUi(); }
 function chatVwClose() {
-  const vw = $("#chatVw"); if (!vw || vw.hidden) return; cancelAnimationFrame(chatVwRaf);
+  const vw = $("#chatVw"); if (!vw || vw.hidden) return; cancelAnimationFrame(chatVwRaf); chatZmDrop(); clearTimeout(chatVwTapT); chatVwTapP = null;
   vw.querySelectorAll("video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
   vw.hidden = true; $("#vwMain").innerHTML = ""; chatVwK = ""; chatVwI = -1;
+}
+// V550: Foto groß zoomen wie bei Signal. chatZm = das gerade gezoomte Bild: s = Vergrößerung (1 = ganz zu sehen), x/y = wie weit die Bildmitte
+// aus der Mitte der Seite geschoben ist, b = Größe, in der das Bild gerade wirklich in der Seite steht, B = Maße (Seite, Bild bei 1, größte Stufe).
+// In Ruhe bekommt das Bild seine echte Größe (Breite/Höhe) statt einer Vergrößerung per transform: so zeichnet es der Browser scharf aus dem
+// Original – auch Safari, das vergrößerte Ebenen sonst unscharf lässt. Nur während der Finger zieht, wird zusätzlich skaliert.
+// Bewegt wird ohne eigene Ebene (kein translate3d, kein will-change): bei zehnfacher Größe wäre die Ebene riesig.
+var chatZm = null, chatVwTapT = 0, chatVwTapP = null;
+function chatZmBox(pg, im) { const W = pg.clientWidth, H = pg.clientHeight, nw = im.naturalWidth || W, nh = im.naturalHeight || H, k = Math.min(W / nw, H / nh); return { W, H, cw: nw * k, ch: nh * k, max: Math.max(4, Math.min(10, 1.5 / k)) }; }
+function chatZmPut(z) { const B = z.B, k = z.s / z.b; z.im.style.transform = `translate(${(B.W * (1 - z.s) / 2 + z.x).toFixed(2)}px,${(B.H * (1 - z.s) / 2 + z.y).toFixed(2)}px)${Math.abs(k - 1) > .0005 ? ` scale(${k.toFixed(4)})` : ""}`; }
+function chatZmRest(z) { z.b = z.s; z.im.style.width = (z.B.W * z.s).toFixed(1) + "px"; z.im.style.height = (z.B.H * z.s).toFixed(1) + "px"; chatZmPut(z); }
+function chatZmLim(z, sc) { const B = z.B; return [Math.max(0, (B.cw * sc - B.W) / 2), Math.max(0, (B.ch * sc - B.H) / 2)]; } // so weit darf die Bildmitte höchstens aus der Mitte (dann liegt der Bildrand am Bildschirmrand)
+function chatZmIn(pg, im) { // Zoom beginnt: Bild frei in die Seite stellen, Knöpfe ausblenden, Blättern sperren
+  const vw = $("#chatVw"), z = chatZm = { pg, im, B: chatZmBox(pg, im), s: 1, x: 0, y: 0, b: 1, raf: 0, bare: vw.classList.contains("bare") };
+  pg.classList.add("zm"); vw.classList.add("zm", "bare"); chatZmRest(z); return z;
+}
+function chatZmDrop() { // sofort zurück auf „ganz zu sehen“; die Knöpfe kommen wieder, wenn sie vor dem Zoomen da waren
+  const z = chatZm; if (!z) return; chatZm = null; cancelAnimationFrame(z.raf);
+  z.pg.classList.remove("zm"); z.im.style.transform = z.im.style.width = z.im.style.height = "";
+  const vw = $("#chatVw"); vw.classList.remove("zm"); if (!z.bare) vw.classList.remove("bare");
+}
+function chatZmGo(z, to, ms) { // weich an die Zielstelle
+  cancelAnimationFrame(z.raf); const fr = { s: z.s, x: z.x, y: z.y }, t0 = performance.now();
+  const end = () => { z.raf = 0; if (chatZm !== z) return; z.s = to.s; z.x = to.x; z.y = to.y; if (to.s <= 1.001) chatZmDrop(); else chatZmRest(z); };
+  if (!ms || matchMedia("(prefers-reduced-motion: reduce)").matches) { end(); return; }
+  const step = now => { if (chatZm !== z) return; const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); if (k >= 1) { end(); return; } z.s = fr.s + (to.s - fr.s) * e; z.x = fr.x + (to.x - fr.x) * e; z.y = fr.y + (to.y - fr.y) * e; chatZmPut(z); z.raf = requestAnimationFrame(step); };
+  z.raf = requestAnimationFrame(step);
+}
+// Finger los: Größe und Lage in die Grenzen holen. fx/fy = Stelle auf dem Bildschirm, die dabei stehen bleibt (Mitte der zwei Finger); vx/vy = Schwung in px je ms
+function chatZmSettle(z, fx, fy, vx, vy) {
+  if (chatZm !== z) return; const B = z.B, r = z.pg.getBoundingClientRect(), cx = r.left + B.W / 2, cy = r.top + B.H / 2;
+  let sc = Math.max(1, Math.min(B.max, z.s)); if (sc < 1.04) sc = 1;
+  let x = z.x, y = z.y;
+  if (sc !== z.s && fx != null) { const qx = (fx - cx - z.x) / z.s, qy = (fy - cy - z.y) / z.s; x = fx - cx - sc * qx; y = fy - cy - sc * qy; }
+  x += (vx || 0) * 150; y += (vy || 0) * 150;
+  const [mx, my] = chatZmLim(z, sc); x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); if (sc === 1) x = y = 0;
+  if (Math.abs(x - z.x) + Math.abs(y - z.y) + Math.abs(sc - z.s) * 200 < .5) { z.s = sc; z.x = x; z.y = y; if (sc === 1) chatZmDrop(); else chatZmRest(z); return; }
+  chatZmGo(z, { s: sc, x, y }, vx || vy ? 450 : 240);
+}
+// zweimal tippen: an der getippten Stelle hinein (so weit, dass ein Querformat-Foto den Bildschirm füllt, mindestens 2,5-fach) – noch einmal: wieder ganz
+function chatZmDbl(pg, im, px, py) {
+  if (chatZm) { chatZmGo(chatZm, { s: 1, x: 0, y: 0 }, 260); return; }
+  if (!im.naturalWidth) return;
+  const z = chatZmIn(pg, im), B = z.B, r = pg.getBoundingClientRect(), dx = px - (r.left + B.W / 2), dy = py - (r.top + B.H / 2);
+  const sc = Math.min(B.max, Math.max(2.5, Math.min(4, Math.max(B.W / B.cw, B.H / B.ch)))), [mx, my] = chatZmLim(z, sc);
+  chatZmGo(z, { s: sc, x: Math.max(-mx, Math.min(mx, dx * (1 - sc))), y: Math.max(-my, Math.min(my, dy * (1 - sc))) }, 260);
+}
+// zwei Finger liegen auf: Zoom-Geste vorbereiten (das Bild wird erst angefasst, wenn sich der Abstand wirklich ändert). Videos zoomen nicht.
+function chatZmPinch(e) {
+  const vm = $("#vwMain"), pg = vm.children[Math.round(vm.scrollLeft / Math.max(1, vm.clientWidth))], im = pg && !pg.classList.contains("vd") ? pg.querySelector("img") : null;
+  if (!im || !im.naturalWidth) return null;
+  if (chatZm && chatZm.im !== im) chatZmDrop();
+  const z = chatZm; if (z) { cancelAnimationFrame(z.raf); z.B = chatZmBox(pg, im); } // neu messen: inzwischen kann das Original statt der Vorschau da sein (dann darf es weiter hinein)
+  const a = e.touches[0], b = e.touches[1], r = pg.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2, s0 = z ? z.s : 1;
+  return { m: "pinch", pg, im, z, d0: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), s0, qx: (mx - cx - (z ? z.x : 0)) / s0, qy: (my - cy - (z ? z.y : 0)) / s0, cx, cy, fx: mx, fy: my, on: false };
+}
+function chatZmPan(t, ts) { const z = chatZm; cancelAnimationFrame(z.raf); return { m: "pan", z, x0: t.clientX, y0: t.clientY, zx: z.x, zy: z.y, on: false, pts: [[t.clientX, t.clientY, ts]] }; }
+function chatZmMove(g, e) { // false = die Geste gehört schon dem Browser (er blättert)
+  if (g.z && chatZm !== g.z) return false; // inzwischen zurückgesetzt (Fenster gedreht, Ansicht geschlossen)
+  if (g.m === "pinch") {
+    if (e.touches.length < 2) return true;
+    if (e.cancelable) e.preventDefault(); else if (!g.on) return false;
+    const a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+    if (!g.z) { if (Math.abs(d - g.d0) < 6) return true; g.z = chatZmIn(g.pg, g.im); }
+    g.on = true;
+    const z = g.z, top = z.B.max; let sc = g.s0 * d / g.d0;
+    if (sc < 1) sc = Math.max(.55, 1 - (1 - sc) * .6); else if (sc > top) sc = top + (sc - top) * .25; // über die Grenzen hinaus nur zäh – beim Loslassen federt es zurück
+    z.s = sc; z.x = mx - g.cx - sc * g.qx; z.y = my - g.cy - sc * g.qy; g.fx = mx; g.fy = my; chatZmPut(z); return true; // die Stelle unter den Fingern bleibt unter den Fingern
+  }
+  const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0;
+  if (!g.on) { if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return true; g.on = true; }
+  if (e.cancelable) e.preventDefault();
+  const z = g.z, [mx, my] = chatZmLim(z, z.s), soft = (v, m) => v > m ? m + (v - m) * .35 : v < -m ? -m + (v + m) * .35 : v;
+  z.x = soft(g.zx + dx, mx); z.y = soft(g.zy + dy, my); chatZmPut(z);
+  g.pts.push([t.clientX, t.clientY, e.timeStamp]); if (g.pts.length > 6) g.pts.shift(); return true;
+}
+function chatZmEnd(g, e) { // gibt die Geste zurück, die weiterläuft – oder null
+  const n = e.touches.length, z = g.z;
+  if (z && chatZm !== z) return null;
+  if (g.m === "pinch") {
+    if (n >= 2) return g;
+    if (!z) return null; // Abstand nie geändert: nichts angefasst
+    chatSup = Date.now();
+    if (n === 1 && z.s > 1.04 && e.type === "touchend") { const t = e.touches[0]; return { m: "pan", z, x0: t.clientX, y0: t.clientY, zx: z.x, zy: z.y, on: true, pts: [[t.clientX, t.clientY, e.timeStamp]] }; } // ein Finger bleibt liegen: damit weiter verschieben
+    chatZmSettle(z, g.fx, g.fy); return null;
+  }
+  if (n) return g;
+  let vx = 0, vy = 0;
+  if (g.on) { chatSup = Date.now(); const a = g.pts[0], b = g.pts[g.pts.length - 1], dt = b[2] - a[2]; if (e.type === "touchend" && dt > 0 && e.timeStamp - b[2] < 80) { vx = Math.max(-4, Math.min(4, (b[0] - a[0]) / dt)); vy = Math.max(-4, Math.min(4, (b[1] - a[1]) / dt)); } }
+  chatZmSettle(z, null, null, vx, vy); return null;
+}
+// Tippen aufs große Foto: einmal = Knöpfe aus/ein, zweimal kurz hintereinander = zoomen. Deshalb wartet das einfache Tippen bei Fotos einen Moment
+// (wie bei Signal und in „Fotos“). Videos zoomen nicht, dort schaltet das Tippen wie bisher sofort.
+function chatVwTap(e) {
+  const vw = $("#chatVw"), pg = e.target.closest(".pv-pg"), im = pg && !pg.classList.contains("vd") ? pg.querySelector("img") : null;
+  if (Date.now() - chatSup < 350) return; // gerade gezoomt oder verschoben: kein Tipp
+  if (!im) { vw.classList.toggle("bare"); return; }
+  const p = chatVwTapP; clearTimeout(chatVwTapT); chatVwTapP = null;
+  if (p && e.timeStamp - p.t < 320 && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 44) { chatZmDbl(pg, im, e.clientX, e.clientY); return; }
+  chatVwTapP = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+  chatVwTapT = setTimeout(() => { chatVwTapP = null; if (!vw.hidden) vw.classList.toggle("bare"); }, 250);
 }
 // Demo: zugestellt, gelesen, manchmal eine Reaktion, dann „schreibt …“ und eine Antwort
 function chatDemoReply(uid, m) {
