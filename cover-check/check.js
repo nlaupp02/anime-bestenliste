@@ -44,6 +44,27 @@ const label = (lines, w, h, colors) => Buffer.from(`<svg xmlns="http://www.w3.or
 const thumb = (buf, w, h) => sharp(buf).resize(w, h, { fit: "cover" }).toBuffer();
 const short = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
 
+// MyAnimeList-Bilder eines Titels: erst Jikan, sonst die Bilderseite von MyAnimeList selbst, sonst Shikimori
+async function malPics(id, t) {
+  const BR = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept": "text/html,application/json", "Accept-Language": "en" };
+  try {
+    const r = await FETCH(`https://api.jikan.moe/v4/anime/${id}/pictures`, { headers: UA });
+    if (r.ok) { const js = await r.json(); const out = (js.data || []).map(p => p.jpg && p.jpg.image_url).filter(Boolean); if (out.length) return out; }
+    else console.log("Jikan", t, r.status);
+  } catch (e) { console.log("Jikan", t, e.message, e.cause && (e.cause.code || e.cause.message)); }
+  try {
+    const r = await FETCH(`https://myanimelist.net/anime/${id}/_/pics`, { headers: BR });
+    if (r.ok) { const h = await r.text(); const out = [...new Set([...h.matchAll(/https:\/\/cdn\.myanimelist\.net\/images\/anime\/\d+\/\d+l?\.jpg/g)].map(m => m[0].replace(/l\.jpg$/, ".jpg")))]; if (out.length) return out; console.log("MAL-Seite ohne Bilder", t, h.length); }
+    else console.log("MAL-Seite", t, r.status);
+  } catch (e) { console.log("MAL-Seite", t, e.message, e.cause && (e.cause.code || e.cause.message)); }
+  try {
+    const r = await FETCH(`https://shikimori.one/api/animes/${id}`, { headers: BR });
+    if (r.ok) { const js = await r.json(); if (js.image && js.image.original) return ["SHIKI:https://shikimori.one" + js.image.original.split("?")[0]]; }
+    else console.log("Shikimori", t, r.status);
+  } catch (e) { console.log("Shikimori", t, e.message); }
+  return [];
+}
+
 async function stage1() {
   const rep = await pool(titles, 6, async (t, k) => {
     const u = coverOf(t), r = { n: k + 1, t, u, big: bigOf(u) || u, from: over[t] ? "COVER_URL" : covers[t] ? "covers.json" : "COVER_MAL" };
@@ -83,6 +104,7 @@ async function stage1() {
 
 async function stage2(pick) {
   const prev = JSON.parse(fs.readFileSync(path.join(OUT, "report.json"), "utf8")), byT = {}; prev.forEach(r => { byT[r.t] = r; });
+  for (const f of fs.readdirSync(OUT)) if (/^alt-\d+\.jpg$/.test(f)) fs.unlinkSync(path.join(OUT, f));
   const res = [];
   for (const pk of pick) {
     const t = typeof pk === "string" ? pk : pk.t, r = byT[t]; if (!r) { console.log("Unbekannt:", t); continue; }
@@ -90,8 +112,9 @@ async function stage2(pick) {
     const alts = [{ id: "A", src: "jetzt", url: r.big, small: r.u }];
     ((pk && pk.urls) || []).forEach((u, i) => alts.push({ id: "X" + (i + 1), src: "extra", url: u }));
     if (idMal) {
-      try { const js = await getJson(`https://api.jikan.moe/v4/anime/${idMal}/pictures`); (js.data || []).slice(-7).forEach((p, i) => alts.push({ id: "M" + (i + 1), src: "MAL", url: p.jpg.large_image_url || p.jpg.image_url, base: p.jpg.image_url })); } catch (e) { console.log("Jikan", t, e.message); }
-      await sleep(1300);
+      const pics = await malPics(idMal, t);
+      pics.slice(0, 9).forEach((u, i) => u.startsWith("SHIKI:") ? alts.push({ id: "S", src: "Shikimori", url: u.slice(6) }) : alts.push({ id: "M" + (i + 1), src: "MAL", url: u.replace(/l?\.jpg$/, "l.jpg"), base: u.replace(/l?\.jpg$/, ".jpg") }));
+      await sleep(1500);
     }
     if (idMal || r.aid) {
       try {
