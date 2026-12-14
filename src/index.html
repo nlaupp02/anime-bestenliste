@@ -2555,8 +2555,8 @@ html:not(.app) .dt { max-width: 560px; }
 .nw-h:first-child { margin-top: 0; }
 .nw-big { display: block; width: 100%; padding: 0; text-align: left; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nw-ban { position: relative; display: flex; align-items: flex-end; height: 150px; padding: 12px; overflow: hidden; background: linear-gradient(160deg, #3b4368, #171a2b); }
-.nw-ban .bg { position: absolute; inset: -28px; background-size: cover; background-position: center 22%; filter: blur(16px) saturate(1.2); opacity: .62; }
-.nw-ban img { position: absolute; right: 14px; bottom: -22px; width: 104px; height: 148px; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); transform: rotate(4deg); }
+.nw-ban .bg { position: absolute; inset: -28px; width: calc(100% + 56px); height: calc(100% + 56px); object-fit: cover; object-position: center 22%; filter: blur(16px) saturate(1.2); opacity: .62; } /* V544: ein echtes Bild (vorher Hintergrundbild, das kam auf dem iPhone 0,1 s nach) */
+.nw-ban img:not(.bg) { position: absolute; right: 14px; bottom: -22px; width: 104px; height: 148px; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); transform: rotate(4deg); }
 .nw-ban b { position: relative; font-family: var(--f-body); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -.005em; max-width: 62%; text-shadow: 0 2px 10px rgba(0, 0, 0, .65); overflow-wrap: anywhere; }
 .nw-ban.nocv b { max-width: 100%; }
 .nw-tag { position: absolute; left: 0; top: 12px; z-index: 1; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 11px; letter-spacing: .1em; padding: 5px 10px; border-radius: 0 6px 6px 0; }
@@ -2689,7 +2689,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V543</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V544</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5409,7 +5409,7 @@ function renderNews(pre) {
   const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
   let h = "";
   if (big) { const u = coverOf(big.it);
-    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
+    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<img class="bg" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm"><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
   // Überschrift „Nächste 7 Tage“ (vorher „Diese Woche“ – stimmte nicht, wenn ein Termin erst in der nächsten Kalenderwoche lag)
   if (week.length) h += `<h3 class="nw-h">Nächste 7 Tage</h3>` + week.map(rowEp).join("");
   if (dated.length) h += `<h3 class="nw-h">Bald</h3>` + dated.slice(0, 12).map(rowSoon).join("");
@@ -6156,7 +6156,6 @@ function warmStart() {
   step(() => { const us = [], add = im => { const a = im && im.getAttribute("src"), u = a && coverBg(a); if (u && /^https:/.test(u) && !us.includes(u)) us.push(u); }; // die Fassung, die das Bild auf diesem Gerät wählt
     document.querySelectorAll("#tiles img.gcv").forEach(add);
     [...document.querySelectorAll("#pfSvRow img")].slice(0, 9).forEach(add);
-    const bg = $("#news .nw-ban .bg"), m = bg && /url\(["']?(.+?)["']?\)/.exec(bg.style.backgroundImage); if (m && !us.includes(m[1])) us.push(m[1]);
     document.querySelectorAll('#news .nw-ban img, #news .th img[loading="eager"]').forEach(add);
     [...document.querySelectorAll("#shelf img")].slice(0, 9).forEach(add);
     store(KEY_WARM, us.slice(0, 60)); });
