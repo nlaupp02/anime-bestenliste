@@ -1,23 +1,154 @@
 {
- "Arknights": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140660-iJAS9omOJdzU.jpg": {
+ "Chihiros Reise ins Zauberland": {
+  "https://cdn.myanimelist.net/images/anime/1127/116848l.jpg": {
    "ok": true,
-   "file": "7494f58c81b8.jpg",
-   "w": 460,
-   "h": 650,
-   "kb": 132,
-   "sharp": 1634,
-   "contrast": 53
+   "file": "56fc54f6556d.jpg",
+   "w": 380,
+   "h": 570,
+   "kb": 66,
+   "sharp": 1373,
+   "contrast": 80
   },
-  "https://cdn.myanimelist.net/images/anime/1472/128314.jpg": {
+  "https://media.kitsu.app/anime/poster_images/176/large.jpg": {
    "ok": true,
-   "file": "20a7884ff0c0.jpg",
+   "file": "1becf7a1db9c.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 45,
+   "sharp": 1300,
+   "contrast": 60
+  }
+ },
+ "Digimon Data Squad": {
+  "https://cdn.myanimelist.net/images/anime/1326/125726l.jpg": {
+   "ok": true,
+   "file": "09ae2ee92339.jpg",
+   "w": 436,
+   "h": 600,
+   "kb": 140,
+   "sharp": 1757,
+   "contrast": 68
+  },
+  "https://cdn.myanimelist.net/images/anime/1198/125652.jpg": {
+   "ok": true,
+   "file": "2accc424f15a.jpg",
    "w": 225,
-   "h": 312,
-   "kb": 50,
-   "sharp": 833,
-   "contrast": 53
+   "h": 310,
+   "kb": 74,
+   "sharp": 1010,
+   "contrast": 62
   },
+  "https://cdn.myanimelist.net/images/anime/1198/125652l.jpg": {
+   "ok": true,
+   "file": "1e89ccbc1a67.jpg",
+   "w": 436,
+   "h": 600,
+   "kb": 198,
+   "sharp": 2134,
+   "contrast": 63
+  }
+ },
+ "GARO -VANISHING LINE-": {
+  "https://cdn.myanimelist.net/images/anime/10/88236l.jpg": {
+   "ok": true,
+   "file": "4ced8f1b7165.jpg",
+   "w": 424,
+   "h": 600,
+   "kb": 64,
+   "sharp": 2751,
+   "contrast": 69
+  },
+  "https://media.kitsu.app/anime/13730/poster_image/large-21d1b018603dcd38ca6e1af015dc34a5.jpeg": {
+   "ok": true,
+   "file": "386ec8afe14b.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 63,
+   "sharp": 2442,
+   "contrast": 71
+  }
+ },
+ "Kakegurui – Das Leben ist ein Spiel": {
+  "https://cdn.myanimelist.net/images/anime/3/86578l.jpg": {
+   "ok": true,
+   "file": "a04628553295.jpg",
+   "w": 417,
+   "h": 600,
+   "kb": 73,
+   "sharp": 2563,
+   "contrast": 73
+  },
+  "https://media.kitsu.app/anime/poster_images/13252/large.jpg": {
+   "ok": true,
+   "file": "c15b483a7e2a.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 71,
+   "sharp": 2005,
+   "contrast": 73
+  }
+ },
+ "Megalo Box": {
+  "https://cdn.myanimelist.net/images/anime/1958/93533l.jpg": {
+   "ok": true,
+   "file": "bd795ec73175.jpg",
+   "w": 435,
+   "h": 600,
+   "kb": 56,
+   "sharp": 2174,
+   "contrast": 91
+  },
+  "https://media.kitsu.app/anime/poster_images/13949/large.jpg": {
+   "ok": true,
+   "file": "b1d0a8234998.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 53,
+   "sharp": 1894,
+   "contrast": 97
+  }
+ },
+ "Mobile Suit Gundam Wing": {
+  "https://cdn.myanimelist.net/images/anime/1732/154282l.jpg": {
+   "ok": true,
+   "file": "36c8de7efa86.jpg",
+   "w": 424,
+   "h": 600,
+   "kb": 117,
+   "sharp": 2129,
+   "contrast": 80
+  },
+  "https://media.kitsu.app/anime/poster_images/69/large.jpg": {
+   "ok": true,
+   "file": "2f9680e644d1.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 45,
+   "sharp": 1212,
+   "contrast": 72
+  }
+ },
+ "Tokyo Ghoul": {
+  "https://cdn.myanimelist.net/images/anime/1517/92767l.jpg": {
+   "ok": true,
+   "file": "c3568b5846fb.jpg",
+   "w": 423,
+   "h": 600,
+   "kb": 58,
+   "sharp": 2136,
+   "contrast": 76
+  },
+  "https://media.kitsu.app/anime/poster_images/8271/large.jpg": {
+   "ok": true,
+   "file": "893e4202b671.jpg",
+   "w": 550,
+   "h": 780,
+   "kb": 50,
+   "sharp": 1307,
+   "contrast": 68
+  }
+ },
+ "Arknights": {
   "https://cdn.myanimelist.net/images/anime/1472/128314l.jpg": {
    "ok": true,
    "file": "018283040f14.jpg",
@@ -26,354 +157,24 @@
    "kb": 162,
    "sharp": 1839,
    "contrast": 55
-  }
- },
- "Malevolent Spirits: Mononogatari": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141785-JD5DIMZotNYc.png": {
-   "ok": true,
-   "file": "d166988fef3a.jpg",
-   "w": 460,
-   "h": 656,
-   "kb": 529,
-   "sharp": 1763,
-   "contrast": 63
   },
-  "https://cdn.myanimelist.net/images/anime/1289/123877.jpg": {
+  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140660-iJAS9omOJdzU.jpg": {
    "ok": true,
-   "file": "e135be2c38ea.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 49,
-   "sharp": 1043,
-   "contrast": 65
-  },
-  "https://cdn.myanimelist.net/images/anime/1289/123877l.jpg": {
-   "ok": true,
-   "file": "72fed82bddb1.jpg",
-   "w": 424,
-   "h": 600,
-   "kb": 128,
-   "sharp": 2001,
-   "contrast": 66
-  }
- },
- "The Eminence in Shadow": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130298-YMdcKHytpWNH.jpg": {
-   "ok": true,
-   "file": "8d95f0cc4784.jpg",
-   "w": 460,
-   "h": 645,
-   "kb": 73,
-   "sharp": 870,
-   "contrast": 58
-  },
-  "https://cdn.myanimelist.net/images/anime/1874/121869.jpg": {
-   "ok": true,
-   "file": "e1331ded4271.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 42,
-   "sharp": 502,
+   "file": "95f616dd78ca.jpg",
+   "w": 230,
+   "h": 325,
+   "kb": 38,
+   "sharp": 755,
    "contrast": 52
   },
-  "https://cdn.myanimelist.net/images/anime/1874/121869l.jpg": {
+  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140660-iJAS9omOJdzU.jpg": {
    "ok": true,
-   "file": "50aeb16ffaaa.jpg",
-   "w": 400,
-   "h": 566,
-   "kb": 105,
-   "sharp": 1057,
-   "contrast": 54
-  }
- },
- "The Witch and the Beast": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153818-FWvl0RL6vDbq.png": {
-   "ok": true,
-   "file": "60739d2c5fef.jpg",
+   "file": "7494f58c81b8.jpg",
    "w": 460,
-   "h": 690,
-   "kb": 421,
-   "sharp": 938,
-   "contrast": 50
-  },
-  "https://cdn.myanimelist.net/images/anime/1718/140430.jpg": {
-   "ok": true,
-   "file": "d3bcb5501d93.jpg",
-   "w": 225,
-   "h": 322,
-   "kb": 53,
-   "sharp": 1146,
-   "contrast": 66
-  },
-  "https://cdn.myanimelist.net/images/anime/1718/140430l.jpg": {
-   "ok": true,
-   "file": "9f3b8b578bd7.jpg",
-   "w": 419,
-   "h": 600,
-   "kb": 162,
-   "sharp": 2962,
-   "contrast": 69
-  }
- },
- "Laid-Back Camp Movie": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104460-EwUV9ZJMCtnR.jpg": {
-   "ok": true,
-   "file": "62ddf5bb20e0.jpg",
-   "w": 460,
-   "h": 639,
-   "kb": 61,
-   "sharp": 536,
-   "contrast": 58
-  },
-  "https://cdn.myanimelist.net/images/anime/1064/122158.jpg": {
-   "ok": true,
-   "file": "d810d6bdf445.jpg",
-   "w": 225,
-   "h": 317,
-   "kb": 52,
-   "sharp": 654,
-   "contrast": 48
-  },
-  "https://cdn.myanimelist.net/images/anime/1064/122158l.jpg": {
-   "ok": true,
-   "file": "ce9c03572f94.jpg",
-   "w": 425,
-   "h": 600,
-   "kb": 152,
-   "sharp": 1571,
-   "contrast": 49
-  }
- },
- "Ketzer – Tödliches Wissen über die Bewegung der Erde": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151514-Y0d82Ah2ZOHX.jpg": {
-   "ok": true,
-   "file": "96dc113c9b24.jpg",
-   "w": 460,
-   "h": 662,
-   "kb": 152,
-   "sharp": 4068,
-   "contrast": 47
-  },
-  "https://cdn.myanimelist.net/images/anime/1749/145922.jpg": {
-   "ok": true,
-   "file": "3463272d7a34.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 45,
-   "sharp": 2309,
-   "contrast": 51
-  },
-  "https://cdn.myanimelist.net/images/anime/1749/145922l.jpg": {
-   "ok": true,
-   "file": "859737070b9c.jpg",
-   "w": 424,
-   "h": 600,
-   "kb": 151,
-   "sharp": 4801,
-   "contrast": 60
-  }
- },
- "Dorohedoro": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105228-I4xr84QS9Pvk.jpg": {
-   "ok": true,
-   "file": "d6e789ca84c7.jpg",
-   "w": 460,
-   "h": 651,
-   "kb": 142,
-   "sharp": 2097,
-   "contrast": 45
-  },
-  "https://cdn.myanimelist.net/images/anime/1230/119278.jpg": {
-   "ok": true,
-   "file": "0a7ac22625a6.jpg",
-   "w": 225,
-   "h": 321,
-   "kb": 61,
-   "sharp": 953,
-   "contrast": 61
-  },
-  "https://cdn.myanimelist.net/images/anime/1230/119278l.jpg": {
-   "ok": true,
-   "file": "d9df2dcd1cf3.jpg",
-   "w": 420,
-   "h": 600,
-   "kb": 174,
-   "sharp": 2176,
-   "contrast": 63
-  }
- },
- "Black Butler: Book of the Atlantic": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21425-HHZEaefKU8Jt.png": {
-   "ok": true,
-   "file": "2ee6cbdeea2a.jpg",
-   "w": 460,
-   "h": 657,
-   "kb": 360,
-   "sharp": 531,
-   "contrast": 68
-  },
-  "https://cdn.myanimelist.net/images/anime/9/85792.jpg": {
-   "ok": true,
-   "file": "3f2979652c11.jpg",
-   "w": 225,
-   "h": 317,
-   "kb": 16,
-   "sharp": 603,
-   "contrast": 71
-  },
-  "https://cdn.myanimelist.net/images/anime/9/85792l.jpg": {
-   "ok": true,
-   "file": "f5f2e8e09777.jpg",
-   "w": 426,
-   "h": 600,
-   "kb": 48,
-   "sharp": 1479,
-   "contrast": 73
-  }
- },
- "Your Letter": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163788-Wum8nKlWpcQj.png": {
-   "ok": true,
-   "file": "a8655aa586ab.jpg",
-   "w": 460,
-   "h": 657,
-   "kb": 482,
-   "sharp": 1343,
-   "contrast": 27
-  },
-  "https://cdn.myanimelist.net/images/anime/1764/152299.jpg": {
-   "ok": true,
-   "file": "6691cbffc2ba.jpg",
-   "w": 225,
-   "h": 322,
-   "kb": 47,
-   "sharp": 1347,
-   "contrast": 66
-  },
-  "https://cdn.myanimelist.net/images/anime/1764/152299l.jpg": {
-   "ok": true,
-   "file": "b6cf9ccf94b2.jpg",
-   "w": 419,
-   "h": 600,
-   "kb": 138,
-   "sharp": 2657,
-   "contrast": 69
-  }
- },
- "Milky☆Subway: The Galactic Limited Express – the Movie": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204949-1eneer7CutVn.jpg": {
-   "ok": true,
-   "file": "a15206bb725e.jpg",
-   "w": 460,
-   "h": 690,
-   "kb": 95,
-   "sharp": 1025,
-   "contrast": 46
-  },
-  "https://cdn.myanimelist.net/images/anime/1552/155303.jpg": {
-   "ok": true,
-   "file": "49416ed8e877.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 37,
-   "sharp": 598,
-   "contrast": 52
-  },
-  "https://cdn.myanimelist.net/images/anime/1552/155303l.jpg": {
-   "ok": true,
-   "file": "a42183bf2985.jpg",
-   "w": 425,
-   "h": 600,
-   "kb": 112,
-   "sharp": 1622,
-   "contrast": 55
-  }
- },
- "Moriarty the Patriot": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114124-def92qPuIVeK.jpg": {
-   "ok": true,
-   "file": "0b11a1621cf9.jpg",
-   "w": 460,
-   "h": 651,
-   "kb": 91,
-   "sharp": 556,
-   "contrast": 70
-  },
-  "https://cdn.myanimelist.net/images/anime/1464/108330.jpg": {
-   "ok": true,
-   "file": "54828562c2f4.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 31,
-   "sharp": 439,
-   "contrast": 70
-  },
-  "https://cdn.myanimelist.net/images/anime/1464/108330l.jpg": {
-   "ok": true,
-   "file": "2c1138273bd9.jpg",
-   "w": 424,
-   "h": 600,
-   "kb": 88,
-   "sharp": 843,
-   "contrast": 71
-  }
- },
- "Dara-san of the Reiwa Era": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx203880-lnruKftb27Nr.png": {
-   "ok": true,
-   "file": "e28a80ef24de.jpg",
-   "w": 460,
-   "h": 646,
-   "kb": 435,
-   "sharp": 817,
-   "contrast": 61
-  },
-  "https://cdn.myanimelist.net/images/anime/1896/154139.jpg": {
-   "ok": true,
-   "file": "92d944d107d9.jpg",
-   "w": 225,
-   "h": 318,
-   "kb": 35,
-   "sharp": 636,
-   "contrast": 62
-  },
-  "https://cdn.myanimelist.net/images/anime/1896/154139l.jpg": {
-   "ok": true,
-   "file": "9b3f5ed53f0f.jpg",
-   "w": 425,
-   "h": 600,
-   "kb": 104,
-   "sharp": 1291,
-   "contrast": 65
-  }
- },
- "Love Through a Prism": {
-  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202955-9ESiLpN9AynZ.jpg": {
-   "ok": true,
-   "file": "a6f3c3647628.jpg",
-   "w": 460,
-   "h": 690,
-   "kb": 74,
-   "sharp": 808,
-   "contrast": 55
-  },
-  "https://cdn.myanimelist.net/images/anime/1626/153882.jpg": {
-   "ok": true,
-   "file": "6416efaa6b68.jpg",
-   "w": 225,
-   "h": 281,
-   "kb": 31,
-   "sharp": 489,
-   "contrast": 59
-  },
-  "https://cdn.myanimelist.net/images/anime/1626/153882l.jpg": {
-   "ok": true,
-   "file": "1576e0249047.jpg",
-   "w": 480,
-   "h": 600,
-   "kb": 111,
-   "sharp": 1342,
-   "contrast": 62
+   "h": 650,
+   "kb": 132,
+   "sharp": 1634,
+   "contrast": 53
   }
  }
 }
