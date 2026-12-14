@@ -2677,7 +2677,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V530</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V531</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2896,7 +2896,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     <div class="who" id="tpWho"></div>
     <h4 id="tpTitle"></h4>
     <div class="facts2" id="tpFacts"></div>
-    <div class="tp-btns"><div class="two"><button type="button" class="ov-btn" id="tpSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>Merken</span></button><button type="button" class="ov-btn main" id="tpOpen">Ansehen</button></div><div class="tp-hint">Später findest du ihn unter Gemerkt › Tipps von Freunden</div></div>
+    <div class="tp-btns"><div class="two"><button type="button" class="ov-btn" id="tpSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>Merken</span></button><button type="button" class="ov-btn main" id="tpOpen">Ansehen</button></div><div class="tp-hint">Später findest du ihn im Profil bei Gemerkt</div></div>
   </div>
 </div>
 <div class="ov" id="rankSheet" hidden>
@@ -4817,7 +4817,7 @@ function qDist(a, b, max) {
   }
   return p[b.length];
 }
-let qKey = null, qMode = "title", qTest = () => true;
+let qKey = null, qMode = "title", qTest = () => true, qHid = null; // qHid (V531): im Priscilla-Modus gefundener Titel, der nur keine Romanze ist
 function qOk(it) {
   const q = state.q;
   if (!q) return true;
@@ -4843,6 +4843,8 @@ function qOk(it) {
     const byTitle = !QC || pool.some(byCmp) ? byCmp : byWords;
     qMode = !QC ? "title" : pool.some(byTitle) ? "title" : pool.some(byFuzzy) ? "fuzzy" : Q.length >= 4 && pool.some(byDesc) ? "desc" : "none";
     qTest = !QC ? () => true : qMode === "title" ? byTitle : qMode === "fuzzy" ? byFuzzy : qMode === "desc" ? byDesc : () => false;
+    // V531: Im Priscilla-Modus stand bei jedem Titel, der keine Romanze ist, „nicht in der Liste … unter 7 Punkten“ – das stimmte nicht (z. B. Frieren)
+    qHid = prisc && qMode === "none" ? items.find(x => !isRom(x) && (byCmp(x) || byWords(x))) || items.find(x => !isRom(x) && byFuzzy(x)) || null : null;
   }
   return qTest(it);
 }
@@ -5802,7 +5804,8 @@ function render() {
   if (state.q && !list.length && (qOk(items[0]), qMode === "none")) {
     const raw = $("#q").value.trim();
     e.dataset.ic = "find";
-    e.innerHTML = `<b class="eq-t">„${esc(raw)}“ ist nicht in der Liste</b>Entweder unter 7 Punkten oder weder auf Crunchyroll noch auf Netflix.<br><a class="eq-a eq-app" href="crunchyroll://">${ICON.out}<span>In der Crunchyroll-App suchen</span></a><a class="eq-a eq-web" href="https://www.crunchyroll.com/de/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Crunchyroll suchen</span></a><a class="eq-a eq-nf" href="https://www.netflix.com/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Netflix suchen</span></a>`;
+    if (qHid) e.innerHTML = `<b class="eq-t">„${esc(qHid.title.split(" – ")[0])}“ ist keine Romanze</b>Im Priscilla-Modus siehst du nur Romanzen.`;
+    else e.innerHTML = `<b class="eq-t">„${esc(raw)}“ ist nicht in der Liste</b>Entweder unter 7 Punkten oder weder auf Crunchyroll noch auf Netflix.<br><a class="eq-a eq-app" href="crunchyroll://">${ICON.out}<span>In der Crunchyroll-App suchen</span></a><a class="eq-a eq-web" href="https://www.crunchyroll.com/de/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Crunchyroll suchen</span></a><a class="eq-a eq-nf" href="https://www.netflix.com/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener">${ICON.out}<span>Auf Netflix suchen</span></a>`;
   }
   nvDays(list);
   renderShelf(list);
@@ -6093,6 +6096,9 @@ function setMark(id, act, on) {
     store(act === "seen" ? KEY.seen : KEY.saved, [...set]);
     if (unsave) store(KEY.saved, [...saved]);
     renderDayTip();
+    // V531: Im Profil Zahl und Raster von „Gemerkt“ gleich mitziehen (Tipp gemerkt, Lesezeichen in der Titelkarte). Vorher stimmten sie erst nach einem
+    // Reiterwechsel wieder. Der gerade gezeigte Reiter (Gemerkt | Gesehen) bleibt dabei stehen, auch wenn Gemerkt dadurch leer wird oder den ersten Titel bekommt.
+    if (act === "save" && state.view === "seen" && !pfAll) { const t0 = pfTabNow(); pfSvRender(); if (pfTabNow() !== t0) pfTab = t0; pfSwApply(); }
     if (!b) { if (goneIds.has(id) && state.view === "seen") render(); return; } // V404: entfernter Titel abgewählt: Profil neu zeichnen
     if ((act === "seen" && (state.hideSeen || state.view === "seen" || (unsave && state.view === "saved"))) || (act === "save" && state.view === "saved")) { render(); return; }
     if (state.view === "genres" && !state.g2) { render(); return; } // Kachelübersicht: Zähler der Kacheln, nicht der Karten
@@ -9446,7 +9452,7 @@ function chatLp(x) {
       const it = chatCrIdx.get(m[1].toUpperCase());
       if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c, "46px")} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>crunchyroll.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
     }
-    if (/^(?:https?:\/\/)?nlaupp02\.github\.io\/anime-bestenliste(?:[\/?#]|$)/i.test(u)) return `<a class="ch-lp" href="${esc(/^https?:/i.test(u) ? u : "https://" + u)}" target="_blank" rel="noopener noreferrer nofollow"><img class="ap" src="icon-192.png" alt="" draggable="false"><span class="tx"><b>Die besten Animes auf Crunchyroll</b><i>Die Anime-Bestenliste</i><small>nlaupp02.github.io</small></span></a>`;
+    if (/^(?:https?:\/\/)?nlaupp02\.github\.io\/anime-bestenliste(?:[\/?#]|$)/i.test(u)) return `<a class="ch-lp" href="${esc(/^https?:/i.test(u) ? u : "https://" + u)}" target="_blank" rel="noopener noreferrer nofollow"><img class="ap" src="icon-192.png" alt="" draggable="false"><span class="tx"><b>Die besten Animes</b><i>Die Anime-Bestenliste</i><small>nlaupp02.github.io</small></span></a>`;
   }
   return "";
 }
