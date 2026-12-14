@@ -146,5 +146,26 @@ async function stage2(pick) {
   console.log("Alternativen für", res.length, "Titel");
 }
 
-const pickFile = path.join(__dirname, "pick.json");
-(fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
+// Stufe 3 (final.json): die ausgewählten neuen Cover und die bisherigen laden, prüfen und als Dateien ablegen (für die Vorschau)
+async function stage3(fin) {
+  const crypto = require("crypto"), dir = path.join(OUT, "img"); fs.mkdirSync(dir, { recursive: true });
+  const res = {};
+  for (const [t, f] of Object.entries(fin)) {
+    const urls = [...new Set([f.old, f.u, bigOf(f.u)].filter(Boolean))];
+    res[t] = {};
+    for (const u of urls) {
+      try {
+        const b = await get(u), m = await measure(b), name = crypto.createHash("md5").update(u).digest("hex").slice(0, 12) + ".jpg";
+        await sharp(b).resize({ width: Math.min(m.w, 700), withoutEnlargement: true }).jpeg({ quality: 88 }).toFile(path.join(dir, name));
+        res[t][u] = { ok: true, file: name, ...m };
+      } catch (e) { res[t][u] = { ok: false, err: String(e.message || e) }; }
+      await sleep(250);
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "final-check.json"), JSON.stringify(res, null, 1));
+  const bad = Object.entries(res).flatMap(([t, m]) => Object.entries(m).filter(([, v]) => !v.ok).map(([u, v]) => t + " " + u + " " + v.err));
+  console.log("Geprüft:", Object.keys(res).length, "Fehler:", bad.length); bad.forEach(b => console.log("  ", b));
+}
+
+const pickFile = path.join(__dirname, "pick.json"), finFile = path.join(__dirname, "final.json");
+(fs.existsSync(finFile) ? stage3(JSON.parse(fs.readFileSync(finFile, "utf8"))) : fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
