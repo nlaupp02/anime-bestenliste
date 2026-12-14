@@ -167,5 +167,44 @@ async function stage3(fin) {
   console.log("Geprüft:", Object.keys(res).length, "Fehler:", bad.length); bad.forEach(b => console.log("  ", b));
 }
 
+// Stufe TR (trailer.json): jeden Trailer bei YouTube prüfen (oEmbed: 200 = abspielbar eingebettet, 401 = privat/Einbetten aus, 404 = gelöscht);
+// für kaputte: aktuellen AniList-Trailer und YouTube-Suche als Ersatz, jeweils wieder geprüft, mit Vorschaubild
+async function stageTr(list) {
+  const dir = path.join(OUT, "tr"); fs.mkdirSync(dir, { recursive: true });
+  const BR = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept-Language": "de-DE,de;q=0.9,en;q=0.8" };
+  const oe = async id => { try { const r = await FETCH(`https://www.youtube.com/oembed?url=${encodeURIComponent("https://www.youtube.com/watch?v=" + id)}&format=json`, { headers: BR }); if (r.ok) { const j = await r.json(); return { s: 200, title: j.title, ch: j.author_name }; } return { s: r.status }; } catch (e) { return { s: 0, err: e.message }; } };
+  const res = await pool(list, 8, async x => ({ ...x, ...(await oe(x.yt)) }));
+  const bad = res.filter(r => r.s !== 200);
+  console.log("Trailer:", res.length, "kaputt:", bad.length, JSON.stringify(bad.reduce((a, r) => (a[r.s] = (a[r.s] || 0) + 1, a), {})));
+  // AniList: Titel und aktueller Trailer
+  const ids = [...new Set(bad.map(r => r.aid).filter(Boolean))].map(Number), meta = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const q = `query{Page(perPage:50){media(id_in:[${ids.slice(i, i + 50)}],type:ANIME){id title{english romaji} trailer{id site} format}}}`;
+    try { const r = await FETCH("https://graphql.anilist.co", { method: "POST", headers: { ...UA, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ query: q }) }); const js = await r.json(); (js.data ? js.data.Page.media : []).forEach(m => { meta[m.id] = m; }); } catch (e) { console.log("AniList", e.message); }
+    await sleep(2500);
+  }
+  for (const r of bad) {
+    const m = r.aid && meta[r.aid]; r.cands = [];
+    if (m) { r.en = m.title.english; r.ro = m.title.romaji; if (m.trailer && m.trailer.site === "youtube" && m.trailer.id !== r.yt) r.cands.push({ id: m.trailer.id, src: "AniList" }); }
+    const q = (r.q || r.en || r.ro || r.t) + " trailer";
+    try {
+      const h = await (await FETCH(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&hl=de&gl=DE`, { headers: BR })).text();
+      const i = h.indexOf("var ytInitialData = "); const js = JSON.parse(h.slice(i + 20, h.indexOf(";</script>", i)));
+      const vids = []; JSON.stringify(js, (k, v) => { if (k === "videoRenderer" && v && v.videoId) vids.push(v); return v; });
+      vids.slice(0, 6).forEach(v => r.cands.push({ id: v.videoId, src: "Suche", st: (v.title && v.title.runs || []).map(x => x.text).join(""), sch: (v.ownerText && v.ownerText.runs || [{}])[0].text, len: v.lengthText && v.lengthText.simpleText, views: v.viewCountText && v.viewCountText.simpleText }));
+    } catch (e) { r.searchErr = e.message; }
+    r.q2 = q;
+    for (const c of r.cands) {
+      Object.assign(c, await oe(c.id));
+      try { const b = await get(`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`); fs.writeFileSync(path.join(dir, c.id + ".jpg"), b); c.img = c.id + ".jpg"; } catch (e) {}
+      await sleep(150);
+    }
+    await sleep(800);
+  }
+  fs.writeFileSync(path.join(OUT, "tr-result.json"), JSON.stringify({ all: res.map(({ cands, ...r }) => r).filter(r => r.s === 200).length, bad }, null, 1));
+  bad.forEach(r => console.log("  ", r.s, r.t, "|", r.cands.filter(c => c.s === 200).length, "Ersatz"));
+}
+
+const trFile = path.join(__dirname, "trailer.json");
 const pickFile = path.join(__dirname, "pick.json"), finFile = path.join(__dirname, "final.json");
-(fs.existsSync(finFile) ? stage3(JSON.parse(fs.readFileSync(finFile, "utf8"))) : fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
+(fs.existsSync(trFile) ? stageTr(JSON.parse(fs.readFileSync(trFile, "utf8"))) : fs.existsSync(finFile) ? stage3(JSON.parse(fs.readFileSync(finFile, "utf8"))) : fs.existsSync(pickFile) ? stage2(JSON.parse(fs.readFileSync(pickFile, "utf8"))) : stage1()).catch(e => { console.error(e); process.exit(1); });
