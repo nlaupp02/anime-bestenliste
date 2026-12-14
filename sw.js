@@ -5,17 +5,43 @@ const db = () => new Promise(res => { try { const r = indexedDB.open("cr-top100-
 const get = async k => { const d = await db(); if (!d) return null; return new Promise(res => { try { const q = d.transaction("b", "readonly").objectStore("b").get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } }); };
 // data: { r: Raum, d: verschlüsseltes Paket (Base64, fehlt bei großen Nachrichten) } → was in der Mitteilung steht
 async function note(data) {
-  let title = "Neue Nachricht", body = "", uid = "", rx = false;
+  let title = "Neue Nachricht", body = "", uid = "", rx = false, dl = null;
   try {
     const p = data && typeof data.r === "string" ? await get("p:" + data.r) : null;
     if (p) {
       uid = p.uid || ""; title = p.name || title; body = "Neue Nachricht";
+      if (!data.d) dl = { room: data.r, p, at: Date.now() }; // große Nachricht (ohne Inhalt in der Mitteilung): angekommen ist sie trotzdem
       if (data.d) { const ev = await E2E.open({ room: data.r, mk: p.mk, me: p.me }, E2E.ub64(data.d));
+        if (ev && ev.t === "m" && !ev.mine) dl = { room: data.r, p, at: Math.min(+ev.ts || Date.now(), Date.now() + 6e5) }; // V546: Zeitstempel der Nachricht – bis dahin gilt „zugestellt“
         if (ev && ev.t === "rx" && !ev.mine && typeof ev.e === "string" && ev.e && ev.e.length <= 16) { rx = true; const q = String(ev.q || "").replace(/\s+/g, " ").slice(0, 60); body = "Hat mit " + ev.e + " reagiert" + (q ? ": „" + q + "“" : ""); } // Reaktion auf eine eigene Nachricht
         else if (ev && ev.t === "m" && !ev.mine) body = ev.k === "img" ? (ev.x ? "📷 " + ev.x : "📷 Foto") : ev.k === "file" ? "📄 Datei" : ev.k === "tip" ? (ev.x || "Anime-Tipp") : String(ev.x || "") || body; }
     }
   } catch (e) {}
-  return { title: String(title).slice(0, 60), body: String(body).replace(/\s+/g, " ").slice(0, 180), tag: "chat-" + (uid || "x") + (rx ? "-rx" : ""), uid, rx };
+  return { title: String(title).slice(0, 60), body: String(body).replace(/\s+/g, " ").slice(0, 180), tag: "chat-" + (uid || "x") + (rx ? "-rx" : ""), uid, rx, dl };
+}
+// V546: „Zugestellt“ (zwei Kreise beim Absender) schon, wenn die Mitteilung auf diesem Handy ankommt – vorher erst beim Öffnen der App.
+// Der Hintergrund-Dienst legt dafür selbst das kleine verschlüsselte „angekommen“-Paket (dl) in den Raum; genau das, was die App sonst beim
+// Öffnen schickt. Räume brauchen keine Anmeldung, und Raum-Nummer und Schlüssel liegen für die Mitteilungen ohnehin hier (p:<Raum>).
+// Nur für Nachrichten des Freundes (keine Reaktionen), ohne Mitteilung beim Absender. Der vorige Haken wird beim Dienst wieder entfernt,
+// es liegt also höchstens einer je Gespräch dort. Klappt es nicht (kein Netz), bleibt alles wie bisher: Die App meldet es beim Öffnen.
+const CHAT_API = "https://anime-chat.nlaupp02.workers.dev/v1";
+const put = async (k, v) => { const d = await db(); if (!d) return false; return new Promise(res => { try { const q = d.transaction("b", "readwrite").objectStore("b").put(v, k); q.onsuccess = () => res(true); q.onerror = () => res(false); } catch (e) { res(false); } }); };
+const chatNet = async (path, opt) => { // höchstens 8 s, damit der Hintergrund-Dienst nicht hängen bleibt
+  const ctl = typeof AbortController === "function" ? new AbortController() : null, t = ctl ? setTimeout(() => ctl.abort(), 8000) : 0;
+  try { return await fetch(CHAT_API + path, ctl ? Object.assign({ signal: ctl.signal }, opt) : opt); } finally { if (t) clearTimeout(t); }
+};
+async function delivered(dl) {
+  try {
+    if (!dl || typeof fetch !== "function" || !(dl.at > 0) || !/^[A-Za-z0-9_-]{43}$/.test(dl.room)) return;
+    const key = "dl:" + dl.room, last = await get(key);
+    if (last && last.at >= dl.at) return; // dafür ist schon gemeldet (dieselbe Mitteilung doppelt, oder eine ältere kam später an)
+    const pk = await E2E.seal({ room: dl.room, mk: dl.p.mk, me: dl.p.me }, { i: E2E.id(), t: "dl", at: dl.at });
+    const r = await chatNet("/r/" + dl.room + "/m", { method: "POST", body: pk });
+    const seq = r && r.status === 200 ? +(await r.json()).seq || 0 : 0;
+    if (!seq) return;
+    await put(key, { at: dl.at, s: seq });
+    if (last && last.s) await chatNet("/r/" + dl.room + "/m?s=" + last.s, { method: "DELETE" }).catch(() => {}); // der vorige Haken wird nicht mehr gebraucht
+  } catch (e) {}
 }
 // Zahl am App-Symbol: bei jeder Mitteilung eins mehr. Die App setzt sie beim Öffnen wieder auf den echten Stand (ungelesene Nachrichten).
 async function bump() {
@@ -63,6 +89,7 @@ self.addEventListener("push", e => {
     const n = await note(data);
     await self.registration.showNotification(n.title, { body: n.body, tag: n.tag, lang: "de", icon: "icon-192.png", data: { uid: n.uid } });
     if (!n.rx) await bump(); // eine Reaktion ist keine ungelesene Nachricht
+    await delivered(n.dl);   // V546: dem Absender melden, dass die Nachricht auf diesem Handy angekommen ist (erst nach der Mitteilung)
   })());
 });
 self.addEventListener("notificationclick", e => {

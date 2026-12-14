@@ -110,3 +110,57 @@ test("Hintergrund-Dienst der App: öffnet die Nachricht auf dem Gerät und zeigt
   n = await push({ r: pL.room, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "😂" })).toString("base64") }); assert.equal(n.body, "Hat mit 😂 reagiert");
   n = await push({ r: pL.room, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "x".repeat(40), q: "y" })).toString("base64") }); assert.equal(n.body, "Neue Nachricht"); // zu langes „Emoji“: wird nicht als Reaktion angezeigt
 });
+
+test("Hintergrund-Dienst meldet „zugestellt“, sobald die Mitteilung ankommt (V546)", async () => {
+  const nico = await E2E.newIdentity(), lara = await E2E.newIdentity(), pN = await E2E.pair(nico, lara.pub), pL = await E2E.pair(lara, nico.pub), R = pL.room;
+  const store = new Map([["p:" + R, { uid: "nico", name: "Nico", mk: pL.mk, me: pL.me }]]), shown = [], handlers = {}, calls = [];
+  let netMode = "ok";
+  const req = fn => { const q = {}; setTimeout(() => { q.result = fn(); if (q.onsuccess) q.onsuccess(); }, 0); return q; };
+  // Der Hintergrund-Dienst spricht mit dem echten Dienst (hier: derselbe Dienst wie in den anderen Tests)
+  const fetchSw = async (url, o = {}) => {
+    calls.push({ url, m: o.method || "GET", h: o.headers || {} });
+    if (netMode === "fail") throw new TypeError("kein Netz");
+    if (netMode === "429") return new Response(JSON.stringify({ err: "quota" }), { status: 429 });
+    assert.ok(url.startsWith("https://anime-chat.nlaupp02.workers.dev/v1/"), url);
+    return mf.dispatchFetch("http://chat.test" + url.slice("https://anime-chat.nlaupp02.workers.dev".length), { method: o.method, body: o.body });
+  };
+  const ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, TextDecoder, atob, btoa, setTimeout, clearTimeout, AbortController, Uint8Array, DataView, JSON, Promise, String, Object, Math, Date, encodeURIComponent, fetch: fetchSw,
+    indexedDB: { open: () => req(() => ({ transaction: () => ({ objectStore: () => ({ get: k => req(() => store.get(k)), put: (v, k) => { store.set(k, v); return req(() => k); } }) }) })) },
+    importScripts: f => vm.runInContext(fs.readFileSync(path.join(dir, "../..", f), "utf8"), ctx) });
+  ctx.globalThis = ctx; ctx.self = { addEventListener: (n, f) => { handlers[n] = f; }, skipWaiting() {}, clients: { claim() {}, matchAll: async () => [] }, registration: { showNotification: async (t, o) => { shown.push({ t, ...o }); } }, navigator: { setAppBadge: async () => {} } };
+  vm.runInContext(fs.readFileSync(path.join(dir, "../../sw.js"), "utf8"), ctx);
+  const push = async data => { let p; handlers.push({ data: data === null ? null : { json: () => data }, waitUntil: x => { p = x; } }); await p; return shown[shown.length - 1]; };
+  const msg = async (ts, ev) => Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "m", ts, k: "txt", x: "Hallo", ...ev })).toString("base64");
+  // Was liegt im Raum? So sieht es Nicos App (der Absender), wenn sie die Pakete abholt.
+  const marks = async () => { const j = await (await call("/v1/r/" + R + "/m?after=0")).json(), out = [];
+    for (const it of j.items) { let ev = null; try { ev = await E2E.open(pN, Buffer.from(it.d, "base64")); } catch (e) {} if (ev && ev.t === "dl") out.push({ at: ev.at, mine: ev.mine, s: it.s }); } return out; };
+  const T1 = Date.now() - 5000, T2 = T1 + 2000;
+  // 1) Nachricht kommt an: Mitteilung UND ein „angekommen“-Paket mit dem Zeitstempel der Nachricht – für Nico ist es vom Freund (nicht „mine“)
+  let n = await push({ r: R, d: await msg(T1) }); assert.equal(n.body, "Hallo");
+  let mk = await marks(); assert.equal(mk.length, 1); assert.equal(mk[0].at, T1); assert.equal(mk[0].mine, false);
+  const post1 = calls.filter(c => c.m === "POST"); assert.equal(post1.length, 1); assert.equal(post1[0].url, "https://anime-chat.nlaupp02.workers.dev/v1/r/" + R + "/m");
+  assert.deepEqual(post1[0].h, {}); // keine Mitteilung beim Absender auslösen (kein x-push), keine Anmeldung
+  assert.equal(store.get("dl:" + R).at, T1);
+  // 2) dieselbe Mitteilung noch einmal: nichts Neues
+  await push({ r: R, d: await msg(T1) }); assert.equal((await marks()).length, 1); assert.equal(calls.filter(c => c.m === "POST").length, 1);
+  // 3) nächste Nachricht: neuer Haken, der alte ist beim Dienst wieder weg (es liegt immer nur einer dort)
+  await push({ r: R, d: await msg(T2) }); mk = await marks(); assert.equal(mk.length, 1); assert.equal(mk[0].at, T2); assert.equal(calls.filter(c => c.m === "DELETE").length, 1);
+  // 4) eine ältere Nachricht, deren Mitteilung später ankommt: kein Rückschritt
+  await push({ r: R, d: await msg(T1 + 500) }); mk = await marks(); assert.equal(mk.length, 1); assert.equal(mk[0].at, T2);
+  // 5) Reaktion des Freundes: Mitteilung ja, „angekommen“ nein
+  const c5 = calls.length; n = await push({ r: R, d: Buffer.from(await E2E.seal(pN, { i: E2E.id(), t: "rx", r: E2E.id(), e: "❤️" })).toString("base64") }); assert.equal(n.body, "Hat mit ❤️ reagiert"); assert.equal(calls.length, c5);
+  // 6) eigenes Echo, unlesbares Paket, unbekannter Raum, leere Mitteilung: nichts melden
+  await push({ r: R, d: Buffer.from(await E2E.seal(pL, { i: E2E.id(), t: "m", ts: Date.now(), k: "txt", x: "von mir" })).toString("base64") });
+  await push({ r: R, d: Buffer.from(crypto.randomBytes(256)).toString("base64") }); await push({ r: room() }); await push(null);
+  assert.equal(calls.length, c5); assert.equal((await marks())[0].at, T2);
+  // 7) große Nachricht (Mitteilung ohne Inhalt): angekommen ist sie trotzdem – gemeldet wird „bis jetzt“
+  const t7 = Date.now(); await push({ r: R }); mk = await marks(); assert.equal(mk.length, 1); assert.ok(mk[0].at >= t7 && mk[0].at <= Date.now());
+  // 8) kein Netz: die Mitteilung kommt trotzdem, nichts geht kaputt, der Stand bleibt – beim nächsten Mal klappt es wieder
+  const before8 = store.get("dl:" + R).at, T8 = Date.now() + 1000; netMode = "fail";
+  const s8 = shown.length; n = await push({ r: R, d: await msg(T8, { x: "ohne Netz" }) }); assert.equal(shown.length, s8 + 1); assert.equal(n.body, "ohne Netz"); assert.equal(store.get("dl:" + R).at, before8);
+  netMode = "429"; await push({ r: R, d: await msg(T8, { x: "Dienst voll" }) }); assert.equal(store.get("dl:" + R).at, before8);
+  netMode = "ok"; await push({ r: R, d: await msg(T8, { x: "wieder da" }) }); mk = await marks(); assert.equal(mk.length, 1); assert.equal(mk[0].at, T8); assert.equal(store.get("dl:" + R).at, T8);
+  // 9) Zeitstempel weit in der Zukunft (falsch gestellte Uhr beim Absender): höchstens zehn Minuten voraus
+  await push({ r: R, d: await msg(Date.now() + 864e5) }); mk = await marks(); assert.equal(mk.length, 1); assert.ok(mk[0].at <= Date.now() + 6e5 + 50);
+  assert.equal(shown.every(x => x.t === "Nico" || x.t === "Neue Nachricht"), true);
+});
