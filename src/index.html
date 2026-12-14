@@ -50,6 +50,13 @@
   // noch 200px zu tief (siehe OFF im Skript) und die Zahlen fehlen, in der App kommt die Höhe der Statusleiste erst etwas später.
   // Deshalb bleibt die Seite vom Startbild verdeckt, bis das große Skript fertig ist und sich nichts mehr bewegt.
   const t0 = Date.now(); let last = "", same = 0, shown = false;
+  // V543: Die Cover, die direkt nach dem Start zu sehen sein können (Genres, Profil, News), merkt sich die App vom letzten Mal (warmStart).
+  // Sie werden angefordert, sobald das Startbild gezeichnet ist (__warmPre, siehe Skript am Startbild) – also noch bevor die App rechnet.
+  // Das Startbild wartet NICHT darauf (das war V539 und machte den Start langsam); die Cover bekommen nur mehr Vorsprung.
+  // Erst nach dem „load“ der Seite, damit sich an dessen Zeitpunkt nichts ändert.
+  let preRan = false;
+  const pre = () => { if (preRan) return; preRan = true; try { const l = JSON.parse(localStorage.getItem("cr-top100-warm") || "[]"), W = window.__warm = new Map(); if (Array.isArray(l)) l.slice(0, 60).forEach(u => { if (typeof u === "string" && /^https:\/\/[a-z0-9.-]+\//.test(u) && !W.has(u)) { const im = new Image(); im.decoding = "async"; im.src = u; W.set(u, im); } }); } catch (e) {} };
+  window.__warmPre = () => { if (document.readyState === "complete") pre(); else addEventListener("load", pre, { once: true }); };
   try { if (JSON.parse(localStorage.getItem("cr-top100-priscilla")) === true) d.classList.add("prisc"); } catch (e) {}
   // Startbild auf dem Handy (App und Safari) wie in der Fitness-App: App-Symbol, Name und Lade-Kreis, bis die App fertig ist, dann kurz ausblenden
   const show = () => {
@@ -363,7 +370,7 @@ html.prisc .tiles { grid-auto-rows: 1fr; }
 .tile .tt { grid-column: 1 / -1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Cover vom Tipp-Anime scheint rechts blass durch (nur wenn Cover geladen sind) */
 .tile { position: relative; overflow: hidden; isolation: isolate; }
-.tile .gcv { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; z-index: -1; background-size: cover; background-position: center 25%; opacity: .4;
+.tile .gcv { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; height: 100%; z-index: -1; object-fit: cover; object-position: center 25%; opacity: .4; /* V543: ein echtes Bild (vorher Hintergrundbild) */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%); mask-image: linear-gradient(90deg, transparent, #000 75%); pointer-events: none; }
 .tile:has(.gcv) b, .tile:has(.gcv) .tn, .tile:has(.gcv) .tt { text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
 /* V518: gesehen-Anteil als feiner Balken unten, Lieblingsgenre mit goldenem Stern, eine übrige Kachel am Ende über die ganze Breite */
@@ -2644,7 +2651,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
   if (!(saved >= 0 && saved < 200)) saved = NaN;
   if (alone && saved >= 0) b.style.setProperty("--bsat", saved + "px");
   let font = !(document.fonts && document.fonts.load), img = !l, done = false;
-  const painted = () => { if (B.shown) return; B.shown = true; b.dataset.fx = Date.now(); if (B.go) B.go(); }; // ab hier zählen die 0,9 s
+  const painted = () => { if (B.shown) return; B.shown = true; b.dataset.fx = Date.now(); if (window.__warmPre) window.__warmPre(); if (B.go) B.go(); }; // ab hier zählen die 0,9 s (V543: jetzt die gemerkten Cover anfordern)
   const tryShow = force => {
     if (done || !b.isConnected) return;
     if (!force && !(font && img && (!alone || saved >= 0))) return;
@@ -2682,7 +2689,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V542</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V543</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4967,7 +4974,7 @@ function renderTiles() {
     const u = f ? coverOf(f) : "";
     const sn = list.filter(it => seen.has(it.id)).length, pc = Math.max(3, Math.round(100 * sn / list.length));
     return `<button type="button" class="tile${g === fav ? " fav" : ""}" data-g="${g}"><b>${g}${g === fav ? `<span class="fv" aria-label="${favWord()}">★</span>` : ""}</b><span class="tn">${list.length} Titel</span>` +
-      (sn ? `<i class="gpr" role="img" aria-label="${sn} von ${list.length} gesehen"><i style="width:${pc}%"></i></i>` : "") + `${u ? `<i class="gcv" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i>` : ""}</button>`;
+      (sn ? `<i class="gpr" role="img" aria-label="${sn} von ${list.length} gesehen"><i style="width:${pc}%"></i></i>` : "") + `${u ? `<img class="gcv" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm">` : ""}</button>`; // V543: sofort gezeichnet (decoding="sync"), im selben Bild wie die Kachel
   }).join("");
   // Unverändert (z. B. schon im Hintergrund vorbereitet): Kacheln stehen lassen, dann ist der Reiter sofort da
   if (html !== tilesHtml) { tilesHtml = html; $("#tiles").innerHTML = html; }
@@ -5994,18 +6001,20 @@ function shelfLi(it, li, eager) {
 }
 const goneSeen = () => state.view !== "seen" || (pfAll && (state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]))) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
 // V440: Gemerkt im Profil unter der Profilkarte als Reihe zum Wischen (Cover bleiben stehen wie im Regal); Suche und Filter gelten auch hier
+// Die Gemerkt-Reihe im Profil aufbauen oder nachführen (V543: auch schon versteckt beim Start, siehe warmStart)
+function pfSvBuild(sv) {
+  const row = $("#pfSvRow"), haveS = new Map([...row.children].map(li => [li.dataset.id, li])), wantS = new Set(sv.map(it => it.id));
+  haveS.forEach((li, id) => { if (!wantS.has(id)) li.remove(); });
+  let pv = null;
+  sv.forEach((it, i) => { const li = shelfLi(it, haveS.get(it.id), i < 9); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
+}
 function pfSvRender() {
   if (state.view !== "seen") return;
   if (pfAll) { $("#pfSaved").hidden = true; return; } // ganze Gesehen-Liste: nur Gesehen
   const act = false; // V477: im Profil ohne Suche und Filter – immer alles Gemerkte
   const sv = byMine.filter(it => saved.has(it.id) && (!prisc || isRom(it))), row = $("#pfSvRow");
   pfSwN[0] = sv.length;
-  if (pfTabNow() === "sv") { // nur der sichtbare Reiter wird aufgebaut – der andere bleibt stehen, bis man umschaltet
-  const haveS = new Map([...row.children].map(li => [li.dataset.id, li])), wantS = new Set(sv.map(it => it.id));
-  haveS.forEach((li, id) => { if (!wantS.has(id)) li.remove(); });
-  let pv = null;
-  sv.forEach((it, i) => { const li = shelfLi(it, haveS.get(it.id), i < 9); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
-  }
+  if (pfTabNow() === "sv") pfSvBuild(sv); // nur der sichtbare Reiter wird aufgebaut – der andere bleibt stehen, bis man umschaltet
   const mins = sv.reduce((a, it) => a + minutesOf(it), 0);
   $("#pfSvN").textContent = sv.length ? `${sv.length}${mins ? ` · ${Math.max(1, Math.round(mins / 60))} Std.` : ""}` : "";
   $("#pfSvAll").hidden = !sv.length; row.hidden = !sv.length; $("#pfSvNone").hidden = !!sv.length; $("#pfSaved").hidden = act && !sv.length;
@@ -6098,7 +6107,7 @@ function prewarmTabs(step = 0) {
     // dann stehen sie beim Öffnen mit dem ersten Bild da und kommen nicht eins nach dem anderen.
     if (state.view !== "genres") renderTiles();
     tileIms = [];
-    document.querySelectorAll("#tiles .gcv").forEach(i => { const m = /url\('(.+)'\)/.exec(i.style.backgroundImage) || /url\("(.+)"\)/.exec(i.style.backgroundImage); if (m) { const im = new Image(); im.decoding = "async"; im.src = m[1]; if (im.decode) im.decode().catch(() => {}); tileIms.push(im); } });
+    // V543: die Kachel-Cover sind echte Bilder und laden von selbst, auch solange die Kacheln versteckt sind
     return next();
   }
   if (step === 1) { shelfWarm = true; prewarmShelf(); return next(); }
@@ -6119,18 +6128,17 @@ function prewarmShelf() {
 // V536: Auf dem Handy gleich beim Start (vorher erst nach 2,5 s). Wer direkt nach dem Start auf Genres oder News tippte, sah die Cover dort
 // eins nach dem anderen kommen (Bildschirmaufnahme: Genres 0,5 s nach dem Start, Cover brauchten noch 0,15 s).
 // V542: Auf dem Handy gleich nach dem Aufbau, noch unter dem Startbild (wie V536): Genres, Profil und News vorbereiten und ihre Cover
-// anfordern – dazu jetzt auch die ersten Cover von Gemerkt und Gesehen im Profil (Gemerkt war bisher nie vorbereitet).
+// anfordern – dazu auch die ersten Cover von Gemerkt und Gesehen im Profil (Gemerkt war bisher nie vorbereitet).
 // Zwei Versuche dazwischen sind wieder heraus, weil sie auf dem iPhone nicht hielten: V538 bereitete erst beim Ausblenden vor (Cover kamen
 // nach), V539 ließ das Startbild auf die Cover warten und lud danach alle 777 im Hintergrund (Start langsam, Cover kamen trotzdem nach).
-// Damit ein Cover im selben Bild erscheint wie sein Reiter, werden die ersten Cover in Profil und News außerdem sofort gezeichnet statt
-// nachgereicht (decoding="sync" an shelfLi, pfSvRender, News). Am PC (kein Startbild) bleibt es bei der Vorbereitung nach 2,5 s.
+// V543: Alle Cover, die man direkt nach dem Start zu sehen bekommt, sind jetzt echte Bilder, die schon versteckt auf der Seite stehen und
+// im selben Bild gezeichnet werden wie ihr Reiter (decoding="sync"): die Genre-Kacheln (vorher Hintergrundbilder), im Profil die ersten 9
+// von Gesehen und von Gemerkt (die Gemerkt-Reihe wird jetzt mit vorbereitet), in den News die große Kachel und die ersten 10 Zeilen.
+// Ihre Adressen werden gemerkt und beim nächsten Start schon angefordert, sobald das Startbild steht (siehe Kopf der Seite) – ohne dass
+// das Startbild darauf wartet. Am PC (kein Startbild) bleibt es bei der Vorbereitung nach 2,5 s.
 var tileIms = [];
-var warmIms = new Map(); // Adresse → Bild. Bleibt gemerkt, damit die Cover im Speicher bleiben.
-function warmImg(u) {
-  let im = warmIms.get(u);
-  if (!im) { im = new Image(); im.decoding = "async"; im.src = u; warmIms.set(u, im); }
-  return im;
-}
+const KEY_WARM = "cr-top100-warm";
+var warmIms = new Map(); // Adresse → Bild vom frühen Anfordern. Bleibt gemerkt, damit die Cover im Speicher bleiben.
 // Profil: die Titel in der Reihenfolge, in der Gesehen und Gemerkt sie zeigen
 function profLists() {
   const v = state.view, nv = neuView; let list = [];
@@ -6140,11 +6148,18 @@ function profLists() {
 }
 function warmStart() {
   const step = f => { try { f(); } catch (e) { console.error(e); } };
-  const bgOf = el => { const m = el && /url\(["']?(.+?)["']?\)/.exec(el.style.backgroundImage); return m ? m[1] : ""; };
-  step(() => { if (state.view !== "genres") renderTiles(); document.querySelectorAll("#tiles .gcv").forEach(i => { const u = bgOf(i); if (u) { const im = warmImg(u); if (im.decode) im.decode().catch(() => {}); } }); });
-  step(() => { shelfWarm = true; prewarmShelf(); profLists().forEach(l => l.slice(0, 12).forEach(it => { const u = coverOf(it); if (u) warmImg(coverBg(u)); })); });
+  if (window.__warm) window.__warm.forEach((im, u) => warmIms.set(u, im));
+  step(() => { if (state.view !== "genres") renderTiles(); });
+  step(() => { shelfWarm = true; prewarmShelf(); if (state.view !== "seen") pfSvBuild(profLists()[1]); });
   step(() => { if (state.view !== "news") { newsWarm = true; renderNews(true); newsWarmImgs(); } });
-  try { localStorage.removeItem("cr-top100-warm"); } catch (e) {} // die gemerkte Cover-Liste von V539 wird nicht mehr gebraucht
+  // die Adressen fürs nächste Mal merken: Genres zuerst, dann Gemerkt, News, Gesehen (in dieser Reihenfolge werden sie angefordert)
+  step(() => { const us = [], add = im => { const a = im && im.getAttribute("src"), u = a && coverBg(a); if (u && /^https:/.test(u) && !us.includes(u)) us.push(u); }; // die Fassung, die das Bild auf diesem Gerät wählt
+    document.querySelectorAll("#tiles img.gcv").forEach(add);
+    [...document.querySelectorAll("#pfSvRow img")].slice(0, 9).forEach(add);
+    const bg = $("#news .nw-ban .bg"), m = bg && /url\(["']?(.+?)["']?\)/.exec(bg.style.backgroundImage); if (m && !us.includes(m[1])) us.push(m[1]);
+    document.querySelectorAll('#news .nw-ban img, #news .th img[loading="eager"]').forEach(add);
+    [...document.querySelectorAll("#shelf img")].slice(0, 9).forEach(add);
+    store(KEY_WARM, us.slice(0, 60)); });
 }
 if (document.getElementById("boot")) setTimeout(warmStart, 0); else setTimeout(() => prewarmTabs(0), 2500);
 // Antippen eines Covers: die normale Karte erscheint als Fenster (die Karte selbst wird kurz dorthin verschoben)
