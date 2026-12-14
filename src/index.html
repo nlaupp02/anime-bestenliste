@@ -2508,7 +2508,7 @@ html:not(.app) #shelfOv.pk { padding-bottom: 40px; }
    darunter Text links und Cover rechts, „Ansehen“ als Hauptknopf */
 .dt { border-radius: 16px; container: dt / inline-size; }
 /* V391: wieder mit dem Cover als weichem Farbschleier im Hintergrund – so hebt sich die Karte von Suchfeld und Liste ab */
-.dt-bg { position: absolute; inset: -34px; background-size: cover; background-position: center 24%; filter: blur(22px) saturate(1.25); opacity: .6; pointer-events: none; }
+.dt-bg { position: absolute; inset: -34px; width: calc(100% + 68px); height: calc(100% + 68px); object-fit: cover; object-position: center 24%; filter: blur(22px) saturate(1.25); opacity: .6; pointer-events: none; } /* V545: ein echtes Bild (vorher Hintergrundbild – das blitzte auf dem iPhone beim Zurückkommen auf „Alle“) */
 .dt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 19, 31, .3), rgba(17, 19, 31, .84) 58%, rgba(17, 19, 31, .96)); pointer-events: none; }
 .dt-in { position: relative; z-index: 1; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 0 14px; align-items: start; }
 .dt.nocv .dt-in { grid-template-columns: minmax(0, 1fr); } .dt.nocv .dt-cv { display: none; }
@@ -2689,7 +2689,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V544</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V545</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5357,12 +5357,12 @@ function renderDayTip() {
       dtSig = sig; box.classList.toggle("nocv", !u); box.dataset.open = it.id;
       const isSeen = seen.has(it.id), isSaved = saved.has(it.id);
       box.classList.toggle("has-tr", !!TRAILER[it.key]);
-      body.innerHTML = (u ? `<i class="dt-bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i>` : "") + `<div class="dt-in">
+      body.innerHTML = (u ? `<img class="dt-bg" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm">` : "") + `<div class="dt-in">
         <span class="dt-tag">${prisc ? "💘 TIPP DES TAGES" : "TIPP DES TAGES"}</span>
         <div class="dt-l"><h3 class="dt-t">${splitT(it.title)}</h3>
           <span class="dt-g">${it.genres.map(esc).join(" · ")}</span>
           <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
-        ${u ? `<span class="dt-cv"><img${coverAttrs(u)} alt="" decoding="async" draggable="false" data-cv="dt"></span>` : ""}
+        ${u ? `<span class="dt-cv"><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="dt"></span>` : ""}
         <div class="dt-b foot">${pfBtns(it)}${TRAILER[it.key] ? `<button type="button" class="btn trl" data-id="${it.id}" data-act="trailer" aria-label="Trailer ansehen">${V_PLAY}</button>` : ""}${isSeen ? "" : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}">${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>`}</div>
       </div>`;
     }
@@ -7642,7 +7642,7 @@ function tipRow(force) {
   tipRowSig = sig; box.hidden = !L.length;
   box.innerHTML = !L.length ? "" : `<div class="tp-sec">Tipps von Freunden <span>${L.length}</span></div><div class="tp-row">` + L.map(({ it, fs }) => {
     const u = coverOf(it);
-    return `<div class="tp-it"><button type="button" class="cvw" data-open="${it.id}" aria-label="${esc(it.title)} ansehen"><span class="ph">${esc(shortT(it.title))}</span>${u ? `<img${coverAttrs(u)} alt="" loading="eager" decoding="async" draggable="false" data-cv="rm">` : ""}<span class="avs" aria-hidden="true">${faceStack(fs)}</span></button><button type="button" class="x" data-del="${it.id}" aria-label="Tipp ${esc(shortT(it.title))} entfernen">✕</button><b class="tp-n">${esc(shortT(it.title))}</b><small>von ${fs.length > 2 ? `${fs.length} Freunden` : nmList(fs)}</small></div>`;
+    return `<div class="tp-it"><button type="button" class="cvw" data-open="${it.id}" aria-label="${esc(it.title)} ansehen"><span class="ph">${esc(shortT(it.title))}</span>${u ? `<img${coverAttrs(u)} alt="" loading="eager" decoding="sync" draggable="false" data-cv="rm">` : ""}<span class="avs" aria-hidden="true">${faceStack(fs)}</span></button><button type="button" class="x" data-del="${it.id}" aria-label="Tipp ${esc(shortT(it.title))} entfernen">✕</button><b class="tp-n">${esc(shortT(it.title))}</b><small>von ${fs.length > 2 ? `${fs.length} Freunden` : nmList(fs)}</small></div>`;
   }).join("") + "</div>";
 }
 $("#tipRow").addEventListener("click", e => {
