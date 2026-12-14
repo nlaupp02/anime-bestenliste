@@ -37,7 +37,8 @@ var chatNet = (() => {
   const segOf = uid => segs.get(uid) || (segs.set(uid, { a: 0, last: null, full: true, n: 0 }), segs.get(uid));
   const segOld = (uid, m) => { const g = segs.get(uid), c = chatDB && chatDB.c[uid]; if (g && c && m && Math.max(g.a, g.p || 0) && c.m.lastIndexOf(m) < Math.max(g.a, g.p || 0)) g.full = true; }; // m liegt in einem Block (g.p: auch in einem, der gerade geschrieben wird): beim nächsten Sichern alles neu
   function touch(uid, tail) { if (!S) return; if (uid) { dirty.add(uid); if (!tail) segOf(uid).full = true; } clearTimeout(saveT); saveT = setTimeout(persist, 400); }
-  function segSave(u, c) {
+  // Was für ein Gespräch zu schreiben ist (put/del) und was danach zu merken ist (done). Geschrieben wird in persist – alles zusammen.
+  function segPlan(u, c) {
     const pre = S.uid + ":" + u, g = segOf(u), len = c.m.length;
     const full = g.full || (g.a > 0 && (len < g.a || c.m[g.a - 1] !== g.last));
     let a = full ? Math.max(0, Math.floor((len - SEG) / SEG)) * SEG : g.a; while (len - a >= 2 * SEG) a += SEG;
@@ -47,9 +48,15 @@ var chatNet = (() => {
     put.push(["k:" + pre, Object.assign({}, c, { m: c.m.slice(a), sg: a })]);
     if (g.mig) del.push("c:" + pre); // Umzug: der alte Eintrag geht im selben Rutsch
     const last = a ? c.m[a - 1] : null; g.full = false; g.p = a;
-    chatBlobs.putAll(put, del).then(ok => { if (ok) { g.a = a; g.last = last; g.n = a / SEG; g.mig = false; } else g.full = true; }); // nicht geschrieben (Speicher voll?): beim nächsten Mal alles neu
+    return { put, del, done: ok => { if (ok) { g.a = a; g.last = last; g.n = a / SEG; g.mig = false; } else g.full = true; } }; // nicht geschrieben (Speicher voll?): beim nächsten Mal alles neu
   }
-  function persist() { clearTimeout(saveT); saveT = 0; if (!S || !chatDB) return; dirty.forEach(u => { if (chatDB.c[u]) segSave(u, chatDB.c[u]); }); dirty.clear(); chatBlobs.putRaw("q:" + S.uid, chatDB.q || []); }
+  // V541: Gespräche und Postausgang gehen zusammen in einem Rutsch aufs Gerät (ganz oder gar nicht) – eine Nachricht steht nie ohne ihren
+  // Eintrag im Postausgang da oder umgekehrt.
+  function persist() {
+    clearTimeout(saveT); saveT = 0; if (!S || !chatDB) return;
+    const plans = []; dirty.forEach(u => { if (chatDB.c[u]) plans.push(segPlan(u, chatDB.c[u])); }); dirty.clear();
+    chatBlobs.putAll([].concat(...plans.map(p => p.put), [["q:" + S.uid, chatDB.q || []]]), [].concat(...plans.map(p => p.del))).then(ok => plans.forEach(p => p.done(ok)));
+  }
   async function segLoad(u) {
     const pre = S.uid + ":" + u, h = await chatBlobs.getRaw("k:" + pre);
     if (h && Array.isArray(h.m)) {
@@ -268,7 +275,9 @@ var chatNet = (() => {
   }
 
   // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
-  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid, 1); ensure(uid); flushSoon(0); }
+  // V541: Eine abgeschickte Nachricht wird sofort gesichert (nicht erst 0,4 s später). Vorher ging sie ganz verloren, wenn die App in diesem
+  // Augenblick geschlossen oder neu geladen wurde und sie den Dienst noch nicht erreicht hatte. Seit V540 kostet das Sichern fast nichts mehr.
+  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid, 1); persist(); ensure(uid); flushSoon(0); }
   function ev(uid, e, rm, pn) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; if (pn) it.pn = 1; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); } // pn: löst beim Freund eine Mitteilung aus (Reaktion auf seine Nachricht)
   const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
   const evOf = (m, p) => {

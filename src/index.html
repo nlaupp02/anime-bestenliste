@@ -2696,7 +2696,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V540</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V541</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8724,7 +8724,8 @@ var chatBlobs = (() => {
     getRaw(k) { return tx("readonly", s => s.get(k)).then(r => r.ok ? r.v : null); },
     putRaw(k, v) { return tx("readwrite", s => s.put(v, k)).then(r => r.ok); },
     // V540: mehrere Einträge in einem Rutsch (ganz oder gar nicht) – für ein Gespräch, das in Abschnitten liegt (siehe chatNet, segSave)
-    putAll(list, dels) { return tx("readwrite", s => { let q = null; (dels || []).forEach(k => { q = s.delete(k); }); list.forEach(([k, v]) => { q = s.put(v, k); }); return q; }).then(r => r.ok); },
+    // V541: gleich abschließen (commit), nicht erst, wenn das Handy wieder Luft hat – so ist es auch dann geschrieben, wenn die App direkt danach zugeht
+    putAll(list, dels) { return tx("readwrite", s => { let q = null; (dels || []).forEach(k => { q = s.delete(k); }); list.forEach(([k, v]) => { q = s.put(v, k); }); try { if (s.transaction.commit) s.transaction.commit(); } catch (e) {} return q; }).then(r => r.ok); },
     delAll(prefix) { return tx("readwrite", s => s.delete(IDBKeyRange.bound(prefix, prefix + "\uffff"))); }, // alle Einträge, deren Name so anfängt
     del(k) { mem.delete(k); const u = urls.get(k); if (u) { URL.revokeObjectURL(u); urls.delete(k); } return tx("readwrite", s => s.delete(k)); },
     adopt(k, u) { if (u) urls.set(k, u); },
@@ -11146,7 +11147,8 @@ var chatNet = (() => {
   const segOf = uid => segs.get(uid) || (segs.set(uid, { a: 0, last: null, full: true, n: 0 }), segs.get(uid));
   const segOld = (uid, m) => { const g = segs.get(uid), c = chatDB && chatDB.c[uid]; if (g && c && m && Math.max(g.a, g.p || 0) && c.m.lastIndexOf(m) < Math.max(g.a, g.p || 0)) g.full = true; }; // m liegt in einem Block (g.p: auch in einem, der gerade geschrieben wird): beim nächsten Sichern alles neu
   function touch(uid, tail) { if (!S) return; if (uid) { dirty.add(uid); if (!tail) segOf(uid).full = true; } clearTimeout(saveT); saveT = setTimeout(persist, 400); }
-  function segSave(u, c) {
+  // Was für ein Gespräch zu schreiben ist (put/del) und was danach zu merken ist (done). Geschrieben wird in persist – alles zusammen.
+  function segPlan(u, c) {
     const pre = S.uid + ":" + u, g = segOf(u), len = c.m.length;
     const full = g.full || (g.a > 0 && (len < g.a || c.m[g.a - 1] !== g.last));
     let a = full ? Math.max(0, Math.floor((len - SEG) / SEG)) * SEG : g.a; while (len - a >= 2 * SEG) a += SEG;
@@ -11156,9 +11158,15 @@ var chatNet = (() => {
     put.push(["k:" + pre, Object.assign({}, c, { m: c.m.slice(a), sg: a })]);
     if (g.mig) del.push("c:" + pre); // Umzug: der alte Eintrag geht im selben Rutsch
     const last = a ? c.m[a - 1] : null; g.full = false; g.p = a;
-    chatBlobs.putAll(put, del).then(ok => { if (ok) { g.a = a; g.last = last; g.n = a / SEG; g.mig = false; } else g.full = true; }); // nicht geschrieben (Speicher voll?): beim nächsten Mal alles neu
+    return { put, del, done: ok => { if (ok) { g.a = a; g.last = last; g.n = a / SEG; g.mig = false; } else g.full = true; } }; // nicht geschrieben (Speicher voll?): beim nächsten Mal alles neu
   }
-  function persist() { clearTimeout(saveT); saveT = 0; if (!S || !chatDB) return; dirty.forEach(u => { if (chatDB.c[u]) segSave(u, chatDB.c[u]); }); dirty.clear(); chatBlobs.putRaw("q:" + S.uid, chatDB.q || []); }
+  // V541: Gespräche und Postausgang gehen zusammen in einem Rutsch aufs Gerät (ganz oder gar nicht) – eine Nachricht steht nie ohne ihren
+  // Eintrag im Postausgang da oder umgekehrt.
+  function persist() {
+    clearTimeout(saveT); saveT = 0; if (!S || !chatDB) return;
+    const plans = []; dirty.forEach(u => { if (chatDB.c[u]) plans.push(segPlan(u, chatDB.c[u])); }); dirty.clear();
+    chatBlobs.putAll([].concat(...plans.map(p => p.put), [["q:" + S.uid, chatDB.q || []]]), [].concat(...plans.map(p => p.del))).then(ok => plans.forEach(p => p.done(ok)));
+  }
   async function segLoad(u) {
     const pre = S.uid + ":" + u, h = await chatBlobs.getRaw("k:" + pre);
     if (h && Array.isArray(h.m)) {
@@ -11377,7 +11385,9 @@ var chatNet = (() => {
   }
 
   // ---- Senden: alles geht erst in den Postausgang und von dort der Reihe nach hinaus (auch ohne Netz geschrieben) ----
-  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid, 1); ensure(uid); flushSoon(0); }
+  // V541: Eine abgeschickte Nachricht wird sofort gesichert (nicht erst 0,4 s später). Vorher ging sie ganz verloren, wenn die App in diesem
+  // Augenblick geschlossen oder neu geladen wurde und sie den Dienst noch nicht erreicht hatte. Seit V540 kostet das Sichern fast nichts mehr.
+  function send(uid, k) { chatDB.q.push({ u: uid, m: k }); tyAt = 0; touch(uid, 1); persist(); ensure(uid); flushSoon(0); }
   function ev(uid, e, rm, pn) { const c = chatConv(uid); e.i = E2E.id(); if (e.t === "cl") c.clI = e.i; const it = { u: uid, e }; if (rm) it.rm = rm; if (pn) it.pn = 1; chatDB.q.push(it); touch(uid); ensure(uid); flushSoon(0); } // pn: löst beim Freund eine Mitteilung aus (Reaktion auf seine Nachricht)
   const flushSoon = ms => { clearTimeout(flushT); flushT = setTimeout(flush, ms == null ? 600 : ms); };
   const evOf = (m, p) => {
