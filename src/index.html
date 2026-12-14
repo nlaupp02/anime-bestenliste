@@ -373,10 +373,8 @@ html.prisc .tiles { grid-auto-rows: 1fr; }
 .tile .gcv { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; height: 100%; z-index: -1; object-fit: cover; object-position: center 25%; opacity: .4; /* V543: ein echtes Bild (vorher Hintergrundbild) */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%); mask-image: linear-gradient(90deg, transparent, #000 75%); pointer-events: none; }
 .tile:has(.gcv) b, .tile:has(.gcv) .tn, .tile:has(.gcv) .tt { text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
-/* V518: gesehen-Anteil als feiner Balken unten, Lieblingsgenre mit goldenem Stern, eine übrige Kachel am Ende über die ganze Breite */
-.tile .tn em { font-style: normal; } /* ruhig: gleiche Farbe wie „Titel“ – Gold nur im Balken und beim Stern */
-.tile .gpr { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .06); }
-.tile .gpr i { display: block; height: 100%; border-radius: 0 99px 99px 0; background: var(--gold); opacity: .8; }
+/* V518: Lieblingsgenre mit goldenem Stern, eine übrige Kachel am Ende über die ganze Breite (V546: der Balken unten für den gesehen-Anteil ist wieder weg) */
+.tile .tn em { font-style: normal; } /* ruhig: gleiche Farbe wie „Titel“ – Gold nur beim Stern */
 .tile .fv { margin-left: 6px; font-size: .8em; color: var(--gold); vertical-align: .08em; }
 @media (max-width: 540px) { .tiles > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles > .tile:last-child:nth-child(odd) .gcv { width: 45%; } }
 .gbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -2689,7 +2687,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V545</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V546</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4966,15 +4964,14 @@ function renderTiles() {
   const cols = [5, 4, 6, 7, 3].reduce((b, c) => ((c - tileCount % c) % c) < ((b - tileCount % b) % b) ? c : b, 5);
   $("#tiles").style.setProperty("--tc", cols);
   const used = new Set(); // Themen: jedes mit eigenem Cover
-  // V518: je Kachel, wie viel du davon gesehen hast (Balken unten), und dein Lieblingsgenre mit Stern
+  // V518: dein Lieblingsgenre mit Stern. V546: die Balken unten an den Kacheln (wie viel du davon gesehen hast) sind wieder weg – nur der Stern bleibt.
   const fav = (favTop(withGone.filter(it => seen.has(it.id) && (!prisc || isRom(it))))[0] || [])[0];
   const html = shown.map(([g, list]) => {
     const f = prisc ? list.find(x => !used.has(x.id)) || list[0] : FEATURED[g] && passes(FEATURED[g]) ? FEATURED[g] : list[0];
     if (f) used.add(f.id);
     const u = f ? coverOf(f) : "";
-    const sn = list.filter(it => seen.has(it.id)).length, pc = Math.max(3, Math.round(100 * sn / list.length));
     return `<button type="button" class="tile${g === fav ? " fav" : ""}" data-g="${g}"><b>${g}${g === fav ? `<span class="fv" aria-label="${favWord()}">★</span>` : ""}</b><span class="tn">${list.length} Titel</span>` +
-      (sn ? `<i class="gpr" role="img" aria-label="${sn} von ${list.length} gesehen"><i style="width:${pc}%"></i></i>` : "") + `${u ? `<img class="gcv" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm">` : ""}</button>`; // V543: sofort gezeichnet (decoding="sync"), im selben Bild wie die Kachel
+      `${u ? `<img class="gcv" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm">` : ""}</button>`; // V543: sofort gezeichnet (decoding="sync"), im selben Bild wie die Kachel
   }).join("");
   // Unverändert (z. B. schon im Hintergrund vorbereitet): Kacheln stehen lassen, dann ist der Reiter sofort da
   if (html !== tilesHtml) { tilesHtml = html; $("#tiles").innerHTML = html; }
