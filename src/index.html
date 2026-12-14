@@ -1700,6 +1700,8 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .su-bell { padding-top: 26px; }
 .su-bell .su-fg { margin-top: 12px; }
 .ch-sys { align-self: center; max-width: 86%; margin: 12px 0 8px; padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); color: var(--muted); font-size: 12.5px; line-height: 1.35; text-align: center; }
+.ch-sysb { display: grid; gap: 4px; justify-items: center; font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; } /* V557 */
+.ch-sysb b { font-weight: 700; color: var(--ink); } .ch-sysb:active { opacity: .7; }
 .ch-older { align-self: center; margin: 4px 0 10px; }
 .ch-older button { border: 0; border-radius: 99px; padding: 8px 14px; background: rgba(255, 255, 255, .08); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
 .su-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; margin: 18px 4px 6px; padding: 16px 12px; border-radius: 18px; background: color-mix(in srgb, var(--sheet) 78%, #000); border: 1px solid rgba(255, 255, 255, .07); }
@@ -2699,7 +2701,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V556</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V557</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8856,7 +8858,7 @@ var chatSize = n => n < 1024 ? n + " B" : n < 1048576 ? Math.round(n / 1024) + "
 var chatDur = d => Math.floor(d / 60) + ":" + String(Math.floor(d % 60)).padStart(2, "0");
 var chatMediaWord = im => { const n = im.length, v = im.filter(x => x.v).length; return v === n ? (n > 1 ? `🎥 ${n} Videos` : "🎥 Video") : v ? `📷 ${n} Fotos und Videos` : n > 1 ? `📷 ${n} Fotos` : "📷 Foto"; };
 // Kurztext einer Nachricht (Liste, Hinweis, Zitat)
-var chatBody = (m, quote) => !m ? "" : m.t === "sys" ? "Schlüssel ist neu" : m.del ? "Nachricht gelöscht" : m.t === "tip" ? (!quote && m.x ? m.x : "Tipp: " + shortT((items.find(i => i.id === m.id) || { title: "" }).title)) : m.t === "img" ? (m.x ? (m.im.every(x => x.v) ? "🎥 " : "📷 ") + m.x : chatMediaWord(m.im)) : m.t === "file" ? "📄 " + ((m.f || {}).n || "Datei") : m.x;
+var chatBody = (m, quote) => !m ? "" : m.t === "sys" ? "Sicherheitsnummer geändert" : m.del ? "Nachricht gelöscht" : m.t === "tip" ? (!quote && m.x ? m.x : "Tipp: " + shortT((items.find(i => i.id === m.id) || { title: "" }).title)) : m.t === "img" ? (m.x ? (m.im.every(x => x.v) ? "🎥 " : "📷 ") + m.x : chatMediaWord(m.im)) : m.t === "file" ? "📄 " + ((m.f || {}).n || "Datei") : m.x;
 var chatPrev = m => chatBody(m);
 // Gesendet (ein Kreis), zugestellt (zwei Kreise), gelesen (zwei gefüllte Kreise)
 var chatStat = (c, m) => m.q || m.fail ? -1 : m.at <= (c.rThem || 0) ? (chatPf.rr ? 2 : 1) : m.at <= (c.dThem || 0) ? 1 : 0; // Lesebestätigungen aus: höchstens „angekommen“
@@ -9045,6 +9047,7 @@ function chatBuild() {
   if (window.ResizeObserver) new ResizeObserver(() => chatCin()).observe(chatOv.querySelector(".ch-in")); // Leiste wird höher (mehrzeilig, Antwort an …): unten mehr Platz
   inp.addEventListener("input", () => { chatGoUpd(); chatGrow(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
   $("#chatMs").addEventListener("click", e => { if (e.target.closest("[data-older]")) chatOlder(true); }); // ältere dazu, die Stelle bleibt stehen
+  $("#chatMs").addEventListener("click", e => { if (!e.target.closest("[data-sysnum]")) return; chatTextSave(); $("#chatIn").blur(); chatSuOpen("ci"); chatSuGo("num"); }); // V557: Sicherheitsnummer geändert → gleich zum Vergleichen
   inp.addEventListener("focus", () => chatAttSet(false, "kb"));
   // V461: Das Feld wird losgelassen, ohne dass die App es wollte – meist das ✓ der Tastatur. Das iPhone schließt dann sofort und meldet die neue Größe
   // erst ~20 ms später; die Leiste fährt deshalb schon jetzt los. Eigene Aufrufe (＋, Wischen, Fenster darüber …) gehen über inp.blur und kümmern sich selbst.
@@ -9897,7 +9900,8 @@ function chatRender(bottom) {
       return;
     }
     const m = e.m;
-    if (m.t === "sys") { day(m.at); want.push({ key: m.k, cls: "ch-sys", html: `<span>Der Schlüssel von ${esc(f.name)} ist neu. Das ist normal, wenn die App neu eingerichtet wurde.</span>` }); return; }
+    // V557: wie bei Signal – die Zeile nennt die Sicherheitsnummer und führt per Tipp zum Vergleichen
+    if (m.t === "sys") { day(m.at); want.push({ key: m.k, cls: "ch-sys", html: `<button type="button" class="ch-sysb" data-sysnum><span>Die Sicherheitsnummer mit ${esc(f.name)} hat sich geändert. Das ist normal, wenn ${esc(f.name)} die App neu eingerichtet hat.</span><b>Nummer vergleichen ›</b></button>` }); return; }
     const html = chatMsgHTML(m, f); if (!html) return;
     day(m.at);
     if (chatNewK && m.k === chatNewK) want.push({ key: "new", cls: "ch-new", html: `<span>${chatNewN === 1 ? "1 neue Nachricht" : chatNewN + " neue Nachrichten"}</span>` });

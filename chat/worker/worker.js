@@ -460,14 +460,45 @@ export class Files {
 }
 
 // ===== Ein Konto: öffentlicher Schlüssel und die mit der PIN gesicherte Schlüssel-Kopie =====
+// ===== V557: Pfeffer für die PIN-Sicherung =====
+// Mit dem Cloudflare-Geheimnis PIN_PEPPER (liegt nur im Dienst, nie in der Datenbank) speichert der Dienst von der PIN-Sicherung nur noch
+// HMAC(Pfeffer, auth) und den mit dem Pfeffer zusätzlich verschlüsselten Block. Wer nur die gespeicherten Daten hat (Datenleck, Kopie der
+// Datenbank), kann die PIN damit nicht mehr durchprobieren. Ohne PIN_PEPPER bleibt alles wie bisher; vorhandene Sicherungen stellt der Dienst
+// beim nächsten Zugriff des Kontos selbst um. PIN_PEPPER darf danach NIE geändert oder gelöscht werden: Jeder umgestellte Eintrag trägt eine
+// Prüfzahl (pc). Passt sie nicht zum jetzigen Pfeffer, antwortet der Dienst „server“ (503) – ohne einen PIN-Versuch zu verbrauchen.
+const PEP = { s: "", k: null };
+async function pepper(env) {
+  const s = env && typeof env.PIN_PEPPER === "string" ? env.PIN_PEPPER : "";
+  if (s.length < 16) return null;
+  if (PEP.s === s && PEP.k) return PEP.k;
+  const te = new TextEncoder(), raw = await crypto.subtle.importKey("raw", te.encode(s), "HKDF", false, ["deriveBits"]);
+  const bits = info => crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt: new Uint8Array(32), info: te.encode("anime-chat/pin/" + info) }, raw, 256);
+  const mac = await crypto.subtle.importKey("raw", await bits("mac"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const enc = await crypto.subtle.importKey("raw", await bits("enc"), { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+  const pc = ub(new Uint8Array(await crypto.subtle.sign("HMAC", mac, te.encode("check")))).slice(0, 16);
+  PEP.s = s; PEP.k = { mac, enc, pc }; return PEP.k;
+}
+const PEP_AD = new TextEncoder().encode("anime-chat/pin/blob");
+const pepMac = async (p, auth) => ub(new Uint8Array(await crypto.subtle.sign("HMAC", p.mac, new TextEncoder().encode("auth|" + auth))));
+async function pepSeal(p, bk) { // { auth, blob, salt, it, t } → { ah, eb, pc, salt, it, t }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: PEP_AD }, p.enc, new TextEncoder().encode(bk.blob)));
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+  return { ah: await pepMac(p, bk.auth), eb: ub(all), pc: p.pc, salt: bk.salt, it: bk.it, t: bk.t };
+}
+async function pepOpen(p, bk) { const a = b64u(bk.eb); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: a.subarray(0, 12), additionalData: PEP_AD }, p.enc, a.subarray(12))); }
+const sameStr = (a, b) => { a = String(a); b = String(b); let d = a.length ^ b.length; for (let i = 0; i < b.length; i++) d |= (a.charCodeAt(i % Math.max(1, a.length)) || 0) ^ b.charCodeAt(i); return d === 0; }; // ohne Abkürzung vergleichen
+
 export class User {
-  constructor(ctx) { this.ctx = ctx; this.sql = ctx.storage.sql; this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"); }
+  constructor(ctx, env) { this.ctx = ctx; this.env = env || {}; this.sql = ctx.storage.sql; this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"); }
   get(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray(); return r.length ? JSON.parse(r[0].v) : null; }
   set(k, v) { this.sql.exec("INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, JSON.stringify(v)); }
   async fetch(req) {
     const u = new URL(req.url), M = req.method; let body = null;
     if (M !== "GET") { try { body = JSON.parse(await req.text() || "{}"); } catch (e) { return json({ err: "json" }, 400); } }
     const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max && /^[A-Za-z0-9+/=_-]+$/.test(v);
+    const pep = await pepper(this.env);
+    if (pep) { const old = this.get("bk"); if (old && old.auth) this.set("bk", await pepSeal(pep, old)); } // V557: alte Sicherung beim ersten Zugriff umstellen
     if (u.pathname === "/key") {
       if (M === "GET") { const k = this.get("key"); return k ? json(k) : json({ err: "none" }, 404); }
       if (M === "PUT") { if (!str(body.pub, 200) || (body.pq != null && !str(body.pq, 4000))) return json({ err: "pub" }, 400); const k = { pub: body.pub, t: Date.now() }; if (body.pq) k.pq = body.pq; this.set("key", k); return json({ ok: true }); }
@@ -477,7 +508,8 @@ export class User {
       if (M === "GET") return json({ exists: !!bk, salt: bk ? bk.salt : null, it: bk ? bk.it : 0, left: Math.max(0, PIN_TRIES - st.n), wait: Math.max(0, st.lock - Date.now()) });
       if (M === "PUT") { // neu anlegen oder ersetzen: vom Gerät, das den Schlüssel schon hat (PIN ändern)
         if (!str(body.auth, 64) || !str(body.blob, 90000) || !str(body.salt, 64) || !(body.it >= 100000 && body.it <= 20000000)) return json({ err: "bad" }, 400);
-        this.set("bk", { auth: body.auth, blob: body.blob, salt: body.salt, it: Math.floor(body.it), t: Date.now() }); this.set("try", { n: 0, lock: 0 }); return json({ ok: true });
+        const rec = { auth: body.auth, blob: body.blob, salt: body.salt, it: Math.floor(body.it), t: Date.now() };
+        this.set("bk", pep ? await pepSeal(pep, rec) : rec); this.set("try", { n: 0, lock: 0 }); return json({ ok: true });
       }
       if (M === "DELETE") { this.sql.exec("DELETE FROM kv WHERE k IN ('bk', 'try')"); return json({ ok: true }); }
     }
@@ -486,9 +518,14 @@ export class User {
       if (!bk) return json({ err: "none" }, 404);
       if (st.lock > Date.now()) return json({ err: "locked", wait: st.lock - Date.now() }, 429);
       if (st.lock && st.lock <= Date.now()) { st.n = 0; st.lock = 0; }
-      const a = String(body.auth || ""), b = bk.auth; let diff = a.length ^ b.length;
-      for (let i = 0; i < b.length; i++) diff |= (a.charCodeAt(i % Math.max(1, a.length)) || 0) ^ b.charCodeAt(i); // ohne Abkürzung vergleichen
-      if (diff === 0) { this.set("try", { n: 0, lock: 0 }); return json({ blob: bk.blob }); }
+      const a = String(body.auth || "");
+      if (bk.ah) { // V557: mit Pfeffer gesichert
+        if (!pep || bk.pc !== pep.pc) return json({ err: "server" }, 503); // Pfeffer fehlt oder ist ein anderer: kein Versuch verbraucht
+        if (sameStr(await pepMac(pep, a), bk.ah)) {
+          let blob; try { blob = await pepOpen(pep, bk); } catch (e) { return json({ err: "server" }, 503); }
+          this.set("try", { n: 0, lock: 0 }); return json({ blob });
+        }
+      } else if (sameStr(a, bk.auth)) { this.set("try", { n: 0, lock: 0 }); return json({ blob: bk.blob }); }
       st.n++; if (st.n >= PIN_TRIES) st.lock = Date.now() + PIN_LOCK;
       this.set("try", st);
       return json({ err: "pin", left: Math.max(0, PIN_TRIES - st.n), wait: Math.max(0, st.lock - Date.now()) }, 403);
