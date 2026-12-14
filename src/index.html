@@ -58,7 +58,12 @@
     // V364: Die Start-Klasse (schaltet Übergänge ab) schon jetzt wegnehmen, solange das Startbild noch alles verdeckt. Das Wegnehmen
     // lässt das iPhone die ganze Seite neu durchrechnen. Passierte das erst beim Ausblenden, fehlte dessen Anfang (es sprang).
     d.classList.remove("boot"); void d.offsetHeight; // gleich hier durchrechnen lassen, nicht erst mit dem nächsten Bild
-    const go = () => { if (s) { s.classList.add("off"); setTimeout(() => s.remove(), 240); } }; // nur das Startbild blendet aus (V415: in 0,18 s statt 0,3 s)
+    // V537: Alles, was fürs erste Bild nicht gebraucht wird (der Inhalt der Karten weiter unten, Genres/Profil/News vorbereiten), wartet in
+    // window.__bootQ und startet erst hier, sobald das Ausblenden läuft (zwei Bilder später, damit dessen Anfang nicht hängt). Vorher lief
+    // das alles unter dem Startbild und hielt die Freigabe der App auf.
+    let ran = false;
+    const later = () => { if (ran) return; ran = true; const q = window.__bootQ || []; window.__bootQ = { push: f => { try { f(); } catch (e) { console.error(e); } } }; q.forEach(f => { try { f(); } catch (e) { console.error(e); } }); };
+    const go = () => { if (s) { s.classList.add("off"); setTimeout(() => s.remove(), 240); } requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(later, 0))); setTimeout(later, 300); }; // nur das Startbild blendet aus (V415: in 0,18 s statt 0,3 s)
     if (!s) return go();
     // V415: Die App erscheint, sobald sie fertig ist (vorher blieb das Startbild immer mindestens 0,9 s stehen).
     // Nur 0,25 s Mindestzeit ab dem Moment, in dem das Bild erscheint, damit es nicht bloß aufblitzt.
@@ -2677,7 +2682,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V537</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V538</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4766,10 +4771,14 @@ const ICON = {
 
 // V508: Solange bei den Folgen „läuft gerade“ steht, zeigt der Tipp das von selbst an – ist die Staffel fertig, verschwindet der Satz wieder (vorher stand er fest im Tipp und veraltete)
 const noteOf = it => [it.note, /läuft gerade/i.test(it.len) ? "Die Wertung kann sich bis zum Ende noch ändern." : ""].filter(Boolean).join(" ");
-function card(it) {
+// V537: Hülle und Inhalt getrennt. Beim Start bekommen auf dem Handy nur die ersten Karten gleich ihren Inhalt, alle anderen sind zunächst
+// leere geparkte Kästen (siehe buildCards/fillCard). Zusammengesetzt ergibt beides Zeichen für Zeichen dieselbe Karte wie vorher.
+const cardLi = it => `
+    <li class="card${seen.has(it.id) ? " is-seen" : ""}${TRAILER[it.key] ? " has-tr" : ""}">`;
+const card = it => cardLi(it) + cardIn(it) + "</li>";
+function cardIn(it) {
   const isSaved = saved.has(it.id), isSeen = seen.has(it.id);
   return `
-    <li class="card${isSeen ? " is-seen" : ""}${TRAILER[it.key] ? " has-tr" : ""}">
       <div class="cbody">
       <div class="cv" aria-hidden="true"><img alt="" draggable="false" loading="lazy" decoding="async"${coverOf(it) ? coverAttrs(coverOf(it)) : ""}${it.rank <= 3 ? ' fetchpriority="high"' : ""} onload="this.classList.add('ok')" data-cv="rm"></div>
       <div class="meta"><span class="rank"><i>Platz </i>${it.rank}</span>${isFresh(it) ? '<span class="neu">Neu</span>' : ""}<span>${it.type === "F" ? "Film" : "Serie"}</span>${isRom(it) && it.mine >= 8.3 ? '<span class="pg">💘 Priscilla-geprüft</span>' : ""}</div>
@@ -4792,7 +4801,7 @@ function card(it) {
         <button type="button" class="btn seen" id="v-${it.id}" data-id="${it.id}" data-act="seen" aria-pressed="${isSeen}">${ICON.seen}<span class="bt">${isSeen ? "Gesehen" : "Schon gesehen"}</span></button>
         <button type="button" class="btn save" id="s-${it.id}" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}"${isSeen ? " hidden" : ""}>${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>
       </div>
-    </li>`;
+    `;
 }
 
 // Suche: qMode sagt, wie gefunden wurde: "title" (Name), "fuzzy" (ähnlich geschrieben), "desc" (Beschreibung) oder "none"
@@ -4991,7 +5000,7 @@ function cvRewarm(reset) {
   if (!SC) return;
   if (reset) [...L.children].forEach(c => { c._w = false; });
   if (L.hidden) return;
-  const cards = [...L.children].filter(c => !c.hidden && !c._w && c._rank);
+  const cards = [...L.children].filter(c => !c.hidden && !c._w && c._rank && !c._lz); // V537: Karten ohne Inhalt erst nach dem Füllen (lzAfter)
   if (!cards.length) return;
   warmPart.forEach(c => c.classList.remove("cvw")); warmPart = []; // abgebrochene Portion: noch nicht als gemessen zählen (cvNear parkt sie wieder)
   const tok = ++warmTok;
@@ -5611,8 +5620,47 @@ async function loadCovers() {
   }
 }
 const FIT_PROBE = "Die Elfenmagierin Frieren hat mit ihren Gefährten den Dämonenkönig besiegt.";
+// V537: Schnellerer Start. Vorher entstanden alle 777 Karten komplett unter dem Startbild (gut die Hälfte der Rechenzeit beim Start), obwohl
+// nur rund 15 davon gebraucht werden. Jetzt haben auf dem Handy nur die ersten ihren Inhalt, die anderen sind leere geparkte Kästen
+// (el._lz = ihr Titel). Der Inhalt kommt, sobald eine Karte geweckt wird (cvLive) – und für alle übrigen, wenn das Startbild ausblendet
+// (fillAll: in kleinen Portionen, fertig bevor man tippen kann; vor der ersten Eingabe und nach 2,5 s notfalls in einem Rutsch).
+// Danach ist die Liste genau dieselbe wie vorher.
+const LZ_FIRST = 16; // so viele Karten bekommen ihren Inhalt sofort (was beim Start im Bild und knapp darunter ist)
+let lzLeft = 0, lzBulk = false, lzRaf = 0, lzQ = null, lzT = 0;
+function fillCard(el) {
+  const it = el._lz; if (!it) return;
+  el._lz = null; lzLeft--;
+  el.innerHTML = cardIn(it);
+  el.classList.toggle("is-seen", seen.has(it.id)); // falls sich „gesehen“ inzwischen geändert hat (z. B. vom anderen Gerät)
+  const ph = el._rank; el._rank = el.querySelector(".rank");
+  if (ph && ph.dataset.r) { el._rank.dataset.r = ph.dataset.r; el._rank.innerHTML = ph.innerHTML; } // „Platz …“ hat render schon am Platzhalter gesetzt
+  if (!lzBulk && !lzRaf) lzRaf = requestAnimationFrame(() => lzAfter(false)); // noch vor dem nächsten Bild: Freunde-Zeile, „Mehr lesen“, Cover vorladen
+}
+// Was sonst nach dem Bauen an den Karten nachgetragen wird, für die frisch gefüllten nachholen
+function lzAfter(all) {
+  if (lzRaf) cancelAnimationFrame(lzRaf);
+  lzRaf = 0;
+  frCardSig = ""; frCards();
+  if (window.fitRedo) window.fitRedo();
+  warmCovers();
+  if (all && !$("#list").hidden) cvRewarm(); // jetzt haben alle ihren Inhalt: Höhen ausmessen wie bisher
+}
+function fillAll(now) {
+  clearTimeout(lzT);
+  if (!lzLeft || !cardEls) return;
+  if (!lzQ) lzQ = [...$("#list").children].filter(el => el._lz).reverse(); // von oben nach unten (pop)
+  const t0 = performance.now();
+  lzBulk = true;
+  try { while (lzQ.length && (now === true || performance.now() - t0 < 12)) fillCard(lzQ.pop()); } finally { lzBulk = false; }
+  if (lzQ.length) { lzT = setTimeout(fillAll, 0); return; } // nächste Portion; dazwischen kann das iPhone zeichnen
+  lzQ = null;
+  if (lzLeft) cardEls.forEach(el => { if (el._lz) fillCard(el); }); // Karten, die gerade nicht in der Liste stehen
+  lzAfter(true);
+}
+const fillNow = () => fillAll(true);
 function buildCards() {
-  $("#list").innerHTML = byMine.map(card).join("");
+  const lazy = !!SC;
+  $("#list").innerHTML = byMine.map((it, i) => lazy && i >= LZ_FIRST ? cardLi(it) + "</li>" : card(it)).join("");
   // „Mehr lesen“ nur, wenn wirklich mehr als eine Zeile fehlt: Passt der Text in 4 Zeilen, wird er ganz gezeigt.
   // Die Zeilen werden mit der Schrift im Speicher ausgerechnet (Canvas), nicht durch Messen jeder Karte:
   // das kostet beim Scrollen keine Leistung. Neu gerechnet wird nur, wenn sich die Breite ändert.
@@ -5666,6 +5714,7 @@ function buildCards() {
     if (state0() !== before) cvRewarm(true); // Kartenhöhen haben sich geändert: neu merken
   };
   window.fitAll = fitAll;
+  window.fitRedo = () => { fitW = 0; fitAll(); }; // V537: Karten haben erst jetzt ihren Inhalt bekommen
   // V508: Bei offenem Chat ändert die Tastatur nur die Höhe – die Liste dahinter ist verdeckt. Hier nichts nachrechnen (das kostete das iPhone
   // genau beim Hochfahren der Tastatur Zeit, sie hing kurz), sondern erst, wenn der Chat zugeht (siehe chatOv: listResizeDue).
   addEventListener("resize", () => { if (listRest()) { listResizeDue = true; return; } requestAnimationFrame(fitAll); });
@@ -5675,7 +5724,15 @@ function buildCards() {
     m.firstChild.textContent = open ? "Weniger" : "Mehr lesen"; m.setAttribute("aria-expanded", String(open));
   });
   cardEls = new Map();
-  $("#list").querySelectorAll(".card").forEach((el, i) => { el._rank = el.querySelector(".rank"); cardEls.set(byMine[i].id, el); });
+  [...$("#list").children].forEach((el, i) => {
+    cardEls.set(byMine[i].id, el);
+    if (lazy && i >= LZ_FIRST) { el._lz = byMine[i]; el._rank = document.createElement("span"); lzLeft++; } // Platzhalter für „Platz …“, bis der Inhalt da ist
+    else el._rank = el.querySelector(".rank");
+  });
+  if (lzLeft) {
+    afterBoot(fillAll); setTimeout(fillNow, 2500); // spätestens nach 2,5 s, falls das Startbild hängt
+    ["pointerdown", "touchstart", "keydown"].forEach(t => addEventListener(t, fillNow, { capture: true, passive: true, once: true })); // Sicherung: vor der ersten Eingabe ist alles da
+  }
   if (SC) {
     cardEls.forEach(c => { c.style.height = "340px"; c.classList.add("vx"); }); // erst einmal alle parken (Höhe geschätzt), render weckt die sichtbaren
     scrollEl.addEventListener("scroll", () => { if (!cvNearRaf) cvNearRaf = requestAnimationFrame(() => cvNear()); }, { passive: true });
@@ -5694,7 +5751,7 @@ function buildCards() {
 // small: nach einem Umbau (Reiter, Filter, Suche) sofort nur das Nötigste (halbe Bildschirmhöhe drumherum), der Rest kurz danach.
 const cvNearSet = new Set(); let cvNearY = -1e9, cvNearRaf = 0, cvNearT = 0;
 const cvPark = (c, h) => { c._h = h || c._h || 340; c.style.height = c._h + "px"; c.classList.add("vx"); };
-const cvLive = c => { if (c.classList.contains("vx")) { c.classList.remove("vx"); c.style.height = ""; } };
+const cvLive = c => { if (c._lz) fillCard(c); if (c.classList.contains("vx")) { c.classList.remove("vx"); c.style.height = ""; } }; // V537: Inhalt kommt beim ersten Wecken
 function cvNear(force, small) {
   cvNearRaf = 0;
   if (!SC || !cardEls) return;
@@ -6023,6 +6080,12 @@ function renderCmp(list) {
 }
 $("#cmp").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
 $("#cmp").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
+// V537: fn läuft, sobald das Startbild ausblendet (siehe Kopf der Seite: __bootQ). Ohne Startbild (PC) oder danach: sofort.
+function afterBoot(fn) {
+  const b = document.getElementById("boot");
+  if (!b || b.classList.contains("off") || !document.documentElement.classList.contains("app")) return void fn();
+  (window.__bootQ || (window.__bootQ = [])).push(fn);
+}
 // Nach dem Start im Hintergrund: Genre-Kacheln und Profil-Regal schon bauen und deren Bilder laden.
 // So sind beide Reiter beim ersten Öffnen sofort fertig. Wird gerade gewischt, kurz später noch einmal versuchen.
 function prewarmTabs(step = 0) {
@@ -6053,11 +6116,12 @@ function prewarmShelf() {
   list.forEach((it, i) => { const li = shelfLi(it, have.get(it.id), i < 9); if (!li.parentNode) frag.append(li); });
   box.append(frag);
 }
-// V536: Auf dem Handy gleich nach dem Aufbau, noch unter dem Startbild (vorher erst nach 2,5 s). Wer direkt nach dem Start auf Genres oder
-// News tippte, sah die Cover dort eins nach dem anderen kommen (Bildschirmaufnahme: Genres 0,5 s nach dem Start, Cover brauchten noch 0,15 s).
-// Am PC (kein Startbild) bleibt es bei 2,5 s.
+// V536: Auf dem Handy gleich beim Start (vorher erst nach 2,5 s). Wer direkt nach dem Start auf Genres oder News tippte, sah die Cover dort
+// eins nach dem anderen kommen (Bildschirmaufnahme: Genres 0,5 s nach dem Start, Cover brauchten noch 0,15 s).
+// V537: nicht mehr unter dem Startbild (das hielt die Freigabe der App auf), sondern in dem Moment, in dem es ausblendet. Bis man tippen
+// kann (das Startbild liegt noch 0,24 s darüber), ist alles gebaut. Am PC (kein Startbild) bleibt es bei 2,5 s.
 var tileIms = [];
-setTimeout(() => prewarmTabs(0), document.getElementById("boot") ? 0 : 2500);
+if (document.getElementById("boot")) afterBoot(() => prewarmTabs(0)); else setTimeout(() => prewarmTabs(0), 2500);
 // Antippen eines Covers: die normale Karte erscheint als Fenster (die Karte selbst wird kurz dorthin verschoben)
 const shelfOv = $("#shelfOv");
 let shelfPh = null, shelfEl = null;
@@ -7328,6 +7392,7 @@ function frCards() {
   // Die Seite soll dabei nicht springen: die Karte oben im Bild bleibt, wo sie ist
   const a = document.elementFromPoint(innerWidth / 2, 90), anchor = a && a.closest("#list .card"), top0 = anchor ? anchor.getBoundingClientRect().top : 0;
   cardEls.forEach((el, id) => {
+    if (el._lz) return; // V537: Karte hat noch keinen Inhalt – die Zeile kommt beim Füllen (lzAfter)
     const r = rec.get(id) || [], l = by.get(id) || [], old = el.querySelector(".frw");
     if (!r.length && !l.length) { if (old) old.remove(); return; }
     let html;
