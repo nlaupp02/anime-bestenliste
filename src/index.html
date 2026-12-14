@@ -2677,7 +2677,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V531</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V532</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5593,8 +5593,6 @@ function buildCards() {
   // V508: Bei offenem Chat ändert die Tastatur nur die Höhe – die Liste dahinter ist verdeckt. Hier nichts nachrechnen (das kostete das iPhone
   // genau beim Hochfahren der Tastatur Zeit, sie hing kurz), sondern erst, wenn der Chat zugeht (siehe chatOv: listResizeDue).
   addEventListener("resize", () => { if (listRest()) { listResizeDue = true; return; } requestAnimationFrame(fitAll); });
-  // Schrift erst jetzt fertig geladen? Nur dann neu rechnen, wenn sie die Breiten wirklich verändert hat
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (fitFont) { ctx2d.font = fitFont; if (ctx2d.measureText(FIT_PROBE).width === fitProbe) return; } fitW = 0; fitAll(); });
   $("#list").addEventListener("click", e => {
     const m = e.target.closest(".more"); if (!m) return;
     const d = m.previousElementSibling, open = d.classList.toggle("clamp") === false;
@@ -5607,6 +5605,11 @@ function buildCards() {
     scrollEl.addEventListener("scroll", () => { if (!cvNearRaf) cvNearRaf = requestAnimationFrame(() => cvNear()); }, { passive: true });
     addEventListener("resize", () => { if (listRest()) { listResizeDue = true; return; } requestAnimationFrame(() => cvNear(true)); });
   }
+  // V532: Diese Abfrage steht jetzt NACH dem Parken der Karten (stand vorher weiter oben). „document.fonts.ready“ lässt den Browser alles
+  // durchrechnen, was gerade in der Seite steht – das waren an der alten Stelle alle 777 Karten in voller Größe (gemessen in Chrome: gut ein Drittel der Startzeit).
+  // Jetzt sind zu dem Zeitpunkt nur noch die geparkten Kästen da. Am Ergebnis („Mehr lesen“ ja/nein) ändert sich nichts.
+  // Schrift erst jetzt fertig geladen? Nur dann neu rechnen, wenn sie die Breiten wirklich verändert hat
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (fitFont) { ctx2d.font = fitFont; if (ctx2d.measureText(FIT_PROBE).width === fitProbe) return; } fitW = 0; fitAll(); });
 }
 // V368: Nur die Karten in der Nähe des Bildschirms „leben“ (zwei Bildschirmhöhen davor und danach), alle anderen sind geparkt
 // (leerer Kasten in der gemerkten Höhe, siehe CSS .vx). Dadurch sind Karten schon fertig gezeichnet, bevor man hinscrollt, und
