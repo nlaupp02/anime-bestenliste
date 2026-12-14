@@ -2699,7 +2699,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V555</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V556</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -6337,7 +6337,7 @@ shelfOv.addEventListener("click", e => {
   if (act === "seen" && seen.has(id)) { closeShelf(); askUnseen(id); return; }
   if (act === "save" && seen.has(id)) return;
   const on = !(act === "seen" ? seen : saved).has(id);
-  setMark(id, act, on);
+  if (setMark(id, act, on) === false) return;
   // Gemerkt-Reiter: Der Titel fällt aus der Liste, das Fenster geht zu – unten 5 Sekunden „Rückgängig“ (wie bei Knöpfen in der Liste)
   if (state.view === "saved" && ((act === "save" && !on) || (act === "seen" && on))) undoAdd(id, act);
 });
@@ -6364,7 +6364,13 @@ function rankUp(ri) {
   rankUp.t = setTimeout(() => { ok.disabled = false; }, 1000);
   box.onclick = e => { if (e.target.id === "ruOk" && !ok.disabled) close(); };
 }
+// V556: Sperre fürs Leveln. Steht im Konto (Firebase: users/{uid}, Feld lock = true – nur von Hand in der Firebase-Konsole), dann:
+// nichts mehr als gesehen markieren (kein Rang), keine Erfolge und Titel – die bisherigen sind weg. Merken, Chat, Freunde, Tipps und
+// Ansehen gehen weiter. Feld löschen = entsperrt (beim nächsten Abgleich; Erfolge, die dann stimmen, kommen wieder).
+const acctLocked = () => !!(acct && acct.uid && acct.lock);
+const lockToast = () => toast("🔒 Gesehen ist für dein Konto gerade gesperrt");
 function setMark(id, act, on) {
+  if (act === "seen" && on && acctLocked()) { lockToast(); return false; }
   const set = act === "seen" ? seen : saved;
   on ? set.add(id) : set.delete(id);
   // Gesehen heißt: nicht mehr auf der Merkliste
@@ -6414,7 +6420,7 @@ $("#list").addEventListener("click", e => {
   // Gesehen wieder entfernen nur nach Nachfrage, weil es den Fortschritt verändert
   if (act === "seen" && !on) { askUnseen(id); return; }
   if (act === "save" && seen.has(id)) return; // Gesehenes kann man nicht merken
-  setMark(id, act, on);
+  if (setMark(id, act, on) === false) return;
   // Gemerkt: Der Titel verschwindet sofort aus der Liste. Unten 5 Sekunden „Rückgängig“, falls es ein Fehlgriff war.
   // Solange die Meldung noch steht, sammelt sie mit („3 Titel aus Gemerkt entfernt“), Rückgängig holt dann alle zurück
   if (state.view === "saved" && ((act === "save" && !on) || (act === "seen" && on))) undoAdd(id, act);
@@ -7080,6 +7086,7 @@ async function acctSyncRun() {
     const snap = await fb.F.getDoc(ref()), r = snap.exists() ? snap.data() : null;
     if (!user || user.uid !== uid) throw 0;
     const mine = acct.uid === uid, base = mine && acct.base ? acct.base : { seen: [], saved: [] };
+    const lk = !!(r && r.lock === true); // V556: Sperre (nur von Hand in Firebase)
     const rSeen = r ? r.seen || [] : [], rSaved = r ? r.saved || [] : [];
     // Titel, die diese Version der Liste nicht kennt (z. B. neuer auf dem anderen Gerät), bleiben im Konto erhalten
     // V404: Entfernte Titel (GONE) gehören jetzt dazu: Nimmt man ihren Haken weg, geht das auch ins Konto
@@ -7095,6 +7102,7 @@ async function acctSyncRun() {
         how = firstPick; firstPick = ""; choice = null;
       }
     }
+    if (lk && how === "device") how = "account"; // gesperrt: Gesehen von diesem Gerät (z. B. abgemeldet abgehakt) kommt nicht ins Konto
     if (how === "account") { applyMarks(new Set(rSeen), new Set(rSaved)); if (typeof ACHM !== "undefined" && ACHM) ACHM.push(true); }
     else if (how === "device") { /* Liste von diesem Gerät gilt, sie wird gleich ins Konto geschrieben */ }
     else if (r && (!mine || r.ver !== acct.ver)) {
@@ -7103,6 +7111,10 @@ async function acctSyncRun() {
     }
     // V401: Entfernte, gesehene Titel (GONE) aus dem Konto auch hier zeigen – auch wenn sich dort sonst nichts geändert hat oder hier etwas geändert wurde.
     // V404: nur noch beim ersten Abgleich je Konto auf diesem Gerät. Danach kann man sie im Profil abwählen, dann gilt der normale Abgleich
+    if (lk) { // gesperrt: Gesehen ist genau das im Konto (nichts kommt von hier dazu), Erfolge und Titel weg
+      acct.lock = true; applyMarks(new Set(rSeen), new Set(saved));
+      if (typeof ACHM !== "undefined" && ACHM) ACHM.lockNow();
+    }
     const gFix = load(KEY_GFIX, "") !== uid;
     const gBack = gFix ? rSeen.filter(id => goneIds.has(id) && !seen.has(id)) : [];
     if (gBack.length) applyMarks(new Set([...seen, ...gBack]), new Set(saved));
@@ -7113,7 +7125,7 @@ async function acctSyncRun() {
       await fb.F.setDoc(ref(), { seen: outSeen, saved: outSaved, ver, at: Date.now() }, { merge: true });
     }
     if (!user || user.uid !== uid) throw 0; // inzwischen abgemeldet
-    acct = { uid, ver, dirty: gen !== g, base: { seen: outSeen, saved: outSaved }, name: nameOf(user), email: user.email || "", av: avOf(user), code: mine ? acct.code : undefined, prof: mine ? acct.prof : undefined }; saveAcct();
+    acct = { uid, ver, dirty: gen !== g, base: { seen: outSeen, saved: outSaved }, name: nameOf(user), email: user.email || "", av: avOf(user), code: mine ? acct.code : undefined, prof: mine ? acct.prof : undefined, lock: lk || undefined }; saveAcct();
     if (gFix) store(KEY_GFIX, uid);
     syncSt = "ok"; syncAt = Date.now(); syncErr = ""; syncTry = 0;
     if (gen !== g) again = true;
@@ -8428,6 +8440,7 @@ var ACHM = (() => {
   // ---- Prüfen, ob etwas Neues freigeschaltet ist ----
   let rwSeen = load(KEY_RW, null);
   function check() {
+    if (acctLocked()) return 0; // V556: gesperrt – keine neuen Erfolge
     const before = { n: doneOf(N).length, p: doneOf(P).length };
     let pg = prog();
     const scan = () => [...N, ...P].forEach(a => { const [h, need] = pg[a.id]; if (!got[a.id] && need > 0 && h >= need) got[a.id] = [Date.now(), 0, 1]; }); // 1 = hier selbst freigeschaltet
@@ -8466,7 +8479,7 @@ var ACHM = (() => {
     // Was hier abgemeldet freigeschaltet wurde, fällt weg (genau wie bei Gesehen und Gemerkt)
     if (!last && ((Array.isArray(x.ach) && x.ach.length) || (Array.isArray(x.achP) && x.achP.length))) { got = {}; ttl = {}; ev = {}; saveEv(); store(KEY_TTL, ttl); ch = true;
       const pg = prog(); [...N, ...P].forEach(a => { const [h, need] = pg[a.id]; if (need > 0 && h >= need) got[a.id] = [Date.now(), 1]; }); }
-    [...(Array.isArray(x.ach) ? x.ach : []), ...(Array.isArray(x.achP) ? x.achP : [])].forEach(id => {
+    if (!acctLocked()) [...(Array.isArray(x.ach) ? x.ach : []), ...(Array.isArray(x.achP) ? x.achP : [])].forEach(id => {
       if (typeof id === "string" && BYID.has(id) && !got[id] && !(ev.rv && Date.now() - (ev.rv[id] || 0) < 6048e5)) { got[id] = [Date.now(), 1]; ch = true; }
     });
     if (ch) store(KEY_A, got);
@@ -8549,6 +8562,7 @@ var ACHM = (() => {
   // Gesehen/Gemerkt kamen aus dem Konto (Anmelden, anderes Gerät): Was dadurch erreicht ist, still freischalten.
   // Der Banner kam schon dort, wo es passiert ist – einmal Freigeschaltetes zeigt nie wieder einen Banner, egal auf welchem Gerät
   function quiet() {
+    if (acctLocked()) return; // V556: gesperrt – keine Erfolge
     undo(); // auf dem anderen Gerät zurückgenommen: hier auch weg
     let pg = prog();
     const sc = () => [...N, ...P].forEach(a => { const [h, need] = pg[a.id]; if (!got[a.id] && need > 0 && h >= need) got[a.id] = [Date.now(), 1]; });
@@ -8585,6 +8599,15 @@ var ACHM = (() => {
     store(KEY_A, got); saveEv(); store(KEY_TTL, ttl); store(KEY_RW, rwSeen); prof();
   }
   // Abmelden: Erfolge, Titel und Ereignisse auf diesem Gerät löschen. Beim nächsten Anmelden kommen sie aus dem Konto
+  // V556: Konto gesperrt – alle Erfolge und Titel weg (hier und im Profil für Freunde)
+  function lockNow() {
+    if (!Object.keys(got).length && !ttl.n && !ttl.p) return;
+    got = {}; ttl = { n: "", p: "", d: 1 };
+    clearTimeout(banT); banCur = null; oldQ = null; banBusy = false; banHiding = false;
+    if (!ban.hidden) { ban.getAnimations().forEach(x => x.cancel()); ban.hidden = true; ban.style.transform = ""; }
+    store(KEY_A, got); store(KEY_TTL, ttl); try { localStorage.removeItem(KEY_PUSH); } catch (e) {}
+    prof(); push(true);
+  }
   function reset() {
     clearTimeout(pushT); got = {}; ttl = {}; ev = {}; rwSeen = null; pulledUid = "";
     // Ein Banner vom Konto (z. B. gerade angemeldet freigeschaltet) verschwindet mit
@@ -8593,7 +8616,7 @@ var ACHM = (() => {
     [KEY_EV, KEY_TTL, KEY_RW, KEY_PUSH, KEY_UID].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
     store(KEY_A, got); prof();
   }
-  return { prof, check, evt, dice, priscOn, friend, open, push, reset, quiet, undo, snap, restore, cnt: () => doneOf(N).length + doneOf(P).length };
+  return { prof, check, evt, dice, priscOn, friend, open, push, reset, lockNow, quiet, undo, snap, restore, cnt: () => doneOf(N).length + doneOf(P).length };
 })();
 // V455: Schnee entfernt (war V409: Weihnachten, 1. Dezember bis 6. Januar)
 // ===== Nachrichten mit Freunden (TEST 5) =====
