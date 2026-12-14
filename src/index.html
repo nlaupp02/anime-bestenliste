@@ -2677,7 +2677,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V534</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V535</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4771,7 +4771,7 @@ function card(it) {
   return `
     <li class="card${isSeen ? " is-seen" : ""}${TRAILER[it.key] ? " has-tr" : ""}">
       <div class="cbody">
-      <div class="cv" aria-hidden="true"><img alt="" draggable="false" loading="lazy" decoding="async"${coverOf(it) ? coverAttrs(coverOf(it), CV_SIZES) : ""}${it.rank <= 3 ? ' fetchpriority="high"' : ""} onload="this.classList.add('ok')" data-cv="rm"></div>
+      <div class="cv" aria-hidden="true"><img alt="" draggable="false" loading="lazy" decoding="async"${coverOf(it) ? coverAttrs(coverOf(it)) : ""}${it.rank <= 3 ? ' fetchpriority="high"' : ""} onload="this.classList.add('ok')" data-cv="rm"></div>
       <div class="meta"><span class="rank"><i>Platz </i>${it.rank}</span>${isFresh(it) ? '<span class="neu">Neu</span>' : ""}<span>${it.type === "F" ? "Film" : "Serie"}</span>${isRom(it) && it.mine >= 8.3 ? '<span class="pg">💘 Priscilla-geprüft</span>' : ""}</div>
       <div class="score">
         <div class="stamp ${tier(it.mine)}" aria-label="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></div>
@@ -4958,7 +4958,7 @@ function renderTiles() {
     const u = f ? coverOf(f) : "";
     const sn = list.filter(it => seen.has(it.id)).length, pc = Math.max(3, Math.round(100 * sn / list.length));
     return `<button type="button" class="tile${g === fav ? " fav" : ""}" data-g="${g}"><b>${g}${g === fav ? `<span class="fv" aria-label="${favWord()}">★</span>` : ""}</b><span class="tn">${list.length} Titel</span>` +
-      (sn ? `<i class="gpr" role="img" aria-label="${sn} von ${list.length} gesehen"><i style="width:${pc}%"></i></i>` : "") + `${u ? `<i class="gcv" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>` : ""}</button>`;
+      (sn ? `<i class="gpr" role="img" aria-label="${sn} von ${list.length} gesehen"><i style="width:${pc}%"></i></i>` : "") + `${u ? `<i class="gcv" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i>` : ""}</button>`;
   }).join("");
   // Unverändert (z. B. schon im Hintergrund vorbereitet): Kacheln stehen lassen, dann ist der Reiter sofort da
   if (html !== tilesHtml) { tilesHtml = html; $("#tiles").innerHTML = html; }
@@ -5061,11 +5061,14 @@ const COVER_URL = {
 const COVER_MAL = {"Chihiros Reise ins Zauberland": "https://cdn.myanimelist.net/images/anime/6/79597.jpg", "Monster": "https://cdn.myanimelist.net/images/anime/10/18793.jpg", "Violet Evergarden: Der Film": "https://cdn.myanimelist.net/images/anime/1825/110716.jpg", "Prinzessin Mononoke": "https://cdn.myanimelist.net/images/anime/1355/147277.jpg", "Cowboy Bebop": "https://cdn.myanimelist.net/images/anime/4/19644.jpg", "Das wandelnde Schloss": "https://cdn.myanimelist.net/images/anime/1470/138723.jpg", "Hajime no Ippo: The Fighting!": "https://cdn.myanimelist.net/images/anime/4/86334.jpg", "Shigatsu wa Kimi no Uso – Sekunden in Moll": "https://cdn.myanimelist.net/images/anime/1405/143284.jpg", "Violet Evergarden": "https://cdn.myanimelist.net/images/anime/1795/95088.jpg", "Cyberpunk: Edgerunners": "https://cdn.myanimelist.net/images/anime/1818/126435.jpg", "Delicious in Dungeon": "https://cdn.myanimelist.net/images/anime/1711/142478.jpg", "Die letzten Glühwürmchen": "https://cdn.myanimelist.net/images/anime/1485/141208.jpg", "NANA": "https://cdn.myanimelist.net/images/anime/2/11232.jpg", "Fate/Stay Night: Heaven's Feel - III. Spring Song": "https://cdn.myanimelist.net/images/anime/1142/112957.jpg", "Kaoru und Rin": "https://cdn.myanimelist.net/images/anime/1744/150433.jpg", "Ketzer – Tödliches Wissen über die Bewegung der Erde": "https://cdn.myanimelist.net/images/anime/1749/145922.jpg", "PLUTO": "https://cdn.myanimelist.net/images/anime/1021/138568.jpg", "The End of Evangelion": "https://cdn.myanimelist.net/images/anime/1404/98182.jpg", "Mein Nachbar Totoro": "https://cdn.myanimelist.net/images/anime/1110/147278.jpg", "Nausicaä aus dem Tal der Winde": "https://cdn.myanimelist.net/images/anime/10/75914.jpg", "Neon Genesis Evangelion": "https://cdn.myanimelist.net/images/anime/1314/108941.jpg", "The Dangers in My Heart": "https://cdn.myanimelist.net/images/anime/1545/133887.jpg", "Yu Yu Hakusho": "https://cdn.myanimelist.net/images/anime/1228/111372.jpg", "Cosmic Princess Kaguya!": "https://cdn.myanimelist.net/images/anime/1951/160671.jpg", "Das Schloss im Himmel": "https://cdn.myanimelist.net/images/anime/5/37799.jpg", "Fate/stay night: Heaven's Feel II. Lost Butterfly": "https://cdn.myanimelist.net/images/anime/1974/98158.jpg", "Fate/Zero": "https://cdn.myanimelist.net/images/anime/1887/117644.jpg", "Kuroko's Basketball": "https://cdn.myanimelist.net/images/anime/11/50453.jpg", "Love Through a Prism": "https://cdn.myanimelist.net/images/anime/1862/153881.jpg", "Mononoke": "https://cdn.myanimelist.net/images/anime/3/20713.jpg", "The Disastrous Life of Saiki K.": "https://cdn.myanimelist.net/images/anime/1973/142750.jpg", "Assassination Classroom": "https://cdn.myanimelist.net/images/anime/5/75639.jpg", "Kikis kleiner Lieferservice": "https://cdn.myanimelist.net/images/anime/1579/140483.jpg", "Stimme des Herzens – Whisper of the Heart": "https://cdn.myanimelist.net/images/anime/1764/138714.jpg", "Die Legende der Prinzessin Kaguya": "https://cdn.myanimelist.net/images/anime/1935/93606.jpg", "Fate/Stay Night: Heaven's Feel - I. Presage Flower": "https://cdn.myanimelist.net/images/anime/1274/102213.jpg", "Great Pretender": "https://cdn.myanimelist.net/images/anime/1418/107954.jpg", "Kaiji": "https://cdn.myanimelist.net/images/anime/12/80032.jpg", "Porco Rosso": "https://cdn.myanimelist.net/images/anime/1728/138709.jpg", "The Ramparts of Ice": "https://cdn.myanimelist.net/images/anime/1565/154933.jpg", "Violet Evergarden und das Band der Freundschaft": "https://cdn.myanimelist.net/images/anime/1667/112943.jpg", "Blue Box": "https://cdn.myanimelist.net/images/anime/1341/145349.jpg", "Erinnerungen an Marnie": "https://cdn.myanimelist.net/images/anime/7/64293.jpg", "Fool Night": "https://cdn.myanimelist.net/images/anime/1565/160885.jpg", "Gintama the Movie 2026: Yoshiwara in Flames": "https://cdn.myanimelist.net/images/anime/1599/154487.jpg", "Hi Score Girl": "https://cdn.myanimelist.net/images/anime/1668/91345.jpg", "Kino's Journey (2003)": "https://cdn.myanimelist.net/images/anime/1763/95397.jpg", "KonoSuba: Legend of Crimson": "https://cdn.myanimelist.net/images/anime/1638/119321.jpg", "Wie der Wind sich hebt": "https://cdn.myanimelist.net/images/anime/8/52353.jpg", "Akane-banashi": "https://cdn.myanimelist.net/images/anime/1162/155669.jpg", "Fate/stay night: Unlimited Blade Works": "https://cdn.myanimelist.net/images/anime/12/67333.jpg", "Kimi ni todoke": "https://cdn.myanimelist.net/images/anime/1502/124384.jpg", "Kotaro Lives Alone": "https://cdn.myanimelist.net/images/anime/1862/121020.jpg", "The Eminence in Shadow": "https://cdn.myanimelist.net/images/anime/1091/128729.jpg", "Uncle from Another World": "https://cdn.myanimelist.net/images/anime/1743/125204.jpg", "Arrietty – Die wundersame Welt der Borger": "https://cdn.myanimelist.net/images/anime/1974/116417.jpg", "Komi Can't Communicate": "https://cdn.myanimelist.net/images/anime/1899/117237.jpg", "Ponyo – Das große Abenteuer am Meer": "https://cdn.myanimelist.net/images/anime/1331/138727.jpg", "Meine ganz besondere Hochzeit": "https://cdn.myanimelist.net/images/anime/1147/122444.jpg", "Ranma ½": "https://cdn.myanimelist.net/images/anime/1155/144299.jpg", "Romantic Killer": "https://cdn.myanimelist.net/images/anime/1764/142001.jpg", "Beastars": "https://cdn.myanimelist.net/images/anime/1713/145599.jpg", "Call of the Night": "https://cdn.myanimelist.net/images/anime/1045/123711.jpg", "Carole und Tuesday": "https://cdn.myanimelist.net/images/anime/1611/96157.jpg", "Der Junge und der Reiher": "https://cdn.myanimelist.net/images/anime/1126/139654.jpg", "Der Mohnblumenberg": "https://cdn.myanimelist.net/images/anime/8/32547.jpg", "Little Witch Academia": "https://cdn.myanimelist.net/images/anime/1520/147248.jpg", "Mononoke The Movie: The Phantom in the Rain": "https://cdn.myanimelist.net/images/anime/1903/142810.jpg", "Tiger & Bunny": "https://cdn.myanimelist.net/images/anime/13/29466.jpg", "Tränen der Erinnerung – Only Yesterday": "https://cdn.myanimelist.net/images/anime/1289/138708.jpg", "Ōoku: The Inner Chambers": "https://cdn.myanimelist.net/images/anime/1000/136038.jpg", "Beelzebub": "https://cdn.myanimelist.net/images/anime/3/28013.jpg", "Devilman Crybaby": "https://cdn.myanimelist.net/images/anime/2/89973.jpg", "Fate/Grand Order Absolute Demonic Front: Babylonia": "https://cdn.myanimelist.net/images/anime/1194/103420.jpg", "Mononoke The Movie: Chapter II - The Ashes of Rage": "https://cdn.myanimelist.net/images/anime/1593/147889.jpg", "Das Königreich der Katzen": "https://cdn.myanimelist.net/images/anime/1109/138719.jpg", "Fate/Grand Order Final Singularity Grand Temple of Time: Solomon": "https://cdn.myanimelist.net/images/anime/1507/114957.jpg", "Mononoke The Movie: Chapter III - The Curse of the Serpent": "https://cdn.myanimelist.net/images/anime/1521/156670.jpg", "Sakamoto Days": "https://cdn.myanimelist.net/images/anime/1026/146459.jpg", "Urusei Yatsura": "https://cdn.myanimelist.net/images/anime/1233/129144.jpg", "Milky☆Subway: The Galactic Limited Express – the Movie": "https://cdn.myanimelist.net/images/anime/1552/155303.jpg", "Pom Poko": "https://cdn.myanimelist.net/images/anime/1962/138712.jpg", "The Seven Deadly Sins": "https://cdn.myanimelist.net/images/anime/8/65409.jpg", "100 Metres": "https://cdn.myanimelist.net/images/anime/1259/151080.jpg", "AJIN: Demi-Human": "https://cdn.myanimelist.net/images/anime/13/77968.jpg", "Akame ga Kill": "https://cdn.myanimelist.net/images/anime/1429/95946.jpg", "Black Clover: Sword of the Wizard King": "https://cdn.myanimelist.net/images/anime/1337/136363.jpg", "Blue Period": "https://cdn.myanimelist.net/images/anime/1757/116931.jpg", "Chainsmoker Cat": "https://cdn.myanimelist.net/images/anime/1281/156496.jpg", "KENGAN ASHURA": "https://cdn.myanimelist.net/images/anime/1421/100770.jpg", "Sparks of Tomorrow": "https://cdn.myanimelist.net/images/anime/1068/158475.jpg", "Terminator Zero": "https://cdn.myanimelist.net/images/anime/1655/144863.jpg", "Thus Spoke Kishibe Rohan": "https://cdn.myanimelist.net/images/anime/1716/103072.jpg", "Aggretsuko": "https://cdn.myanimelist.net/images/anime/1566/129181.jpg", "Ahiru no Sora": "https://cdn.myanimelist.net/images/anime/1975/108030.jpg", "BAKI-DOU: The Invincible Samurai": "https://cdn.myanimelist.net/images/anime/1722/155148.jpg", "Forest of Piano": "https://cdn.myanimelist.net/images/anime/1501/91916.jpg", "Kakegurui – Das Leben ist ein Spiel": "https://cdn.myanimelist.net/images/anime/3/86578.jpg", "Lookism": "https://cdn.myanimelist.net/images/anime/1456/131788.jpg", "Yakuza goes Hausmann": "https://cdn.myanimelist.net/images/anime/1535/117726.jpg", "BAKI": "https://cdn.myanimelist.net/images/anime/1979/93135.jpg", "Baki Hanma": "https://cdn.myanimelist.net/images/anime/1628/119353.jpg", "Bastard!! Der Gott der Zerstörung": "https://cdn.myanimelist.net/images/anime/1599/124228.jpg", "BLAME!": "https://cdn.myanimelist.net/images/anime/1976/93666.jpg", "BNA": "https://cdn.myanimelist.net/images/anime/1139/106986.jpg", "Dandelion": "https://cdn.myanimelist.net/images/anime/1222/156332.jpg", "Der Imaginäre": "https://cdn.myanimelist.net/images/anime/1032/139452.jpg", "Detektiv Conan: The Culprit Hanzawa": "https://cdn.myanimelist.net/images/anime/1560/125527.jpg", "Edens Zero": "https://cdn.myanimelist.net/images/anime/1011/111811.jpg", "GODZILLA Singular Point": "https://cdn.myanimelist.net/images/anime/1447/114837.jpg", "Mary und die Blume der Hexen": "https://cdn.myanimelist.net/images/anime/1828/90335.jpg", "Meine Nachbarn die Yamadas": "https://cdn.myanimelist.net/images/anime/6/64545.jpg", "New Gods: Nezha Reborn": "https://cdn.myanimelist.net/images/anime/1401/110287.jpg", "Rising Impact": "https://cdn.myanimelist.net/images/anime/1914/158578.jpg", "The Saint's Magic Power Is Omnipotent": "https://cdn.myanimelist.net/images/anime/1947/114235.jpg", "The Seven Deadly Sins the Movie: Prisoners of the Sky": "https://cdn.myanimelist.net/images/anime/1444/91899.jpg", "The Seven Deadly Sins: Four Knights of the Apocalypse": "https://cdn.myanimelist.net/images/anime/1229/141256.jpg", "Words Bubble Up Like Soda Pop": "https://cdn.myanimelist.net/images/anime/1952/116031.jpg", "Made in Abyss": "https://cdn.myanimelist.net/images/anime/6/86733.jpg", "Banana Fish": "https://cdn.myanimelist.net/images/anime/1190/93472.jpg", "Der Sommer, in dem Hikaru starb": "https://cdn.myanimelist.net/images/anime/1104/148614.jpg", "STEEL BALL RUN JoJo's Bizarre Adventure": "https://cdn.myanimelist.net/images/anime/1065/158884.jpg", "Reincarnated as a Sword": "https://cdn.myanimelist.net/images/anime/1191/127909.jpg", "The Disastrous Life of Saiki K.: Reawakened": "https://cdn.myanimelist.net/images/anime/1993/119022.jpg", "B: The Beginning": "https://cdn.myanimelist.net/images/anime/1564/90469.jpg", "Thermae Romae Novae": "https://cdn.myanimelist.net/images/anime/1728/120982.jpg", "Rooster Fighter": "https://cdn.myanimelist.net/images/anime/1666/150983.jpg", "One Piece Fan Letter": "https://cdn.myanimelist.net/images/anime/1455/146229.jpg", "Monsters: 103 Mercies Dragon Damnation": "https://cdn.myanimelist.net/images/anime/1119/149725.jpg", "maboroshi": "https://cdn.myanimelist.net/images/anime/1429/137275.jpg", "Um ein Schnurrhaar": "https://cdn.myanimelist.net/images/anime/1045/106389.jpg"};
 const coverOf = it => { const u = COVER_URL[it.key] || covers[it.key] || COVER_MAL[it.key]; return u && u.startsWith("https://") ? u : ""; };
 // Jedes Cover gibt es auch in doppelter Größe (AniList im Ordner „large“, MyAnimeList mit „l“ am Ende).
-// Das Handy nimmt sie über srcset nur, wenn sein Display sie braucht (iPhone ja, PC meist nicht).
+// V535: Welche Größe ein Gerät nimmt, hängt nur noch vom Display ab und nicht mehr von der Stelle in der App: scharfe Displays (jedes
+// Handy) nehmen überall die große, alle anderen die kleine. Vorher nahm das iPhone in der Liste die große und in News, Chat und
+// Auswahl-Listen die kleine – jedes Cover wurde zweimal geholt. Jetzt ist es an jeder Stelle dasselbe Bild: Hat die Karte in der Liste es
+// geladen (coverAll holt nach dem Start alle), steht es überall sofort da – Genre, Suche, Profil, News, Titelkarte, Tipp, Chat.
 const bigOf = u => u.includes("/cover/medium/") ? u.replace("/cover/medium/", "/cover/large/")
   : /^https:\/\/cdn\.myanimelist\.net\/images\/anime\/\d+\/\d+\.jpg$/.test(u) ? u.replace(/\.jpg$/, "l.jpg") : "";
-const CV_SIZES = "112px", SHELF_SIZES = "(min-width: 700px) 150px, 31vw";
-const coverAttrs = (u, sizes) => { const b = bigOf(u); return ` src="${esc(u)}"` + (b ? ` srcset="${esc(u)} 230w, ${esc(b)} 460w" sizes="${sizes}"` : ""); };
+const coverAttrs = u => { const b = bigOf(u); return ` src="${esc(u)}"` + (b ? ` srcset="${esc(b)} 2x"` : ""); };
+const coverBg = u => (window.devicePixelRatio > 1 && bigOf(u)) || u; // dieselbe Wahl für Hintergrundbilder (Genre-Kacheln, große News-Kachel)
 // ===== V369 (Test): Trailer im Fenster, nächste Folge, ähnliche Titel, News-Reiter, Tipp des Tages =====
 // TRAILER: YouTube-Nummer des offiziellen Trailers je Titel (von AniList, Stand siehe AIR0.t).
 // WATCH: je Titel die AniList-Nummern der Staffeln, die gerade laufen oder angekündigt sind (negativ = der Titel selbst).
@@ -5338,12 +5341,12 @@ function renderDayTip() {
       dtSig = sig; box.classList.toggle("nocv", !u); box.dataset.open = it.id;
       const isSeen = seen.has(it.id), isSaved = saved.has(it.id);
       box.classList.toggle("has-tr", !!TRAILER[it.key]);
-      body.innerHTML = (u ? `<i class="dt-bg" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>` : "") + `<div class="dt-in">
+      body.innerHTML = (u ? `<i class="dt-bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i>` : "") + `<div class="dt-in">
         <span class="dt-tag">${prisc ? "💘 TIPP DES TAGES" : "TIPP DES TAGES"}</span>
         <div class="dt-l"><h3 class="dt-t">${splitT(it.title)}</h3>
           <span class="dt-g">${it.genres.map(esc).join(" · ")}</span>
           <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
-        ${u ? `<span class="dt-cv"><img${coverAttrs(u, "88px")} alt="" decoding="async" draggable="false" data-cv="dt"></span>` : ""}
+        ${u ? `<span class="dt-cv"><img${coverAttrs(u)} alt="" decoding="async" draggable="false" data-cv="dt"></span>` : ""}
         <div class="dt-b foot">${pfBtns(it)}${TRAILER[it.key] ? `<button type="button" class="btn trl" data-id="${it.id}" data-act="trailer" aria-label="Trailer ansehen">${V_PLAY}</button>` : ""}${isSeen ? "" : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}">${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>`}</div>
       </div>`;
     }
@@ -5383,14 +5386,14 @@ function renderNews(pre) {
   // V534: Die ersten 10 Zeilen laden ihr Cover sofort (auch im noch versteckten Reiter), erst die weiteren beim Hinscrollen. Vorher lud jedes Cover erst,
   // wenn man den Reiter öffnete – die Bilder tauchten sichtbar nach und nach auf.
   let thN = 0;
-  const th = it => { const u = coverOf(it); return `<span class="th">${u ? `<img${coverAttrs(u, "58px")} alt="" loading="${thN++ < 10 ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="rm">` : ""}</span>`; };
+  const th = it => { const u = coverOf(it); return `<span class="th">${u ? `<img${coverAttrs(u)} alt="" loading="${thN++ < 10 ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="rm">` : ""}</span>`; };
   const st = it => `<span class="stamp ${tier(it.mine)}" title="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></span>`; // V386: Wertung rechts wie bei „Gemerkt“
   // V405: Zur angezeigten Zeit kommt die neue Folge mit Untertiteln, die deutsche Fassung erst später – deshalb hier immer „Untertitel“
   const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))}${x.tm ? " " + hm(x.at) : ""}<span class="${x.first || !x.tm ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span></small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · Untertitel</span></span>${st(x.it)}</button>`;
   const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
   let h = "";
   if (big) { const u = coverOf(big.it);
-    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i><img${coverAttrs(u, "104px")} alt="" decoding="async" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
+    h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<i class="bg" style="background-image:url(&quot;${esc(coverBg(u))}&quot;)" aria-hidden="true"></i><img${coverAttrs(u)} alt="" decoding="async" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
   // Überschrift „Nächste 7 Tage“ (vorher „Diese Woche“ – stimmte nicht, wenn ein Termin erst in der nächsten Kalenderwoche lag)
   if (week.length) h += `<h3 class="nw-h">Nächste 7 Tage</h3>` + week.map(rowEp).join("");
   if (dated.length) h += `<h3 class="nw-h">Bald</h3>` + dated.slice(0, 12).map(rowSoon).join("");
@@ -5399,7 +5402,7 @@ function renderNews(pre) {
   h += `<p class="nw-stand">Stand ${esc(new Date(air.t * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long" }))}</p>`; // V454: Stand steht jetzt unten (oben ist die Zahlenzeile weg)
   // V407: Erklärtext unten komplett entfernt (in jeder Zeile steht schon „Untertitel“)
   // V411: Schon geladene Cover-Bilder werden in den neuen Zeilen weiterverwendet, statt neu zu laden – so blitzt nichts
-  const keepImg = new Map(), kOf = im => im.getAttribute("src") + "|" + (im.getAttribute("sizes") || "") + "|" + (im.dataset.cv || "");
+  const keepImg = new Map(), kOf = im => im.getAttribute("src") + "|" + (im.dataset.cv || "");
   box.querySelectorAll("img").forEach(im => { if (im.complete && im.naturalWidth && !keepImg.has(kOf(im))) keepImg.set(kOf(im), im); });
   box.innerHTML = h;
   if (keepImg.size) box.querySelectorAll("img").forEach(im => { const k = kOf(im), o = keepImg.get(k); if (o) { keepImg.delete(k); im.replaceWith(o); } });
@@ -5430,7 +5433,7 @@ function pfOpen(id) {
   }
   const c = coverOf(it);
   pfOv.innerHTML = `<div class="ws-bg" data-close></div><div class="ws-sh" role="dialog" aria-modal="true" aria-labelledby="pfT"><i class="ws-grab" aria-hidden="true"></i>
-    <div class="ws-hd">${c ? `<img${coverAttrs(c, "46px")} alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b id="pfT">${esc(it.title.split(" – ")[0])}</b><small>Läuft auf Crunchyroll und Netflix</small></span></div>
+    <div class="ws-hd">${c ? `<img${coverAttrs(c)} alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span><b id="pfT">${esc(it.title.split(" – ")[0])}</b><small>Läuft auf Crunchyroll und Netflix</small></span></div>
     <a class="ws-row c" href="${crUrl(it)}" target="_blank" rel="noopener"><span class="ws-ic">${ICON.out}</span><b>Crunchyroll</b><span class="ws-go">Öffnen</span></a>
     <a class="ws-row n" href="${nfUrl(it)}" target="_blank" rel="noopener"><span class="ws-ic">${ICON.out}</span><b>Netflix</b><span class="ws-go">Öffnen</span></a>
     <button type="button" class="ws-cx" data-close>Abbrechen</button></div>`;
@@ -5465,7 +5468,7 @@ setTimeout(updNewsDot, 1500); setTimeout(airRefresh, 6000);
 // Erst danach gilt es als fehlend (data-cv: "dt" = Tipp ohne Cover, "ban" = News-Kachel ohne Cover, "rm" = Bild weg, "keep" = stehen lassen).
 document.addEventListener("error", e => {
   const img = e.target; if (!img || img.tagName !== "IMG" || img.dataset.cv === undefined) return;
-  if (img.getAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); return; }
+  if (img.getAttribute("srcset")) { img.removeAttribute("srcset"); return; }
   const n = +(img.dataset.rt || 0), u = img.getAttribute("src");
   if (n < 2 && u) { img.dataset.rt = n + 1; setTimeout(() => { if (img.isConnected) img.src = u; }, n ? 5000 : 1500); return; }
   const m = img.dataset.cv;
@@ -5477,7 +5480,7 @@ document.addEventListener("error", e => {
 const dtCvAgain = () => { const d = $("#dayTip"); if (d && d.dataset.cvfail) { delete d.dataset.cvfail; dtSig = ""; renderDayTip(); } };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dtCvAgain(); });
 addEventListener("online", dtCvAgain);
-const setCover = (img, u, sizes) => { const b = bigOf(u); if (b) { img.sizes = sizes; img.srcset = `${u} 230w, ${b} 460w`; } img.src = u; };
+const setCover = (img, u) => { const b = bigOf(u); if (b) img.srcset = `${b} 2x`; else img.removeAttribute("srcset"); img.src = u; };
 const COVER_Q = {
   "Scott Pilgrim hebt ab": "Scott Pilgrim Takes Off", // V486
   "Frieren – Nach dem Ende der Reise": "Sousou no Frieren", "Die Tagebücher der Apothekerin": "Kusuriya no Hitorigoto", "Oshi no Ko – Mein Star": "Oshi no Ko",
@@ -5498,6 +5501,51 @@ const COVER_Q = {
 // Beim Scrollen müssen die Bilder dann nicht mehr erst geladen und entpackt werden – das macht das Scrollen flüssig.
 // Cover vorladen: nur was gleich kommt (etwa zwei Bildschirme über und unter der aktuellen Stelle), nicht alle auf einmal.
 // So bleiben Datenmenge und Arbeitsspeicher klein, auch mit den großen Covern – und beim Scrollen ist trotzdem alles rechtzeitig da.
+// V535: Alle Cover holen, nicht erst beim Hinscrollen. Bisher lud ein Cover, wenn seine Karte in die Nähe kam – beim Öffnen eines Genres,
+// in der Suche, bei „Zuletzt hinzugefügt“, in der Titelkarte und beim schnellen Wischen sah man es deshalb kurz nachladen.
+// Jetzt holt die App ein paar Sekunden nach dem Start im Hintergrund nach und nach das Cover jeder Karte (so, wie die Liste sortiert ist)
+// und behält es. Beim allerersten Mal kommt das übers Netz (einmalig, alle Cover zusammen; drei auf einmal), danach aus dem
+// Zwischenspeicher des Geräts – ohne Netz, bis zu acht auf einmal, in wenigen Sekunden. Solange man tippt, scrollt oder im Chat ist oder das Handy
+// gerade anderes rechnet, macht sie Pause; im Hintergrund hört sie auf und macht beim nächsten Öffnen weiter. Nur auf dem Handy, nicht im Datensparmodus.
+let coverAllOn = false, coverTap = 0;
+document.addEventListener("touchend", () => { coverTap = Date.now(); }, { passive: true }); // nach einem Tipp kurz warten: der Reiterwechsel o. Ä. soll nicht ruckeln
+async function coverAll() {
+  if (coverAllOn || !REAL_HOST || !SC || !cardEls) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  coverAllOn = true;
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  try {
+    const todo = [...document.querySelectorAll("#list > .card .cv img")].filter(img => img.getAttribute("src") && img.loading !== "eager"); // so, wie die Liste gerade sortiert ist
+    let i = 0, fail = 0, n = 0, sum = 0, act = 0; const run = [];
+    const worker = async () => {
+      act++;
+      while (i < todo.length && fail < 8) {
+        if (document.visibilityState !== "visible") break;
+        if (navigator.onLine === false) { await wait(5000); continue; }
+        if (touching || Date.now() - lastScroll < 1200 || Date.now() - coverTap < 800 || listRest() || warmPart.length) { await wait(400); continue; } // warmPart: nach dem Start werden erst die Karten ausgemessen (cvRewarm) – nicht beides zugleich
+        const t1 = performance.now(); await wait(0);
+        if (performance.now() - t1 > 24) { await wait(80); continue; } // das Handy ist gerade beschäftigt (die Pause kam deutlich zu spät zurück): kurz Luft lassen
+        if (i >= todo.length) break; // ein anderer der Läufer war in der Pause schneller
+        const img = todo[i++];
+        if (img.loading === "eager") continue; // war inzwischen schon dran (die Karte kam in die Nähe)
+        if (img.complete && img.naturalWidth) { img.loading = "eager"; continue; } // schon geladen (die Karte war im Bild): dafür kommt kein „load“ mehr
+        const t0 = performance.now();
+        await new Promise(res => {
+          const end = e => { clearTimeout(t); img.removeEventListener("load", end); img.removeEventListener("error", end); if (!e || e.type === "error") fail++; else fail = 0; res(); };
+          const t = setTimeout(end, 8000); img.addEventListener("load", end); img.addEventListener("error", end);
+          img.loading = "eager";
+        });
+        sum += performance.now() - t0; n++;
+        if (act < 8 && n >= 6 && sum / n < 120) run.push(worker()); // kommt schnell (liegt schon auf dem Gerät oder gutes Netz): mehr auf einmal, bis zu acht
+      }
+      act--;
+    };
+    for (let k = 0; k < 3; k++) run.push(worker());
+    while (run.length) await run.shift();
+  } catch (e) {} finally { coverAllOn = false; }
+}
+setTimeout(coverAll, 4000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(coverAll, 3000); });
 let warmIO = null;
 function warmCovers() {
   if (!cardEls || !("IntersectionObserver" in window)) return;
@@ -5522,8 +5570,9 @@ function applyCovers() {
   if (!any || !cardEls) return;
   items.forEach(it => {
     const u = coverOf(it), el = cardEls.get(it.id), img = el && el.querySelector(".cv img");
-    if (u && img && !img.getAttribute("src")) setCover(img, u, CV_SIZES);
+    if (u && img && !img.getAttribute("src")) setCover(img, u);
   });
+  setTimeout(coverAll, 4000); // V535: Adressen kamen nach (neue Titel): deren Cover auch gleich holen
   warmCovers();
 }
 // Mehrere Wege pro Titel, nacheinander: MyAnimeList-Nummer, fester Suchname, Titel, japanischer Suchbegriff
@@ -5883,7 +5932,7 @@ function shelfLi(it, li, eager) {
     li.innerHTML = `<div class="sc"></div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div><div class="tt">${esc(shortT(it.title))}</div>`;
   }
   const sc = li.firstElementChild;
-  if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u, SHELF_SIZES)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="keep">`;
+  if (u && !sc.firstElementChild) sc.innerHTML = `<img${coverAttrs(u)} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" data-cv="keep">`;
   return li;
 }
 const goneSeen = () => state.view !== "seen" || (pfAll && (state.q || activeKeys().some(k => state[k] !== DEFAULTS[k]))) ? [] : goneItems.filter(it => seen.has(it.id) && (!prisc || isRom(it)));
@@ -5954,7 +6003,7 @@ function cmpLi(it, li) {
     li.innerHTML = `<div class="th"></div><div class="tx"><b>${esc(shortT(it.title))}</b><small>${esc(it.genres.slice(0, 3).join(" · "))}</small><small>${ton}${esc(it.len)}</small></div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div>`;
   }
   const th = li.firstElementChild;
-  if (u && !th.firstElementChild) th.innerHTML = `<img${coverAttrs(u, "58px")} alt="" loading="lazy" decoding="async" draggable="false" data-cv="keep">`;
+  if (u && !th.firstElementChild) th.innerHTML = `<img${coverAttrs(u)} alt="" loading="lazy" decoding="async" draggable="false" data-cv="keep">`;
   return li;
 }
 function renderCmp(list) {
@@ -7416,8 +7465,8 @@ function tipStep(anim) {
   if (tipI >= tipQ.length) { tipOv.hidden = true; tipQ = []; tipI = 0; return; }
   const id = tipQ[tipI], it = items.find(x => x.id === id), u = coverOf(it), ph = $("#tpPh");
   let img = $("#tpCv");
-  if (img.getAttribute("src") !== u) { const n = img.cloneNode(false); n.removeAttribute("src"); img.replaceWith(n); img = n; } // neues Bild-Element: das vorige Cover blitzt nicht kurz auf
-  img.hidden = !u; if (u) img.src = u;
+  if (img.getAttribute("src") !== u) { const n = img.cloneNode(false); n.removeAttribute("src"); n.removeAttribute("srcset"); img.replaceWith(n); img = n; } // neues Bild-Element: das vorige Cover blitzt nicht kurz auf
+  img.hidden = !u; if (u) setCover(img, u);
   ph.hidden = !!u; ph.textContent = shortT(it.title);
   $("#tpAv").innerHTML = faceStack(from);
   { // Vornamen und wann (der neueste Tipp zu diesem Titel)
@@ -7434,7 +7483,7 @@ function tipStep(anim) {
   if (anim && !tipOv.hidden) { tipOv.classList.remove("nx"); void tipOv.offsetWidth; tipOv.classList.add("nx"); }
   tipOv.hidden = false;
   const nx = tipQ[tipI + 1] && items.find(x => x.id === tipQ[tipI + 1]), nu = nx && coverOf(nx);
-  if (nu) new Image().src = nu; // nächstes Cover schon mal laden
+  if (nu) setCover(new Image(), nu); // nächstes Cover schon mal laden (dieselbe Fassung, die gleich gezeigt wird)
   $("#tpOpen").focus({ preventScroll: true });
 }
 // Titel aus dem Tipp wieder geschlossen: nächsten Tipp zeigen, sobald kein anderes Fenster mehr offen ist (z. B. Rang-Meldung)
@@ -7482,7 +7531,7 @@ function tipRow(force) {
   tipRowSig = sig; box.hidden = !L.length;
   box.innerHTML = !L.length ? "" : `<div class="tp-sec">Tipps von Freunden <span>${L.length}</span></div><div class="tp-row">` + L.map(({ it, fs }) => {
     const u = coverOf(it);
-    return `<div class="tp-it"><button type="button" class="cvw" data-open="${it.id}" aria-label="${esc(it.title)} ansehen"><span class="ph">${esc(shortT(it.title))}</span>${u ? `<img${coverAttrs(u, SHELF_SIZES)} alt="" loading="eager" decoding="async" draggable="false" data-cv="rm">` : ""}<span class="avs" aria-hidden="true">${faceStack(fs)}</span></button><button type="button" class="x" data-del="${it.id}" aria-label="Tipp ${esc(shortT(it.title))} entfernen">✕</button><b class="tp-n">${esc(shortT(it.title))}</b><small>von ${fs.length > 2 ? `${fs.length} Freunden` : nmList(fs)}</small></div>`;
+    return `<div class="tp-it"><button type="button" class="cvw" data-open="${it.id}" aria-label="${esc(it.title)} ansehen"><span class="ph">${esc(shortT(it.title))}</span>${u ? `<img${coverAttrs(u)} alt="" loading="eager" decoding="async" draggable="false" data-cv="rm">` : ""}<span class="avs" aria-hidden="true">${faceStack(fs)}</span></button><button type="button" class="x" data-del="${it.id}" aria-label="Tipp ${esc(shortT(it.title))} entfernen">✕</button><b class="tp-n">${esc(shortT(it.title))}</b><small>von ${fs.length > 2 ? `${fs.length} Freunden` : nmList(fs)}</small></div>`;
   }).join("") + "</div>";
 }
 $("#tipRow").addEventListener("click", e => {
@@ -7506,7 +7555,7 @@ function tipOrShare(id) {
 function tpsRender() {
   const it = items.find(x => x.id === tpsId); if (!it) return;
   const u = coverOf(it), img = $("#tpsCv");
-  img.hidden = !u; if (u) img.src = u;
+  img.hidden = !u; if (u) setCover(img, u);
   $("#tpsTitle").textContent = `${it.title.split(" – ")[0]} empfehlen`;
   $("#tpsFr").innerHTML = friends.map(f => {
     const sent = tipsOutAll().some(t => t.to === f.uid && t.id === tpsId), saw = f.seen.includes(tpsId), on = tpsSel.has(f.uid);
@@ -9201,12 +9250,12 @@ function chatPickRender() {
   const to = $("#cpTo"); if (to) to.textContent = f ? "an " + fn0 : "";
   const ok = it => !goneIds.has(it.id) && (!prisc || isRom(it)), box = $("#cpList");
   const stamp = it => `<span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span>`;
-  const pic = (it, sz, cls) => { const u = coverOf(it); return u ? `<img${cls ? ` class="${cls}"` : ""}${coverAttrs(u, sz)} alt="" loading="lazy" decoding="async" draggable="false">` : cls === "bg" ? "" : `<span class="ph"></span>`; };
+  const pic = (it, cls) => { const u = coverOf(it); return u ? `<img${cls ? ` class="${cls}"` : ""}${coverAttrs(u)} alt="" loading="lazy" decoding="async" draggable="false">` : cls === "bg" ? "" : `<span class="ph"></span>`; };
   if (q) { // Suche: Liste mit Hinweis, was der Freund schon kennt oder schon von dir hat
     const row = it => {
       const saw = fs.has(it.id), was = sent.has(it.id);
       const sub = was ? `<small class="nt">${I_CHK}Schon empfohlen</small>` : saw ? `<small class="nt">${I_CHK}${fn} hat’s gesehen</small>` : `<small>${esc(it.genres.slice(0, 2).join(" · "))}</small>`;
-      return `<button type="button" class="cp-it${was || saw ? " dim" : ""}" data-pick="${it.id}">${pic(it, "44px")}<span><b>${esc(shortT(it.title))}</b>${sub}</span>${stamp(it)}</button>`;
+      return `<button type="button" class="cp-it${was || saw ? " dim" : ""}" data-pick="${it.id}">${pic(it)}<span><b>${esc(shortT(it.title))}</b>${sub}</span>${stamp(it)}</button>`;
     };
     const L = byMine.filter(it => ok(it) && qFold(it.title).includes(q)).slice(0, 60);
     box.classList.remove("rw"); box.innerHTML = L.map(row).join("") || `<p class="cp-none">Nichts gefunden</p>`; return;
@@ -9218,12 +9267,12 @@ function chatPickRender() {
   const mineNew = fresh.filter(it => seen.has(it.id)), pool = mineNew.length ? mineNew : fresh;
   const fav = favs.find(g => pool.some(it => it.genres.includes(g)));
   const hero = (fav && pool.find(it => it.genres.includes(fav))) || pool[0];
-  const tile = it => `<button type="button" class="cp-tl" data-pick="${it.id}"><span class="w">${pic(it, "112px")}${stamp(it)}</span><span class="nm">${esc(shortT(it.title))}</span></button>`;
+  const tile = it => `<button type="button" class="cp-tl" data-pick="${it.id}"><span class="w">${pic(it)}${stamp(it)}</span><span class="nm">${esc(shortT(it.title))}</span></button>`;
   const rowH = (t, L) => L.length ? `<section class="cp-rw"><h3>${t}<small>${L.length}</small></h3><div class="cp-rs">${L.map(tile).join("")}</div></section>` : "";
   let h = "";
   if (hero) {
     const why = fav && hero.genres.includes(fav) ? `${fn} schaut gern ${esc(fav)}${seen.has(hero.id) ? " – und kennt den hier noch nicht." : "."}` : seen.has(hero.id) ? `Einer deiner besten – ${fn} kennt ihn noch nicht.` : `${fn} kennt ihn noch nicht.`;
-    h += `<div class="cp-hero">${pic(hero, "120px", "bg")}<button type="button" class="hc" data-pick="${hero.id}" aria-label="${esc(shortT(hero.title))} empfehlen">${pic(hero, "120px")}</button><div class="hin"><span class="lb">${fav && hero.genres.includes(fav) ? "Passt zu " + fn : "Dein Top-Tipp für " + fn}</span><b>${esc(shortT(hero.title))}</b><div class="m">${stamp(hero)}<span>${esc(hero.genres.slice(0, 2).join(" · "))}</span></div><p>${why}</p><button type="button" class="cp-go" data-pick="${hero.id}">${I.send}Empfehlen</button></div></div>`;
+    h += `<div class="cp-hero">${pic(hero, "bg")}<button type="button" class="hc" data-pick="${hero.id}" aria-label="${esc(shortT(hero.title))} empfehlen">${pic(hero)}</button><div class="hin"><span class="lb">${fav && hero.genres.includes(fav) ? "Passt zu " + fn : "Dein Top-Tipp für " + fn}</span><b>${esc(shortT(hero.title))}</b><div class="m">${stamp(hero)}<span>${esc(hero.genres.slice(0, 2).join(" · "))}</span></div><p>${why}</p><button type="button" class="cp-go" data-pick="${hero.id}">${I.send}Empfehlen</button></div></div>`;
   }
   const rest = fresh.filter(it => it !== hero);
   h += mineNew.length ? rowH(`Du hast’s gesehen, ${fn} noch nicht`, rest.filter(it => seen.has(it.id)).slice(0, 20)) : rowH(`Top-Titel für ${fn}`, rest.slice(0, 20));
@@ -9237,7 +9286,7 @@ function cpSdOpen(id) {
   const it = items.find(x => x.id === id), f = chatF(); if (!it || !f) return;
   const fn0 = f.name.trim().split(/\s+/)[0], u = coverOf(it), c = $("#cpSdC");
   cpSdId = id; cpSdAt = Date.now();
-  if (u) { c.src = u; c.hidden = false; } else { c.removeAttribute("src"); c.hidden = true; }
+  if (u) { setCover(c, u); c.hidden = false; } else { c.removeAttribute("src"); c.removeAttribute("srcset"); c.hidden = true; }
   $("#cpSdL").textContent = "Tipp an " + fn0; $("#cpSdT").textContent = shortT(it.title); $("#cpSdG").textContent = it.genres.slice(0, 2).join(" · ");
   const sp = $("#cpSdS"); sp.className = "stamp " + tier(it.mine); sp.textContent = fmt(it.mine);
   const ci = $("#chatIn"), x = ci.value.replace(/\s+/g, " ").trim().slice(0, 500), inp = $("#cpSdI"); inp.value = x;
@@ -9483,13 +9532,13 @@ function chatLp(x) {
     const n = /^(?:https?:\/\/)?(?:www\.)?netflix\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?title\/(\d{5,9})/i.exec(u);
     if (n) {
       const it = items.find(x => NF[x.key] === +n[1]);
-      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c, "46px")} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>netflix.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
+      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c)} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>netflix.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
     }
     const m = /^(?:https?:\/\/)?(?:www\.)?crunchyroll\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?series\/([A-Z0-9]{6,})/i.exec(u);
     if (m) {
       if (!chatCrIdx) { chatCrIdx = new Map(); items.forEach(it => { const c = crLinkOf(it), k = c && /^(?:series\/)?([A-Z0-9]{6,})(?:\/|$)/i.exec(c); if (k && !chatCrIdx.has(k[1].toUpperCase())) chatCrIdx.set(k[1].toUpperCase(), it); }); }
       const it = chatCrIdx.get(m[1].toUpperCase());
-      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c, "46px")} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>crunchyroll.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
+      if (it && !goneIds.has(it.id)) { const c = coverOf(it); return `<div class="ch-lp" role="button" tabindex="0" data-open="${it.id}">${c ? `<img${coverAttrs(c)} data-ik="l${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><b>${esc(it.title)}</b><i>${esc(it.genres.slice(0, 2).join(" · "))}</i><small>crunchyroll.com</small></span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>`; }
     }
     if (/^(?:https?:\/\/)?nlaupp02\.github\.io\/anime-bestenliste(?:[\/?#]|$)/i.test(u)) return `<a class="ch-lp" href="${esc(/^https?:/i.test(u) ? u : "https://" + u)}" target="_blank" rel="noopener noreferrer nofollow"><img class="ap" src="icon-192.png" alt="" draggable="false"><span class="tx"><b>Die besten Animes</b><i>Die Anime-Bestenliste</i><small>nlaupp02.github.io</small></span></a>`;
   }
@@ -9513,7 +9562,7 @@ function chatMsgHTML(m, f) {
   if (m.t === "tip") {
     const it = items.find(i => i.id === m.id); if (!it) return "";
     const u = coverOf(it);
-    return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u, "40px")} data-ik="c${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
+    return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u)} data-ik="c${it.id}" alt="" decoding="async" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
   }
   if (m.t === "file") return `<div class="ch-b ${r}">${q}<div class="ch-f" role="button" tabindex="0" data-fl>${chatFileIc(m.f.n)}<span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s)}</small></span></div>${txt}${meta}${rx}</div>`;
   const lp = chatLp(m.x);
