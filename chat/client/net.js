@@ -140,6 +140,7 @@ var chatNet = (() => {
       if (old) { if (seq && old.from === from) { old.sq = seq; delete old.q; } return 0; } // eigenes Echo oder doppelt
       const ts = +ev.ts || now, kind = ["txt", "tip", "img", "file"].includes(ev.k) ? ev.k : "txt";
       const m = { k: ev.i, from, t: kind, x: String(ev.x == null ? "" : ev.x).slice(0, 4000), at: Math.min(ts, now) }; if (ts > now) m.ts = ts; if (seq) m.sq = seq;
+      if (!mine && m.at <= (c.rMe || 0)) m.rt = now; // V537: älter als mein letzter Blick in den Chat, aber erst jetzt angekommen (ohne Netz geschrieben) → zählt trotzdem als neu (siehe chatNewAt in der App)
       if (ev.re && OKID.test(ev.re.k || "")) { m.re = { k: ev.re.k, from: ev.re.f === p.me ? "me" : uid, x: String(ev.re.x || "").slice(0, 140) }; if (OKID.test(ev.re.ik || "")) m.re.im = { k: ev.re.ik }; }
       if (kind === "tip") { if (typeof ev.id === "string" && items.some(i => i.id === ev.id)) m.id = ev.id; else { m.t = "txt"; if (!m.x) m.x = "Anime-Tipp (in dieser Version der App noch nicht bekannt)"; } }
       if (kind === "img") {
@@ -169,7 +170,7 @@ var chatNet = (() => {
       Object.keys(c.fx || {}).forEach(k => { if (k !== ev.r && c.fx[k].on) chatFxApply(c, from, { r: k, on: 0, ts }); });
       if (typeof ev.r === "string" && ev.r) chatFxApply(c, from, { r: ev.r, on: 1, u: 0, ts });
       return 0; }
-    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
+    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) { c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); c.m.forEach(x => { if (x.rt && (x.ts || x.at) <= at) delete x.rt; }); } else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; } // V537 (rt): auf meinem anderen Gerät gelesen → auch spät Angekommenes gilt hier als gelesen
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; delete c.nt; delete c.fx; } return 0; }   // auf einem anderen eigenen Gerät geleert
     if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen

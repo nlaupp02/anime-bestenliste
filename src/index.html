@@ -2677,7 +2677,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V536</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V537</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -8608,7 +8608,11 @@ function chatLoad() {
 function chatSave() { if (CHAT_REAL) { chatNet.touch(chatUid); return; } store(KEY_CHAT, chatDB); }
 var chatConv = uid => { const db = chatLoad(); return db.c[uid] || (db.c[uid] = { rMe: 0, dThem: 0, rThem: 0, m: [] }); };
 var chatMsg = k => { const c = chatUid && chatLoad().c[chatUid]; return c ? c.m.find(x => x.k === k) : null; };
-var chatUnread = uid => { const c = chatLoad().c[uid]; return c ? c.m.filter(x => x.from !== "me" && x.t !== "sys" && x.at > c.rMe).length : 0; };
+// V537: „neu“ richtet sich danach, wann eine Nachricht bei mir angekommen ist (rt), nicht nur danach, wann sie geschrieben wurde (at).
+// Vorher zählte eine Nachricht nicht als neu, wenn sie ohne Netz geschrieben wurde und erst ankam, nachdem ich zuletzt in den Chat geschaut hatte
+// (oder wenn die Uhr des Freundes nachgeht): keine rote Zahl, keine fette Zeile, keine Linie „Neue Nachricht“. rt setzt chatNet nur in diesem Fall.
+var chatNewAt = x => x.rt || x.at;
+var chatUnread = uid => { const c = chatLoad().c[uid]; return c ? c.m.filter(x => x.from !== "me" && x.t !== "sys" && chatNewAt(x) > c.rMe).length : 0; };
 var chatTotal = () => chatFriends().reduce((a, f) => a + chatUnread(f.uid), 0);
 var chatLast = uid => { const c = chatLoad().c[uid]; return c && c.m.length ? c.m[c.m.length - 1] : null; };
 // Zeiten wie in Messengern: „Jetzt“, „24 Min.“, danach die Uhrzeit; in der Liste auch „Gestern“, Wochentag oder Datum
@@ -8646,7 +8650,17 @@ function chatAppBadge(n) {
   try { if (n > 0) { if (navigator.setAppBadge) navigator.setAppBadge(n).catch(() => {}); } else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch (e) {}
   if (n !== chatBadgeN) { chatBadgeN = n; try { chatBlobs.putRaw("badge", n); } catch (e) {} }
 }
+// V537: Solange ein Chat offen ist, liegt alles, was hier nachgezogen wird, dahinter (Chat-Liste, rote Zahl am Reiter, Hinweise an den Karten).
+// Bisher lief das bei jedem Paket sofort mit – für eine gesendete Nachricht fünfmal (gesendet, Echo, angekommen, gelesen …), mitten im
+// Hereingleiten der Blase. Jetzt höchstens einmal alle 350 ms; beim Schließen des Chats sofort (chatClose leert chatUid vorher).
+var chatBadgeT = 0;
 function chatBadges() {
+  if (!CHAT_ON) return;
+  if (chatUid && chatOv && !chatOv.hidden) { if (!chatBadgeT) chatBadgeT = setTimeout(chatBadgesNow, 350); return; }
+  chatBadgesNow();
+}
+function chatBadgesNow() {
+  clearTimeout(chatBadgeT); chatBadgeT = 0;
   if (!CHAT_ON) return;
   try { tipRow(); frCards(); } catch (e) {} // V436: ein Anime-Tipp im Chat steht auch in „Tipps von Freunden“ und an der Karte
   const tn = chatFriends().reduce((a, f) => a + (chatMuted(f.uid) ? 0 : chatUnread(f.uid)), 0), te = $("#chatTabN"); // stumme Chats zählen nicht mit
@@ -8712,7 +8726,7 @@ function chatTimes() {
   document.querySelectorAll("#frList .fl-when[data-at]").forEach(e => { if (!e.dataset.at) return; const x = chatWhen(+e.dataset.at); if (e.textContent !== x) e.textContent = x; });
   document.querySelectorAll("#chats .cl-when[data-at]").forEach(e => { const x = chatWhen(+e.dataset.at); if (e.textContent !== x) e.textContent = x; });
 }
-setInterval(() => { if ((chatOv && !chatOv.hidden) || !frListOv.hidden || state.view === "chats") { chatTimes(); if (chatOv && !chatOv.hidden) chatFoot(); } }, 20000);
+setInterval(() => { if ((chatOv && !chatOv.hidden) || !frListOv.hidden || state.view === "chats") chatTimes(); }, 20000);
 // Oberfläche (einmal anlegen)
 var listResizeDue = false, listRest = () => document.documentElement.classList.contains("chat-auf"); // V508
 var chatOv = null, chatPick = null, chatFit = () => {}, chatKbAway = () => false, chatKbCome = () => {};
@@ -8915,7 +8929,7 @@ function chatBuild() {
     if (t.closest("#vwRe")) { const k = chatVwK; chatVwClose(); chatReply(k); return; } // V442: Antworten direkt aus der Foto-Ansicht
     if (t.closest("#vwMore")) { $("#vwMn").hidden = false; return; }
     if (t.closest("[data-vwmx]")) { $("#vwMn").hidden = true; return; }
-    { const vm = t.closest("[data-vwm]"); if (vm) { const k = chatVwK; $("#vwMn").hidden = true; if (vm.dataset.vwm === "del") chatDelSheet([k]); else { chatVwClose(); chatGoto(k); } return; } }
+    { const vm = t.closest("[data-vwm]"); if (vm) { const k = chatVwK; $("#vwMn").hidden = true; if (vm.dataset.vwm === "del") chatDelSheet([k]); else { chatVwClose(); if (chatSu.mode === "ci" || chatSu.mode === "pics") chatSuClose(); chatGo(k); } return; } } // V537: „Im Chat zeigen“ aus der Medien-Übersicht schließt jetzt die Übersicht (vorher blieb sie davor stehen – es sah aus, als passiere nichts), und chatGo holt ältere Nachrichten erst dazu (vorher: „Die Nachricht ist nicht mehr da.“, obwohl es sie gab)
     if (t.closest("#vwPP") || t.closest("#vwMain .vw-bp")) { chatVwToggle(); return; }
     if (t.closest("#vwMain")) { $("#chatVw").classList.toggle("bare"); return; } // Tippen aufs Foto oder Video blendet Knöpfe und Text aus (wie bei Signal)
     if (t.closest("#vwShare")) { const m = chatMsg(chatVwK); if (m) chatSaveMsg(m, chatVwI); }
@@ -8935,7 +8949,7 @@ function chatBuild() {
   ms.addEventListener("click", e => {
     if (Date.now() - chatSup < 500) return;
     const row = e.target.closest(".ch-m"), k = row && row.dataset.k;
-    const q = e.target.closest("[data-goto]"); if (q) { chatGoto(q.dataset.goto); return; }
+    const q = e.target.closest("[data-goto]"); if (q) { chatGo(q.dataset.goto); return; } // V537: auch zu einer zitierten Nachricht, die weiter oben liegt als gerade aufgebaut (vorher kam „Die Nachricht ist nicht mehr da.“)
     const im = e.target.closest("[data-vw]"); if (im && k) { chatView(k, +im.dataset.vw); return; }
     if (e.target.closest("[data-fl]") && k) { const m = chatMsg(k); if (m) chatSaveMsg(m); return; }
     if (e.target.closest(".ch-rx") && k) { chatMenu(k); return; }
@@ -9468,7 +9482,11 @@ function chatKbWatch() {
   };
   requestAnimationFrame(tick);
 }
-var chatNear = () => { const b = $("#chatMs"); return !b || b.scrollHeight - b.scrollTop - b.clientHeight < 90; };
+// V537: Läuft gerade ein Sprung zu einer Nachricht (Zitat, fixierte Nachricht, Fundstelle, „Im Chat zeigen“ – chatGoto), gilt der Chat nicht als
+// „unten“. Sonst holte ihn das nächste Neuzeichnen (ein Haken kommt an, der Freund tippt) in den ersten Augenblicken wieder nach unten und
+// der Sprung kam nie an.
+var chatGoAt = 0;
+var chatNear = () => { const b = $("#chatMs"); return !b || (Date.now() - chatGoAt > 2500 && b.scrollHeight - b.scrollTop - b.clientHeight < 90); };
 // V485: Pfeil nach unten. Rollt der Chat vom Hochwischen noch nach, hält das iPhone den Schwung nicht an (der Pfeil liegt außerhalb
 // des Verlaufs) – der Chat sprang nach unten und rollte von dort weiter hoch. Wie jumpTo in der Liste: kurz overflow:hidden hält ihn an.
 // Das baut den Scrollbereich kurz neu auf, deshalb nur, wenn er gerade wirklich rollt.
@@ -9651,23 +9669,14 @@ function chatRender(bottom) {
   if (chatFindSt && chatFindSt.hits.length) { const hk = chatFindSt.hits[chatFindSt.i], he = [...box.children].find(x => x.dataset.k === hk); if (he) he.classList.add("hit"); }
   if (stick) chatScroll();
 }
-// Wie bei Signal: Stehen Nachrichten desselben Absenders mit gleicher Zeitangabe (und gleichem Haken) direkt untereinander,
-// zeigt nur die letzte davon Zeit und Haken. Bearbeitete, gelöschte und nicht gesendete behalten ihre Zeile.
-function chatFoot() {
-  const box = $("#chatMs"); if (!box || !chatUid) return;
-  const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m])), rows = [...box.children];
-  rows.forEach((el, i) => {
-    if (!el.classList.contains("ch-m") || el.classList.contains("ty")) return;
-    const m = by.get(el.dataset.k), nx = rows[i + 1], n = nx && nx.classList.contains("ch-m") && !nx.classList.contains("ty") ? by.get(nx.dataset.k) : null;
-    const hide = false; // V472: wie bei WhatsApp – jede Nachricht zeigt ihre eigene Zeit und ihre Haken (vorher: bei mehreren hintereinander nur die letzte)
-    if (el.classList.contains("nf") !== hide) el.classList.toggle("nf", hide);
-  });
-}
+// V472: wie bei WhatsApp zeigt jede Nachricht ihre eigene Zeit und ihre Haken (davor, wie bei Signal: bei mehreren hintereinander nur die letzte).
+// V537: chatFoot ging dafür trotzdem noch bei jedem Zeichnen alle Zeilen und den ganzen Verlauf durch, ohne etwas zu ändern – entfernt.
 function chatMarks() {
   if (!chatUid || !chatOv || chatOv.hidden) return;
-  const c = chatConv(chatUid), by = new Map(c.m.map(m => [m.k, m]));
-  $("#chatMs").querySelectorAll(".ch-st").forEach(e => { const row = e.closest(".ch-m"), m = row && by.get(row.dataset.k); if (!m) return; const s = String(chatStat(c, m)); if (e.dataset.s !== s) { e.dataset.s = s; e.innerHTML = chatMark(+s); } });
-  chatFoot();
+  // V537: nachgeschlagen wird nur in den aufgebauten Nachrichten (den letzten chatWin), nicht im ganzen Verlauf – bei langen Chats war das bei
+  // jedem Zeichnen der größte Posten. Fehlt eine Zeile darin (gerade kam eine neue dazu), wird sie einzeln gesucht.
+  const c = chatConv(chatUid), by = new Map((c.m.length > chatWin ? c.m.slice(-chatWin) : c.m).map(m => [m.k, m]));
+  $("#chatMs").querySelectorAll(".ch-st").forEach(e => { const row = e.closest(".ch-m"), m = row && (by.get(row.dataset.k) || c.m.find(x => x.k === row.dataset.k)); if (!m) return; const s = String(chatStat(c, m)); if (e.dataset.s !== s) { e.dataset.s = s; e.innerHTML = chatMark(+s); } });
 }
 // Angefangene Nachricht pro Chat merken (steht beim nächsten Öffnen wieder im Feld, in der Liste als „Entwurf“)
 var chatNewK = "", chatNewN = 0, chatDrT = 0;
@@ -9698,7 +9707,7 @@ function chatOpen(uid) {
   chatBuild(); chatSelEnd(); chatUid = uid; chatDraft = { re: "", file: null }; chatWin = CHAT_W0; chatGrowL = -1; chatFxK = ""; chatNtOpen.clear();
   if (CHAT_REAL) chatNet.check(uid); // hat der Freund die Chats zurückgesetzt (neuer Schlüssel)? Dann gleich den neuen nehmen
   if (CHAT_REAL) chatNet.gifOk().then(g => { chatGifOn = g.on; chatGifBy = g.by; if (chatOv && !chatOv.hidden) chatGoUpd(); }); // GIF-Knopf im Eingabefeld nur, wenn die Suche beim Dienst eingerichtet ist
-  const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.t !== "sys" && x.at > c.rMe && !x.del);
+  const c = chatConv(uid), neu = c.m.filter(x => x.from !== "me" && x.t !== "sys" && chatNewAt(x) > c.rMe && !x.del);
   chatNewK = neu.length ? neu[0].k : ""; chatNewN = neu.length; // Linie „Neue Nachrichten“ vor der ersten ungelesenen
   if (neu.length) chatWin = Math.max(CHAT_W0, c.m.length - c.m.indexOf(neu[0]) + 20); // die Linie muss mit drin sein
   c.rMe = chatNow(); chatSave(); if (CHAT_REAL) chatNet.read(uid);
@@ -10033,7 +10042,7 @@ function chatFxAsk(k, ok) { // sind schon 10 fixiert: erst fragen, ob die ältes
 function chatFxShClose() { const e = $("#chatFxSh"), r = $("#chatFxRp"); if (e) e.hidden = true; if (r) r.hidden = true; }
 function chatFixUpd() {
   const bar = $("#chatPin"); if (!bar || !chatUid) return;
-  const P = chatPins(chatUid), on = P.length > 0, near = chatNear();
+  const P = chatPins(chatUid), on = P.length > 0, flip = bar.hidden === on, near = flip && chatNear(); // V537: nur messen, wenn die Leiste gleich ein- oder ausgeblendet wird (das Messen rechnet den Chat durch – vorher bei jedem Zeichnen)
   if (on) {
     const c = chatConv(chatUid);
     const top = P.reduce((b, k) => c.fx[k].at >= c.fx[b].at ? k : b, P[0]), sig = top + "@" + c.fx[top].at;
@@ -10042,7 +10051,7 @@ function chatFixUpd() {
     $("#chatPinW").textContent = m.from === "me" ? "Du" : f ? f.name : ""; $("#chatPinT").textContent = chatBody(m, true);
     const h = P.map((_, j) => `<i${j === i ? ' class="on"' : ""}></i>`).join(""); if (sg.innerHTML !== h) sg.innerHTML = h; sg.classList.toggle("many", P.length > 5);
   } else chatFxK = "";
-  if (bar.hidden === on) { bar.hidden = !on; chatOv.firstElementChild.classList.toggle("pin", on); if (near) chatScroll(); }
+  if (flip) { bar.hidden = !on; chatOv.firstElementChild.classList.toggle("pin", on); if (near) chatScroll(); }
   if (!on) chatPinMenuClose();
   const L = $("#chatFxL"); if (L && !L.hidden) { if (on) chatFxList(); else chatFxListClose(); }
   // läuft eine Fixierung ab, wird zu dem Zeitpunkt neu gezeichnet
@@ -10147,6 +10156,7 @@ function chatEdSave(x) {
 function chatReply(k) { const m = chatMsg(k); if (!m || m.del) return; chatEdEnd(); chatDraft.re = k; chatDraftRender(); $("#chatIn").focus({ preventScroll: true }); chatKbCome(); }
 function chatGoto(k) {
   const box = $("#chatMs"), el = [...box.children].find(x => x.dataset.k === k); if (!el) { toast("Die Nachricht ist nicht mehr da.", null, 1600); return; }
+  chatGoAt = Date.now(); // siehe chatNear
   box.scrollTo({ top: Math.max(0, el.offsetTop - (box.clientHeight - el.offsetHeight) / 2), behavior: "smooth" });
   el.classList.remove("fl"); void el.offsetWidth; el.classList.add("fl"); setTimeout(() => el.classList.remove("fl"), 1300);
 }
@@ -11089,6 +11099,7 @@ var chatNet = (() => {
       if (old) { if (seq && old.from === from) { old.sq = seq; delete old.q; } return 0; } // eigenes Echo oder doppelt
       const ts = +ev.ts || now, kind = ["txt", "tip", "img", "file"].includes(ev.k) ? ev.k : "txt";
       const m = { k: ev.i, from, t: kind, x: String(ev.x == null ? "" : ev.x).slice(0, 4000), at: Math.min(ts, now) }; if (ts > now) m.ts = ts; if (seq) m.sq = seq;
+      if (!mine && m.at <= (c.rMe || 0)) m.rt = now; // V537: älter als mein letzter Blick in den Chat, aber erst jetzt angekommen (ohne Netz geschrieben) → zählt trotzdem als neu (siehe chatNewAt in der App)
       if (ev.re && OKID.test(ev.re.k || "")) { m.re = { k: ev.re.k, from: ev.re.f === p.me ? "me" : uid, x: String(ev.re.x || "").slice(0, 140) }; if (OKID.test(ev.re.ik || "")) m.re.im = { k: ev.re.ik }; }
       if (kind === "tip") { if (typeof ev.id === "string" && items.some(i => i.id === ev.id)) m.id = ev.id; else { m.t = "txt"; if (!m.x) m.x = "Anime-Tipp (in dieser Version der App noch nicht bekannt)"; } }
       if (kind === "img") {
@@ -11118,7 +11129,7 @@ var chatNet = (() => {
       Object.keys(c.fx || {}).forEach(k => { if (k !== ev.r && c.fx[k].on) chatFxApply(c, from, { r: k, on: 0, ts }); });
       if (typeof ev.r === "string" && ev.r) chatFxApply(c, from, { r: ev.r, on: 1, u: 0, ts });
       return 0; }
-    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; }
+    if (ev.t === "rd") { const at = Math.min(+ev.at || 0, now + 6e5); if (mine) { c.rMe = Math.max(c.rMe || 0, Math.min(at, now)); c.m.forEach(x => { if (x.rt && (x.ts || x.at) <= at) delete x.rt; }); } else { c.rThem = Math.max(c.rThem || 0, at); c.dThem = Math.max(c.dThem || 0, at); } return 0; } // V537 (rt): auf meinem anderen Gerät gelesen → auch spät Angekommenes gilt hier als gelesen
     if (ev.t === "dl") { if (!mine) c.dThem = Math.max(c.dThem || 0, Math.min(+ev.at || 0, now + 6e5)); return 0; }
     if (ev.t === "cl") { if (mine && ev.i !== c.clI) { c.m.forEach(chatDrop); c.m = []; delete c.nt; delete c.fx; } return 0; }   // auf einem anderen eigenen Gerät geleert
     if (ev.t === "dm") { // „Für mich löschen“: gilt nur auf den eigenen Geräten (auch nach dem Wiederherstellen mit der PIN), beim Freund bleibt alles stehen
