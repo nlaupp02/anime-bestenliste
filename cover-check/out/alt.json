@@ -1,65 +1,5 @@
 [
  {
-  "t": "Aggretsuko",
-  "n": 24,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b101571-7vzCaj13jkGS.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101571-7vzCaj13jkGS.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 325,
-    "kb": 34,
-    "sharp": 631,
-    "contrast": 72
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/41204/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/41204/large.jpg",
-    "kitsu": "41204",
-    "w": 1520,
-    "h": 2150,
-    "kb": 1273,
-    "sharp": 1387,
-    "contrast": 76
-   }
-  ]
- },
- {
-  "t": "Bartender: Glass of God",
-  "n": 70,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b155890-PN3wsgVDofhB.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155890-PN3wsgVDofhB.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 327,
-    "kb": 19,
-    "sharp": 184,
-    "contrast": 76
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/46644/poster_image/98c6b1dca5eb19b3c9342b79bf1d2898.jpg",
-    "large": "https://media.kitsu.app/anime/46644/poster_image/large-0f238c5a6e79a9c0fcd5fe5fc33a3f9a.jpeg",
-    "kitsu": "46644",
-    "w": 460,
-    "h": 651,
-    "kb": 66,
-    "sharp": 960,
-    "contrast": 88
-   }
-  ]
- },
- {
   "t": "Brave Story",
   "n": 93,
   "alts": [
@@ -76,6 +16,50 @@
     "contrast": 70
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1333/97262l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1333/97262.jpg",
+    "w": 317,
+    "h": 450,
+    "kb": 29,
+    "sharp": 854,
+    "contrast": 53
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/6/11057l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/6/11057.jpg",
+    "w": 300,
+    "h": 400,
+    "kb": 24,
+    "sharp": 426,
+    "contrast": 55
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/31169l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/31169.jpg",
+    "w": 319,
+    "h": 450,
+    "kb": 44,
+    "sharp": 1448,
+    "contrast": 90
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1076/104698l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1076/104698.jpg",
+    "w": 350,
+    "h": 500,
+    "kb": 94,
+    "sharp": 1809,
+    "contrast": 71
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/1510/original.jpg",
@@ -86,36 +70,6 @@
     "kb": 33,
     "sharp": 228,
     "contrast": 54
-   }
-  ]
- },
- {
-  "t": "Dandelion",
-  "n": 128,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b208352-KUuXI4sVbtYV.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b208352-KUuXI4sVbtYV.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 322,
-    "kb": 31,
-    "sharp": 700,
-    "contrast": 55
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/50657/poster_image/211e9bdd3e54126354cf0cc8229425cb.jpg",
-    "large": "https://media.kitsu.app/anime/50657/poster_image/large-e1a27fdca91186099e24ab3e518b3167.jpeg",
-    "kitsu": "50657",
-    "w": 460,
-    "h": 575,
-    "kb": 92,
-    "sharp": 1557,
-    "contrast": 55
    }
   ]
  },
@@ -134,6 +88,17 @@
     "kb": 120,
     "sharp": 446,
     "contrast": 75
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1528/143212l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1528/143212.jpg",
+    "w": 400,
+    "h": 600,
+    "kb": 267,
+    "sharp": 4174,
+    "contrast": 96
    },
    {
     "id": "K",
@@ -166,6 +131,39 @@
     "contrast": 91
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1900/94316l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1900/94316.jpg",
+    "w": 350,
+    "h": 495,
+    "kb": 44,
+    "sharp": 1980,
+    "contrast": 85
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/77132l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/77132.jpg",
+    "w": 352,
+    "h": 450,
+    "kb": 35,
+    "sharp": 1116,
+    "contrast": 78
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1900/129898l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1900/129898.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 193,
+    "sharp": 3244,
+    "contrast": 92
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/697/original.jpg",
@@ -194,6 +192,72 @@
     "kb": 29,
     "sharp": 652,
     "contrast": 78
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1400/94320l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1400/94320.jpg",
+    "w": 350,
+    "h": 501,
+    "kb": 60,
+    "sharp": 3010,
+    "contrast": 81
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/18192l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/18192.jpg",
+    "w": 317,
+    "h": 450,
+    "kb": 42,
+    "sharp": 1858,
+    "contrast": 67
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/9/20106l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/9/20106.jpg",
+    "w": 315,
+    "h": 450,
+    "kb": 46,
+    "sharp": 2640,
+    "contrast": 85
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/51209l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/51209.jpg",
+    "w": 327,
+    "h": 450,
+    "kb": 43,
+    "sharp": 1363,
+    "contrast": 81
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1194/129903l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1194/129903.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 192,
+    "sharp": 2763,
+    "contrast": 85
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1071/156942l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1071/156942.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 136,
+    "sharp": 2645,
+    "contrast": 77
    },
    {
     "id": "K",
@@ -226,6 +290,72 @@
     "contrast": 65
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1935/93606l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1935/93606.jpg",
+    "w": 450,
+    "h": 600,
+    "kb": 49,
+    "sharp": 1874,
+    "contrast": 76
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/2/66437l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/2/66437.jpg",
+    "w": 320,
+    "h": 450,
+    "kb": 25,
+    "sharp": 1189,
+    "contrast": 72
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/13/66439l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/13/66439.jpg",
+    "w": 354,
+    "h": 450,
+    "kb": 10,
+    "sharp": 97,
+    "contrast": 17
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1014/113233l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1014/113233.jpg",
+    "w": 427,
+    "h": 600,
+    "kb": 53,
+    "sharp": 817,
+    "contrast": 61
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1680/138728l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1680/138728.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 97,
+    "sharp": 1628,
+    "contrast": 54
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1498/145309l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1498/145309.jpg",
+    "w": 400,
+    "h": 600,
+    "kb": 40,
+    "sharp": 497,
+    "contrast": 48
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/7486/poster_image/19a158e41a5881434872ab439020fd12.jpg",
@@ -256,6 +386,83 @@
     "contrast": 62
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1415/100541l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1415/100541.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 67,
+    "sharp": 2109,
+    "contrast": 68
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1/2271l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1/2271.jpg",
+    "w": 225,
+    "h": 312,
+    "kb": 22,
+    "sharp": 421,
+    "contrast": 83
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/7/4035l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/7/4035.jpg",
+    "w": 250,
+    "h": 384,
+    "kb": 21,
+    "sharp": 379,
+    "contrast": 64
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/11/55847l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/11/55847.jpg",
+    "w": 301,
+    "h": 433,
+    "kb": 37,
+    "sharp": 1591,
+    "contrast": 67
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1746/125501l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1746/125501.jpg",
+    "w": 422,
+    "h": 600,
+    "kb": 146,
+    "sharp": 1885,
+    "contrast": 77
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1198/125652l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1198/125652.jpg",
+    "w": 436,
+    "h": 600,
+    "kb": 198,
+    "sharp": 2134,
+    "contrast": 63
+   },
+   {
+    "id": "M7",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1326/125726l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1326/125726.jpg",
+    "w": 436,
+    "h": 600,
+    "kb": 140,
+    "sharp": 1757,
+    "contrast": 68
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/761/original.jpg",
@@ -266,36 +473,6 @@
     "kb": 50,
     "sharp": 1060,
     "contrast": 63
-   }
-  ]
- },
- {
-  "t": "Fairy Tail",
-  "n": 204,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b6702-KI4qgSMyI8Pm.png",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6702-KI4qgSMyI8Pm.png",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 345,
-    "kb": 138,
-    "sharp": 1711,
-    "contrast": 73
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/4676/poster_image/ac0554969a6aee1fc2e21d2de916d46d.png",
-    "large": "https://media.kitsu.app/anime/4676/poster_image/large-d761d48a72e02e5433d70b8521cea862.jpeg",
-    "kitsu": "4676",
-    "w": 460,
-    "h": 690,
-    "kb": 473,
-    "sharp": 3164,
-    "contrast": 75
    }
   ]
  },
@@ -316,6 +493,105 @@
     "contrast": 103
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/18502l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/18502.jpg",
+    "w": 308,
+    "h": 450,
+    "kb": 36,
+    "sharp": 677,
+    "contrast": 93
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1/2212l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1/2212.jpg",
+    "w": 225,
+    "h": 316,
+    "kb": 20,
+    "sharp": 450,
+    "contrast": 60
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/18182l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/18182.jpg",
+    "w": 401,
+    "h": 500,
+    "kb": 59,
+    "sharp": 2113,
+    "contrast": 78
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/4/24551l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/4/24551.jpg",
+    "w": 316,
+    "h": 450,
+    "kb": 34,
+    "sharp": 1333,
+    "contrast": 80
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/51821l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/51821.jpg",
+    "w": 313,
+    "h": 450,
+    "kb": 24,
+    "sharp": 1315,
+    "contrast": 98
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/12/77059l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/12/77059.jpg",
+    "w": 315,
+    "h": 450,
+    "kb": 32,
+    "sharp": 1175,
+    "contrast": 71
+   },
+   {
+    "id": "M7",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1317/92931l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1317/92931.jpg",
+    "w": 316,
+    "h": 450,
+    "kb": 35,
+    "sharp": 2109,
+    "contrast": 72
+   },
+   {
+    "id": "M8",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1563/97108l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1563/97108.jpg",
+    "w": 600,
+    "h": 526,
+    "kb": 60,
+    "sharp": 796,
+    "contrast": 70
+   },
+   {
+    "id": "M9",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1349/109614l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1349/109614.jpg",
+    "w": 225,
+    "h": 350,
+    "kb": 88,
+    "sharp": 1208,
+    "contrast": 93
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/857/original.jpg",
@@ -326,96 +602,6 @@
     "kb": 46,
     "sharp": 467,
     "contrast": 93
-   }
-  ]
- },
- {
-  "t": "GARO -VANISHING LINE-",
-  "n": 235,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b99796-rzZSKHBRIn6E.png",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b99796-rzZSKHBRIn6E.png",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 327,
-    "kb": 128,
-    "sharp": 776,
-    "contrast": 63
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/13730/poster_image/87a8346dad77b44fd0936672e23c56ef.jpg",
-    "large": "https://media.kitsu.app/anime/13730/poster_image/large-21d1b018603dcd38ca6e1af015dc34a5.jpeg",
-    "kitsu": "13730",
-    "w": 400,
-    "h": 500,
-    "kb": 177,
-    "sharp": 2398,
-    "contrast": 69
-   }
-  ]
- },
- {
-  "t": "Kakegurui – Das Leben ist ein Spiel",
-  "n": 317,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b98314-TSJykxVwCCQN.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 320,
-    "kb": 31,
-    "sharp": 602,
-    "contrast": 68
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/13252/original.png",
-    "large": "https://media.kitsu.app/anime/poster_images/13252/large.jpg",
-    "kitsu": "13252",
-    "w": 1965,
-    "h": 2734,
-    "kb": 3200,
-    "sharp": 1956,
-    "contrast": 75
-   }
-  ]
- },
- {
-  "t": "Kill la Kill",
-  "n": 330,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b18679-lbkq7iYESoFW.png",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 327,
-    "kb": 150,
-    "sharp": 1947,
-    "contrast": 71
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/7712/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/7712/large.jpg",
-    "kitsu": "7712",
-    "w": 800,
-    "h": 1210,
-    "kb": 493,
-    "sharp": 4040,
-    "contrast": 79
    }
   ]
  },
@@ -436,6 +622,61 @@
     "contrast": 83
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1849/134190l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1849/134190.jpg",
+    "w": 452,
+    "h": 600,
+    "kb": 164,
+    "sharp": 2678,
+    "contrast": 78
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/9/16707l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/9/16707.jpg",
+    "w": 600,
+    "h": 338,
+    "kb": 6,
+    "sharp": 1,
+    "contrast": 20
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/2/27601l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/2/27601.jpg",
+    "w": 223,
+    "h": 319,
+    "kb": 22,
+    "sharp": 1149,
+    "contrast": 85
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/11/27602l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/11/27602.jpg",
+    "w": 225,
+    "h": 350,
+    "kb": 24,
+    "sharp": 985,
+    "contrast": 83
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1550/107009l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1550/107009.jpg",
+    "w": 220,
+    "h": 314,
+    "kb": 43,
+    "sharp": 1574,
+    "contrast": 75
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/4431/original.jpg",
@@ -446,66 +687,6 @@
     "kb": 49,
     "sharp": 1175,
     "contrast": 83
-   }
-  ]
- },
- {
-  "t": "Megalo Box",
-  "n": 395,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b100298-A5VQUcw7ZC64.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100298-A5VQUcw7ZC64.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 326,
-    "kb": 23,
-    "sharp": 652,
-    "contrast": 95
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/13949/original.png",
-    "large": "https://media.kitsu.app/anime/poster_images/13949/large.jpg",
-    "kitsu": "13949",
-    "w": 1392,
-    "h": 1920,
-    "kb": 3069,
-    "sharp": 3623,
-    "contrast": 100
-   }
-  ]
- },
- {
-  "t": "Mobile Suit Gundam Wing",
-  "n": 418,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b90-umBjF3yaeIdo.png",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b90-umBjF3yaeIdo.png",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 323,
-    "kb": 147,
-    "sharp": 592,
-    "contrast": 88
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/69/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/69/large.jpg",
-    "kitsu": "69",
-    "w": 1222,
-    "h": 1740,
-    "kb": 539,
-    "sharp": 1173,
-    "contrast": 73
    }
   ]
  },
@@ -528,66 +709,6 @@
   ]
  },
  {
-  "t": "Ōoku: The Inner Chambers",
-  "n": 480,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b163137-KBXHcaCBf1ZF.png",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b163137-KBXHcaCBf1ZF.png",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 329,
-    "kb": 119,
-    "sharp": 1108,
-    "contrast": 77
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/47241/poster_image/5e233dbad0a1891d31d8d0a5fe4d3690.jpg",
-    "large": "https://media.kitsu.app/anime/47241/poster_image/large-699caa88ff2134a935603a9008ceef36.jpeg",
-    "kitsu": "47241",
-    "w": 460,
-    "h": 575,
-    "kb": 81,
-    "sharp": 1341,
-    "contrast": 78
-   }
-  ]
- },
- {
-  "t": "Penguin Highway",
-  "n": 491,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b101249-GN52PNw4RiM6.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101249-GN52PNw4RiM6.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 343,
-    "kb": 50,
-    "sharp": 960,
-    "contrast": 86
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/41007/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/41007/large.jpg",
-    "kitsu": "41007",
-    "w": 1920,
-    "h": 2027,
-    "kb": 745,
-    "sharp": 2544,
-    "contrast": 87
-   }
-  ]
- },
- {
   "t": "Polar Bear Cafe",
   "n": 499,
   "alts": [
@@ -602,6 +723,50 @@
     "kb": 28,
     "sharp": 551,
     "contrast": 56
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/6/75649l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/6/75649.jpg",
+    "w": 311,
+    "h": 450,
+    "kb": 16,
+    "sharp": 407,
+    "contrast": 47
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/6/35993l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/6/35993.jpg",
+    "w": 210,
+    "h": 282,
+    "kb": 14,
+    "sharp": 1037,
+    "contrast": 77
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/36803l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/36803.jpg",
+    "w": 225,
+    "h": 350,
+    "kb": 13,
+    "sharp": 429,
+    "contrast": 55
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1054/134435l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1054/134435.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 91,
+    "sharp": 903,
+    "contrast": 49
    },
    {
     "id": "K",
@@ -634,6 +799,105 @@
     "contrast": 90
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/9/71808l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/9/71808.jpg",
+    "w": 320,
+    "h": 450,
+    "kb": 36,
+    "sharp": 1246,
+    "contrast": 82
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/11/22292l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/11/22292.jpg",
+    "w": 451,
+    "h": 450,
+    "kb": 35,
+    "sharp": 351,
+    "contrast": 77
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/7/24286l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/7/24286.jpg",
+    "w": 318,
+    "h": 450,
+    "kb": 39,
+    "sharp": 1393,
+    "contrast": 83
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/27111l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/27111.jpg",
+    "w": 300,
+    "h": 450,
+    "kb": 29,
+    "sharp": 849,
+    "contrast": 78
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/7/27112l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/7/27112.jpg",
+    "w": 299,
+    "h": 450,
+    "kb": 30,
+    "sharp": 829,
+    "contrast": 83
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/2/27113l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/2/27113.jpg",
+    "w": 300,
+    "h": 450,
+    "kb": 26,
+    "sharp": 535,
+    "contrast": 69
+   },
+   {
+    "id": "M7",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/13/27114l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/13/27114.jpg",
+    "w": 302,
+    "h": 450,
+    "kb": 28,
+    "sharp": 751,
+    "contrast": 72
+   },
+   {
+    "id": "M8",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/12/27120l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/12/27120.jpg",
+    "w": 225,
+    "h": 335,
+    "kb": 16,
+    "sharp": 436,
+    "contrast": 78
+   },
+   {
+    "id": "M9",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1410/134429l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1410/134429.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 165,
+    "sharp": 2253,
+    "contrast": 83
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/4564/original.jpg",
@@ -644,6 +908,184 @@
     "kb": 46,
     "sharp": 851,
     "contrast": 81
+   }
+  ]
+ },
+ {
+  "t": "Bartender: Glass of God",
+  "n": 70,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b155890-PN3wsgVDofhB.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155890-PN3wsgVDofhB.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 327,
+    "kb": 19,
+    "sharp": 184,
+    "contrast": 76
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1462/142547l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1462/142547.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 80,
+    "sharp": 910,
+    "contrast": 84
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1024/135514l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1024/135514.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 81,
+    "sharp": 931,
+    "contrast": 88
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1623/138578l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1623/138578.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 100,
+    "sharp": 972,
+    "contrast": 89
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1403/141861l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1403/141861.jpg",
+    "w": 600,
+    "h": 283,
+    "kb": 89,
+    "sharp": 939,
+    "contrast": 70
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1154/141872l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1154/141872.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 108,
+    "sharp": 1922,
+    "contrast": 84
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/46644/poster_image/98c6b1dca5eb19b3c9342b79bf1d2898.jpg",
+    "large": "https://media.kitsu.app/anime/46644/poster_image/large-0f238c5a6e79a9c0fcd5fe5fc33a3f9a.jpeg",
+    "kitsu": "46644",
+    "w": 460,
+    "h": 651,
+    "kb": 66,
+    "sharp": 960,
+    "contrast": 88
+   }
+  ]
+ },
+ {
+  "t": "Dandelion",
+  "n": 128,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b208352-KUuXI4sVbtYV.jpg",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b208352-KUuXI4sVbtYV.jpg",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 322,
+    "kb": 31,
+    "sharp": 700,
+    "contrast": 55
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1222/156332l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1222/156332.jpg",
+    "w": 405,
+    "h": 600,
+    "kb": 96,
+    "sharp": 1855,
+    "contrast": 60
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1812/155679l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1812/155679.jpg",
+    "w": 405,
+    "h": 600,
+    "kb": 104,
+    "sharp": 2137,
+    "contrast": 98
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/50657/poster_image/211e9bdd3e54126354cf0cc8229425cb.jpg",
+    "large": "https://media.kitsu.app/anime/50657/poster_image/large-e1a27fdca91186099e24ab3e518b3167.jpeg",
+    "kitsu": "50657",
+    "w": 460,
+    "h": 575,
+    "kb": 92,
+    "sharp": 1557,
+    "contrast": 55
+   }
+  ]
+ },
+ {
+  "t": "Ōoku: The Inner Chambers",
+  "n": 480,
+  "alts": [
+   {
+    "id": "A",
+    "src": "jetzt",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b163137-KBXHcaCBf1ZF.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b163137-KBXHcaCBf1ZF.png",
+    "err": "HTTP 404",
+    "w": 230,
+    "h": 329,
+    "kb": 119,
+    "sharp": 1108,
+    "contrast": 77
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1000/136038l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1000/136038.jpg",
+    "w": 480,
+    "h": 600,
+    "kb": 120,
+    "sharp": 1361,
+    "contrast": 78
+   },
+   {
+    "id": "K",
+    "src": "Kitsu",
+    "url": "https://media.kitsu.app/anime/47241/poster_image/5e233dbad0a1891d31d8d0a5fe4d3690.jpg",
+    "large": "https://media.kitsu.app/anime/47241/poster_image/large-699caa88ff2134a935603a9008ceef36.jpeg",
+    "kitsu": "47241",
+    "w": 460,
+    "h": 575,
+    "kb": 81,
+    "sharp": 1341,
+    "contrast": 78
    }
   ]
  },
@@ -662,6 +1104,28 @@
     "kb": 20,
     "sharp": 517,
     "contrast": 73
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1993/119022l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1993/119022.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 138,
+    "sharp": 1845,
+    "contrast": 61
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1943/103504l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1943/103504.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 80,
+    "sharp": 2130,
+    "contrast": 72
    },
    {
     "id": "K",
@@ -694,6 +1158,39 @@
     "contrast": 77
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1082/158708l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1082/158708.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 130,
+    "sharp": 1600,
+    "contrast": 75
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1903/152033l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1903/152033.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 111,
+    "sharp": 1612,
+    "contrast": 58
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1416/158478l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1416/158478.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 139,
+    "sharp": 1866,
+    "contrast": 79
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/49978/poster_image/1e5bb1e269debd869abeb72413b98ffd.jpg",
@@ -708,89 +1205,131 @@
   ]
  },
  {
-  "t": "Tokyo Ghoul",
-  "n": 704,
+  "t": "Mobile Suit Gundam Wing",
+  "n": 418,
   "alts": [
    {
     "id": "A",
     "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b20605-k665mVkSug8D.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20605-k665mVkSug8D.jpg",
-    "err": "HTTP 404",
-    "w": 230,
-    "h": 325,
-    "kb": 50,
-    "sharp": 563,
-    "contrast": 66
-   },
-   {
-    "id": "K",
-    "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/8271/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/8271/large.jpg",
-    "kitsu": "8271",
-    "w": 490,
-    "h": 710,
-    "kb": 112,
-    "sharp": 1538,
-    "contrast": 68
-   }
-  ]
- },
- {
-  "t": "Yotsuiro Biyori",
-  "n": 765,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b100727-GYoFpP6jtjT6.jpg",
-    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100727-GYoFpP6jtjT6.jpg",
+    "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/b90-umBjF3yaeIdo.png",
+    "small": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b90-umBjF3yaeIdo.png",
     "err": "HTTP 404",
     "w": 230,
     "h": 323,
-    "kb": 33,
-    "sharp": 842,
+    "kb": 147,
+    "sharp": 592,
+    "contrast": 88
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1732/154282l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1732/154282.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 117,
+    "sharp": 2129,
+    "contrast": 80
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/7/8428l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/7/8428.jpg",
+    "w": 320,
+    "h": 450,
+    "kb": 39,
+    "sharp": 1948,
+    "contrast": 82
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/11/8429l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/11/8429.jpg",
+    "w": 311,
+    "h": 450,
+    "kb": 30,
+    "sharp": 995,
+    "contrast": 87
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/10/12428l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/10/12428.jpg",
+    "w": 283,
+    "h": 400,
+    "kb": 28,
+    "sharp": 1359,
+    "contrast": 67
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/4/12429l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/4/12429.jpg",
+    "w": 282,
+    "h": 400,
+    "kb": 27,
+    "sharp": 1153,
+    "contrast": 65
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/2/12430l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/2/12430.jpg",
+    "w": 283,
+    "h": 400,
+    "kb": 29,
+    "sharp": 1213,
+    "contrast": 70
+   },
+   {
+    "id": "M7",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/5/12431l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/5/12431.jpg",
+    "w": 282,
+    "h": 400,
+    "kb": 28,
+    "sharp": 1352,
+    "contrast": 81
+   },
+   {
+    "id": "M8",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/12/12432l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/12/12432.jpg",
+    "w": 283,
+    "h": 400,
+    "kb": 29,
+    "sharp": 1517,
     "contrast": 76
+   },
+   {
+    "id": "M9",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/12/12434l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/12/12434.jpg",
+    "w": 283,
+    "h": 400,
+    "kb": 30,
+    "sharp": 1636,
+    "contrast": 68
    },
    {
     "id": "K",
     "src": "Kitsu",
-    "url": "https://media.kitsu.app/anime/poster_images/13932/original.jpg",
-    "large": "https://media.kitsu.app/anime/poster_images/13932/large.jpg",
-    "kitsu": "13932",
-    "w": 428,
-    "h": 600,
-    "kb": 133,
-    "sharp": 1961,
-    "contrast": 79
-   }
-  ]
- },
- {
-  "t": "Arcane",
-  "n": 47,
-  "alts": [
-   {
-    "id": "A",
-    "src": "jetzt",
-    "url": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg",
-    "small": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg",
-    "w": 210,
-    "h": 295,
-    "kb": 13,
-    "sharp": 189,
-    "contrast": 60
-   },
-   {
-    "id": "X1",
-    "src": "extra",
-    "url": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
-    "w": 1000,
-    "h": 1500,
-    "kb": 107,
-    "sharp": 441,
-    "contrast": 60
+    "url": "https://media.kitsu.app/anime/poster_images/69/original.jpg",
+    "large": "https://media.kitsu.app/anime/poster_images/69/large.jpg",
+    "kitsu": "69",
+    "w": 1222,
+    "h": 1740,
+    "kb": 539,
+    "sharp": 1173,
+    "contrast": 73
    }
   ]
  },
@@ -808,6 +1347,72 @@
     "kb": 104,
     "sharp": 1038,
     "contrast": 61
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/6/79597l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/6/79597.jpg",
+    "w": 423,
+    "h": 600,
+    "kb": 45,
+    "sharp": 968,
+    "contrast": 64
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/3/55143l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/3/55143.jpg",
+    "w": 299,
+    "h": 450,
+    "kb": 23,
+    "sharp": 1161,
+    "contrast": 102
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1127/116848l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1127/116848.jpg",
+    "w": 380,
+    "h": 570,
+    "kb": 66,
+    "sharp": 1373,
+    "contrast": 80
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1618/138716l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1618/138716.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 107,
+    "sharp": 1330,
+    "contrast": 64
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1082/138717l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1082/138717.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 135,
+    "sharp": 1592,
+    "contrast": 61
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1390/138718l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1390/138718.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 104,
+    "sharp": 1027,
+    "contrast": 48
    },
    {
     "id": "K",
@@ -839,6 +1444,105 @@
     "contrast": 81
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1509/117149l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1509/117149.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 65,
+    "sharp": 1304,
+    "contrast": 80
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1779/114637l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1779/114637.jpg",
+    "w": 600,
+    "h": 423,
+    "kb": 90,
+    "sharp": 1545,
+    "contrast": 69
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1298/115441l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1298/115441.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 103,
+    "sharp": 1172,
+    "contrast": 90
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1508/115774l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1508/115774.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 96,
+    "sharp": 1065,
+    "contrast": 98
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1294/115788l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1294/115788.jpg",
+    "w": 600,
+    "h": 400,
+    "kb": 79,
+    "sharp": 693,
+    "contrast": 106
+   },
+   {
+    "id": "M6",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1987/115869l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1987/115869.jpg",
+    "w": 424,
+    "h": 600,
+    "kb": 78,
+    "sharp": 1629,
+    "contrast": 81
+   },
+   {
+    "id": "M7",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1900/116230l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1900/116230.jpg",
+    "w": 600,
+    "h": 592,
+    "kb": 194,
+    "sharp": 1956,
+    "contrast": 97
+   },
+   {
+    "id": "M8",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1699/116919l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1699/116919.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 121,
+    "sharp": 1483,
+    "contrast": 96
+   },
+   {
+    "id": "M9",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1934/116920l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1934/116920.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 80,
+    "sharp": 776,
+    "contrast": 56
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/poster_images/44501/original.jpg",
@@ -866,6 +1570,61 @@
     "kb": 91,
     "sharp": 2125,
     "contrast": 91
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1301/110433l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1301/110433.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 151,
+    "sharp": 2615,
+    "contrast": 88
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1811/106886l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1811/106886.jpg",
+    "w": 438,
+    "h": 600,
+    "kb": 151,
+    "sharp": 3239,
+    "contrast": 92
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1786/108399l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1786/108399.jpg",
+    "w": 430,
+    "h": 600,
+    "kb": 121,
+    "sharp": 3045,
+    "contrast": 72
+   },
+   {
+    "id": "M4",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1970/108401l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1970/108401.jpg",
+    "w": 430,
+    "h": 600,
+    "kb": 98,
+    "sharp": 1523,
+    "contrast": 66
+   },
+   {
+    "id": "M5",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1662/109146l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1662/109146.jpg",
+    "w": 430,
+    "h": 600,
+    "kb": 165,
+    "sharp": 3919,
+    "contrast": 90
    },
    {
     "id": "K",
@@ -897,6 +1656,39 @@
     "contrast": 59
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1109/138719l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1109/138719.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 122,
+    "sharp": 1220,
+    "contrast": 101
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/73460l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/73460.jpg",
+    "w": 314,
+    "h": 450,
+    "kb": 25,
+    "sharp": 1139,
+    "contrast": 73
+   },
+   {
+    "id": "M3",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1176/138720l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1176/138720.jpg",
+    "w": 426,
+    "h": 600,
+    "kb": 113,
+    "sharp": 1335,
+    "contrast": 68
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/552/poster_image/62204668a2f8d531776fc2240335cd4b.png",
@@ -926,6 +1718,17 @@
     "contrast": 54
    },
    {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/1279/140233l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/1279/140233.jpg",
+    "w": 425,
+    "h": 600,
+    "kb": 71,
+    "sharp": 951,
+    "contrast": 55
+   },
+   {
     "id": "K",
     "src": "Kitsu",
     "url": "https://media.kitsu.app/anime/47927/poster_image/05a7e335a45e47535bdd3e7a7a4ff053.jpg",
@@ -953,6 +1756,28 @@
     "kb": 54,
     "sharp": 198,
     "contrast": 80
+   },
+   {
+    "id": "M1",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/9/79716l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/9/79716.jpg",
+    "w": 318,
+    "h": 450,
+    "kb": 20,
+    "sharp": 355,
+    "contrast": 79
+   },
+   {
+    "id": "M2",
+    "src": "MAL",
+    "url": "https://cdn.myanimelist.net/images/anime/8/79717l.jpg",
+    "base": "https://cdn.myanimelist.net/images/anime/8/79717.jpg",
+    "w": 315,
+    "h": 450,
+    "kb": 22,
+    "sharp": 443,
+    "contrast": 70
    },
    {
     "id": "K",
