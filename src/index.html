@@ -2020,6 +2020,7 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .pv-pg.zm { overflow: hidden; }
 .pv-pg.zm img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
 .ch-vw.zm > .pv-main { overflow-x: hidden; touch-action: none; } /* gezoomt: kein Blättern, der Finger verschiebt das Bild */
+.ch-vw.hand > .pv-main { scroll-snap-type: none; } /* V553: gezoomt am Bildrand weiter gewischt – die Leiste folgt dem Finger, ohne bei jedem Schritt zurückzuschnappen */
 .pv-bot { flex: none; padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .chat.kbd .pv-bot { padding-bottom: 10px; }
 .pv-th { display: flex; gap: 6px; justify-content: center; padding: 2px; } .pv-th:empty { display: none; }
@@ -2697,7 +2698,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V552</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V553</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9216,7 +9217,7 @@ function chatBuild() {
   // Fotos vor dem Senden / Foto groß: wischen wechselt das Bild
   $("#pvMain").addEventListener("scroll", e => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== chatPvI && chatPvL[i]) { chatPvI = i; chatPvMark(); } }, { passive: true });
   let vwT = 0;
-  $("#vwMain").addEventListener("scroll", e => { const el = e.currentTarget; clearTimeout(vwT); vwT = setTimeout(() => { if (chatVwK) chatVwSet(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }, 90); }, { passive: true });
+  $("#vwMain").addEventListener("scroll", e => { const el = e.currentTarget; clearTimeout(vwT); vwT = setTimeout(() => { if (chatVwK && !(chatZm && chatZm.hand != null)) chatVwSet(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }, 90); }, { passive: true });
   // V472: Spulen – Finger auf der Leiste, das Video folgt (währenddessen angehalten, danach läuft es weiter)
   { const tr = $("#vwTr"); let g = null;
     const at = e => { const v = chatVwVid(); if (!v) return; const r = tr.getBoundingClientRect(), d = isFinite(v.duration) ? v.duration : 0; if (!d) return; const f = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))), t = f * d;
@@ -9232,6 +9233,7 @@ function chatBuild() {
   { const vw = $("#chatVw"), vm = $("#vwMain"); let s = null, g = null;
     vm.addEventListener("touchstart", e => {
       s = null; if (!$("#vwMn").hidden) { g = null; return; }
+      if (chatZm && chatZm.hf) chatZm.hf(); // V553: gleitet gerade zum Nachbarfoto – sofort fertig, dann gilt der neue Finger
       if (e.touches.length === 2) { g = chatZmPinch(e); return; }
       if (e.touches.length !== 1) return;
       if (chatZm) { g = chatZmPan(e.touches[0], e.timeStamp); return; } // gezoomt: der Finger verschiebt das Bild (kein Wegwischen, kein Blättern)
@@ -9264,7 +9266,8 @@ function chatBuild() {
     const zEnd = e => { if (!g) return false; g = chatZmEnd(g, e); return true; };
     vm.addEventListener("touchend", e => { if (!zEnd(e)) vEnd(true); }, { passive: true });
     vm.addEventListener("touchcancel", e => { if (!zEnd(e)) vEnd(false); }, { passive: true });
-    addEventListener("resize", () => { if (chatZm) chatZmDrop(); }); // Fenster ändert die Größe (z. B. gedreht): zurück auf „ganz zu sehen“
+    const zr = () => { const z = chatZm; if (!z) return; if (z.hf) z.hf(); if (chatZm !== z) return; if (Math.abs(z.pg.clientWidth - z.B.W) > .5) chatZmDrop(); else chatZmFit(z); }; // gedreht (andere Breite): zurück auf „ganz zu sehen“ · V553: nur andere Höhe (Safari blendet seine Leiste ein oder aus): Zoom bleibt
+    if (window.ResizeObserver) new ResizeObserver(zr).observe(vm); else addEventListener("resize", zr); // V553: misst die Fotoseite selbst – beim „resize“ des Fensters hatte sie ihre neue Höhe oft noch nicht
   }
   // Vom linken Rand nach rechts wischen = zurück (das Fenster folgt dem Finger, wie in WhatsApp)
   let eg = null;
@@ -11167,8 +11170,8 @@ function chatZmIn(pg, im) { // Zoom beginnt: Bild frei in die Seite stellen, Kn�
 }
 function chatZmDrop() { // sofort zurück auf „ganz zu sehen“; die Knöpfe kommen wieder, wenn sie vor dem Zoomen da waren
   const z = chatZm; if (!z) return; chatZm = null; cancelAnimationFrame(z.raf);
-  z.pg.classList.remove("zm"); z.im.style.transform = z.im.style.width = z.im.style.height = "";
-  const vw = $("#chatVw"); vw.classList.remove("zm"); if (!z.bare) vw.classList.remove("bare");
+  z.pg.classList.remove("zm"); z.im.style.transform = z.im.style.width = z.im.style.height = ""; z.hand = null; z.hf = null;
+  const vw = $("#chatVw"); vw.classList.remove("zm", "hand"); if (!z.bare) vw.classList.remove("bare");
 }
 function chatZmGo(z, to, ms) { // weich an die Zielstelle
   cancelAnimationFrame(z.raf); const fr = { s: z.s, x: z.x, y: z.y }, t0 = performance.now();
@@ -11183,10 +11186,10 @@ function chatZmSettle(z, fx, fy, vx, vy) {
   let sc = Math.max(1, Math.min(B.max, z.s)); if (sc < 1.04) sc = 1;
   let x = z.x, y = z.y;
   if (sc !== z.s && fx != null) { const qx = (fx - cx - z.x) / z.s, qy = (fy - cy - z.y) / z.s; x = fx - cx - sc * qx; y = fy - cy - sc * qy; }
-  x += (vx || 0) * 150; y += (vy || 0) * 150;
+  x += (vx || 0) * 325; y += (vy || 0) * 325; // V553: Schwung wie am iPhone (vorher 150 – das Bild blieb nach einem schnellen Wisch zu früh stehen)
   const [mx, my] = chatZmLim(z, sc); x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); if (sc === 1) x = y = 0;
   if (Math.abs(x - z.x) + Math.abs(y - z.y) + Math.abs(sc - z.s) * 200 < .5) { z.s = sc; z.x = x; z.y = y; if (sc === 1) chatZmDrop(); else chatZmRest(z); return; }
-  chatZmGo(z, { s: sc, x, y }, vx || vy ? 450 : 240);
+  const v = Math.hypot(vx || 0, vy || 0); chatZmGo(z, { s: sc, x, y }, v > .05 ? Math.max(260, Math.min(1000, 3 * Math.hypot(x - z.x, y - z.y) / v)) : 240); // mit Schwung: so lang, dass das Bild mit der Geschwindigkeit des Fingers weiterläuft und dann ausrollt
 }
 // zweimal tippen: an der getippten Stelle hinein (so weit, dass ein Querformat-Foto den Bildschirm füllt, mindestens 2,5-fach) – noch einmal: wieder ganz
 function chatZmDbl(pg, im, px, py) {
@@ -11198,6 +11201,7 @@ function chatZmDbl(pg, im, px, py) {
 }
 // zwei Finger liegen auf: Zoom-Geste vorbereiten (das Bild wird erst angefasst, wenn sich der Abstand wirklich ändert). Videos zoomen nicht.
 function chatZmPinch(e) {
+  if (chatZm && chatZm.hand != null) { $("#vwMain").scrollLeft = chatZm.hand * $("#vwMain").clientWidth; chatZm.hand = null; $("#chatVw").classList.remove("hand"); } // V553: zweiter Finger, während die Leiste schon verschoben war: zurück auf das Foto
   const vm = $("#vwMain"), pg = vm.children[Math.round(vm.scrollLeft / Math.max(1, vm.clientWidth))], im = pg && !pg.classList.contains("vd") ? pg.querySelector("img") : null;
   if (!im || !im.naturalWidth) return null;
   if (chatZm && chatZm.im !== im) chatZmDrop();
@@ -11221,8 +11225,8 @@ function chatZmMove(g, e) { // false = die Geste gehört schon dem Browser (er b
   const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0;
   if (!g.on) { if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return true; g.on = true; }
   if (e.cancelable) e.preventDefault();
-  const z = g.z, [mx, my] = chatZmLim(z, z.s), soft = (v, m) => v > m ? m + (v - m) * .35 : v < -m ? -m + (v + m) * .35 : v;
-  z.x = soft(g.zx + dx, mx); z.y = soft(g.zy + dy, my); chatZmPut(z);
+  const z = g.z, [mx, my] = chatZmLim(z, z.s), soft = (v, m) => v > m ? m + (v - m) * .35 : v < -m ? -m + (v + m) * .35 : v, x = g.zx + dx, ex = Math.max(-mx, Math.min(mx, x));
+  z.x = chatZmHand(z, x - ex) ? ex : soft(x, mx); z.y = soft(g.zy + dy, my); chatZmPut(z); // V553: über den Bildrand hinaus schiebt der Finger die Leiste (Nachbarfoto kommt herein); ohne Nachbarn wie bisher zäh
   g.pts.push([t.clientX, t.clientY, e.timeStamp]); if (g.pts.length > 6) g.pts.shift(); return true;
 }
 function chatZmEnd(g, e) { // gibt die Geste zurück, die weiterläuft – oder null
@@ -11238,7 +11242,32 @@ function chatZmEnd(g, e) { // gibt die Geste zurück, die weiterläuft – oder 
   if (n) return g;
   let vx = 0, vy = 0;
   if (g.on) { chatSup = Date.now(); const a = g.pts[0], b = g.pts[g.pts.length - 1], dt = b[2] - a[2]; if (e.type === "touchend" && dt > 0 && e.timeStamp - b[2] < 80) { vx = Math.max(-4, Math.min(4, (b[0] - a[0]) / dt)); vy = Math.max(-4, Math.min(4, (b[1] - a[1]) / dt)); } }
-  chatZmSettle(z, null, null, vx, vy); return null;
+  if (z.hand != null) chatZmHandEnd(z, vx); else chatZmSettle(z, null, null, vx, vy); return null;
+}
+// V553: gezoomt am Bildrand weiter wischen schiebt das Nachbarfoto herein – wie bei Signal und in „Fotos“ (vorher musste man erst herauszoomen).
+// z.hand = Foto, von dem aus geblättert wird; z.hf = beendet ein laufendes Hinübergleiten sofort. o = Überstand in px (+ = nach rechts gezogen, also zum vorigen Foto).
+function chatZmHand(z, o) { // true = die Leiste übernimmt den Überstand
+  const vm = $("#vwMain"), i = [...vm.children].indexOf(z.pg), j = o > 0 ? i - 1 : i + 1, ok = o !== 0 && j >= 0 && j < vm.children.length;
+  if (!ok && z.hand == null) return false;
+  if (z.hand == null) { z.hand = i; $("#chatVw").classList.add("hand"); }
+  vm.scrollLeft = i * vm.clientWidth - (ok ? o : 0); return ok;
+}
+// Finger los: schnell gewischt → in diese Richtung weiter, langsam → zum Foto, das mehr als halb zu sehen ist (wie beim normalen Blättern)
+function chatZmHandEnd(z, vx) {
+  const vm = $("#vwMain"), cw = vm.clientWidth, i = z.hand, from = vm.scrollLeft, off = from - i * cw; let j = i;
+  if (Math.abs(vx) > .25) { if (vx < 0 && off > 4) j = i + 1; else if (vx > 0 && off < -4) j = i - 1; } else if (Math.abs(off) > cw / 2) j = off > 0 ? i + 1 : i - 1;
+  j = Math.max(0, Math.min(vm.children.length - 1, j));
+  const to = j * cw, d = Math.abs(to - from), v = Math.abs(vx), ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : v > .25 ? Math.max(160, Math.min(380, 3 * d / v)) : 300, t0 = performance.now();
+  const fin = () => { cancelAnimationFrame(z.raf); z.raf = 0; z.hf = null; if (chatZm !== z) return; vm.scrollLeft = to; z.hand = null; $("#chatVw").classList.remove("hand"); if (j !== i) { chatZmDrop(); chatVwSet(j); } else chatZmSettle(z); }; // das alte Foto wird erst zurückgesetzt, wenn es ganz draußen ist
+  z.hf = fin; if (!ms || d < 1) { fin(); return; }
+  const step = now => { if (chatZm !== z) return; const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); if (k >= 1) { fin(); return; } vm.scrollLeft = from + (to - from) * e; z.raf = requestAnimationFrame(step); };
+  z.raf = requestAnimationFrame(step);
+}
+// V553: nur die Höhe der Seite hat sich geändert (Safari-Leiste): das Bild bleibt gleich groß und an seiner Stelle, statt auf „ganz zu sehen“ zurückzuspringen
+function chatZmFit(z) {
+  cancelAnimationFrame(z.raf); z.raf = 0; const o = z.B, n = chatZmBox(z.pg, z.im); if (Math.abs(n.H - o.H) < .5) return;
+  const sc = z.s * o.cw / n.cw; z.B = n; if (sc < 1.04) { chatZmDrop(); return; }
+  z.s = Math.min(n.max, sc); z.y += (o.H - n.H) / 2; const [mx, my] = chatZmLim(z, z.s); z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); chatZmRest(z);
 }
 // Tippen aufs große Foto: einmal = Knöpfe aus/ein, zweimal kurz hintereinander = zoomen. Deshalb wartet das einfache Tippen bei Fotos einen Moment
 // (wie bei Signal und in „Fotos“). Videos zoomen nicht, dort schaltet das Tippen wie bisher sofort.
