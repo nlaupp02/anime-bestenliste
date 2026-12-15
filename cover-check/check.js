@@ -16,7 +16,7 @@ const bigOf = u => u.includes("/cover/medium/") ? u.replace("/cover/medium/", "/
 const aidOf = u => (u.match(/anilistcdn\/media\/anime\/cover\/\w+\/(?:[a-z]+)?(\d+)-/) || [])[1];
 const UA = { "User-Agent": "anime-bestenliste cover-check (github.com/nlaupp02/anime-bestenliste)" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const FETCH = global.TEST_FETCH || fetch;
+const FETCH = global.TEST_FETCH || ((u, o = {}) => fetch(u, { ...o, signal: AbortSignal.timeout(20000) }));
 async function get(u, tries = 4) {
   let last;
   for (let i = 0; i < tries; i++) {
@@ -203,7 +203,12 @@ async function stageTr(list) {
     return { pe: "429" };
   };
   const okv = r => r.s === 200 && r.ps === "OK" && r.emb !== false && !r.age && r.de !== false;
-  const res = await pool(list, 4, async x => { const o = await oe(x.yt); const q = o.s === 200 ? await pl(x.yt) : {}; await sleep(150); return { ...x, ...o, ...q }; });
+  let done = 0; const t0 = Date.now(), prog = [];
+  const res = await pool(list, 6, async x => { const o = await oe(x.yt); const q = o.s === 200 ? await pl(x.yt) : {}; await sleep(100);
+    const rr = { ...x, ...o, ...q }; prog.push(rr);
+    if (++done % 50 === 0) { console.log("geprüft:", done, "/", list.length, Math.round((Date.now() - t0) / 1000) + " s", "Watch-Seite ohne Daten:", prog.filter(r => r.pe).length);
+      fs.writeFileSync(path.join(OUT, "tr-all.json"), JSON.stringify(prog.map(r => [r.t, r.yt, r.s, r.ps || "", r.emb, r.age ? 1 : 0, r.de, r.pe || "", r.ch2 || ""]))); }
+    return rr; });
   const unk = res.filter(r => r.s === 200 && r.pe), bad = res.filter(r => !okv(r) && !(r.s === 200 && r.pe)).slice(0, 80);
   console.log("ohne Daten (nicht geprüft):", unk.length);
   fs.writeFileSync(path.join(OUT, "tr-all.json"), JSON.stringify(res.map(r => [r.t, r.yt, r.s, r.ps || "", r.emb, r.age ? 1 : 0, r.de, r.pe || "", r.ch2 || ""])));

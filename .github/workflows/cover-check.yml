@@ -17,7 +17,9 @@ jobs:
           node-version: 20
       - run: cd cover-check && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null
       - run: node cover-check/check.js
+        timeout-minutes: 30
       - name: Ergebnis speichern
+        if: always()
         run: |
           git config user.name "cover-check"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
