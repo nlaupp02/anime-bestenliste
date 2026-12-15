@@ -167,14 +167,46 @@ async function stage3(fin) {
   console.log("Geprüft:", Object.keys(res).length, "Fehler:", bad.length); bad.forEach(b => console.log("  ", b));
 }
 
+// JSON-Objekt ab Position i (Klammern zählen, Zeichenketten beachten)
+function objFrom(h, i) {
+  let d = 0, inS = false, esc = false;
+  for (let k = i; k < h.length; k++) {
+    const c = h[k];
+    if (inS) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inS = false; continue; }
+    if (c === '"') inS = true; else if (c === "{") d++; else if (c === "}") { d--; if (d === 0) return h.slice(i, k + 1); }
+  }
+  throw new Error("Objekt nicht vollständig");
+}
 // Stufe TR (trailer.json): jeden Trailer bei YouTube prüfen (oEmbed: 200 = abspielbar eingebettet, 401 = privat/Einbetten aus, 404 = gelöscht);
 // für kaputte: aktuellen AniList-Trailer und YouTube-Suche als Ersatz, jeweils wieder geprüft, mit Vorschaubild
 async function stageTr(list) {
   const dir = path.join(OUT, "tr"); fs.mkdirSync(dir, { recursive: true });
   const BR = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept-Language": "de-DE,de;q=0.9,en;q=0.8" };
   const oe = async id => { try { const r = await FETCH(`https://www.youtube.com/oembed?url=${encodeURIComponent("https://www.youtube.com/watch?v=" + id)}&format=json`, { headers: BR }); if (r.ok) { const j = await r.json(); return { s: 200, title: j.title, ch: j.author_name }; } return { s: r.status }; } catch (e) { return { s: 0, err: e.message }; } };
-  const res = await pool(list, 8, async x => ({ ...x, ...(await oe(x.yt)) }));
-  const bad = res.filter(r => r.s !== 200);
+  // Wiedergabe-Prüfung wie im eingebetteten Spieler: Watch-Seite lesen (playabilityStatus, playableInEmbed, Altersgrenze, Länder).
+  // oEmbed allein reicht nicht: Videos mit Altersgrenze oder Ländersperre melden dort 200, spielen eingebettet in Deutschland aber nicht.
+  const COOK = { ...BR, Cookie: "CONSENT=YES+cb; SOCS=CAI" };
+  const pl = async id => {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await FETCH(`https://www.youtube.com/watch?v=${id}&hl=de&gl=DE&has_verified=0`, { headers: COOK });
+        if (r.status === 429) { await sleep(5000 * (i + 1)); continue; }
+        const h = await r.text(); const a = h.indexOf("var ytInitialPlayerResponse = ");
+        if (a < 0) return { pe: "keine Daten (" + r.status + ")" };
+        const j = JSON.parse(objFrom(h, a + 30));
+        const ps = j.playabilityStatus || {}, mf = (j.microformat || {}).playerMicroformatRenderer || {};
+        const age = ps.status === "LOGIN_REQUIRED" || /age|Alter/i.test(ps.reason || "") || mf.isFamilySafe === false;
+        const ac = mf.availableCountries, de = Array.isArray(ac) && ac.length ? ac.includes("DE") : null;
+        return { ps: ps.status, emb: ps.playableInEmbed, age, de, why: ps.reason || "", len: mf.lengthSeconds, ch2: mf.ownerChannelName };
+      } catch (e) { await sleep(2000); if (i === 2) return { pe: e.message }; }
+    }
+    return { pe: "429" };
+  };
+  const okv = r => r.s === 200 && r.ps === "OK" && r.emb !== false && !r.age && r.de !== false;
+  const res = await pool(list, 4, async x => { const o = await oe(x.yt); const q = o.s === 200 ? await pl(x.yt) : {}; await sleep(150); return { ...x, ...o, ...q }; });
+  const unk = res.filter(r => r.s === 200 && r.pe), bad = res.filter(r => !okv(r) && !(r.s === 200 && r.pe)).slice(0, 80);
+  console.log("ohne Daten (nicht geprüft):", unk.length);
+  fs.writeFileSync(path.join(OUT, "tr-all.json"), JSON.stringify(res.map(r => [r.t, r.yt, r.s, r.ps || "", r.emb, r.age ? 1 : 0, r.de, r.pe || "", r.ch2 || ""])));
   console.log("Trailer:", res.length, "kaputt:", bad.length, JSON.stringify(bad.reduce((a, r) => (a[r.s] = (a[r.s] || 0) + 1, a), {})));
   // AniList: Titel und aktueller Trailer
   const ids = [...new Set(bad.map(r => r.aid).filter(Boolean))].map(Number), meta = {};
@@ -195,14 +227,14 @@ async function stageTr(list) {
     } catch (e) { r.searchErr = e.message; }
     r.q2 = q;
     for (const c of r.cands) {
-      Object.assign(c, await oe(c.id));
+      Object.assign(c, await oe(c.id)); if (c.s === 200) Object.assign(c, await pl(c.id)); c.ok = okv(c);
       try { const b = await get(`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`); fs.writeFileSync(path.join(dir, c.id + ".jpg"), b); c.img = c.id + ".jpg"; } catch (e) {}
       await sleep(150);
     }
     await sleep(800);
   }
-  fs.writeFileSync(path.join(OUT, "tr-result.json"), JSON.stringify({ all: res.map(({ cands, ...r }) => r).filter(r => r.s === 200).length, bad }, null, 1));
-  bad.forEach(r => console.log("  ", r.s, r.t, "|", r.cands.filter(c => c.s === 200).length, "Ersatz"));
+  fs.writeFileSync(path.join(OUT, "tr-result.json"), JSON.stringify({ all: res.map(({ cands, ...r }) => r).filter(r => okv(r)).length, bad }, null, 1));
+  bad.forEach(r => console.log("  ", r.s, r.ps, r.emb, r.age ? "Alter" : "", r.de === false ? "nicht DE" : "", r.t, "|", r.cands.filter(c => c.ok).length, "Ersatz"));
 }
 
 // Stufe MISC (misc.json): Firebase-Dateien bei Google mit der npm-Fassung vergleichen; prüfen, ob Domains schon vergeben sind (DNS)
