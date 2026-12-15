@@ -2710,7 +2710,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V561</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V562</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9408,7 +9408,6 @@ function chatBuild() {
     const pr = t.closest("[data-pref]");
     if (pr) { const k = pr.dataset.pref; chatPf[k] = !chatPf[k]; store(KEY_CPREF, chatPf); pr.setAttribute("aria-checked", String(chatPf[k])); chatRender(); chatBadges(); return; }
     if (t.closest("[data-supin]")) { chatSuGo("pin"); chatSuFocus(); return; }
-    if (t.closest("[data-supush]")) { chatBellTap().then(() => { const b = $("#chatSu [data-supush]"); if (b) b.setAttribute("aria-checked", String(chatBellSt() === "on")); }); return; }
     if (t.closest("#suBellOn")) { const b = $("#suBellOn"); b.disabled = true; chatBellTap().then(chatSuFin); return; } // beim Einrichten: einschalten (das iPhone fragt dabei nach der Erlaubnis), dann weiter zum Chat
     if (t.closest("#suBellNo")) { chatSuFin(); return; }
     if (t.closest("[data-cipf]")) { chatOv.style.zIndex = 39; frListOv.classList.add("under"); frShow(chatUid); return; } // der Chat rückt so lange eine Ebene nach hinten: Profil, Titel, Erfolge und Rückfragen liegen wie sonst darüber
@@ -10117,7 +10116,8 @@ function chatSuRender() {
   }
   if (s.mode === "info") {
     el.className = "su info";
-    el.innerHTML = hd + about + `<div class="su-set">${chatBellCan() ? `<button type="button" class="su-sw" data-supush role="switch" aria-checked="${chatBellSt() === "on"}"><span>Mitteilungen</span><i aria-hidden="true"></i></button>` : ""}<button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
+    // V562: Der Schalter „Mitteilungen“ steht nur noch im Konto (er war hier doppelt – derselbe Schalter)
+    el.innerHTML = hd + about + `<div class="su-set"><button type="button" data-supin><span>PIN ändern</span><em aria-hidden="true">›</em></button></div>`;
     return;
   }
   const ch = s.mode === "pin" || s.mode === "restore";
