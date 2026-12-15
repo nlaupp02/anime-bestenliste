@@ -1730,6 +1730,14 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-st { display: block; font-style: normal; } .ch-st:empty { display: none; }
 .ch-ck { width: 19px; height: 12px; display: block; flex: none; }
 .ch-b.pic .ch-t { --ck: #262626; } /* gelesen auf Fotos: der Haken im gefüllten Kreis dunkel statt in Blasenfarbe */
+/* V558: nur Emojis – groß, ohne Blase; Zeit und Haken darunter auf der festen Fläche wie die Tages-Hinweise, eine Reaktion links daneben */
+.ch-b.emo { background: none; padding: 0; max-width: none; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; row-gap: 1px; }
+.ch-b.emo .ch-x { grid-column: 1 / -1; justify-self: start; white-space: nowrap; font-size: 52px; line-height: 1.22; letter-spacing: 1px; }
+.ch-b.emo.e2 .ch-x { font-size: 44px; } .ch-b.emo.e3 .ch-x { font-size: 38px; }
+.ch-b.emo.r .ch-x { justify-self: end; }
+.ch-b.emo .ch-t { grid-column: 2; grid-row: 2; justify-self: end; float: none; top: 0; margin: 0; padding: 3px 8px; border-radius: 11px; background: var(--cpill); color: var(--cpill-t); opacity: 1; --ck: var(--cpill); }
+.ch-b.emo .ch-rx { grid-column: 1; grid-row: 2; justify-self: start; position: static; margin-right: 6px; }
+.ch-m.hasrx:has(.ch-b.emo) { margin-bottom: 0; }
 /* Gelöscht */
 .ch-b.del { background: none; border: 1.5px solid var(--line); color: var(--muted); display: flex; align-items: center; gap: 7px; padding-bottom: 8px; }
 .ch-b.del > svg { width: 16px; height: 16px; flex: none; }
@@ -2701,7 +2709,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V557</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V558</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9830,6 +9838,15 @@ function chatLp(x) {
   }
   return "";
 }
+// V558: Nur Emojis (1 bis 3, sonst nichts) → groß und ohne Blase, wie bei WhatsApp, Signal und iMessage. Mit Zitat oder Text bleibt es eine normale Blase.
+var chatEmoSeg = null;
+function chatEmo(x) {
+  x = String(x || "").replace(/\s+/g, "");
+  if (!x || x.length > 48 || !/^[\p{Extended_Pictographic}\p{Emoji_Component}\u200D\uFE0F\u20E3]+$/u.test(x)) return 0;
+  let g;
+  try { chatEmoSeg = chatEmoSeg || new Intl.Segmenter("de", { granularity: "grapheme" }); g = [...chatEmoSeg.segment(x)].map(s => s.segment); } catch (e) { return 0; }
+  return g.length <= 3 && g.every(s => /\p{Emoji_Presentation}|\uFE0F|\p{Emoji_Modifier}|\p{Regional_Indicator}|\u20E3/u.test(s) && /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(s)) ? g.length : 0;
+}
 function chatMsgHTML(m, f) {
   const I = CHAT_IC, mine = m.from === "me", r = mine ? "r" : "l";
   const meta = `<span class="ch-t">${m.ed && !m.del ? `<i class="ch-ed">Bearbeitet</i>` : ""}${chatFxS.has(m.k) && !m.del ? `<i class="ch-pi">${I.pin}</i>` : ""}<time data-at="${m.at}"></time>${mine && !m.del ? `<i class="ch-st"></i>` : ""}</span>`;
@@ -9851,6 +9868,8 @@ function chatMsgHTML(m, f) {
     return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u)} data-ik="c${it.id}" alt="" decoding="sync" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
   }
   if (m.t === "file") return `<div class="ch-b ${r}">${q}<div class="ch-f" role="button" tabindex="0" data-fl>${chatFileIc(m.f.n)}<span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s)}</small></span></div>${txt}${meta}${rx}</div>`;
+  const em = !m.re && chatEmo(m.x);
+  if (em) return `<div class="ch-b ${r} emo e${em}"><span class="ch-x">${esc(m.x.replace(/\s+/g, ""))}</span>${meta}${rx}</div>`;
   const lp = chatLp(m.x);
   return `<div class="ch-b ${r}${lp ? " lpw" : ""}">${q}${lp}${txt}${meta}${rx}</div>`;
 }
@@ -10468,20 +10487,37 @@ function chatBanHide(now) {
 // Der Ton läuft nur kurz an und wird gleich wieder pausiert: solange eine Seite Ton offen hält, schaltet das iPhone die Tastenklicks ab.
 var chatAC = null, chatACT = 0;
 function chatACOff() { try { if (chatAC && chatAC.state === "running") chatAC.suspend(); } catch (e) {} }
-function chatSnd(kind) { // "in": eine Nachricht kommt im offenen Chat an (zwei Töne nach unten, leiser); sonst: gesendet
+function chatSnd(kind) { // "in": eine Nachricht kommt im offenen Chat an (zwei Töne nach unten, leiser); "nt": Nachricht aus einem anderen Chat (zwei helle Töne); sonst: gesendet
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {} // mischt sich mit Musik, Stumm-Schalter gilt
+    if (kind !== "prime") try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {} // mischt sich mit Musik, Stumm-Schalter gilt (V558: nicht schon beim Freischalten)
     if (!chatAC) chatAC = new AC();
     clearTimeout(chatACT);
     if (chatAC.state !== "running") chatAC.resume();
     if (kind === "prime") { chatACT = setTimeout(chatACOff, 80); return; } // nur freischalten: das iPhone erlaubt Ton erst nach einem Tipp
+    if (kind === "nt") { // V558: wie der In-App-Ton bei WhatsApp – zwei kurze, helle Töne nach oben, leise
+      chatACT = setTimeout(chatACOff, 520);
+      const t0 = chatAC.currentTime + .01;
+      [[880, 0], [1318.5, .11]].forEach(([fq, d]) => { const g = chatAC.createGain(), o = chatAC.createOscillator(), t = t0 + d; o.type = "sine"; o.frequency.setValueAtTime(fq, t); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g); g.connect(chatAC.destination); o.start(t); o.stop(t + .22); });
+      return;
+    }
     chatACT = setTimeout(chatACOff, 450);
     const inn = kind === "in", t = chatAC.currentTime + .01, g = chatAC.createGain(), o = chatAC.createOscillator();
     o.type = "sine"; o.frequency.setValueAtTime(inn ? 740 : 620, t); o.frequency.exponentialRampToValueAtTime(inn ? 520 : 990, t + (inn ? .11 : .09));
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(inn ? .055 : .08, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + (inn ? .2 : .17));
     o.connect(g); g.connect(chatAC.destination); o.start(t); o.stop(t + (inn ? .22 : .19));
   } catch (e) {}
+}
+// V558: Ton freischalten schon beim ersten Tipp irgendwo in der App (vorher erst, wenn ein Chat offen war) – sonst bliebe der Ton
+// für Nachrichten in der Chat-Liste stumm, bis man einmal einen Chat geöffnet hat
+document.addEventListener("pointerup", () => setTimeout(() => chatSnd("prime"), 700), { passive: true, once: true });
+// V558: Nachricht oder Reaktion aus einem Chat, der gerade nicht offen ist – wie bei WhatsApp:
+// steht man in der Chat-Liste, kein Banner (die Liste zeigt die Nachricht schon, der Chat rutscht nach oben), nur ein leiser Ton;
+// sonst überall Banner und Ton. Reaktionen zeigt die Liste nicht, die bekommen dort trotzdem das Banner. Stumme Chats prüft der Aufrufer.
+var chatListSeen = () => state.view === "chats" && document.visibilityState === "visible" && !document.querySelector(".ov:not([hidden]):not(.rankup), .ws-ov:not([hidden])");
+function chatAlert(f, text, rx) {
+  if (rx || !chatListSeen()) chatBan(f, text);
+  if (document.visibilityState === "visible") chatSnd("nt");
 }
 function chatSend(t, x, extra, to) { // to: V469 – Tipp von einer Titelkarte aus, ohne dass der Chat offen ist
   const uid = to || chatUid; if (!uid) return;
@@ -11341,7 +11377,7 @@ function chatDemoReply(uid, m) {
     const c = chatConv(uid), r = { k: "r" + chatNow().toString(36) + chatRnd(), from: uid, t: "txt", x: pick(A[m.t] || A.txt), at: chatNow() };
     c.m.push(r);
     if (chatUid === uid) { c.rMe = chatNow(); const near = chatNear(); chatSave(); chatRender(); chatSnd("in"); if (!near) { const dn = $("#chatDn"); dn.hidden = false; dn.querySelector("i").hidden = false; } }
-    else { chatSave(); if (!chatMuted(uid)) chatBan(f, chatBody(r)); }
+    else { chatSave(); if (!chatMuted(uid)) chatAlert(f, chatBody(r)); }
     chatBadges();
   });
 }
@@ -11579,12 +11615,12 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
-    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatAlert(f, r.x, 1); } // Reaktion: Leiste oben (V558: mit leisem Ton, auch in der Chat-Liste), wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
       if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
-      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); } // stumm: keine Leiste, kein Ton
+      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatAlert(f, chatBody(m)); } // V558: Chat-Liste nur leiser Ton, sonst Leiste und Ton (chatAlert); stumm: keine Leiste, kein Ton
     }
     touch(uid, 1); // V540: nur das Ende – hat ein Paket eine ältere Nachricht geändert, hat apply das mit segOld gemeldet
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }

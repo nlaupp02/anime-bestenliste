@@ -231,12 +231,12 @@ var chatNet = (() => {
   // nach neuen Paketen: Haken setzen, zeichnen, sichern
   function done(uid, neu, fresh, live) {
     const c = chatConv(uid), f = chatFriends().find(x => x.uid === uid), open = isOpen(uid);
-    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatBan(f, r.x); } // Reaktion: Leiste oben, wenn der Chat gerade nicht offen ist
+    if (rxNote) { const r = rxNote; rxNote = null; if (live && f && r.uid === uid && !(open && visible()) && !chatMuted(uid)) chatAlert(f, r.x, 1); } // Reaktion: Leiste oben (V558: mit leisem Ton, auch in der Chat-Liste), wenn der Chat gerade nicht offen ist
     if (fresh) c.rMe = chatNow();                                         // neues Gerät: der alte Verlauf gilt als gelesen
     if (neu) {
       mark(uid, "dl");
       if (open && visible()) { c.rMe = chatNow(); mark(uid, "rd"); if (live && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatSnd("in"); } } // leiser Ton, wenn im offenen Chat etwas ankommt
-      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatBan(f, chatBody(m)); } // stumm: keine Leiste, kein Ton
+      else if (live && f && !chatMuted(uid)) { const m = chatLast(uid); if (m && m.from === uid) chatAlert(f, chatBody(m)); } // V558: Chat-Liste nur leiser Ton, sonst Leiste und Ton (chatAlert); stumm: keine Leiste, kein Ton
     }
     touch(uid, 1); // V540: nur das Ende – hat ein Paket eine ältere Nachricht geändert, hat apply das mit segOld gemeldet
     if (open) { const near = chatNear(); chatRender(); if (neu && !near) { const dn = $("#chatDn"); if (dn) { dn.hidden = false; const i = dn.querySelector("i"); if (i) i.hidden = false; } } }
