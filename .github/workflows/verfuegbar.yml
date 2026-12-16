@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Kurztest mit 15 Titeln (nur im Testzweig)
+        if: github.ref != 'refs/heads/main'
+        run: node tools/verfuegbar.js 15
       - name: Bei JustWatch Deutschland nachsehen
         run: node tools/verfuegbar.js
         env:
