@@ -55,7 +55,7 @@ async function bump() {
 // geholt; ist sie nicht innerhalb von 1,5 s ganz da (schwaches Netz, Keller, Funkloch, GitHub gerade beim Hochladen), startet die
 // gespeicherte Kopie sofort und die neue Fassung wird im Hintergrund für den nächsten Start gespeichert. Vorher blieb der Bildschirm
 // so lange dunkel, bis über 300 KB angekommen waren (erst dann erscheint das Startbild), oder die App lud gar nicht.
-// Andere Dateien (Bilder, news.json, Chat) gehen wie bisher direkt übers Netz.
+// Andere Dateien (news.json, Chat, Bilder außer den Covern – siehe V569 unten) gehen wie bisher direkt übers Netz.
 const SHELL = "app-shell-1", WAIT = 1500;
 const shellKey = () => new URL("./", self.registration.scope).href;
 async function shellFetch(req) {
@@ -72,8 +72,37 @@ async function shellFetch(req) {
   net.catch(() => {}); // läuft im Hintergrund weiter und speichert die neue Fassung
   return old;
 }
+// V569: Cover-Speicher. Cover (AniList, MyAnimeList, Kitsu) bleiben dauerhaft auf dem Gerät, unabhängig vom Zwischenspeicher, den das iPhone
+// bei wenig Platz oder nach einiger Zeit leert. Liegt ein Cover hier, kommt es sofort – auch ohne Netz (Keller, Funkloch). Sonst wie bisher
+// übers Netz, und es wird für das nächste Mal abgelegt. Höchstens COVER_MAX Bilder; darüber fliegen die zuerst abgelegten wieder raus.
+const COVERS = "covers-1", COVER_MAX = 1000;
+const isCover = u => (u.hostname === "s4.anilist.co" && u.pathname.startsWith("/file/anilistcdn/media/anime/cover/")) || (u.hostname === "cdn.myanimelist.net" && u.pathname.startsWith("/images/anime/")) || (u.hostname === "media.kitsu.app" && u.pathname.startsWith("/anime/"));
+const coverNoCors = new Set(); // Seiten, die das Holen mit CORS nicht erlauben: dort gleich wie bisher (ohne Speicher), statt jedes Mal zweimal zu fragen
+let coverTrimT = 0;
+async function coverTrim() {
+  try { const c = await caches.open(COVERS), k = await c.keys(); for (let i = 0; i < k.length - COVER_MAX; i++) await c.delete(k[i]); } catch (e) {}
+}
+async function coverFetch(req) {
+  let c = null, corsErr = false; const host = new URL(req.url).hostname;
+  try { c = await caches.open(COVERS); const hit = await c.match(req.url); if (hit) return hit; } catch (e) {}
+  if (!coverNoCors.has(host)) try {
+    // mit CORS holen (beide Seiten erlauben das): so ist die Antwort lesbar, wird normal gespeichert und belegt nur ihre echte Größe
+    const res = await fetch(req.url, { mode: "cors", credentials: "omit" });
+    if (res && res.ok) {
+      if (c) c.put(req.url, res.clone()).then(() => { clearTimeout(coverTrimT); coverTrimT = setTimeout(coverTrim, 4000); }).catch(() => {});
+      return res;
+    }
+  } catch (e) { corsErr = true; }
+  const r2 = await fetch(req); // klappt das nicht: genau wie bisher
+  if (corsErr && r2) coverNoCors.add(host); // ohne CORS kam es an – also lag es an CORS, nicht am Netz
+  return r2;
+}
 self.addEventListener("fetch", e => {
   const r = e.request;
+  if (r.method === "GET" && r.destination === "image") { // V569: Cover
+    let cu = null; try { cu = new URL(r.url); } catch (x) {}
+    if (cu && isCover(cu)) { e.respondWith(coverFetch(r)); return; }
+  }
   if (r.method !== "GET" || r.mode !== "navigate") return;
   let u; try { u = new URL(r.url); } catch (x) { return; }
   if (u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
