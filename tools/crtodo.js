@@ -13,6 +13,8 @@ const news = JSON.parse(fs.readFileSync(path.join(ROOT, "news.json"), "utf8"));
 const NOT_CR = ["Tokyo Revengers", "JoJo's Bizarre Adventure"];
 // V503: Titel, die es nur auf Netflix gibt (NF_ONLY in src/index.html), bekommen die Netflix-Zeit (Tabelle NF_TIME)
 let NF_ONLY = []; { const m = src.match(/const NF_ONLY = new Set\((\[[\s\S]*?\])\);/); if (m) NF_ONLY = JSON.parse(m[1]); }
+// V565: Titel nur auf Prime Video (PV_ONLY) haben keine Uhrzeiten-Tabelle – wie NOT_CR behandeln
+let PV_ONLY = []; { const m = src.match(/const PV_ONLY = new Set\((\[[\s\S]*?\])\);/); if (m) PV_ONLY = JSON.parse(m[1]); }
 
 const cut = (start, end) => {
   const a = src.indexOf(start); if (a < 0) throw new Error("nicht gefunden: " + start);
@@ -34,7 +36,7 @@ const names = {}, plat = {};
 for (const [k, ids] of Object.entries(news.w)) for (const r of ids) {
   const id = Math.abs(r); (names[id] = names[id] || []).push(k);
 }
-for (const id of Object.keys(names)) { const ks = names[id].filter(k => !NOT_CR.includes(k)); plat[id] = !ks.length ? "" : ks.some(k => !NF_ONLY.includes(k)) ? "cr" : "nf"; }
+for (const id of Object.keys(names)) { const ks = names[id].filter(k => !NOT_CR.includes(k) && !PV_ONLY.includes(k)); plat[id] = !ks.length ? "" : ks.some(k => !NF_ONLY.includes(k)) ? "cr" : "nf"; }
 for (const id of Object.keys(NF_TIME)) if (!plat[id]) plat[id] = "nf";
 const title = id => (names[id] || ["?"]).join(" / ");
 const tbl = id => plat[id] === "nf" ? NF_TIME : CR_TIME, tag = id => plat[id] === "nf" ? " [Netflix → NF_TIME]" : " [Crunchyroll → CR_TIME]";
