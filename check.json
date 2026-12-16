@@ -1,6 +1,6 @@
 {
- "t": 1797431343,
- "serien": 638,
+ "t": 1797462377,
+ "serien": 654,
  "auto": [
   {
    "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
@@ -26,6 +26,11 @@
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Reincarnated as a Sword",
+   "text": "12 Folgen",
+   "grund": "Staffel bei AniList beendet (12 Folgen)"
   }
  ]
 }
