@@ -1,0 +1,43 @@
+# Prüft einmal im Monat, ob die Titel der Liste noch auf Crunchyroll, Netflix bzw. Prime Video in Deutschland laufen
+# (über JustWatch Deutschland, ohne KI). Ergebnis: verfuegbar.json. Die App ändert diese Prüfung nicht:
+# Die Montagsprüfung (Claude) prüft die Funde mit einer zweiten Quelle nach und nimmt bestätigte Titel aus der Liste.
+name: Verfügbarkeit prüfen
+on:
+  schedule:
+    # Am 1. jedes Monats um 01:41 Uhr Weltzeit (in Deutschland 02:41 Uhr im Winter)
+    - cron: "41 1 1 * *"
+  workflow_dispatch:
+  push:
+    branches: [verfuegbar-test]
+permissions:
+  contents: write
+concurrency:
+  group: verfuegbar
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bei JustWatch Deutschland nachsehen
+        run: node tools/verfuegbar.js
+        env:
+          ZEIGE_OHNE: "1"
+      - name: Ergebnis zeigen
+        if: always()
+        run: cat verfuegbar.json || true
+      - name: Speichern
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "verfuegbar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verfuegbar.json tools/jw-ids.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Verfügbarkeit: Stand $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi

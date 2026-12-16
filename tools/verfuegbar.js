@@ -1,0 +1,155 @@
+// Monatliche Prüfung (GitHub, ohne KI): Laufen die Titel der Liste noch auf ihrer Plattform in Deutschland?
+// Fragt JustWatch Deutschland, ob es für jeden Titel noch ein Abo-Angebot bei Crunchyroll, Netflix bzw. Prime Video gibt,
+// und schreibt das Ergebnis nach verfuegbar.json. Es ändert nichts an der App: Die Montagsprüfung (Claude) prüft die
+// Funde mit einer zweiten Quelle nach und nimmt bestätigte Titel aus der Liste.
+//
+// Zuordnung: Ein JustWatch-Eintrag gehört sicher zu einem Titel, wenn eines seiner Angebote genau unseren Link enthält
+// (Crunchyroll-Serien-ID, Netflix-Nummer oder Prime-Video-gti). Diese Zuordnung wird in tools/jw-ids.json gemerkt, damit
+// ein Titel auch dann noch gefunden wird, wenn er von allen Plattformen verschwunden ist.
+//
+// Aufruf im Repo-Ordner: node tools/verfuegbar.js           (alle Titel)
+//                        node tools/verfuegbar.js 20        (nur die ersten 20, zum Testen)
+//                        node tools/verfuegbar.js offline   (nur zählen, ohne Internet)
+// Nur Node 20, keine Pakete nötig.
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, "..");
+const src = fs.readFileSync(path.join(ROOT, "src", "index.html"), "utf8");
+const IDS_FILE = path.join(__dirname, "jw-ids.json"), OUT = path.join(ROOT, "verfuegbar.json");
+
+const cut = (start, end) => {
+  const a = src.indexOf(start); if (a < 0) throw new Error("nicht gefunden: " + start);
+  const b = src.indexOf(end, a + start.length); if (b < 0) throw new Error("Ende nicht gefunden: " + start);
+  return src.slice(a, b + end.length);
+};
+const val = (start, end, name) => new Function(cut(start, end) + ";return " + name)();
+const DATA = val("const DATA = [", "\n];", "DATA"), EXTRA = val("const EXTRA = [", "\n];", "EXTRA");
+const CR = val("const CR = {", "\n};", "CR");
+const NF = JSON.parse(src.match(/const NF = (\{.*\});/)[1]), PV = JSON.parse(src.match(/const PV = (\{.*\});/)[1]);
+const NF_ONLY = new Set(JSON.parse(src.match(/const NF_ONLY = new Set\((\[[\s\S]*?\])\);/)[1]));
+const PV_ONLY = new Set(JSON.parse(src.match(/const PV_ONLY = new Set\((\[[\s\S]*?\])\);/)[1]));
+const NAME = { cr: "Crunchyroll", nf: "Netflix", pv: "Prime Video" };
+
+// Titel der Liste mit den Plattformen, auf denen die App sie anbietet, und unserem Link je Plattform
+const titles = [...DATA, ...EXTRA].map(d => {
+  const key = d[0], p = {};
+  if (!NF_ONLY.has(key) && !PV_ONLY.has(key)) { const m = String(CR[key] || d[13] || "").match(/\b(G[A-Z0-9]{5,})\b/); p.cr = m ? m[1] : ""; }
+  if (NF[key]) p.nf = String(NF[key]);
+  if (PV[key]) p.pv = String(PV[key]).toLowerCase();
+  return { key, cr: d[12] || key, film: d[1] === "F", p };
+});
+
+// Welche Plattform ein Angebot ist und ob es im Abo läuft (kein Kauf, keine Leihe, keine Amazon-Zusatzkanäle)
+const ABO = new Set(["FLATRATE", "FLATRATE_AND_BUY", "ADS", "FREE"]);
+const platOf = o => {
+  if (!o || !ABO.has(o.monetizationType)) return "";
+  const u = String(o.standardWebURL || "").toLowerCase(), n = String((o.package && o.package.clearName) || "");
+  if (/channel/i.test(n)) return "";
+  if (u.includes("crunchyroll.com")) return "cr";
+  if (u.includes("netflix.com")) return "nf";
+  if (/^amazon prime video/i.test(n)) return "pv";
+  return "";
+};
+const linkHit = (pl, o, id) => {
+  if (!id) return false;
+  const u = String(o.standardWebURL || "");
+  if (pl === "cr") return u.toUpperCase().includes(id);
+  if (pl === "nf") { const m = u.match(/netflix\.com\/(?:[a-z-]+\/)?title\/(\d+)/i); return !!m && m[1] === id; }
+  if (pl === "pv") return u.toLowerCase().includes(id);
+  return false;
+};
+const norm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+
+// JustWatch: öffentliche GraphQL-Schnittstelle, die auch justwatch.com selbst benutzt. Ehrliche Kennung, ruhiges Tempo.
+const API = "https://apis.justwatch.com/graphql";
+const UA = "anime-bestenliste-verfuegbarkeit/1.0 (+https://github.com/nlaupp02/anime-bestenliste)";
+const F = `id objectType content(country: $c, language: $l) { title originalReleaseYear } offers(country: $c, platform: WEB) { monetizationType standardWebURL package { packageId clearName } }`;
+const FRAG = `fragment M on Movie { ${F} } fragment S on Show { ${F} }`, V = { c: "DE", l: "de" };
+const sleep = ms => process.env.SCHNELL ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+let calls = 0, fails = 0, lastErr = "";
+async function gql(query, variables) {
+  for (let i = 0; i < 4; i++) {
+    calls++;
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "user-agent": UA }, body: JSON.stringify({ query, variables }) });
+      if (r.status === 429 || r.status >= 500) { lastErr = "HTTP " + r.status; await sleep(4000 * (i + 1)); continue; }
+      const j = await r.json();
+      if (!r.ok || (j.errors && !j.data)) { lastErr = "HTTP " + r.status + " " + JSON.stringify(j.errors || j).slice(0, 300); break; }
+      return j.data;
+    } catch (e) { lastErr = String(e && e.message || e); await sleep(3000 * (i + 1)); }
+  }
+  fails++; return null;
+}
+const search = async q => {
+  const d = await gql(`query($q: String!, $c: Country!, $l: Language!) { popularTitles(country: $c, first: 6, filter: { searchQuery: $q }) { edges { node { ...M ...S } } } } ${FRAG}`, { q, ...V });
+  return d && d.popularTitles ? d.popularTitles.edges.map(e => e.node).filter(n => n && n.id) : null;
+};
+const byIds = async ids => {
+  const d = await gql(`query($c: Country!, $l: Language!) { ${ids.map((id, i) => `n${i}: node(id: ${JSON.stringify(id)}) { ...M ...S }`).join(" ")} } ${FRAG}`, V);
+  if (!d) return null;
+  const out = {}; ids.forEach((id, i) => { if (d["n" + i]) out[id] = d["n" + i]; }); return out;
+};
+
+(async () => {
+  const arg = process.argv[2] || "", limit = /^\d+$/.test(arg) ? +arg : 0;
+  const list = limit ? titles.slice(0, limit) : titles;
+  const want = { cr: 0, nf: 0, pv: 0, crOhneId: 0 };
+  for (const t of list) for (const [pl, id] of Object.entries(t.p)) { want[pl]++; if (!id) want.crOhneId++; }
+  if (arg === "offline") { console.log(list.length + " Titel, Plattformen:", want); return; }
+
+  let ids = {}; try { ids = JSON.parse(fs.readFileSync(IDS_FILE, "utf8")); } catch (e) {}
+  const node = {}; // Titel → JustWatch-Eintrag
+
+  // 1. Bekannte Zuordnungen in Gruppen zu 25 abfragen
+  const known = list.filter(t => ids[t.key]);
+  for (let i = 0; i < known.length; i += 25) {
+    const part = known.slice(i, i + 25), res = await byIds(part.map(t => ids[t.key]));
+    if (res) for (const t of part) if (res[ids[t.key]]) node[t.key] = { n: res[ids[t.key]], how: "id" };
+    await sleep(700);
+  }
+  // 2. Übrige Titel suchen (deutscher und englischer Name); sicher zugeordnet nur über unseren Link
+  for (const t of list) {
+    if (node[t.key]) continue;
+    const cands = [];
+    for (const q of [...new Set([t.key, t.cr])]) { const r = await search(q); if (r) cands.push(...r); await sleep(450); }
+    const sure = cands.find(n => (n.offers || []).some(o => { const pl = platOf(o); return pl && t.p[pl] !== undefined && linkHit(pl, o, t.p[pl]); }));
+    if (sure) { node[t.key] = { n: sure, how: "link" }; ids[t.key] = sure.id; continue; }
+    const names = new Set([norm(t.key), norm(t.cr)]), type = t.film ? "MOVIE" : "SHOW";
+    const same = cands.filter(n => n.objectType === type && n.content && names.has(norm(n.content.title)));
+    if (same.length === 1) node[t.key] = { n: same[0], how: "titel" };
+  }
+
+  // 3. Auswerten
+  const weg = [], link = [], ohne = [];
+  for (const t of list) {
+    const x = node[t.key];
+    if (!x) { ohne.push(t.key); continue; }
+    const offers = (x.n.offers || []).map(o => ({ o, pl: platOf(o) })).filter(y => y.pl);
+    for (const [pl, id] of Object.entries(t.p)) {
+      const on = offers.filter(y => y.pl === pl);
+      if (!on.length) {
+        // Nur über den Namen gefunden und gar keine Plattform passt: zu unsicher, nicht melden
+        if (x.how === "titel" && !Object.keys(t.p).some(q => offers.some(y => y.pl === q))) { ohne.push(t.key); break; }
+        weg.push({ k: t.key, p: pl, grund: `bei JustWatch kein ${NAME[pl]}-Angebot im Abo mehr` + (x.how === "titel" ? " (nur über den Namen zugeordnet)" : "") });
+      } else if (id && !on.some(y => linkHit(pl, y.o, id))) {
+        link.push({ k: t.key, p: pl, grund: `${NAME[pl]} hat den Titel, aber unter einem anderen Link: ${on[0].o.standardWebURL}` });
+      }
+    }
+  }
+
+  const tooMany = calls && fails / calls > 0.2;
+  const out = {
+    stand: new Date().toISOString().slice(0, 10),
+    geprueft: list.length, zugeordnet: list.length - ohne.length,
+    weg, link, ohne,
+    fehler: tooMany ? `JustWatch hat ${fails} von ${calls} Anfragen nicht beantwortet (zuletzt: ${lastErr})` : ""
+  };
+  if (!limit) fs.writeFileSync(IDS_FILE, JSON.stringify(Object.fromEntries(Object.entries(ids).sort((a, b) => a[0].localeCompare(b[0]))), null, 0).replace(/,"/g, ',\n"') + "\n");
+  // Ein abgebrochener Lauf überschreibt das letzte gute Ergebnis nicht, nur den Fehler
+  if (tooMany) { let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) {} out.weg = old.weg || []; out.link = old.link || []; out.ohne = old.ohne || []; out.stand = old.stand || out.stand; }
+  if (!limit) fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+  console.log(`Geprüft: ${out.geprueft}, zugeordnet: ${out.zugeordnet}, weg: ${weg.length}, anderer Link: ${link.length}, ohne Zuordnung: ${ohne.length}, Anfragen: ${calls}, Fehler: ${fails}`);
+  for (const w of weg) console.log("WEG  ", w.k, "–", w.grund);
+  for (const w of link) console.log("LINK ", w.k, "–", w.grund);
+  if (process.env.ZEIGE_OHNE) console.log("OHNE ", ohne.join(" | "));
+  if (out.fehler) { console.log("FEHLER", out.fehler); process.exitCode = 1; }
+})();
