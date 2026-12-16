@@ -2501,10 +2501,37 @@ html:not(.app) #shelfOv.pk { padding-bottom: 40px; }
 }
 @supports not (container-type: inline-size) { @media (max-width: 500px) { .has-tr .btn.cr .crl, .has-tr .btn.cr .crv { display: none; } } }
 /* Trailer-Fenster */
-.tr-card { position: relative; width: 100%; max-width: 640px; display: grid; gap: 12px; animation: cardIn .2s ease-out; }
+/* V567: neues Trailer-Fenster – Kopf mit Cover, Wertung und Infos, verschwommenes Cover als Hintergrund,
+   Knöpfe zum Ansehen, Merken und Teilen, eigenes Ende statt der YouTube-Vorschläge. Wischen nach unten schließt. */
+.tr-card { position: relative; z-index: 1; width: 100%; max-width: 640px; display: grid; gap: 14px; animation: cardIn .2s ease-out; }
+.tr-bd { position: absolute; inset: -60px; background: center / cover no-repeat; filter: blur(46px) saturate(1.35); opacity: .38; pointer-events: none; transition: background-image .3s; }
+.tr-hd { display: flex; align-items: center; gap: 13px; min-width: 0; touch-action: pan-y; }
+.tr-cv { width: 48px; height: 68px; border-radius: 8px; overflow: hidden; flex: none; background: var(--chip); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.tr-cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tr-hx { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.tr-hd .tr-ttl { text-align: left; font-size: 19px; }
+.tr-mt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); }
+.tr-mt .rt { font-family: var(--f-display); border-radius: 999px; padding: 1px 9px; font-size: 13px; border: 1.5px solid var(--hanko); color: var(--hanko); background: var(--hanko-soft); }
+.tr-mt .rt.top { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.tr-mt .rt.low { border-color: var(--muted); color: var(--muted); background: none; }
+.tr-mt .de { color: var(--ok); font-weight: 700; } .tr-mt .teil { color: var(--warn); font-weight: 700; }
+.tr-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(232, 234, 243, .22); background: rgba(255, 255, 255, .08); color: var(--ink); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tr-x svg { width: 18px; height: 18px; } .tr-x:active { opacity: .7; }
+.tr-act.foot { margin-top: 0; justify-content: flex-start; }
+.tr-act .btn.save { margin-left: auto; }
+.tr-end { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: rgba(8, 9, 16, .88); }
+.tr-end b { font-size: 16px; }
+.tr-end .eb { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tr-end button { font: inherit; font-size: 14.5px; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--ink); background: none; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.tr-end button svg { width: 15px; height: 15px; }
+/* Handy quer: nur noch das Video, so groß es geht */
+@media (orientation: landscape) and (max-height: 520px) {
+  #trOv .tr-hd, #trOv .tr-act { display: none; }
+  #trOv .tr-card { max-width: calc((100dvh - 32px) * 16 / 9); gap: 0; }
+}
 .tr-vid { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); }
 .tr-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
-#trOv .ov-bg { background: rgba(4, 5, 12, .96); }
+#trOv .ov-bg { background: #05060D; } /* V567: ganz deckend – dahinter liegt nur noch das verschwommene Cover */
 /* Spieler unsichtbar bereithalten (er braucht dafür seine echte Größe, deshalb nicht display: none) */
 #trOv[hidden].pre { display: grid; visibility: hidden; pointer-events: none; animation: none; }
 .tr-ttl { font-family: var(--f-display); font-weight: 400; font-size: 18px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
@@ -2711,7 +2738,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V566</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V567</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2885,7 +2912,12 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
 </div>
 <div class="ov" id="trOv" hidden>
   <div class="ov-bg" data-close></div>
-  <div class="tr-card" role="dialog" aria-modal="true" aria-label="Trailer"><b class="tr-ttl" id="trTtl"></b><div class="tr-vid" id="trVid"></div><button type="button" class="ov-btn" data-close>Schließen</button></div>
+  <div class="tr-bd" id="trBd" aria-hidden="true"></div>
+  <div class="tr-card" role="dialog" aria-modal="true" aria-labelledby="trTtl">
+    <div class="tr-hd" id="trHd"><span class="tr-cv" id="trCv"></span><span class="tr-hx"><b class="tr-ttl" id="trTtl"></b><small class="tr-mt" id="trMt"></small></span><button type="button" class="tr-x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="tr-vid" id="trVid"></div>
+    <div class="tr-act foot" id="trAct"></div>
+  </div>
 </div>
 <div class="ov" id="seenAsk" hidden>
   <div class="ov-bg" data-close></div>
@@ -5414,7 +5446,7 @@ function ytPre() {
           // V555: Video privat, gelöscht oder nicht einbettbar → eigener Hinweis mit YouTube-Suche statt der YouTube-Meldung
           onError: () => trErr(),
           // Untertitel ausschalten, sobald das Video läuft (der Spieler merkt sich sonst, dass sie einmal an waren)
-          onStateChange: e => { if (e && e.data === 1) { try { ytP.unloadModule("captions"); ytP.setOption("captions", "track", {}); } catch (er) {} } } } });
+          onStateChange: e => { if (e && e.data === 1) { trEndOff(); try { ytP.unloadModule("captions"); ytP.setOption("captions", "track", {}); } catch (er) {} } if (e && e.data === 0) trEnd(); } } });
     } catch (e) { ytApi = false; }
   };
   if (window.YT && YT.Player) { window.onYouTubeIframeAPIReady(); return; } // Schnittstelle ist schon da (zweiter Versuch): gleich den Spieler bauen
@@ -5424,7 +5456,7 @@ function ytPre() {
 // noch nicht lief – das traf auch jede Werbung vor dem Trailer (die zählt für den Spieler nicht als „läuft“), der Ton war dann weg.
 // Lässt das iPhone den Start einmal nicht zu, zeigt YouTube seinen Abspiel-Knopf; ein Tipp darauf startet mit Ton.
 function ytStart(id) {
-  trErrOff();
+  trErrOff(); trEndOff();
   try { ytP.unMute(); ytP.loadVideoById(id); } catch (e) {}
 }
 // V555: Spielt YouTube den Trailer nicht ab (privat, gelöscht, Einbetten verboten), liegt dieser Hinweis über dem Spieler. Ein Tipp sucht auf YouTube.
@@ -5437,15 +5469,37 @@ function trErr() {
 }
 // V469: Fenster, die aus einer Titelkarte im Chat aufgehen (Trailer, Tipp an Freunde, „Nicht gesehen?“), liegen sonst hinter dem Chat – jetzt immer ganz oben
 function ovTop(el) { el.style.zIndex = Math.max(40, ...[...document.querySelectorAll(".ov:not([hidden])")].filter(o => o !== el).map(o => +getComputedStyle(o).zIndex || 0)) + 1; }
+// V567: Kopf (Cover, Titel, Wertung, Infos), Hintergrund und Knöpfe für den Trailer
+function trFill(key) {
+  trKey = key;
+  const it = items.find(x => x.key === key), c = it ? coverOf(it) : "";
+  $("#trTtl").textContent = it ? it.title : key;
+  $("#trCv").innerHTML = c ? `<img${coverAttrs(c)} alt="" decoding="async" draggable="false">` : "";
+  $("#trBd").style.backgroundImage = c ? `url("${String(c).replace(/"/g, "%22")}")` : "none";
+  const y = (REL[key] || "").slice(0, 4);
+  $("#trMt").innerHTML = it ? [`<span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>`, y && `<span>${y}</span>`, `<span>${esc(it.len)}</span>`,
+    it.dub === "de" || it.dub === "teil" ? `<span class="${it.dub}">${DUB[it.dub]}</span>` : it.dub === "sub" ? "<span>Untertitel</span>" : ""].filter(Boolean).join("") : "";
+  const sv = it && saved.has(it.id), sn = it && seen.has(it.id);
+  $("#trAct").innerHTML = it ? `${pfBtns(it)}<button type="button" class="btn shr" data-id="${it.id}" data-act="share" aria-label="Teilen">${ICON.share}</button>` +
+    (sn ? `<button type="button" class="btn seen" data-id="${it.id}" aria-pressed="true" disabled>${ICON.seen}<span class="bt">Gesehen</span></button>`
+        : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${sv}">${ICON.save}<span class="bt">${sv ? "Gemerkt" : "Merken"}</span></button>`) : "";
+}
+const trExt = yt => `<a class="tr-ext" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener"><span class="trp">${V_PLAY}</span><b>Trailer auf YouTube öffnen</b><small>Im Artifact lässt sich das Video nicht einbetten. In der echten App läuft es direkt hier.</small></a>`;
+// Eigenes Ende statt der YouTube-Vorschläge: nochmal ansehen
+const trEndOff = () => { const x = $("#trVid .tr-end"); if (x) x.remove(); };
+function trEnd() {
+  if (trOv.hidden) return; trEndOff();
+  $("#trVid").insertAdjacentHTML("beforeend", `<div class="tr-end"><b>Trailer zu Ende</b><span class="eb"><button type="button" data-tre="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nochmal</button></span></div>`);
+}
 function trOpen(key) {
   const yt = TRAILER[key]; if (!yt || !trOv.hidden) return false;
   ovTop(trOv);
+  trFill(key);
   if (!REAL_HOST) {
-    $("#trVid").innerHTML = `<a class="tr-ext" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener"><span class="trp">${V_PLAY}</span><b>Trailer auf YouTube öffnen</b><small>Im Artifact lässt sich das Video nicht einbetten. In der echten App läuft es direkt hier.</small></a>`;
+    $("#trVid").innerHTML = trExt(yt);
     trOv.hidden = false; return true;
   }
-  trKey = key; trErrOff();
-  const it = items.find(x => x.key === key); $("#trTtl").textContent = it ? it.title : "";
+  trErrOff(); trEndOff();
   clearTimeout(ytStopT);
   trOv.classList.remove("pre"); trOv.hidden = false;
   store(KEY_TRUSED, 1);
@@ -5457,7 +5511,7 @@ function trOpen(key) {
 let ytStopT = 0;
 function trClose() {
   if (trOv.hidden) return;
-  ytWant = ""; clearTimeout(ytOffT);
+  ytWant = ""; clearTimeout(ytOffT); trEndOff();
   trOv.hidden = true;
   if (REAL_HOST && ytP) {
     trOv.classList.add("pre");
@@ -5471,7 +5525,18 @@ function trClose() {
   } else $("#trVid").innerHTML = "";
 }
 if (REAL_HOST && load(KEY_TRUSED, 0)) setTimeout(ytPre, 3500);
-trOv.addEventListener("click", e => { if (e.target.closest("[data-close]")) trClose(); });
+trOv.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) { trClose(); return; }
+  if (e.target.closest("[data-tre]")) { trEndOff(); try { ytP.seekTo(0, true); ytP.playVideo(); } catch (er) {} return; }
+  const b = e.target.closest("#trAct button[data-act]"); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === "watch") { pfOpen(id); return; }
+  if (act === "share") { trClose(); tipOrShare(id); return; } // das Teilen-Fenster braucht den Platz, der Trailer geht dafür zu
+  if (act === "save") { const on = !saved.has(id); if (setMark(id, "save", on) === false) return;
+    b.setAttribute("aria-pressed", String(on)); b.innerHTML = ICON.save + `<span class="bt">${on ? "Gemerkt" : "Merken"}</span>`; if (on) toast("Gemerkt"); }
+});
+// Wischen nach unten schließt (wie die anderen Fenster; am Kopf – auf dem Video fängt YouTube die Finger ab)
+sheetDrag(trOv.querySelector(".tr-card"), { grab: ".tr-hd", close: trClose, bg: () => trOv.querySelector(".ov-bg") });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !trOv.hidden) { e.stopPropagation(); trClose(); } }, true);
 
 // --- Tipp des Tages (nur im Reiter Alle, ohne Suche und Filter) ---
