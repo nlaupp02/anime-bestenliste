@@ -208,7 +208,11 @@ var chatNet = (() => {
     if (ev.t === "rx") { const m = find(ev.r); if (m && !m.del) { segOld(uid, m); m.rx = m.rx || {}; const had = m.rx[from]; if (CHAT_EMO.includes(ev.e)) m.rx[from] = ev.e; else delete m.rx[from];
       if (!mine && seq && m.from === "me" && m.rx[from] && m.rx[from] !== had) rxNote = { uid, x: chatRxText(m.rx[from], chatBody(m, true)) }; } // der Freund hat auf eine eigene Nachricht reagiert: oben anzeigen (siehe done)
       return 0; }
-    if (ev.t === "d") { const m = find(ev.r); if (m && m.from === from && !m.del) { segOld(uid, m); chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1; } return 0; }
+    if (ev.t === "d") { // V563: „für alle löschen“ nur bis 24 Stunden nach dem Senden (wie bei Signal; ältere Versionen schicken keine Zeit mit). Zitate in Antworten darauf werden mit geleert.
+      const m = find(ev.r), ts = +ev.ts || 0;
+      if (m && m.from === from && !m.del && (!ts || ts - (m.ts || m.at) <= 864e5 + 6e5)) { segOld(uid, m); chatDrop(m); ["im", "f", "re", "rx", "id", "ed", "eAt", "es"].forEach(k => delete m[k]); m.t = "txt"; m.x = ""; m.del = 1;
+        chatReGone(chatConv(uid), ev.r); if (chatUid === uid && chatDraft.re === ev.r) { chatDraft.re = ""; chatDraftRender(); } }
+      return 0; }
     if (ev.t === "ed") { // bearbeitet: nur die eigene Textnachricht des Absenders, bis 24 Stunden nach dem Senden, höchstens zehnmal. Eine ältere Fassung überschreibt nie eine neuere (auch das eigene Echo nicht).
       const m = find(ev.r), x = typeof ev.x === "string" ? ev.x.slice(0, 4000) : "", ts = Math.min(+ev.ts || now, now + 6e5);
       if (m && m.from === from && !m.del && m.t === "txt" && x.trim() && ts > (m.eAt || 0) && ts - (m.ts || m.at) <= 864e5 + 6e5 && (m.ed || 0) < 10) { segOld(uid, m); m.x = x; m.ed = Math.min(10, Math.max((m.ed || 0) + 1, Math.floor(+ev.n) || 0)); m.eAt = ts; }
