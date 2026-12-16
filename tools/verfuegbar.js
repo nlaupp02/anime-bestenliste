@@ -23,7 +23,7 @@ const cut = (start, end) => {
 };
 const val = (start, end, name) => new Function(cut(start, end) + ";return " + name)();
 const DATA = val("const DATA = [", "\n];", "DATA"), EXTRA = val("const EXTRA = [", "\n];", "EXTRA");
-const CR = val("const CR = {", "\n};", "CR");
+const CR = val("const CR = {", "\n};", "CR"), DE_TITLE = val("const DE_TITLE = {", "};", "DE_TITLE");
 const NF = JSON.parse(src.match(/const NF = (\{.*\});/)[1]), PV = JSON.parse(src.match(/const PV = (\{.*\});/)[1]);
 const NF_ONLY = new Set(JSON.parse(src.match(/const NF_ONLY = new Set\((\[[\s\S]*?\])\);/)[1]));
 const PV_ONLY = new Set(JSON.parse(src.match(/const PV_ONLY = new Set\((\[[\s\S]*?\])\);/)[1]));
@@ -35,7 +35,8 @@ const titles = [...DATA, ...EXTRA].map(d => {
   if (!NF_ONLY.has(key) && !PV_ONLY.has(key)) { const m = String(CR[key] || d[13] || "").match(/\b(G[A-Z0-9]{5,})\b/); p.cr = m ? m[1] : ""; }
   if (NF[key]) p.nf = String(NF[key]);
   if (PV[key]) p.pv = String(PV[key]).toLowerCase();
-  return { key, cr: d[12] || key, film: d[1] === "F", p };
+  const names = [key, d[12], DE_TITLE[key], ...key.split(" – ")].filter(Boolean);
+  return { key, cr: d[12] || key, names, film: d[1] === "F", p };
 });
 
 // Welche Plattform ein Angebot ist und ob es im Abo läuft (kein Kauf, keine Leihe, keine Amazon-Zusatzkanäle)
@@ -52,7 +53,7 @@ const platOf = o => {
 const linkHit = (pl, o, id) => {
   if (!id) return false;
   const u = String(o.standardWebURL || "");
-  if (pl === "cr") return u.toUpperCase().includes(id);
+  if (pl === "cr") return false; // JustWatch verlinkt bei Crunchyroll nur einzelne Folgen (/watch/…), nie die Serie
   if (pl === "nf") { const m = u.match(/netflix\.com\/(?:[a-z-]+\/)?title\/(\d+)/i); return !!m && m[1] === id; }
   if (pl === "pv") return u.toLowerCase().includes(id);
   return false;
@@ -62,7 +63,7 @@ const norm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, 
 // JustWatch: öffentliche GraphQL-Schnittstelle, die auch justwatch.com selbst benutzt. Ehrliche Kennung, ruhiges Tempo.
 const API = "https://apis.justwatch.com/graphql";
 const UA = "anime-bestenliste-verfuegbarkeit/1.0 (+https://github.com/nlaupp02/anime-bestenliste)";
-const F = `id objectType content(country: $c, language: $l) { title originalReleaseYear } offers(country: $c, platform: WEB) { monetizationType standardWebURL package { packageId clearName } }`;
+const F = `id objectType content(country: $c, language: $l) { title originalTitle originalReleaseYear } offers(country: $c, platform: WEB) { monetizationType standardWebURL package { packageId clearName } }`;
 const FRAG = `fragment M on Movie { ${F} } fragment S on Show { ${F} }`, V = { c: "DE", l: "de" };
 const sleep = ms => process.env.SCHNELL ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
 let calls = 0, fails = 0, lastErr = "";
@@ -113,9 +114,17 @@ const byIds = async ids => {
     for (const q of [...new Set([t.key, t.cr])]) { const r = await search(q); if (r) cands.push(...r); await sleep(450); }
     const sure = cands.find(n => (n.offers || []).some(o => { const pl = platOf(o); return pl && t.p[pl] !== undefined && linkHit(pl, o, t.p[pl]); }));
     if (sure) { node[t.key] = { n: sure, how: "link" }; ids[t.key] = sure.id; continue; }
-    const names = new Set([norm(t.key), norm(t.cr)]), type = t.film ? "MOVIE" : "SHOW";
-    const same = cands.filter(n => n.objectType === type && n.content && names.has(norm(n.content.title)));
-    if (same.length === 1) node[t.key] = { n: same[0], how: "titel" };
+    // Sonst über den Namen: gleicher Name (deutsch, englisch oder Originaltitel) und gleiche Art (Serie/Film).
+    // Kommt dabei kein gleicher Name vor, zählt ein Name, der so anfängt (z. B. „Code Geass“ → „Code Geass: Lelouch …“),
+    // aber nur mit einem Angebot auf einer unserer Plattformen.
+    const ns = t.names.map(norm).filter(x => x.length > 1), type = t.film ? "MOVIE" : "SHOW";
+    const tn = n => n.content ? [norm(n.content.title), norm(n.content.originalTitle)] : [];
+    const onOurs = n => (n.offers || []).some(o => { const pl = platOf(o); return pl && t.p[pl] !== undefined; });
+    const uniq = [...new Map(cands.filter(n => n.objectType === type).map(n => [n.id, n])).values()];
+    const exact = uniq.filter(n => tn(n).some(x => ns.includes(x)));
+    const pre = uniq.filter(n => onOurs(n) && tn(n).some(x => ns.some(v => x.startsWith(v + " "))));
+    const hit = exact.find(onOurs) || (exact.length === 1 ? exact[0] : null) || pre[0];
+    if (hit) { node[t.key] = { n: hit, how: exact.includes(hit) ? "titel" : "anfang" }; if (onOurs(hit)) ids[t.key] = hit.id; }
   }
 
   // 3. Auswerten
@@ -128,9 +137,9 @@ const byIds = async ids => {
       const on = offers.filter(y => y.pl === pl);
       if (!on.length) {
         // Nur über den Namen gefunden und gar keine Plattform passt: zu unsicher, nicht melden
-        if (x.how === "titel" && !Object.keys(t.p).some(q => offers.some(y => y.pl === q))) { ohne.push(t.key); break; }
-        weg.push({ k: t.key, p: pl, grund: `bei JustWatch kein ${NAME[pl]}-Angebot im Abo mehr` + (x.how === "titel" ? " (nur über den Namen zugeordnet)" : "") });
-      } else if (id && !on.some(y => linkHit(pl, y.o, id))) {
+        if (x.how === "anfang" && !Object.keys(t.p).some(q => offers.some(y => y.pl === q))) { ohne.push(t.key); break; }
+        weg.push({ k: t.key, p: pl, grund: `bei JustWatch kein ${NAME[pl]}-Angebot im Abo mehr` + (x.how === "titel" && !ids[t.key] ? " (nur über den Namen zugeordnet)" : "") });
+      } else if (id && pl !== "cr" && !on.some(y => linkHit(pl, y.o, id))) {
         link.push({ k: t.key, p: pl, grund: `${NAME[pl]} hat den Titel, aber unter einem anderen Link: ${on[0].o.standardWebURL}` });
       }
     }
