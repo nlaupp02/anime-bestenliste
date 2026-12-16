@@ -1,7 +1,14 @@
 // Sicherheit: ein böswilliger „Freund“ schickt präparierte Pakete an Nicos App. Nichts davon darf ausgeführt, eingeschleust oder für Nico zerstörerisch sein.
-const { Miniflare } = require('/home/claude/chat-test/chat/node_modules/miniflare');
+const path = require('path'), fs = require('fs'), http = require('http');
+const REPO = path.resolve(__dirname, '../..'); process.chdir(path.join(REPO, 'chat')); // miniflare startet nur aus dem chat-Ordner sauber
+const { Miniflare } = require(path.join(REPO, 'chat/node_modules/miniflare'));
+// Die App selbst (index.html aus dem Repo, unter /chat.html) – vorher musste dafür ein eigener Server laufen
+const APP_TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const appSrv = http.createServer((q, r) => { const u = q.url.split('?')[0]; const f = path.join(REPO, u === '/chat.html' || u === '/' ? 'index.html' : decodeURIComponent(u));
+  if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': APP_TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(8765, '127.0.0.1');
 const pw = require('/opt/npm-tools/node_modules/playwright'), crypto = require('crypto');
-const E2E = require('/home/claude/chat-test/chat/client/e2e.js');
+const E2E = require(path.join(REPO, 'chat/client/e2e.js'));
 const URL_APP = 'http://127.0.0.1:8765/chat.html', SRV = 'http://127.0.0.1:8799';
 const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
@@ -9,7 +16,7 @@ const b64u = b => Buffer.from(b).toString('base64url');
 const token = sub => { const now = Math.floor(Date.now() / 1000), h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' })), c = b64u(JSON.stringify({ iss: 'https://securetoken.google.com/anime-bestenliste', aud: 'anime-bestenliste', sub, iat: now - 5, exp: now + 3600 })); return h + '.' + c + '.' + b64u(crypto.sign('RSA-SHA256', Buffer.from(h + '.' + c), privateKey)); };
 let fails = 0; const ok = (c, t) => { if (!c) { fails++; console.log('  ✗ ' + t); } else if (process.env.V) console.log('  ✓ ' + t); };
 (async () => {
-  const mf = new Miniflare({ modules: true, scriptPath: '/home/claude/chat-test/chat/worker/worker.js', compatibilityDate: '2025-09-01', host: '127.0.0.1', port: 8799,
+  const mf = new Miniflare({ modules: true, scriptPath: REPO + '/chat/worker/worker.js', compatibilityDate: '2025-09-01', host: '127.0.0.1', port: 8799,
     durableObjects: { ROOM: { className: 'Room', useSQLite: true }, USER: { className: 'User', useSQLite: true }, QUOTA: { className: 'Quota', useSQLite: true }, FILES: { className: 'Files', useSQLite: true } },
     bindings: { FB_PROJECT: 'anime-bestenliste', ORIGINS: 'https://nlaupp02.github.io', FB_JWKS_JSON: JSON.stringify({ keys: [jwk] }), PASS_FROM: '99999999999999' } });
   await mf.ready;
@@ -78,14 +85,15 @@ let fails = 0; const ok = (c, t) => { if (!c) { fails++; console.log('  ✗ ' + 
     // 7 Hinweis (Toast) und Freundesliste bei geschlossenem Chat: Text mit HTML bleibt Text
     await p.evaluate(() => chatClose(true)); await p.waitForTimeout(300);
     await post({ i: E2E.id(), t: 'm', ts: Date.now(), x: X });
-    ok(await W(() => !document.querySelector('#toast').hidden && /img src=x/.test(document.querySelector('#toast').textContent)), 'Hinweis zeigt den Text als Text');
+    // seit der Nachrichten-Leiste oben (chatBan) kommt der Hinweis dort statt unten als kleiner Hinweis (#toast)
+    ok(await W(() => { const b = document.querySelector('#chatBan'); return !!b && !b.hidden && /img src=x/.test(b.textContent) && !b.querySelector('img[src="x"]'); }), 'Hinweis (Leiste oben) zeigt den Text als Text');
     ok(await p.evaluate(() => !window.__xss && !document.querySelector('#toast img, #toast script')), 'Hinweis: nichts eingeschleust (auch nicht über den Namen des Freundes)');
     await p.evaluate(() => { state.view = 'seen'; frListOpen && frListOpen(); }).catch(() => {});
     await p.waitForTimeout(500);
     ok(await p.evaluate(() => !window.__xss && !document.querySelector('#frList img[src="x"]')), 'Freundesliste: Vorschau-Text und Name nicht eingeschleust');
     ok(!errs.length, 'keine Fehler und keine Dialoge in der Seite: ' + errs.slice(0, 3).join(' | '));
   } catch (e) { fails++; console.log('ABBRUCH: ' + String(e.message).split('\n')[0]); }
-  await br.close(); await mf.dispose();
+  await br.close(); await mf.dispose(); appSrv.close();
   console.log(fails ? fails + ' FEHLER' : 'ALLES OK · Sicherheit: präparierte Pakete');
   process.exit(fails ? 1 : 0);
 })();
