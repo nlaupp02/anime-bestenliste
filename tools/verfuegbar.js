@@ -61,7 +61,7 @@ const linkHit = (pl, o, id) => {
 const norm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
 
 // JustWatch: öffentliche GraphQL-Schnittstelle, die auch justwatch.com selbst benutzt. Ehrliche Kennung, ruhiges Tempo.
-const API = "https://apis.justwatch.com/graphql";
+const API = process.env.JW_API || "https://apis.justwatch.com/graphql";
 const UA = "anime-bestenliste-verfuegbarkeit/1.0 (+https://github.com/nlaupp02/anime-bestenliste)";
 const F = `id objectType content(country: $c, language: $l) { title originalTitle originalReleaseYear } offers(country: $c, platform: WEB) { monetizationType standardWebURL package { packageId clearName } }`;
 const FRAG = `fragment M on Movie { ${F} } fragment S on Show { ${F} }`, V = { c: "DE", l: "de" };
@@ -71,7 +71,8 @@ async function gql(query, variables) {
   for (let i = 0; i < 4; i++) {
     calls++;
     try {
-      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "user-agent": UA }, body: JSON.stringify({ query, variables }) });
+      // Höchstens 20 Sekunden pro Anfrage: Ohne Grenze kann eine hängende Antwort den ganzen Lauf blockieren
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "user-agent": UA }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(20000) });
       if (r.status === 429 || r.status >= 500) { lastErr = "HTTP " + r.status; await sleep(4000 * (i + 1)); continue; }
       const j = await r.json();
       if (!r.ok || (j.errors && !j.data)) { lastErr = "HTTP " + r.status + " " + JSON.stringify(j.errors || j).slice(0, 300); break; }
@@ -99,10 +100,16 @@ const byIds = async ids => {
 
   let ids = {}; try { ids = JSON.parse(fs.readFileSync(IDS_FILE, "utf8")); } catch (e) {}
   const node = {}; // Titel → JustWatch-Eintrag
+  // Zeitgrenze für den ganzen Lauf: Antwortet JustWatch sehr langsam, wird nach 30 Minuten nicht weiter gefragt, damit
+  // das Ergebnis und die gemerkten Zuordnungen trotzdem gespeichert werden (die übrigen Titel kommen beim nächsten Lauf dran).
+  const T0 = Date.now(), BUDGET = (process.env.BUDGET_MIN !== undefined ? +process.env.BUDGET_MIN : 30) * 60e3, offen = [];
+  const late = () => Date.now() - T0 > BUDGET;
+  let done = 0;
 
   // 1. Bekannte Zuordnungen in Gruppen zu 25 abfragen
   const known = list.filter(t => ids[t.key]);
   for (let i = 0; i < known.length; i += 25) {
+    if (late()) break;
     const part = known.slice(i, i + 25), res = await byIds(part.map(t => ids[t.key]));
     if (res) for (const t of part) if (res[ids[t.key]]) node[t.key] = { n: res[ids[t.key]], how: "id" };
     await sleep(700);
@@ -110,6 +117,8 @@ const byIds = async ids => {
   // 2. Übrige Titel suchen (deutscher und englischer Name); sicher zugeordnet nur über unseren Link
   for (const t of list) {
     if (node[t.key]) continue;
+    if (late()) { offen.push(t.key); continue; }
+    if (++done % 100 === 0) console.log(`… ${done} Titel gesucht, ${calls} Anfragen, ${fails} ohne Antwort`);
     const cands = [];
     for (const q of [...new Set([t.key, t.cr])]) { const r = await search(q); if (r) cands.push(...r); await sleep(450); }
     const sure = cands.find(n => (n.offers || []).some(o => { const pl = platOf(o); return pl && t.p[pl] !== undefined && linkHit(pl, o, t.p[pl]); }));
@@ -131,6 +140,7 @@ const byIds = async ids => {
   const weg = [], link = [], ohne = [];
   for (const t of list) {
     const x = node[t.key];
+    if (offen.includes(t.key)) continue;
     if (!x) { ohne.push(t.key); continue; }
     const offers = (x.n.offers || []).map(o => ({ o, pl: platOf(o) })).filter(y => y.pl);
     for (const [pl, id] of Object.entries(t.p)) {
@@ -145,17 +155,18 @@ const byIds = async ids => {
     }
   }
 
-  const tooMany = calls && fails / calls > 0.2;
+  const tooMany = (calls && fails / calls > 0.2) || offen.length > list.length * 0.2;
   const out = {
     stand: new Date().toISOString().slice(0, 10),
-    geprueft: list.length, zugeordnet: list.length - ohne.length,
-    weg, link, ohne,
-    fehler: tooMany ? `JustWatch hat ${fails} von ${calls} Anfragen nicht beantwortet (zuletzt: ${lastErr})` : ""
+    geprueft: list.length - offen.length, zugeordnet: list.length - offen.length - ohne.length,
+    weg, link, ohne, offen: offen.length,
+    fehler: !tooMany ? "" : offen.length > list.length * 0.2 ? `JustWatch hat zu langsam geantwortet: ${offen.length} Titel nicht geprüft (${fails} von ${calls} Anfragen ohne Antwort${lastErr ? ", zuletzt: " + lastErr : ""})` : `JustWatch hat ${fails} von ${calls} Anfragen nicht beantwortet (zuletzt: ${lastErr})`
   };
   if (!limit) fs.writeFileSync(IDS_FILE, JSON.stringify(Object.fromEntries(Object.entries(ids).sort((a, b) => a[0].localeCompare(b[0]))), null, 0).replace(/,"/g, ',\n"') + "\n");
   // Ein abgebrochener Lauf überschreibt das letzte gute Ergebnis nicht, nur den Fehler
   if (tooMany) { let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) {} out.weg = old.weg || []; out.link = old.link || []; out.ohne = old.ohne || []; out.stand = old.stand || out.stand; }
   if (!limit) fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+  console.log(`Nicht geprüft (Zeitgrenze): ${offen.length}`);
   console.log(`Geprüft: ${out.geprueft}, zugeordnet: ${out.zugeordnet}, weg: ${weg.length}, anderer Link: ${link.length}, ohne Zuordnung: ${ohne.length}, Anfragen: ${calls}, Fehler: ${fails}`);
   for (const w of weg) console.log("WEG  ", w.k, "–", w.grund);
   for (const w of link) console.log("LINK ", w.k, "–", w.grund);

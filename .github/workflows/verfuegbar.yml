@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "verfuegbar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add verfuegbar.json tools/jw-ids.json
+          for f in verfuegbar.json tools/jw-ids.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Verfügbarkeit: Stand $(date -u +%F)"
             git pull --rebase
