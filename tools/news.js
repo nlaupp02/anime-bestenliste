@@ -45,13 +45,42 @@ function loadIds() {
   return ids;
 }
 
+// Wertungsprüfung: unsere Wertung (Feld 4 in DATA/EXTRA) neben der Wertung der AniList-Community (Durchschnitt der beendeten
+// Staffeln, sonst aller Staffeln). Auffällig ist ein Titel bei
+//   - großer Abweichung (ab 1,5 Punkten),
+//   - Community-Wertung unter 7 (in der Liste stehen nur Titel ab 7),
+//   - einer Staffel, die in den letzten 75 Tagen zu Ende ging (Wertungen entstehen oft, während eine Staffel noch läuft).
+// Was die Montagsprüfung schon angesehen hat, steht in wertung-ok.json ({ Titel: { w: Wertung, c: Community, d: Datum } }) und kommt
+// erst wieder, wenn sich unsere Wertung ändert, die Community um 0,3 oder mehr abweicht oder danach eine Staffel endet.
+function wertCheck(keys, ids, byMal, chain, M, rows, ok, nowMs) {
+  const day = d => d && d.year ? Date.UTC(d.year, (d.month || 1) - 1, d.day || 1) : 0, iso = ms => new Date(ms).toISOString().slice(0, 10);
+  const num = x => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ","), liste = [];
+  for (const k of keys) {
+    const w = rows[k] && rows[k].mine; if (typeof w !== "number") continue;
+    const root = byMal[ids[k]]; if (!root || !M[root]) continue;
+    const ss = (chain[k] || [root]).map(id => M[id]).filter(Boolean);
+    const rated = ss.filter(x => x.averageScore), done = rated.filter(x => x.status === "FINISHED"), use = done.length ? done : rated;
+    if (!use.length) continue;
+    const c = Math.round(use.reduce((a, x) => a + x.averageScore, 0) / use.length) / 10;
+    const o = ok[k], same = !!o && o.w === w && Math.abs(o.c - c) < 0.3, grund = [];
+    if (!same && Math.abs(w - c) >= 1.5) grund.push(`Abweichung ${num(w - c)} zur AniList-Community`);
+    if (!same && done.length && c < 7) grund.push("AniList-Community unter 7");
+    const ends = ss.filter(x => x.status === "FINISHED").map(x => day(x.endDate)).filter(e => e && e <= nowMs && nowMs - e < 75 * 864e5);
+    const end = ends.length ? iso(Math.max(...ends)) : "";
+    if (end && !(o && o.d >= end)) grund.push(`Staffel am ${end.split("-").reverse().join(".")} zu Ende gegangen`);
+    if (grund.length) liste.push({ k, w, c, grund: grund.join("; ") });
+  }
+  const rank = x => (x.grund.includes("unter 7") ? 0 : x.grund.includes("Abweichung") ? 1 : 2);
+  return liste.sort((a, b) => rank(a) - rank(b) || Math.abs(b.w - b.c) - Math.abs(a.w - a.c) || a.k.localeCompare(b.k));
+}
+
 // Art und Längenangabe je Titel, wie sie in der App stehen (DATA und EXTRA)
 function loadRows() {
   const src = fs.readFileSync(path.join(ROOT, "src", "index.html"), "utf8"), out = {};
   for (const name of ["DATA", "EXTRA"]) {
     const a = src.indexOf("const " + name + " = ["); if (a < 0) continue;
     const b = src.indexOf("\n];", a); if (b < 0) continue;
-    Function("return " + src.slice(src.indexOf("[", a), b + 2))().forEach(d => { if (Array.isArray(d) && typeof d[0] === "string") out[d[0]] = { type: d[1], len: String(d[7] || "") }; });
+    Function("return " + src.slice(src.indexOf("[", a), b + 2))().forEach(d => { if (Array.isArray(d) && typeof d[0] === "string") out[d[0]] = { type: d[1], len: String(d[7] || ""), mine: d[3] }; });
   }
   return out;
 }
@@ -108,7 +137,7 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
 
 (async () => {
   const ids = loadIds(), keys = Object.keys(ids);
-  const F = "id idMal status format episodes coverImage{large} nextAiringEpisode{airingAt episode} startDate{year month day} relations{edges{relationType(version:2) node{id type format status}}}";
+  const F = "id idMal status format episodes averageScore endDate{year month day} coverImage{large} nextAiringEpisode{airingAt episode} startDate{year month day} relations{edges{relationType(version:2) node{id type format status}}}";
   const M = {};
   const page = async (arg, list) => {
     for (let i = 0; i < list.length; i += 40) {
@@ -169,6 +198,14 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   fs.writeFileSync(basePath, JSON.stringify(ord).replace(/\},"/g, '},\n"') + "\n");
   fs.writeFileSync(path.join(ROOT, "check.json"), JSON.stringify({ t, serien: Object.keys(ord).length, auto: chk.auto, pruefen: chk.pruefen }, null, 1) + "\n");
   fs.writeFileSync(path.join(ROOT, "news.json"), JSON.stringify({ t, w, m, l: chk.l }) + "\n");
+  // Wertungsprüfung (eigene Datei wertung.json, die Montagsprüfung arbeitet sie ab). Fehler hier halten die News nie auf.
+  let wl = [], wf = "";
+  try {
+    let ok = {}; try { ok = JSON.parse(fs.readFileSync(path.join(ROOT, "wertung-ok.json"), "utf8")); } catch (e) {}
+    wl = wertCheck(keys, ids, byMal, chain, M, rows, ok, Date.now());
+  } catch (e) { wf = String(e && e.message || e); }
+  fs.writeFileSync(path.join(ROOT, "wertung.json"), JSON.stringify({ t, liste: wl, fehler: wf }, null, 1) + "\n");
   console.log(`${keys.length} Titel, ${found} gefunden, ${Object.keys(M).length} Staffeln geprüft, ${Object.keys(w).length} Titel mit Neuigkeiten, ${Object.keys(cov).length} Cover`);
+  console.log(`Wertungen: ${wl.length} auffällig${wf ? " – Fehler: " + wf : ""}`);
   console.log(`Abgleich: ${Object.keys(ord).length} Serien (${Object.keys(ord).length - had} neu festgehalten), ${chk.auto.length} automatisch angepasst, ${chk.pruefen.length} zu prüfen`);
 })().catch(e => { console.error(e.message || e); process.exit(1); });
