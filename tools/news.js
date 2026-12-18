@@ -48,7 +48,8 @@ function loadIds() {
 // Wertungsprüfung: unsere Wertung (Feld 4 in DATA/EXTRA) neben der Wertung der AniList-Community (Durchschnitt der beendeten
 // Staffeln, sonst aller Staffeln). Auffällig ist ein Titel bei
 //   - großer Abweichung (ab 1,5 Punkten),
-//   - Community-Wertung unter 7 (in der Liste stehen nur Titel ab 7),
+//   - schwacher Community-Wertung (unter 6,6 bei AniList – AniList wertet etwa 0,3 bis 0,5 niedriger als MyAnimeList; bei 7,0 wären
+//     es rund 100 Titel gewesen, fast alle mit gut begründeter Wertung),
 //   - einer Staffel, die in den letzten 75 Tagen zu Ende ging (Wertungen entstehen oft, während eine Staffel noch läuft).
 // Was die Montagsprüfung schon angesehen hat, steht in wertung-ok.json ({ Titel: { w: Wertung, c: Community, d: Datum } }) und kommt
 // erst wieder, wenn sich unsere Wertung ändert, die Community um 0,3 oder mehr abweicht oder danach eine Staffel endet.
@@ -64,13 +65,13 @@ function wertCheck(keys, ids, byMal, chain, M, rows, ok, nowMs) {
     const c = Math.round(use.reduce((a, x) => a + x.averageScore, 0) / use.length) / 10;
     const o = ok[k], same = !!o && o.w === w && Math.abs(o.c - c) < 0.3, grund = [];
     if (!same && Math.abs(w - c) >= 1.5) grund.push(`Abweichung ${num(w - c)} zur AniList-Community`);
-    if (!same && done.length && c < 7) grund.push("AniList-Community unter 7");
+    if (!same && done.length && c < 6.6) grund.push("AniList-Community schwach (unter 6,6)");
     const ends = ss.filter(x => x.status === "FINISHED").map(x => day(x.endDate)).filter(e => e && e <= nowMs && nowMs - e < 75 * 864e5);
     const end = ends.length ? iso(Math.max(...ends)) : "";
     if (end && !(o && o.d >= end)) grund.push(`Staffel am ${end.split("-").reverse().join(".")} zu Ende gegangen`);
     if (grund.length) liste.push({ k, w, c, grund: grund.join("; ") });
   }
-  const rank = x => (x.grund.includes("unter 7") ? 0 : x.grund.includes("Abweichung") ? 1 : 2);
+  const rank = x => (x.grund.includes("schwach") ? 0 : x.grund.includes("Abweichung") ? 1 : 2);
   return liste.sort((a, b) => rank(a) - rank(b) || Math.abs(b.w - b.c) - Math.abs(a.w - a.c) || a.k.localeCompare(b.k));
 }
 
