@@ -1,5 +1,5 @@
 {
- "t": 1797610690,
+ "t": 1797626343,
  "serien": 654,
  "auto": [
   {
@@ -42,6 +42,11 @@
   {
    "k": "Reincarnated as a Sword",
    "text": "12 Folgen",
+   "grund": "Staffel bei AniList beendet (12 Folgen)"
+  },
+  {
+   "k": "TOUGEN ANKI",
+   "text": "24 Folgen, neuer Teil läuft gerade",
    "grund": "Staffel bei AniList beendet (12 Folgen)"
   }
  ]
