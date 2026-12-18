@@ -1,11 +1,17 @@
 {
- "t": 1797586897,
+ "t": 1797610690,
  "serien": 654,
  "auto": [
   {
    "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
    "alt": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Die Tagebücher der Apothekerin",
+   "alt": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 60 Folgen",
    "grund": "Staffel ist zu Ende"
   },
   {
@@ -25,6 +31,12 @@
    "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
+   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Die Tagebücher der Apothekerin",
+   "text": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 60 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
   },
   {
