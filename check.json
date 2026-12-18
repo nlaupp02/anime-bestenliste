@@ -1,5 +1,5 @@
 {
- "t": 1797626343,
+ "t": 1797631928,
  "serien": 654,
  "auto": [
   {
@@ -18,6 +18,12 @@
    "k": "Overgeared",
    "alt": "12 Folgen, läuft gerade",
    "neu": "12 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Please Excuse My Younger Brothers",
+   "alt": "24 Folgen, läuft gerade",
+   "neu": "24 Folgen",
    "grund": "Staffel ist zu Ende"
   }
  ],
