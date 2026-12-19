@@ -1,4 +1,4 @@
-// Hintergrund-Dienst der App: zeigt Mitteilungen für neue Chat-Nachrichten und hält die App selbst (index.html) als Kopie auf dem Gerät bereit.
+// Hintergrund-Dienst der App: zeigt Mitteilungen für neue Chat-Nachrichten und (V581) für die Glocke bei neuen Staffeln und hält die App selbst (index.html) als Kopie auf dem Gerät bereit.
 // Die Nachricht kommt verschlüsselt an und wird erst hier auf dem Gerät geöffnet – mit dem Schlüssel, den die App für jeden Freund abgelegt hat.
 importScripts("chat/client/e2e.js");
 const db = () => new Promise(res => { try { const r = indexedDB.open("cr-top100-chat", 1); r.onupgradeneeded = () => { try { r.result.createObjectStore("b"); } catch (e) {} }; r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null); } catch (e) { res(null); } });
@@ -115,6 +115,12 @@ self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", e => {
   e.waitUntil((async () => {
     let data = null; try { data = e.data ? e.data.json() : null; } catch (x) {}
+    // V581: Glocke – Neues zur nächsten Staffel eines Titels (kommt vom Dienst, nicht von einem Freund: kein Zähler am App-Symbol)
+    if (data && data.n && typeof data.n === "object") {
+      const k = String(data.n.k || "").slice(0, 160);
+      await self.registration.showNotification("🔔 " + String(data.n.t || "Neue Staffel").slice(0, 80), { body: String(data.n.b || "").replace(/\s+/g, " ").slice(0, 180), tag: "news-" + k, lang: "de", icon: "icon-192.png", data: { news: k } });
+      return;
+    }
     const n = await note(data);
     await self.registration.showNotification(n.title, { body: n.body, tag: n.tag, lang: "de", icon: "icon-192.png", data: { uid: n.uid } });
     if (!n.rx) await bump(); // eine Reaktion ist keine ungelesene Nachricht
@@ -122,10 +128,15 @@ self.addEventListener("push", e => {
   })());
 });
 self.addEventListener("notificationclick", e => {
-  e.notification.close(); const uid = (e.notification.data || {}).uid || "";
+  e.notification.close(); const uid = (e.notification.data || {}).uid || "", news = (e.notification.data || {}).news || "";
   e.waitUntil((async () => {
     const L = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const c = L[0];
+    if (news) { // V581: Glocke – die App öffnen und die Karte des Titels zeigen
+      if (c) { c.postMessage({ news }); try { if ("focus" in c) await c.focus(); } catch (x) {} return; }
+      try { if (self.clients.openWindow) await self.clients.openWindow("./#news=" + encodeURIComponent(news)); } catch (x) {}
+      return;
+    }
     if (c) { if (uid) c.postMessage({ chat: uid }); try { if ("focus" in c) await c.focus(); } catch (x) {} return; } // App läuft schon: nach vorn holen und den Chat öffnen
     try { if (self.clients.openWindow) await self.clients.openWindow("./" + (uid ? "#chat=" + encodeURIComponent(uid) : "")); } catch (x) {}
   })());

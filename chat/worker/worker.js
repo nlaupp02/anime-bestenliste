@@ -16,6 +16,11 @@ const MAX_ROOM_MSGS = 1000000;         // Pakete je Raum (Nachrichten, Reaktione
 const MAX_ROOM_DAY = 30 * 1048576;     // Nachrichten-Bytes je Raum und Tag
 const MAX_ROOM_BLOB = 15 * 1073741824; // Fotos, Videos und Dateien je Raum (15 GB – bei 4 Chats genau die 60 GB in R2)
 const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und Tag
+// V581: Glocke (Mitteilung, sobald es zu einem Titel Neues über die nächste Staffel gibt). Die Ereignisse schreibt der tägliche News-Lauf
+// bei GitHub in news.json (e); der Dienst schaut regelmäßig nach und schickt jedes Ereignis einmal an die Geräte mit Glocke an diesem Titel.
+const NEWS_URL = "https://raw.githubusercontent.com/nlaupp02/anime-bestenliste/main/news.json";
+const WATCH_EVERY = 60 * 60e3;          // so oft schaut der Dienst nach (nur solange irgendein Gerät eine Glocke an hat)
+const WATCH_MAX = 2000, WATCH_KEYS = 500, DAY_WATCH = 200; // Geräte insgesamt, Titel je Gerät, Anmeldungen je Internet-Anschluss und Tag
 const DAY_BLOB = 2 * 1073741824;       // hochgeladene Bytes je Internet-Anschluss und Tag
 const R2_MAX = 60e9;                   // R2: bis 10 GB kostenlos, darüber ca. 0,015–0,0185 $ je GB und Monat. Bei 60 GB höchstens knapp 1 € im Monat (mit MwSt.) – danach in den eingebauten Speicher
 const R2_SUM = "~r2-gesamt";           // Zähler für alles, was in R2 liegt (kein gültiger Name für einen Anschluss, von außen nicht erreichbar)
@@ -114,6 +119,17 @@ async function route(req, env) {
   if (p[0] !== "v" + VER) return json({ err: "not found" }, 404);
   if (p[1] === "ping") return json({ ok: true, v: VER });
   if (p[1] === "push" && p[2] === "key" && M === "GET") return env.PUSH.get(env.PUSH.idFromName("v1")).fetch("https://do/key"); // öffentlicher Schlüssel für Mitteilungen
+  // V581: Glocke – je Gerät die Titel mit Glocke (ohne Anmeldung; die Kennung des Geräts ist der Schlüssel, wie bei den Räumen)
+  if (p[1] === "w" && RE_ID.test(p[2] || "") && !p[3] && (M === "PUT" || M === "DELETE")) {
+    const push = env.PUSH.get(env.PUSH.idFromName("v1"));
+    if (M === "DELETE") return push.fetch("https://do/w?id=" + p[2], { method: "DELETE" });
+    const body = await req.text(); if (body.length > 40000) return json({ err: "too big" }, 413);
+    const ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
+    const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=w&n=1&max=" + DAY_WATCH);
+    if (q.status !== 200) return json({ err: "quota" }, 429);
+    return push.fetch("https://do/w?id=" + p[2], { method: "PUT", body });
+  }
+  if (p[1] === "w-run" && env.PUSH_TEST && M === "POST") return env.PUSH.get(env.PUSH.idFromName("v1")).fetch("https://do/w-run", { method: "POST" }); // nur in den Tests
   // ---- Räume: ohne Anmeldung, die Raum-Nummer ist der Schlüssel zur Tür ----
   if (p[1] === "r" && RE_ROOM.test(p[2] || "")) {
     const room = env.ROOM.get(env.ROOM.idFromName(p[2])), ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
@@ -566,14 +582,62 @@ export class Push {
     const u = new URL(req.url);
     if (u.pathname === "/key") return json({ key: (await this.vapid()).pub });
     if (u.pathname === "/send" && req.method === "POST") {
-      try {
-        const { sub, payload } = await req.json();
-        if (!(PUSH_HOSTS.test(sub.endpoint) || (this.env.PUSH_TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(sub.endpoint)))) return json({ status: 410 });
-        const v = await this.vapid(), r = await fetch(sub.endpoint, { method: "POST", redirect: "manual", headers: { authorization: "vapid t=" + await this.token(new URL(sub.endpoint).origin) + ", k=" + v.pub, "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "86400", urgency: "high" }, body: await this.seal(sub, String(payload).slice(0, 3400)) });
-        return json({ status: r.status });
-      } catch (e) { return json({ status: 0 }); }
+      try { const { sub, payload } = await req.json(); return json({ status: await this.send(sub, payload) }); } catch (e) { return json({ status: 0 }); }
     }
+    if (u.pathname === "/w") return this.watchPut(req, u.searchParams.get("id") || "");
+    if (u.pathname === "/w-run" && req.method === "POST") return json(await this.watchRun());
     return json({ err: "not found" }, 404);
+  }
+  okEndpoint(ep) { return typeof ep === "string" && ep.length <= 800 && (PUSH_HOSTS.test(ep) || (!!this.env.PUSH_TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(ep))); }
+  async send(sub, payload, urgency) { // eine Mitteilung an ein Gerät; Ergebnis: Status von Apple/Google (404/410 = Gerät gibt es nicht mehr)
+    try {
+      if (!this.okEndpoint(sub.endpoint)) return 410;
+      const v = await this.vapid(), r = await fetch(sub.endpoint, { method: "POST", redirect: "manual", headers: { authorization: "vapid t=" + await this.token(new URL(sub.endpoint).origin) + ", k=" + v.pub, "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "86400", urgency: urgency || "high" }, body: await this.seal(sub, String(payload).slice(0, 3400)) });
+      return r.status;
+    } catch (e) { return 0; }
+  }
+  // V581: Glocke anmelden (PUT: Adresse beim Mitteilungs-Dienst und die Titel) oder abmelden (DELETE). Leere Titelliste = abmelden.
+  async watchPut(req, id) {
+    if (!/^[A-Za-z0-9_-]{16,32}$/.test(id)) return json({ err: "id" }, 400);
+    const k = "w:" + id;
+    if (req.method === "DELETE") { await this.ctx.storage.delete(k); return json({ ok: true }); }
+    if (req.method !== "PUT") return json({ err: "not found" }, 404);
+    let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ err: "bad" }, 400); }
+    const keys = b && Array.isArray(b.keys) && b.keys.length <= WATCH_KEYS && b.keys.every(x => typeof x === "string" && x.length >= 1 && x.length <= 160) ? [...new Set(b.keys)] : null;
+    if (!b || !this.okEndpoint(b.endpoint) || typeof b.p256dh !== "string" || !/^[A-Za-z0-9_-]{80,100}$/.test(b.p256dh) || typeof b.auth !== "string" || !/^[A-Za-z0-9_-]{16,32}$/.test(b.auth) || !keys) return json({ err: "bad" }, 400);
+    if (!keys.length) { await this.ctx.storage.delete(k); return json({ ok: true }); }
+    const had = await this.ctx.storage.get(k);
+    if (!had && (await this.ctx.storage.list({ prefix: "w:", limit: WATCH_MAX + 1 })).size >= WATCH_MAX) return json({ err: "full" }, 507);
+    await this.ctx.storage.put(k, { ep: b.endpoint, p: b.p256dh, a: b.auth, k: keys, t: had ? had.t : Date.now() });
+    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 60e3);
+    return json({ ok: true });
+  }
+  // V581: news.json holen und neue Ereignisse an die Geräte mit Glocke schicken. Jedes Ereignis nur einmal; ein Gerät bekommt nur Ereignisse,
+  // die nach seiner ersten Anmeldung entstanden sind (sonst kämen beim Einschalten alte Meldungen). Erledigte merkt sich der Dienst 30 Tage.
+  async watchRun() {
+    const W = await this.ctx.storage.list({ prefix: "w:" }); if (!W.size) return { devices: 0, sent: 0 };
+    let news; try { const r = await fetch(this.env.NEWS_URL || NEWS_URL, { headers: { accept: "application/json" } }); if (!r.ok) return { err: r.status }; news = await r.json(); } catch (e) { return { err: "net" }; }
+    const ev = Array.isArray(news && news.e) ? news.e.filter(x => Array.isArray(x) && x.length >= 5 && typeof x[1] === "string" && typeof x[4] === "string") : [];
+    const now = Date.now(), done = (await this.ctx.storage.get("w-done")) || {};
+    Object.keys(done).forEach(i => { if (now - done[i] > 30 * 864e5) delete done[i]; });
+    let sent = 0;
+    for (const x of ev) {
+      const eid = x[1] + "|" + x[2] + "|" + x[3] + "|" + x[4]; if (done[eid]) continue;
+      done[eid] = now;
+      const at = (+x[0] || 0) * 1000, payload = JSON.stringify({ n: { k: x[1].slice(0, 160), t: x[1].slice(0, 80), b: x[4].slice(0, 180) } });
+      for (const [k, d] of W) {
+        if (!d || !Array.isArray(d.k) || !d.k.includes(x[1]) || (d.t || 0) > at) continue;
+        const st = await this.send({ endpoint: d.ep, p256dh: d.p, auth: d.a }, payload, "normal"); sent++;
+        if (st === 404 || st === 410) { await this.ctx.storage.delete(k); W.delete(k); }
+      }
+    }
+    await this.ctx.storage.put("w-done", done);
+    return { devices: W.size, events: ev.length, sent };
+  }
+  async alarm() {
+    let r = null; try { r = await this.watchRun(); } catch (e) {}
+    if (r && r.devices === 0) return; // keine Glocke mehr an: erst die nächste Anmeldung weckt den Dienst wieder
+    await this.ctx.storage.setAlarm(Date.now() + WATCH_EVERY);
   }
 }
 

@@ -7,6 +7,7 @@
 //   w: je Titel (Name wie in der Liste) die AniList-Nummern der laufenden oder angekündigten Staffeln (negativ = der Titel selbst)
 //   m: je AniList-Nummer [Status 1 läuft / 2 angekündigt, Zeitpunkt nächste Folge, Folge, Startjahr, -monat, -tag, Folgen gesamt]
 //   l: je Titel eine berichtigte Längenangabe („12 Folgen“ statt „12 Folgen, läuft gerade“) – siehe Abgleich unten
+//   e: Ereignisse für die Glocke (V581): [Zeit, Titel, AniList-Nummer, Art, Text] – siehe tools/news-ev.js
 // Daneben covers.json: je Titel die Adresse des Covers bei AniList (für die Momentaufnahme COVER0 in der App, siehe tools/seed.js)
 //
 // Abgleich (seit V381): Stimmen „Staffeln · Folgen“ in der Liste noch?
@@ -198,7 +199,10 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   const ord = {}; Object.keys(base).sort().forEach(k => { ord[k] = base[k]; });
   fs.writeFileSync(basePath, JSON.stringify(ord).replace(/\},"/g, '},\n"') + "\n");
   fs.writeFileSync(path.join(ROOT, "check.json"), JSON.stringify({ t, serien: Object.keys(ord).length, auto: chk.auto, pruefen: chk.pruefen }, null, 1) + "\n");
-  fs.writeFileSync(path.join(ROOT, "news.json"), JSON.stringify({ t, w, m, l: chk.l }) + "\n");
+  // V581: Ereignisse für die Glocke (neue Staffel angekündigt, Starttermin, Start) – Vergleich mit dem vorigen Stand, siehe tools/news-ev.js
+  let prevNews = null; try { prevNews = JSON.parse(fs.readFileSync(path.join(ROOT, "news.json"), "utf8")); } catch (e) {}
+  const e = require("./news-ev.js").evDiff(prevNews, w, m, t);
+  fs.writeFileSync(path.join(ROOT, "news.json"), JSON.stringify({ t, w, m, l: chk.l, e }) + "\n");
   // Wertungsprüfung (eigene Datei wertung.json, die Montagsprüfung arbeitet sie ab). Fehler hier halten die News nie auf.
   let wl = [], wf = "";
   try {

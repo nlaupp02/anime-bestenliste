@@ -315,6 +315,22 @@ html.covers #list > .card .cbody > .frw .pf-stack { margin-left: 0; }
   .foot .btn.seen[aria-pressed="true"] .bt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 .btn .bt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* V581: Glocke statt Lesezeichen bei gesehenen Serien. An: gefüllt in Gold. Mit Glocke zeigt „Gesehen“ auf dem Handy nur den Haken (wie bei
+   ungesehenen Karten), damit die Knöpfe in eine Zeile passen; auf breiten Karten (iPad, PC) bleibt der Text. */
+.foot .btn.bell { width: 42px; padding: 0; justify-content: center; flex: none; }
+.foot .btn.bell[hidden] { display: none; }
+.foot .btn.bell svg { width: 18px; height: 18px; }
+.foot .btn.bell.ring svg { animation: bellRing .75s ease-out; transform-origin: 50% 14%; }
+@keyframes bellRing { 0% { transform: rotate(0); } 15% { transform: rotate(18deg); } 32% { transform: rotate(-15deg); } 50% { transform: rotate(10deg); } 68% { transform: rotate(-6deg); } 84% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .foot .btn.bell.ring svg { animation: none; } }
+.nw-bl { font-style: normal; margin-left: 6px; font-size: .95em; letter-spacing: 0; }
+.nw-bw { margin: 0 0 14px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--gold) 9%, transparent); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.nw-bw button { display: block; margin: 10px 0 0; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--gold); color: #1a1208; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+.foot .btn.bell[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 15%, var(--paper)); } /* wie „Gesehen“: Rand, Zeichen und leichte Füllung in der Farbe */
+@container (max-width: 430px) {
+  .foot:has(.btn.bell:not([hidden])) .btn.seen[aria-pressed="true"] { width: 42px; padding: 0; }
+  .foot:has(.btn.bell:not([hidden])) .btn.seen[aria-pressed="true"] .bt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
 .card.is-seen { background: var(--paper); }
 .card.is-seen .desc { color: var(--muted); } /* gesehen: Titel bleibt hell, nur die Beschreibung etwas dunkler */
 /* Kopf kompakter: Titel etwas kleiner, „So entsteht die Wertung“ als ⓘ neben der Anzahl */
@@ -2497,6 +2513,9 @@ html:not(.app) #shelfOv.pk { padding-bottom: 40px; }
 .foot .btn.seen, .foot .btn.save { margin-left: -7px; border-radius: 0; }
 .foot .btn.save, .card.is-seen .foot .btn.seen { border-radius: 0 6px 6px 0; }
 .foot .btn[aria-pressed="true"] { position: relative; z-index: 1; }
+/* V581: Glocke schließt die Gruppe ab (bei gesehenen Serien statt Merken): Teilen | Gesehen | Glocke */
+.foot .btn.bell { margin-left: -7px; border-radius: 0 6px 6px 0; }
+.card.is-seen .foot:has(.btn.bell:not([hidden])) .btn.seen { border-radius: 0; }
 @media (max-width: 500px) { .foot { justify-content: flex-start; } .foot .btn.shr { margin-right: 0; } }
 /* Handy: Gesehen in der Gruppe nur als grüner Haken (der Text braucht den Platz, den jetzt der Trailer-Knopf hat) */
 @media (max-width: 500px) {
@@ -2758,7 +2777,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V580</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V581</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4482,6 +4501,10 @@ let seen = new Set(migrate(load(KEY.seen, [])).filter(id => known.has(id) || gon
 // Gesehenes gehört nicht mehr auf die Merkliste (einmal aufräumen, falls beides markiert war)
 seen.forEach(id => saved.delete(id));
 store(KEY.saved, [...saved]); store(KEY.seen, [...seen]);
+// V581: Glocke – bei gesehenen Serien (statt des Lesezeichens): Mitteilung, sobald es Neues zur nächsten Staffel gibt. Gespeichert werden die Titel
+// (wie in news.json). Der Chat-Dienst schickt die Mitteilung; angemeldet wird über chatNet.watchSync (nur in der App vom Home-Bildschirm).
+const KEY_BELL = "cr-top100-bell";
+const bells = new Set((() => { const ok = new Set(items.map(it => it.key)); return load(KEY_BELL, []).filter(k => typeof k === "string" && ok.has(k)); })());
 const DEFAULTS = { type: "", plat: "", sort: "mine", onlyDe: false, hideSeen: false, view: "all", g2: "" };
 const FILTER_KEYS = ["sort", "type", "plat", "onlyDe", "hideSeen"];
 // Im Reiter Gesehen ergibt „Gesehene ausblenden“ keinen Sinn: dort ausgeblendet und nicht als aktiver Filter gezählt
@@ -4938,13 +4961,56 @@ const ICON = {
   save: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h10v13l-5-3.2-5 3.2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
   seen: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   out: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5L7 9M11.5 9.5v4h-9v-9h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  bellOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M3.6 8.2a8.6 8.6 0 0 1 2.6-4.4M20.4 8.2a8.6 8.6 0 0 0-2.6-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
 };
 
 // V508: Solange bei den Folgen „läuft gerade“ steht, zeigt der Tipp das von selbst an – ist die Staffel fertig, verschwindet der Satz wieder (vorher stand er fest im Tipp und veraltete)
 const noteOf = it => [it.note, /läuft gerade/i.test(it.len) ? "Die Wertung kann sich bis zum Ende noch ändern." : ""].filter(Boolean).join(" ");
 // V537: Hülle und Inhalt getrennt. Beim Start bekommen auf dem Handy nur die ersten Karten gleich ihren Inhalt, alle anderen sind zunächst
 // leere geparkte Kästen (siehe buildCards/fillCard). Zusammengesetzt ergibt beides Zeichen für Zeichen dieselbe Karte wie vorher.
+// V581: Glocke in der Karte (nur Serien; sichtbar, sobald gesehen – dann ist das Lesezeichen weg)
+const bellBtn = (it, show) => { const on = bells.has(it.key); return `<button type="button" class="btn bell" id="bl-${it.id}" data-id="${it.id}" data-act="bell" aria-pressed="${on}" aria-label="${on ? "Glocke an: Mitteilung bei Neuem zur nächsten Staffel" : "Glocke: Mitteilung bei Neuem zur nächsten Staffel"}"${show ? "" : " hidden"}>${on ? ICON.bellOn : ICON.bell}</button>`; };
+function bellUpd(id) { const b = document.getElementById("bl-" + id), it = IT369.get(id); if (!b || !it) return; const on = bells.has(it.key); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Glocke an: Mitteilung bei Neuem zur nächsten Staffel" : "Glocke: Mitteilung bei Neuem zur nächsten Staffel"); b.innerHTML = on ? ICON.bellOn : ICON.bell; }
+const bellSync = () => { if (CHAT_REAL === true) chatNet.watchSync(true); };
+async function bellTap(id) {
+  const it = IT369.get(id); if (!it) return;
+  const on = !bells.has(it.key);
+  if (on && CHAT_REAL === true) { // Mitteilungen müssen an sein (das iPhone fragt beim ersten Mal – deshalb direkt aus dem Tipp heraus)
+    const st = chatNet.pushState();
+    if (st === "none") { toast("Mitteilungen gehen nur in der App vom Home-Bildschirm.", null, 5000); return; }
+    if (st === "denied") { toast("Mitteilungen sind in den iPhone-Einstellungen für diese App aus.", null, 5000); return; }
+    if (st !== "on") { const r = await chatNet.pushOn(); acctPushUpd(); if (r !== "on") { toast(r === "denied" ? "Mitteilungen sind in den iPhone-Einstellungen für diese App aus." : "Mitteilungen wurden nicht eingeschaltet.", null, 5000); return; } }
+  }
+  on ? bells.add(it.key) : bells.delete(it.key);
+  store(KEY_BELL, [...bells]); bellUpd(id); bellSync(); newsSig = "";
+  if (on) { const b = document.getElementById("bl-" + id); if (b) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); } }
+  toast(on ? bellToast(it) : "Glocke aus", null, on ? 5000 : 2500);
+}
+const bellMk = it => bells.has(it.key) ? '<i class="nw-bl" aria-label="Glocke an">🔔</i>' : "";
+// V581: Was die Glocke gerade weiß – für den Hinweis beim Einschalten und die Liste „Glocke an“ im News-Reiter
+function bellState(it) {
+  const x = airOf(it);
+  if (!x) return { k: "", t: "Noch nichts Neues angekündigt" };
+  if (x.own) return { k: "own", t: x.kind === "ep" ? "Läuft gerade · Folge " + x.ep + " " + dayTime(x.at, x.tm) : "Startet bald" };
+  if (x.kind === "ep") return { k: "ep", t: (x.first ? "Neue Staffel startet " : "Neue Staffel läuft · Folge " + x.ep + " ") + dayTime(x.at, x.tm) };
+  return { k: "soon", t: "Neue Staffel " + soonText(x) };
+}
+function bellToast(it) {
+  const b = bellState(it);
+  if (b.k === "soon") return "🔔 Glocke an. Die neue Staffel ist schon angekündigt – du bekommst Bescheid zum Starttermin und zum Start.";
+  if (b.k === "ep") return "🔔 Glocke an. Die neue Staffel läuft schon – die Folgen stehen im News-Reiter.";
+  return "🔔 Glocke an – du bekommst Bescheid, sobald eine neue Staffel angekündigt wird.";
+}
+// Stehen die Mitteilungen gar nicht an, klingelt keine Glocke: im News-Reiter steht dann ein Hinweis (mit „Einschalten“, wo es geht)
+function bellWarn() {
+  if (CHAT_REAL !== true || !bells.size) return "";
+  let st = ""; try { st = chatNet.pushState(); } catch (e) { return ""; } if (st === "on") return ""; // (chatNet gibt es erst, wenn das Skript ganz durchgelaufen ist)
+  return `<p class="nw-bw">${st === "none" ? "Mitteilungen gibt es nur in der App vom Home-Bildschirm – hier klingeln die Glocken nicht." : st === "denied" ? "Mitteilungen sind in den iPhone-Einstellungen für diese App aus – die Glocken bleiben stumm." : `Mitteilungen sind aus – die Glocken bleiben stumm. <button type="button" data-bellpush>Einschalten</button>`}</p>`;
+}
+// Tipp auf eine Glocken-Mitteilung: die Karte des Titels öffnen
+function bellOpen(k) { const it = items.find(x => x.key === k); if (!it) return; let n = 0; const go = () => { if (!cardEls || !window.__appUp) { if (n++ < 40) setTimeout(go, 250); return; } if (!shelfEl) openShelf(it.id); }; go(); }
 const cardLi = it => `
     <li class="card${seen.has(it.id) ? " is-seen" : ""}${TRAILER[it.key] ? " has-tr" : ""}">`;
 const card = it => cardLi(it) + cardIn(it) + "</li>";
@@ -4972,6 +5038,7 @@ function cardIn(it) {
         <button type="button" class="btn shr" data-id="${it.id}" data-act="share" aria-label="Teilen">${ICON.share}</button>
         <button type="button" class="btn seen" id="v-${it.id}" data-id="${it.id}" data-act="seen" aria-pressed="${isSeen}">${ICON.seen}<span class="bt">${isSeen ? "Gesehen" : "Schon gesehen"}</span></button>
         <button type="button" class="btn save" id="s-${it.id}" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}"${isSeen ? " hidden" : ""}>${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>
+        ${it.type === "S" ? bellBtn(it, isSeen) : ""}
       </div>
     `;
 }
@@ -5658,7 +5725,8 @@ function renderNews(pre) {
     $("#status").textContent = (all.length === 1 ? "1 Neuigkeit" : `${all.length} Neuigkeiten`) + " · Stand " + new Date(air.t * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
   }
   // V411: Alles, was die Zeilen zeigen, steckt in der Kennung – nur bei echten Änderungen wird neu gebaut (sonst blitzen die Cover)
-  const sig = JSON.stringify([air.t, prisc, isoDay(new Date()), mode, mine.length, every.length, all.map(x => [x.it.id, x.at, coverOf(x.it), x.kind, x.ep, x.tm ? 1 : 0, x.first ? 1 : 0, x.own ? 1 : 0, x.d ? 1 : 0, x.kind === "ep" ? 0 : soonText(x)])]);
+  const bellL = items.filter(it => bells.has(it.key) && (!prisc || isRom(it))), bellW = bellWarn(); // V581
+  const sig = JSON.stringify([air.t, prisc, isoDay(new Date()), mode, mine.length, every.length, bellL.map(it => it.id), bellW, all.map(x => [x.it.id, x.at, coverOf(x.it), x.kind, x.ep, x.tm ? 1 : 0, x.first ? 1 : 0, x.own ? 1 : 0, x.d ? 1 : 0, x.kind === "ep" ? 0 : soonText(x)])]);
   if (sig === newsSig) return; newsSig = sig;
   // V534: Die ersten 10 Zeilen laden ihr Cover sofort (auch im noch versteckten Reiter), erst die weiteren beim Hinscrollen. Vorher lud jedes Cover erst,
   // wenn man den Reiter öffnete – die Bilder tauchten sichtbar nach und nach auf.
@@ -5666,8 +5734,8 @@ function renderNews(pre) {
   const th = it => { const u = coverOf(it), e = u && (thN++ < 10 || cvInMem(it)); return `<span class="th">${u ? `<img${coverAttrs(u)} alt="" loading="${e ? "eager" : "lazy"}" decoding="sync" draggable="false" data-cv="rm">` : ""}</span>`; }; // V542: die ersten sofort zeichnen; V548: alle sofort zeichnen
   const st = it => `<span class="stamp ${tier(it.mine)}" title="Wertung ${fmt(it.mine)} von 10">${fmt(it.mine)}<small>/10</small></span>`; // V386: Wertung rechts wie bei „Gemerkt“
   // V405: Zur angezeigten Zeit kommt die neue Folge mit Untertiteln, die deutsche Fassung erst später – deshalb hier immer „Untertitel“
-  const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))}${x.tm ? " " + hm(x.at) : ""}<span class="${x.first || !x.tm ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span></small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · Untertitel</span></span>${st(x.it)}</button>`;
-  const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
+  const rowEp = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="${deDay(x.at) <= deDay(now) ? "red" : ""}">${esc(dayLabel(x.at))}${x.tm ? " " + hm(x.at) : ""}<span class="${x.first || !x.tm ? "" : "nw-k"}"> · ${x.first ? (x.own ? "Start" : "Neue Staffel") : "Neue Folge"}</span>${bellMk(x.it)}</small><b>${esc(x.it.title)}</b><span class="ln">Folge ${x.ep} · Untertitel</span></span>${st(x.it)}</button>`;
+  const rowSoon = x => `<button type="button" class="nw-it" data-open="${x.it.id}">${th(x.it)}<span class="tx"><small class="gld">${x.own ? "Neu" : "Neue Staffel"}${bellMk(x.it)}</small><b>${esc(x.it.title)}</b><span class="ln">${x.kind === "ep" ? `${x.first ? "Start" : "Folge " + x.ep} am ${esc(dayTime(x.at, x.tm))}` : esc(capFirst(soonText(x)))}</span></span>${st(x.it)}</button>`;
   let h = "";
   if (big) { const u = coverOf(big.it);
     h += `<button type="button" class="nw-big" data-open="${big.it.id}"><span class="nw-ban${u ? "" : " nocv"}">${u ? `<img class="bg" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm"><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="ban">` : ""}<span class="nw-tag">NEUE STAFFEL</span><b>${esc(shortT(big.it.title))}</b></span><span class="nw-in">${V_CLOCK}<span>${big.kind === "ep" ? `Start: <b>${esc(dayTime(big.at, big.tm))}</b>` : `<b>${esc(capFirst(soonText(big)))}</b>`}</span></span></button>`; }
@@ -5675,7 +5743,14 @@ function renderNews(pre) {
   if (week.length) h += `<h3 class="nw-h">Nächste 7 Tage</h3>` + week.map(rowEp).join("");
   if (dated.length) h += `<h3 class="nw-h">Bald</h3>` + dated.slice(0, 12).map(rowSoon).join("");
   if (open.length) h += `<h3 class="nw-h">Angekündigt</h3>` + open.slice(0, 12).map(rowSoon).join("");
+  // V581: Glocke an – Serien mit Glocke, zu denen es noch nichts Neues gibt (die anderen stehen oben, mit 🔔 markiert). Antippen öffnet die Karte,
+  // dort lässt sich die Glocke ausschalten. Stehen die Mitteilungen nicht an, steht der Hinweis ganz oben.
+  const shown = new Set(all.map(x => x.it.id)), wait = bellL.filter(it => !shown.has(it.id));
+  const rowBell = it => `<button type="button" class="nw-it" data-open="${it.id}">${th(it)}<span class="tx"><small class="gld">Glocke an<i class="nw-bl" aria-hidden="true">🔔</i></small><b>${esc(it.title)}</b><span class="ln">${esc(bellState(it).t)}</span></span>${st(it)}</button>`;
+  const bellH = wait.length ? `<h3 class="nw-h">Wartet auf Neues</h3>` + wait.map(rowBell).join("") : "";
+  h = bellW + h;
   if (!big && !week.length && !soon.length) h += `<p class="nw-empty">${mode === "mine" ? (saved.size + seen.size ? "Zu deinen gemerkten und gesehenen Titeln gibt es gerade nichts Neues." : "Hier erscheinen Neuigkeiten zu Titeln, die du gemerkt oder als gesehen markiert hast.") : "Gerade läuft keine neue Staffel von Titeln aus der Liste."}</p>`;
+  h += bellH;
   h += `<p class="nw-stand">Stand ${esc(new Date(air.t * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long" }))}</p>`; // V454: Stand steht jetzt unten (oben ist die Zahlenzeile weg)
   // V407: Erklärtext unten komplett entfernt (in jeder Zeile steht schon „Untertitel“)
   // V411: Schon geladene Cover-Bilder werden in den neuen Zeilen weiterverwendet, statt neu zu laden – so blitzt nichts
@@ -5737,6 +5812,7 @@ $("#dayTip").addEventListener("click", e => {
 });
 $("#newsSeg").addEventListener("click", e => { const nm = e.target.closest("[data-nm]"); if (nm) { newsMode = nm.dataset.nm; store(KEY_NEWSMODE, newsMode); newsSig = ""; renderNews(); } });
 $("#news").addEventListener("click", e => {
+  if (e.target.closest("[data-bellpush]")) { if (CHAT_REAL === true) chatNet.pushOn().then(r => { acctPushUpd(); if (r === "on") { bellSync(); toast("🔔 Mitteilungen an – die Glocken klingeln wieder."); } newsSig = ""; renderNews(); }); return; } // V581
   const o = e.target.closest("[data-open]"); if (o) openShelf(o.dataset.open);
 });
 if (isAppMode()) $("#dayTip").append($("#pick"));
@@ -6549,6 +6625,7 @@ shelfOv.addEventListener("click", e => {
   if (act === "watch") { pfOpen(id); return; }
   if (act === "trailer") { const it = IT369.get(id); if (it) trOpen(it.key); return; }
   if (act === "share") { tipOrShare(id); return; }
+  if (act === "bell") { bellTap(id); return; } // V581
   if (act === "seen" && seen.has(id)) { closeShelf(); askUnseen(id); return; }
   if (act === "save" && seen.has(id)) return;
   const on = !(act === "seen" ? seen : saved).has(id);
@@ -6599,6 +6676,8 @@ function setMark(id, act, on) {
       b.closest(".card").classList.toggle("is-seen", on);
       const s = document.getElementById("s-" + id);
       if (s) { s.hidden = on; s.setAttribute("aria-pressed", "false"); s.innerHTML = ICON.save + '<span class="bt">Merken</span>'; }
+      const g = document.getElementById("bl-" + id); if (g) g.hidden = !on; // V581: Glocke nur bei gesehenen Serien
+      if (!on) { const it = IT369.get(id); if (it && bells.has(it.key)) { bells.delete(it.key); store(KEY_BELL, [...bells]); bellUpd(id); bellSync(); } }
     }
   }
   if (act === "seen" && on) { ACHM && ACHM.evt(id); setTimeout(() => { checkRanks(); ACHM && ACHM.check(); }, 350); } else if (on) setTimeout(() => ACHM && ACHM.check(), 350);
@@ -6631,6 +6710,7 @@ $("#list").addEventListener("click", e => {
   if (b.dataset.act === "watch") { pfOpen(b.dataset.id); return; }
   if (b.dataset.act === "trailer") { const it = IT369.get(b.dataset.id); if (it) trOpen(it.key); return; }
   if (b.dataset.act === "share") { tipOrShare(b.dataset.id); return; }
+  if (b.dataset.act === "bell") { bellTap(b.dataset.id); return; } // V581
   const id = b.dataset.id, act = b.dataset.act, on = !(act === "seen" ? seen : saved).has(id);
   // Gesehen wieder entfernen nur nach Nachfrage, weil es den Fortschritt verändert
   if (act === "seen" && !on) { askUnseen(id); return; }
@@ -12183,7 +12263,9 @@ if (state.view === "chats") { chatsSig = ""; chatsRender(); } // V440: App im Re
 if (CHAT_REAL) {
   // Tipp auf eine Mitteilung: den Chat mit diesem Freund öffnen
   const chatFromNote = uid => { let n = 0; const go = () => { if (chatNet.state === "on" && friends.some(f => f.uid === uid)) chatOpen(uid); else if (n++ < 40) setTimeout(go, 250); }; go(); };
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && typeof e.data.chat === "string") chatFromNote(e.data.chat); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && typeof e.data.chat === "string") chatFromNote(e.data.chat); if (e.data && typeof e.data.news === "string") bellOpen(e.data.news); });
+  { const m = /^#news=(.+)$/.exec(location.hash); if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} bellOpen(decodeURIComponent(m[1])); } } // V581: Tipp auf eine Glocken-Mitteilung
+  setTimeout(() => chatNet.watchSync(false), 8000); // V581: Glocken beim Dienst frisch halten (höchstens alle 3 Tage neu)
   { const m = /^#chat=(.+)$/.exec(location.hash); if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} chatFromNote(decodeURIComponent(m[1])); } }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { chatBadgeN = -1; chatBadges(); chatNet.wake(); } else chatNet.sleep(); }); // chatBadgeN: der Hintergrund-Dienst kann inzwischen weitergezählt haben
   window.addEventListener("online", () => chatNet.wake()); window.addEventListener("pagehide", () => chatNet.sleep());
