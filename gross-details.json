@@ -1,4176 +1,681 @@
 {
- "jw": {
-  "ts80720": {
-   "t": "Scissor Seven",
-   "y": 2018,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81156880",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81156880",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81156880",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81156880",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "ts3666": {
-   "t": "Coil: A Circle of Children",
-   "y": 2007,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81299264",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81299264",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "ts41846": {
-   "t": "Orange",
-   "y": 2016,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GRZJGGKZ6",
-     "ton": [
-      "en",
-      "es",
-      "fr",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GRZJGGKZ6",
-     "ton": [
-      "en",
-      "es",
-      "fr",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts27994": {
-   "t": "Love, Chunibyo & Other Delusions",
-   "y": 2012,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GG1U2M5E0",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GG1U2M5E0",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts42080": {
-   "t": "Grimgar, Ashes and Illusions",
-   "y": 2016,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G4VUQEP24",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G4VUQEP24",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts86176": {
-   "t": "My Roommate is a Cat",
-   "y": 2019,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G2XU08NMP",
-     "ton": [
-      "en",
-      "ja",
-      "ru"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G2XU08NMP",
-     "ton": [
-      "en",
-      "ja",
-      "ru"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts44040": {
-   "t": "Barakamon",
-   "y": 2014,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G9DUE8K70",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G9DUE8K70",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm437408": {
-   "t": "Saga of Tanya the Evil: The Movie",
-   "y": 2019,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GRDKJGW8Y",
-     "ton": [
-      "de",
-      "es",
-      "fr",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GRDKJGW8Y",
-     "ton": [
-      "de",
-      "es",
-      "fr",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm1172108": {
-   "t": "Fruits Basket - Prelude",
-   "y": 2022,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00119156DEDE",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00119156DEDE",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm363418": {
-   "t": "Attack on Titan - Movie Teil 3: Gebrüll des Erwachens",
-   "y": 2018,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9UQK0MQ",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9UQK0MQ",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm190768": {
-   "t": "Perfect Blue",
-   "y": 1998,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G0DUNJP9Q",
-     "ton": [
-      "fr",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G0DUNJP9Q",
-     "ton": [
-      "fr",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts724": {
-   "t": "FLCL",
-   "y": 2000,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GR3K37MVR",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GR3K37MVR",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts90371": {
-   "t": "Mobile Suit Gundam - The Origin - Advent of the Red Comet",
-   "y": 2019,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G7PU4J3VQ",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G7PU4J3VQ",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts9246": {
-   "t": "Blue Exorcist",
-   "y": 2011,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9U3QNWV",
-     "ton": [
-      "en",
-      "es",
-      "fr",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9U3QNWV",
-     "ton": [
-      "en",
-      "es",
-      "fr",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts43986": {
-   "t": "Kingdom",
-   "y": 2012,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G50UZ9WX5",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G50UZ9WX5",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm69719": {
-   "t": "Evangelion: 1.0 You Are (Not) Alone",
-   "y": 2007,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/83162991",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/83162991",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm147221": {
-   "t": "Evangelion: 2.0 You Can (Not) Advance",
-   "y": 2009,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/70129020",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/70129020",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm323222": {
-   "t": "Evangelion: 3.0+1.01 Thrice Upon A Time",
-   "y": 2021,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/83163001",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/83163001",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm1591913": {
-   "t": "Lost in Starlight",
-   "y": 2025,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81664623",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81664623",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81664623",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81664623",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81664623",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm222837": {
-   "t": "High Speed! - Free! Starting Days",
-   "y": 2015,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GQJUGJ79M",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GQJUGJ79M",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm413557": {
-   "t": "Okko und ihre Geisterfreunde",
-   "y": 2018,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GWDU8PMGG",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GWDU8PMGG",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm441927": {
-   "t": "Psycho-Pass: Sinners of the System - Case.3 (Jenseits von Liebe und Hass)",
-   "y": 2019,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G4VUQMWMQ",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G4VUQMWMQ",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "ja",
-      "pt"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm425943": {
-   "t": "Girls und Panzer - Das Finale: Teil 2",
-   "y": 2019,
-   "offers": [
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.95e48c2d-cb33-41f9-8f88-33927ff103a7",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.95e48c2d-cb33-41f9-8f88-33927ff103a7",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.95e48c2d-cb33-41f9-8f88-33927ff103a7",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.95e48c2d-cb33-41f9-8f88-33927ff103a7",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    }
-   ]
-  },
-  "tm993281": {
-   "t": "Girls und Panzer - Das Finale: Teil 3",
-   "y": 2021,
-   "offers": [
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f93d87ff-7a9a-4479-b3a2-e9e4a2029353",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f93d87ff-7a9a-4479-b3a2-e9e4a2029353",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f93d87ff-7a9a-4479-b3a2-e9e4a2029353",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f93d87ff-7a9a-4479-b3a2-e9e4a2029353",
-     "ton": [
-      "de"
-     ],
-     "ut": [
-      "de"
-     ]
-    }
-   ]
-  },
-  "ts34087": {
-   "t": "Puella Magi Madoka Magica",
-   "y": 2011,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GE00393860JAJP",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GE00393860JAJP",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts20548": {
-   "t": "Monogatari",
-   "y": 2009,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GEVUW339P",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GEVUW339P",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts417748": {
-   "t": "Monogatari Series: Off & Monster Season",
-   "y": 2024,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G31UXNDZ7",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G31UXNDZ7",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts26050": {
-   "t": "Mushi-Shi",
-   "y": 2005,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GYMG8J5PY",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GYMG8J5PY",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts569432": {
-   "t": "Mushishi: Zoku Shou",
-   "y": 2014,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G6ZX4EMGR",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G6ZX4EMGR",
-     "ton": [
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts23917": {
-   "t": "K-ON!",
-   "y": 2009,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GG1U2DWX5",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GG1U2DWX5",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts36581": {
-   "t": "Wolf's Rain",
-   "y": 2003,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GYQWVP4PY",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GYQWVP4PY",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "ts31637": {
-   "t": "Last Exile",
-   "y": 2003,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G2XU0E4V7",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G2XU0E4V7",
-     "ton": [
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm143372": {
-   "t": "Stand by Me Doraemon",
-   "y": 2014,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/80158156",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/80158156",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/80158156",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/80158156",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm941382": {
-   "t": "Stand by Me Doraemon 2",
-   "y": 2020,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81451264",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81451264",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81451264",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81451264",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  }
- },
- "al": {
-  "97": {
-   "id": 97,
-   "idMal": 97,
-   "title": {
-    "romaji": "Last Exile",
-    "english": "Last Exile",
-    "native": "ラストエグザイル"
-   },
-   "format": "TV",
-   "episodes": 26,
-   "duration": 24,
-   "averageScore": 74,
-   "genres": [
-    "Action",
-    "Adventure",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2003,
-    "month": 4,
-    "day": 7
-   },
-   "endDate": {
-    "year": 2003,
-    "month": 9
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx97-Loi1Ppy4quXy.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx97-Loi1Ppy4quXy.jpg"
-   },
-   "trailer": {
-    "id": "SQYDIG4g9ik",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "الملاذ الأخير"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 10336,
-       "idMal": 10336,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Last Exile: Ginyoku no Fam",
-        "english": "LASTEXILE -Fam, the Silver Wing"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 60207,
-       "idMal": 30207,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Last Exile: Sunadokei no Tabibito",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "202": {
-   "id": 202,
-   "idMal": 202,
-   "title": {
-    "romaji": "Wolf's Rain",
-    "english": "Wolf's Rain",
-    "native": "ウルフズレイン"
-   },
-   "format": "TV",
-   "episodes": 26,
-   "duration": 23,
-   "averageScore": 74,
-   "genres": [
-    "Action",
-    "Adventure",
-    "Drama",
-    "Fantasy",
-    "Mystery",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2003,
-    "month": 1,
-    "day": 7
-   },
-   "endDate": {
-    "year": 2003,
-    "month": 7
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx202-w2OLL3j8WmDm.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202-w2OLL3j8WmDm.jpg"
-   },
-   "trailer": {
-    "id": "iqFpI__mdTI",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Wolf Rain",
-    "Wolfs Rain"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 1023,
-       "idMal": 1023,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Wolf's Rain OVA",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 30357,
-       "idMal": 357,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Wolf's Rain",
-        "english": "Wolf's Rain"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "227": {
-   "id": 227,
-   "idMal": 227,
-   "title": {
-    "romaji": "FLCL",
-    "english": "FLCL",
-    "native": "フリクリ"
-   },
-   "format": "OVA",
-   "episodes": 6,
-   "duration": 25,
-   "averageScore": 79,
-   "genres": [
-    "Action",
-    "Comedy",
-    "Mecha",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2000,
-    "month": 4,
-    "day": 26
-   },
-   "endDate": {
-    "year": 2001,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx227-qOB9ZhVvNnqO.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx227-qOB9ZhVvNnqO.jpg"
-   },
-   "trailer": {
-    "id": "t7Gz5XXgGhw",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Fooly Cooly",
-    "Furi Kuri"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 21746,
-       "idMal": 33010,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "FLCL Progressive",
-        "english": "FLCL Progressive"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 30646,
-       "idMal": 646,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "FLCL",
-        "english": "FLCL"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 38173,
-       "idMal": 8173,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "FLCL",
-        "english": "FLCL"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "437": {
-   "id": 437,
-   "idMal": 437,
-   "title": {
-    "romaji": "PERFECT BLUE",
-    "english": "Perfect Blue",
-    "native": "PERFECT BLUE"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 82,
-   "averageScore": 85,
-   "genres": [
-    "Drama",
-    "Horror",
-    "Psychological",
-    "Thriller"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 1998,
-    "month": 2,
-    "day": 28
-   },
-   "endDate": {
-    "year": 1998,
-    "month": 2
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx437-69NMlXKFeuse.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx437-69NMlXKFeuse.jpg"
-   },
-   "trailer": {
-    "id": "UXQraSkOOGs",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "パーフェクト・ブルー"
-   ],
-   "relations": {
-    "edges": []
-   }
-  },
-  "457": {
-   "id": 457,
-   "idMal": 457,
-   "title": {
-    "romaji": "Mushishi",
-    "english": "MUSHI-SHI",
-    "native": "蟲師"
-   },
-   "format": "TV",
-   "episodes": 26,
-   "duration": 25,
-   "averageScore": 85,
-   "genres": [
-    "Adventure",
-    "Fantasy",
-    "Mystery",
-    "Psychological",
-    "Slice of Life",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2005,
-    "month": 10,
-    "day": 23
-   },
-   "endDate": {
-    "year": 2006,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx457-l6cTtNgI9Bi6.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx457-l6cTtNgI9Bi6.png"
-   },
-   "trailer": {
-    "id": "h371H0KIuPo",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "מושישי",
-    "กีฏจารย์กับอาถรรพ์แมลงพิสดาร",
-    "Мастер Муши"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 30418,
-       "idMal": 418,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Mushishi",
-        "english": "Mushishi"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 20526,
-       "idMal": 21329,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Mushishi: Hihamukage",
-        "english": "MUSHI-SHI OVA"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "2164": {
-   "id": 2164,
-   "idMal": 2164,
-   "title": {
-    "romaji": "Dennou Coil",
-    "english": "Den-noh Coil",
-    "native": "電脳コイル"
-   },
-   "format": "TV",
-   "episodes": 26,
-   "duration": 25,
-   "averageScore": 77,
-   "genres": [
-    "Adventure",
-    "Comedy",
-    "Drama",
-    "Mystery",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2007,
-    "month": 5,
-    "day": 12
-   },
-   "endDate": {
-    "year": 2007,
-    "month": 12
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx2164-4tUI4MJCZQO3.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2164-4tUI4MJCZQO3.png"
-   },
-   "trailer": null,
-   "synonyms": [
-    "Cyber Coil",
-    "Coil - A Circle of Children",
-    "Denno Coil",
-    "Кибервиток"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 41424,
-       "idMal": 11424,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Dennou Coil",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "2759": {
-   "id": 2759,
-   "idMal": 2759,
-   "title": {
-    "romaji": "Evangelion Shin Movie: Jo",
-    "english": "Evangelion: 1.0 You Are (Not) Alone",
-    "native": "ヱヴァンゲリヲン新劇場版:序"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 100,
-   "averageScore": 78,
-   "genres": [
-    "Action",
-    "Drama",
-    "Mecha",
-    "Psychological",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2007,
-    "month": 9,
-    "day": 1
-   },
-   "endDate": {
-    "year": 2007,
-    "month": 9
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx2759-S0ATamQtDwlW.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2759-S0ATamQtDwlW.jpg"
-   },
-   "trailer": {
-    "id": "gVp9DEbrygE",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Rebuild of Evangelion 1.11",
-    "Evangelion 1.11 (Nie) jesteś sam",
-    "Reconstrucción de Evangelion",
-    "Евангелион 1.11: Ты (не) один",
-    "Реконструкция Евангелиона - Евангелион: 1.0 Ты [Не] Одинок",
-    "福音戰士新劇場版：序",
-    "Evangelion 1.0: Você [Não] Está Só",
-    "Evangelion 1.0: Você [Não] Está Sozinho",
-    "EVANGELION:1.11 (NO) ESTÁS SOLO"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 3784,
-       "idMal": 3784,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Evangelion Shin Movie: Ha",
-        "english": "Evangelion: 2.0 You Can (Not) Advance"
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 100330,
-       "idMal": 32311,
-       "type": "ANIME",
-       "format": "MUSIC",
-       "title": {
-        "romaji": "Beautiful World",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 32,
-       "idMal": 32,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Shin Seiki Evangelion Movie: Air / Magokoro wo, Kimi ni",
-        "english": "Neon Genesis Evangelion: The End of Evangelion"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "3784": {
-   "id": 3784,
-   "idMal": 3784,
-   "title": {
-    "romaji": "Evangelion Shin Movie: Ha",
-    "english": "Evangelion: 2.0 You Can (Not) Advance",
-    "native": "ヱヴァンゲリヲン新劇場版:破"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 112,
-   "averageScore": 81,
-   "genres": [
-    "Action",
-    "Drama",
-    "Mecha",
-    "Psychological",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2009,
-    "month": 6,
-    "day": 27
-   },
-   "endDate": {
-    "year": 2009,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx3784-TGCsqLryKJ2R.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx3784-TGCsqLryKJ2R.jpg"
-   },
-   "trailer": {
-    "id": "dEycMVLttAU",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Rebuild of Evangelion 2.22",
-    "EVANGELION:2.22 VOCÊ (NÃO) PODE AVANÇAR",
-    "EVANGELION:2.22 (NO) PUEDES AVANZAR",
-    "Evangelion 2.22 (Nie) możesz iść naprzód"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 2759,
-       "idMal": 2759,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Evangelion Shin Movie: Jo",
-        "english": "Evangelion: 1.0 You Are (Not) Alone"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 3785,
-       "idMal": 3785,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Evangelion Shin Movie: Kyuu",
-        "english": "Evangelion: 3.0 You Can (Not) Redo"
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 100330,
-       "idMal": 32311,
-       "type": "ANIME",
-       "format": "MUSIC",
-       "title": {
-        "romaji": "Beautiful World",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "3786": {
-   "id": 3786,
-   "idMal": 3786,
-   "title": {
-    "romaji": "Shin Evangelion Movie:||",
-    "english": "Evangelion: 3.0+1.0 Thrice Upon a Time",
-    "native": "シン・エヴァンゲリオン劇場版:||"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 155,
-   "averageScore": 85,
-   "genres": [
-    "Action",
-    "Drama",
-    "Mecha",
-    "Psychological",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2021,
-    "month": 3,
-    "day": 8
-   },
-   "endDate": {
-    "year": 2021,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx3786-Tpt9iM72dxTv.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx3786-Tpt9iM72dxTv.jpg"
-   },
-   "trailer": {
-    "id": "z1klJIyx060",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Rebuild of Evangelion 4.0",
-    "EVANGELION:3.0+1.01 THRICE UPON A TIME ",
-    "EVANGELION:3.0+1.01 A ESPERANÇA",
-    "อีวานเกเลียน:3.0+1.01 สามครั้งก่อน เมื่อเนิ่นนานมาแล้ว",
-    "Evangelion 3.0+1.11",
-    "EVANGELION:3.0+1.01 TRIPLE",
-    "Evangelion 3.0+1.01 Od-nowa"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 3785,
-       "idMal": 3785,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Evangelion Shin Movie: Kyuu",
-        "english": "Evangelion: 3.0 You Can (Not) Redo"
-       }
-      }
-     },
-     {
-      "relationType": "OTHER",
-      "node": {
-       "id": 20947,
-       "idMal": 28149,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Nihon Animator Mihonichi",
-        "english": "Japan Anima(tor)’s Exhibition"
-       }
-      }
-     },
-     {
-      "relationType": "OTHER",
-      "node": {
-       "id": 155399,
-       "idMal": 53246,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "EVANGELION:3.0 (-46h)",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "OTHER",
-      "node": {
-       "id": 204270,
-       "idMal": 63392,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Evangelion: Housou 30 Shuunen Kinen Tokubetsu Kougyou",
-        "english": "Evangelion 30th Anniversary Special Screening"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "5081": {
-   "id": 5081,
-   "idMal": 5081,
-   "title": {
-    "romaji": "Bakemonogatari",
-    "english": "Bakemonogatari",
-    "native": "化物語"
-   },
-   "format": "TV",
-   "episodes": 15,
-   "duration": 24,
-   "averageScore": 82,
-   "genres": [
-    "Comedy",
-    "Drama",
-    "Mystery",
-    "Psychological",
-    "Romance",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2009,
-    "month": 7,
-    "day": 3
-   },
-   "endDate": {
-    "year": 2010,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx5081-9GocceQ5Z865.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5081-9GocceQ5Z865.jpg"
-   },
-   "trailer": {
-    "id": "X63_YYZjKxA",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Monster Tale",
-    "化物语",
-    "ปกรณัมของเหล่าภูต",
-    "Monogatari"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 15689,
-       "idMal": 15689,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Nekomonogatari (Kuro)",
-        "english": "Nekomonogatari Black"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 11597,
-       "idMal": 11597,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Nisemonogatari",
-        "english": "Nisemonogatari"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 44893,
-       "idMal": 14893,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Bakemonogatari",
-        "english": "Bakemonogatari: Monster Tale"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 21520,
-       "idMal": 32268,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Koyomimonogatari",
-        "english": "Koyomimonogatari"
-       }
-      }
-     },
-     {
-      "relationType": "OTHER",
-      "node": {
-       "id": 106495,
-       "idMal": 30514,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Nisekoimonogatari",
-        "english": "Nisekoimonogatari"
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 54499,
-       "idMal": 24499,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Bakemonogatari Anime Complete Guidebook",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 101311,
-       "idMal": 113010,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Bakemonogatari",
-        "english": "Bakemonogatari"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 143663,
-       "idMal": 51068,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Bakemonogatari PV",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "5680": {
-   "id": 5680,
-   "idMal": 5680,
-   "title": {
-    "romaji": "K-ON!",
-    "english": "K-ON!",
-    "native": "けいおん!"
-   },
-   "format": "TV",
-   "episodes": 13,
-   "duration": 24,
-   "averageScore": 78,
-   "genres": [
-    "Comedy",
-    "Music",
-    "Slice of Life"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2009,
-    "month": 4,
-    "day": 3
-   },
-   "endDate": {
-    "year": 2009,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx5680-r3AI3Cwfv0Aq.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5680-r3AI3Cwfv0Aq.png"
-   },
-   "trailer": {
-    "id": "mFHue76hqt0",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Keion",
-    "K on",
-    "K-on",
-    "케이온!",
-    "轻音少女"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 7791,
-       "idMal": 7791,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "K-ON!!",
-        "english": "K-ON! Season 2"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 43001,
-       "idMal": 13001,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "K-On!",
-        "english": "K-On!"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 6862,
-       "idMal": 6862,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "K-ON!: Live House!",
-        "english": "K-ON!: Live House!"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 7017,
-       "idMal": 7017,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "K-ON!: Ura-On!",
-        "english": "K-ON! Season 1 Shorts"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "9756": {
-   "id": 9756,
-   "idMal": 9756,
-   "title": {
-    "romaji": "Mahou Shoujo Madoka☆Magica",
-    "english": "Puella Magi Madoka Magica",
-    "native": "魔法少女まどか☆マギカ"
-   },
-   "format": "TV",
-   "episodes": 12,
-   "duration": 24,
-   "averageScore": 83,
-   "genres": [
-    "Action",
-    "Drama",
-    "Fantasy",
-    "Mahou Shoujo",
-    "Psychological",
-    "Thriller"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2011,
-    "month": 1,
-    "day": 7
-   },
-   "endDate": {
-    "year": 2011,
-    "month": 4
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx9756-QnUGwlwwnsuN.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9756-QnUGwlwwnsuN.jpg"
-   },
-   "trailer": {
-    "id": "6CTHwEZK2JA",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Mahou Shoujo Madoka Magika",
-    "Magical Girl Madoka Magica",
-    "PMMM",
-    "MSMM",
-    "הנערה הקסומה מאדוקה מאגיקה",
-    "Девочка-волшебница Мадока☆Волшебство",
-    "Μάντοκα, το Μαγικό Κορίτσι",
-    "สาวน้อยเวทมนตร์ มาโดกะ",
-    "魔法少女小圓"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 11981,
-       "idMal": 11981,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka☆Magica: Hangyaku no Monogatari",
-        "english": "Puella Magi Madoka Magica the Movie -Rebellion-"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 54457,
-       "idMal": 24457,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka☆Magica",
-        "english": "Puella Magi Madoka Magica"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 57861,
-       "idMal": 27861,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka★Magica",
-        "english": "Puella Magi Madoka Magica"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 11977,
-       "idMal": 11977,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka☆Magica: Hajimari no Monogatari",
-        "english": "Puella Magi Madoka Magica the Movie Part 1: Beginnings"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 11979,
-       "idMal": 11979,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka☆Magica: Eien no Monogatari",
-        "english": "Puella Magi Madoka Magica the Movie Part 2: Eternal"
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 101090,
-       "idMal": 32153,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka★Magica: Concept Movie",
-        "english": "Puella Magi Madoka Magica Concept Movie"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 86410,
-       "idMal": 90309,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Mahou Shoujo Madoka☆Magica: Majuu-hen",
-        "english": "Puella Magi Madoka Magica: Wraith Arc"
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 60257,
-       "idMal": 30257,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "RKGKMDK",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 94976,
-       "idMal": 89366,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Kaname-ke",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "OTHER",
-      "node": {
-       "id": 10519,
-       "idMal": 10519,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Mahou Shoujo Sonico☆Magica",
-        "english": "Puella Magi Sonico Magica"
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 104051,
-       "idMal": 38256,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Magia Record: Mahou Shoujo Madoka☆Magica Gaiden",
-        "english": "Magia Record: Puella Magi Madoka Magica Side Story"
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 216682,
-       "idMal": 174555,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Akemi Homura wa Ashita kara Ganbaru!",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "9919": {
-   "id": 9919,
-   "idMal": 9919,
-   "title": {
-    "romaji": "Ao no Exorcist",
-    "english": "Blue Exorcist",
-    "native": "青の祓魔師"
-   },
-   "format": "TV",
-   "episodes": 25,
-   "duration": 24,
-   "averageScore": 72,
-   "genres": [
-    "Action",
-    "Fantasy",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2011,
-    "month": 4,
-    "day": 17
-   },
-   "endDate": {
-    "year": 2011,
-    "month": 10
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx9919-nXS7JOZrWHfS.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9919-nXS7JOZrWHfS.jpg"
-   },
-   "trailer": {
-    "id": "0HHNeeXrysA",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Ao no Futsumashi",
-    "اللهب الأزرق",
-    "Ο Γαλάζιος Εξορκιστής "
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 43492,
-       "idMal": 13492,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Ao no Exorcist",
-        "english": "Blue Exorcist"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 10647,
-       "idMal": 10647,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Ao no Exorcist: Ura Eku",
-        "english": "Blue Exorcist Specials"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 11266,
-       "idMal": 11266,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Ao no Exorcist: Kuro no Iede",
-        "english": "Blue Exorcist: Runaway Kuro"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 11737,
-       "idMal": 11737,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Ao no Exorcist Movie",
-        "english": "Blue Exorcist: The Movie"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 21861,
-       "idMal": 33506,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Ao no Exorcist: Kyoto Fujouou-hen",
-        "english": "Blue Exorcist: Kyoto Saga"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "12031": {
-   "id": 12031,
-   "idMal": 12031,
-   "title": {
-    "romaji": "Kingdom",
-    "english": "Kingdom",
-    "native": "キングダム"
-   },
-   "format": "TV",
-   "episodes": 38,
-   "duration": 25,
-   "averageScore": 74,
-   "genres": [
-    "Action",
-    "Drama"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2012,
-    "month": 6,
-    "day": 4
-   },
-   "endDate": {
-    "year": 2013,
-    "month": 2
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx12031-1nVQa5nXPt48.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx12031-1nVQa5nXPt48.png"
-   },
-   "trailer": {
-    "id": "xXLf0iAXw_s",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Царство"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 17389,
-       "idMal": 17389,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Kingdom 2nd Season",
-        "english": "Kingdom Season 2"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 46765,
-       "idMal": 16765,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Kingdom",
-        "english": "Kingdom"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "14741": {
-   "id": 14741,
-   "idMal": 14741,
-   "title": {
-    "romaji": "Chuunibyou demo Koi ga Shitai!",
-    "english": "Love, Chunibyo & Other Delusions",
-    "native": "中二病でも恋がしたい!"
-   },
-   "format": "TV",
-   "episodes": 12,
-   "duration": 24,
-   "averageScore": 76,
-   "genres": [
-    "Comedy",
-    "Drama",
-    "Romance",
-    "Slice of Life"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2012,
-    "month": 10,
-    "day": 4
-   },
-   "endDate": {
-    "year": 2012,
-    "month": 12
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx14741-CGXEIeUe2roA.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14741-CGXEIeUe2roA.jpg"
-   },
-   "trailer": {
-    "id": "ud0fDdXHnYc",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Chu-2 Byo demo Koi ga Shitai!",
-    "Regardless of My Adolescent Delusions of Grandeur, I Want a Date!",
-    "Miłość, gimbaza i kosmiczna faza",
-    "中二病也要谈恋爱！"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 16934,
-       "idMal": 16934,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Chuunibyou demo Koi ga Shitai!: Kirameki no… Slapstick Noel",
-        "english": "Love, Chunibyo & Other Delusions: Glimmering...Explosive Festival (Slapstick Noel)"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 70099,
-       "idMal": 40099,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Chuunibyou demo Koi ga Shitai!",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 15687,
-       "idMal": 15687,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Chuunibyou demo Koi ga Shitai! Lite",
-        "english": "Love, Chunibyo & Other Delusions Lite"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 15879,
-       "idMal": 15879,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Chuunibyou demo Koi ga Shitai!: DEPTH OF FIELD - Ai to Nikushimi Gekijou",
-        "english": "Love, Chunibyo & Other Delusions: Depth of Field - Ai to Nikushimi Gekijou"
-       }
-      }
-     },
-     {
-      "relationType": "SUMMARY",
-      "node": {
-       "id": 19021,
-       "idMal": 19021,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Takanashi Rikka Kai: Chuunibyou demo Koi ga Shitai! Movie",
-        "english": "Love, Chunibyo & Other Delusions: Rikka Version"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "20515": {
-   "id": 20515,
-   "idMal": 21469,
-   "title": {
-    "romaji": "STAND BY ME Doraemon",
-    "english": "STAND BY ME Doraemon",
-    "native": "STAND BY ME ドラえもん"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 95,
-   "averageScore": 78,
-   "genres": [
-    "Adventure",
-    "Comedy",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2014,
-    "month": 8,
-    "day": 8
-   },
-   "endDate": {
-    "year": 2014,
-    "month": 8
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/20515.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20515.jpg"
-   },
-   "trailer": {
-    "id": "IVuXGgOGR7Q",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Bli hos meg - Doraemon"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PARENT",
-      "node": {
-       "id": 3727,
-       "idMal": 3727,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Doraemon: Nobita no Kyouryuu",
-        "english": "Doraemon: Nobita's Dinosaur"
-       }
-      }
-     },
-     {
-      "relationType": "PARENT",
-      "node": {
-       "id": 8687,
-       "idMal": 8687,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Doraemon (2005)",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 122575,
-       "idMal": 40853,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "STAND BY ME Doraemon 2",
-        "english": "STAND BY ME Doraemon 2"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "20595": {
-   "id": 20595,
-   "idMal": 21939,
-   "title": {
-    "romaji": "Mushishi Zoku Shou",
-    "english": "MUSHI-SHI The Next Passage",
-    "native": "蟲師 続章"
-   },
-   "format": "TV",
-   "episodes": 10,
-   "duration": 24,
-   "averageScore": 86,
-   "genres": [
-    "Adventure",
-    "Fantasy",
-    "Mystery",
-    "Psychological",
-    "Slice of Life",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2014,
-    "month": 4,
-    "day": 5
-   },
-   "endDate": {
-    "year": 2014,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20595-HcUeaAnvaUhM.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20595-HcUeaAnvaUhM.jpg"
-   },
-   "trailer": {
-    "id": "CXhPRWY1L0E",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Mushi-shi Zoku Shou",
-    "Mushishi Zokushou",
-    "Mushishi: The Next Chapter"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 20526,
-       "idMal": 21329,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Mushishi: Hihamukage",
-        "english": "MUSHI-SHI OVA"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 30418,
-       "idMal": 418,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Mushishi",
-        "english": "Mushishi"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 20752,
-       "idMal": 24687,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Mushishi Zoku Shou: Odoro no Michi",
-        "english": "MUSHI-SHI The Next Passage Special - Path of Thorns"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "20722": {
-   "id": 20722,
-   "idMal": 22789,
-   "title": {
-    "romaji": "Barakamon",
-    "english": "Barakamon",
-    "native": "ばらかもん"
-   },
-   "format": "TV",
-   "episodes": 12,
-   "duration": 22,
-   "averageScore": 82,
-   "genres": [
-    "Slice of Life"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2014,
-    "month": 7,
-    "day": 6
-   },
-   "endDate": {
-    "year": 2014,
-    "month": 9
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20722-2KAeq72E95dr.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20722-2KAeq72E95dr.png"
-   },
-   "trailer": {
-    "id": "u1pCw1Cr3_U",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "元气囝仔",
-    "บารากะมอน เกาะมีฮา คนมีเฮ "
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 47051,
-       "idMal": 17051,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Barakamon",
-        "english": "Barakamon"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 20782,
-       "idMal": 25045,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Barakamon: Mijikamon",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 21626,
-       "idMal": 32648,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Handa-kun",
-        "english": "Handa-kun"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "21158": {
-   "id": 21158,
-   "idMal": 30415,
-   "title": {
-    "romaji": "High☆Speed!: Free! Starting Days",
-    "english": "High Speed! -Free! Starting Days-",
-    "native": "映画ハイ☆スピード！ -Free! Starting Days-"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 110,
-   "averageScore": 77,
-   "genres": [
-    "Comedy",
-    "Drama",
-    "Slice of Life",
-    "Sports"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2015,
-    "month": 12,
-    "day": 6
-   },
-   "endDate": {
-    "year": 2015,
-    "month": 12
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21158-nxTuJeAoN2GI.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21158-nxTuJeAoN2GI.jpg"
-   },
-   "trailer": {
-    "id": "m6GJ_TyjXc4",
-    "site": "youtube"
-   },
-   "synonyms": [],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 18507,
-       "idMal": 18507,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Free!",
-        "english": "Free! -Iwatobi Swim Club-"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 85302,
-       "idMal": 55867,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "High☆Speed!",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 86041,
-       "idMal": 87678,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "High☆Speed!",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "21428": {
-   "id": 21428,
-   "idMal": 31859,
-   "title": {
-    "romaji": "Hai to Gensou no Grimgar",
-    "english": "Grimgar of Fantasy and Ash",
-    "native": "灰と幻想のグリムガル"
-   },
-   "format": "TV",
-   "episodes": 12,
-   "duration": 24,
-   "averageScore": 74,
-   "genres": [
-    "Action",
-    "Adventure",
-    "Drama",
-    "Fantasy"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2016,
-    "month": 1,
-    "day": 11
-   },
-   "endDate": {
-    "year": 2016,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21428-dFVIHeZ8McBe.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21428-dFVIHeZ8McBe.jpg"
-   },
-   "trailer": {
-    "id": "ngLUKREIZMo",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Grimgar",
-    "  Ashes and Illusions",
-    "ขี้เถ้าในกริมการ์แดนมายา"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 86365,
-       "idMal": 56755,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Hai to Gensou no Grimgar",
-        "english": "Grimgar of Fantasy and Ash"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 21599,
-       "idMal": 32561,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Hai to Gensou no Grimgar OVA 2.5",
-        "english": "Grimgar of Fantasy and Ash OVA 2.5"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 86367,
-       "idMal": 87637,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Hai to Gensou no Grimgar",
-        "english": "Grimgar of Fantasy and Ash"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "21647": {
-   "id": 21647,
-   "idMal": 32729,
-   "title": {
-    "romaji": "orange",
-    "english": "Orange",
-    "native": "orange"
-   },
-   "format": "TV",
-   "episodes": 13,
-   "duration": 24,
-   "averageScore": 75,
-   "genres": [
-    "Drama",
-    "Romance",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2016,
-    "month": 7,
-    "day": 4
-   },
-   "endDate": {
-    "year": 2016,
-    "month": 9
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21647-zMUXNhcVyRyv.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21647-zMUXNhcVyRyv.png"
-   },
-   "trailer": {
-    "id": "NkqePv9i6Yw",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "オレンジ"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 65573,
-       "idMal": 35573,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "orange",
-        "english": "orange"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 97669,
-       "idMal": 34136,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "orange: Mirai",
-        "english": "Orange: Future"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 96581,
-       "idMal": 95211,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Orange",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "100465": {
-   "id": 100465,
-   "idMal": 36702,
-   "title": {
-    "romaji": "Shingeki no Kyojin Season 2: Kakusei no Houkou",
-    "english": "Attack on Titan: The Roar of Awakening",
-    "native": "劇場版「進撃の巨人」Season 2～覚醒の咆哮～"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 120,
-   "averageScore": 78,
-   "genres": [
-    "Action",
-    "Drama",
-    "Fantasy",
-    "Mystery"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2018,
-    "month": 1,
-    "day": 13
-   },
-   "endDate": {
-    "year": 2018,
-    "month": 1
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx100465-ivKS0RqXg5dI.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx100465-ivKS0RqXg5dI.png"
-   },
-   "trailer": {
-    "id": "Ht1LAooolrI",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "AoT",
-    "SnK",
-    "Attack on Titan: O Rugido do Despertar"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 53390,
-       "idMal": 23390,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Shingeki no Kyojin",
-        "english": "Attack on Titan"
-       }
-      }
-     },
-     {
-      "relationType": "PARENT",
-      "node": {
-       "id": 20958,
-       "idMal": 25777,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Shingeki no Kyojin Season 2",
-        "english": "Attack on Titan Season 2"
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 20692,
-       "idMal": 23777,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
-        "english": "Attack on Titan Part II: Wings of Freedom"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "100878": {
-   "id": 100878,
-   "idMal": 37055,
-   "title": {
-    "romaji": "Youjo Senki Movie",
-    "english": "Saga of Tanya the Evil - the Movie -",
-    "native": "劇場版 幼女戦記"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 98,
-   "averageScore": 81,
-   "genres": [
-    "Action",
-    "Fantasy"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2019,
-    "month": 2,
-    "day": 8
-   },
-   "endDate": {
-    "year": 2019,
-    "month": 2
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx100878-npKVJvggmK6a.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx100878-npKVJvggmK6a.jpg"
-   },
-   "trailer": {
-    "id": "VqVwV5VzJgE",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Колдунья в погонах. Фильм"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 94846,
-       "idMal": 88930,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Youjo Senki",
-        "english": "The Saga of Tanya the Evil"
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 21613,
-       "idMal": 32615,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Youjo Senki",
-        "english": "Saga of Tanya the Evil"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 135865,
-       "idMal": 49233,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Youjo Senki II",
-        "english": "Saga of Tanya the Evil Season 2"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 97216,
-       "idMal": 98436,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Youjo Senki",
-        "english": "The Saga of Tanya the Evil"
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 135866,
-       "idMal": 49236,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Youjo Senki: Sabaku no Pasta Daisakusen",
-        "english": "Saga of Tanya the Evil: Operation Desert Pasta"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "101478": {
-   "id": 101478,
-   "idMal": 37682,
-   "title": {
-    "romaji": "Wakaokami wa Shougakusei! (Movie)",
-    "english": "Okko's Inn",
-    "native": "若おかみは小学生！(劇場版)"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 94,
-   "averageScore": 74,
-   "genres": [
-    "Drama",
-    "Slice of Life",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2018,
-    "month": 9,
-    "day": 21
-   },
-   "endDate": {
-    "year": 2018,
-    "month": 9
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx101478-bo3xR8x2pc3i.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101478-bo3xR8x2pc3i.png"
-   },
-   "trailer": {
-    "id": "bdvEGm1Uue4",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Готель Окко",
-    "Okko e os Espíritos"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 101277,
-       "idMal": 37433,
-       "type": "ANIME",
-       "format": "TV_SHORT",
-       "title": {
-        "romaji": "Wakaokami wa Shougakusei!",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 160495,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Wakaokami wa Shougakusei!",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "103874": {
-   "id": 103874,
-   "idMal": 38145,
-   "title": {
-    "romaji": "Doukyonin wa Hiza, Tokidoki, Atama no Ue.",
-    "english": "My Roommate is a Cat",
-    "native": "同居人はひざ、時々、頭のうえ。"
-   },
-   "format": "TV",
-   "episodes": 12,
-   "duration": 24,
-   "averageScore": 76,
-   "genres": [
-    "Comedy",
-    "Slice of Life"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2019,
-    "month": 1,
-    "day": 9
-   },
-   "endDate": {
-    "year": 2019,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx103874-kAyuVMwwF5pp.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx103874-kAyuVMwwF5pp.jpg"
-   },
-   "trailer": {
-    "id": "O-Eq2KvPDfU",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Hizaue",
-    "นายท่านอยู่บนตักหรือบางทีอยู่บนหัวเรา"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 97363,
-       "idMal": 99391,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Doukyonin wa Hiza, Tokidoki, Atama no Ue.",
-        "english": "My Roommate is a Cat"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "104990": {
-   "id": 104990,
-   "idMal": 37442,
-   "title": {
-    "romaji": "PSYCHO-PASS Sinners of the System Case 3: Onshuu no Kanata ni ____",
-    "english": "PSYCHO-PASS: Sinners of the System 3 - On the Other Side of Love and Hate",
-    "native": "PSYCHO-PASS サイコパス Sinners of the System Case.3 - 恩讐の彼方に____"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 67,
-   "averageScore": 76,
-   "genres": [
-    "Action",
-    "Psychological",
-    "Sci-Fi",
-    "Thriller"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2019,
-    "month": 3,
-    "day": 8
-   },
-   "endDate": {
-    "year": 2019,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx104990-DuNNcqpcO7jM.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx104990-DuNNcqpcO7jM.jpg"
-   },
-   "trailer": {
-    "id": "i6_JHjdtYx4",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "PSYCHO-PASS Sinners of the System: Case.3 Beyond the Pale of Vengeance"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 102649,
-       "idMal": 37440,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "PSYCHO-PASS Sinners of the System Case 1: Tsumi to Batsu",
-        "english": "PSYCHO-PASS: Sinners of the System 1 - Crime and Punishment"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 105321,
-       "idMal": 124182,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "PSYCHO-PASS Sinners of the System",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 153687,
-       "idMal": 52747,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "PSYCHO-PASS PROVIDENCE",
-        "english": "PSYCHO-PASS: Providence"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "107208": {
-   "id": 107208,
-   "idMal": 38081,
-   "title": {
-    "romaji": "Girls und Panzer: Saishuushou 2",
-    "english": "Girls und Panzer das Finale - Part 2",
-    "native": "ガールズ＆パンツァー 最終章 第2話"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 54,
-   "averageScore": 80,
-   "genres": [
-    "Action",
-    "Sports"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2019,
-    "month": 6,
-    "day": 15
-   },
-   "endDate": {
-    "year": 2019,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx107208-MjhBWAkUT4Yh.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107208-MjhBWAkUT4Yh.png"
-   },
-   "trailer": {
-    "id": "2IHSIXtTovw",
-    "site": "youtube"
-   },
-   "synonyms": [],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 99938,
-       "idMal": 33970,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Girls und Panzer: Saishuushou 1",
-        "english": "Girls und Panzer das Finale - Part 1"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 124115,
-       "idMal": 39166,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Girls und Panzer: Saishuushou 3",
-        "english": "Girls und Panzer das Finale - Part 3"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 114052,
-       "idMal": 40656,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Girls und Panzer: Taiyaki War!",
-        "english": "Girls und Panzer: Taiyaki War!"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "107912": {
-   "id": 107912,
-   "idMal": 38409,
-   "title": {
-    "romaji": "Cike Wu Liuqi",
-    "english": "Scissor Seven",
-    "native": "刺客伍六七"
-   },
-   "format": "ONA",
-   "episodes": 10,
-   "duration": 16,
-   "averageScore": 78,
-   "genres": [
-    "Action",
-    "Comedy",
-    "Drama",
-    "Mystery",
-    "Romance"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2018,
-    "month": 4,
-    "day": 25
-   },
-   "endDate": {
-    "year": 2018,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx107912-pLrOL1AzEIEt.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107912-pLrOL1AzEIEt.jpg"
-   },
-   "trailer": {
-    "id": "t3kDaWEaUjY",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Cike WuLiuqi",
-    "Ci Ke Wu Liu Qi",
-    "Assassin Seven",
-    "刺客伍六七 第一季",
-    "Killer Seven",
-    "Scissor 7",
-    "Киллер с ножницами"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 113290,
-       "idMal": 40784,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Wu Liuqi: Zui Qiang Faxingshi",
-        "english": "Scissor Seven Season 2"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 107913,
-       "idMal": 38410,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Cike Wu Liuqi Fanwai",
-        "english": "Scissor Seven Extras"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 183426,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Cike Wu Liuqi",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 213987,
-       "idMal": 64584,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Hei Bai",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 168974,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Wu Liuqi: Hei Bai Shuang Long",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "108039": {
-   "id": 108039,
-   "idMal": 39592,
-   "title": {
-    "romaji": "Kidou Senshi Gundam: THE ORIGIN - Zenya Akai Suisei",
-    "english": "Mobile Suit Gundam: The Origin - Advent of the Red Comet",
-    "native": "機動戦士ガンダム THE ORIGIN 前夜 赤い彗星"
-   },
-   "format": "TV",
-   "episodes": 13,
-   "duration": 25,
-   "averageScore": 79,
-   "genres": [
-    "Action",
-    "Mecha",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2019,
-    "month": 4,
-    "day": 29
-   },
-   "endDate": {
-    "year": 2019,
-    "month": 8
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx108039-EjKfj3FepUic.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108039-EjKfj3FepUic.jpg"
-   },
-   "trailer": null,
-   "synonyms": [
-    "Mobile Suit Gundam: The Origin (TV)"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 10937,
-       "idMal": 10937,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: THE ORIGIN",
-        "english": "Mobile Suit Gundam: The Origin"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 30214,
-       "idMal": 214,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: The Origin",
-        "english": "Mobile Suit Gundam: The Origin"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 80,
-       "idMal": 80,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Kidou Senshi Gundam",
-        "english": "Mobile Suit Gundam"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 1090,
-       "idMal": 1090,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Kidou Senshi Gundam I",
-        "english": "Mobile Suit Gundam I"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "122575": {
-   "id": 122575,
-   "idMal": 40853,
-   "title": {
-    "romaji": "STAND BY ME Doraemon 2",
-    "english": "STAND BY ME Doraemon 2",
-    "native": "STAND BY ME ドラえもん 2"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 96,
-   "averageScore": 80,
-   "genres": [
-    "Adventure",
-    "Comedy",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2020,
-    "month": 11,
-    "day": 20
-   },
-   "endDate": {
-    "year": 2020,
-    "month": 11
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx122575-ONoFsuxiBlcI.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx122575-ONoFsuxiBlcI.jpg"
-   },
-   "trailer": {
-    "id": "A0wg3Zkxq1c",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Quédate conmigo, Doraemon: 2",
-    "Bli hos meg - Doraemon 2"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 20515,
-       "idMal": 21469,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "STAND BY ME Doraemon",
-        "english": "STAND BY ME Doraemon"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 31032,
-       "idMal": 1032,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Doraemon",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PARENT",
-      "node": {
-       "id": 8687,
-       "idMal": 8687,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Doraemon (2005)",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 2649,
-       "idMal": 2649,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Doraemon: Obaachan no Omoide",
-        "english": "Doraemon: A Grandmother's Recollections"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "124115": {
-   "id": 124115,
-   "idMal": 39166,
-   "title": {
-    "romaji": "Girls und Panzer: Saishuushou 3",
-    "english": "Girls und Panzer das Finale - Part 3",
-    "native": "ガールズ＆パンツァー 最終章 第3話"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 48,
-   "averageScore": 81,
-   "genres": [
-    "Action",
-    "Sports"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2021,
-    "month": 3,
-    "day": 26
-   },
-   "endDate": {
-    "year": 2021,
-    "month": 3
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx124115-Rob17qmn3tBP.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124115-Rob17qmn3tBP.jpg"
-   },
-   "trailer": {
-    "id": "oHCy6_TjFMw",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Girls und Panzer das Finale 3"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 107208,
-       "idMal": 38081,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Girls und Panzer: Saishuushou 2",
-        "english": "Girls und Panzer das Finale - Part 2"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 132420,
-       "idMal": 39167,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Girls und Panzer: Saishuushou 4",
-        "english": "Girls und Panzer das Finale - Part 4"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 144803,
-       "idMal": 49690,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Girls und Panzer: Daikon War!",
-        "english": "Girls und Panzer: Daikon War!"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "136192": {
-   "id": 136192,
-   "idMal": 49310,
-   "title": {
-    "romaji": "Fruits Basket: prelude",
-    "english": "Fruits Basket -prelude-",
-    "native": "フルーツバスケット -prelude-"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 88,
-   "averageScore": 82,
-   "genres": [
-    "Drama",
-    "Romance"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2022,
-    "month": 2,
-    "day": 18
-   },
-   "endDate": {
-    "year": 2022,
-    "month": 2
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx136192-hxeNRzBHizBZ.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx136192-hxeNRzBHizBZ.jpg"
-   },
-   "trailer": {
-    "id": "G3W_3EEzzSg",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "The Story of Kyoko and Katsuya",
-    "今日子と勝也の物語",
-    "Kyouko to Katsuya no Monogatari",
-    "Fruits Basket Movie",
-    "Корзинка фруктов: Прелюдия"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 30102,
-       "idMal": 102,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Fruits Basket",
-        "english": "Fruits Basket"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 147825,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Fruits Basket: prelude - Special Comics",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 124194,
-       "idMal": 42938,
-       "type": "ANIME",
-       "format": "TV",
-       "title": {
-        "romaji": "Fruits Basket: The Final",
-        "english": "Fruits Basket The Final Season"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "173533": {
-   "id": 173533,
-   "idMal": 57864,
-   "title": {
-    "romaji": "Monogatari Series: Off & Monster Season",
-    "english": "MONOGATARI Series: OFF & MONSTER Season",
-    "native": "〈物語〉シリーズ オフ&モンスターシーズン"
-   },
-   "format": "ONA",
-   "episodes": 14,
-   "duration": 23,
-   "averageScore": 86,
-   "genres": [
-    "Drama",
-    "Mystery",
-    "Supernatural"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2024,
-    "month": 7,
-    "day": 6
-   },
-   "endDate": {
-    "year": 2024,
-    "month": 10
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx173533-9DN3nHtT2FBm.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173533-9DN3nHtT2FBm.png"
-   },
-   "trailer": {
-    "id": "LfbSFeWG9NY",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Orokamonogatari",
-    "Nademonogatari",
-    "Wazamonogatari",
-    "Shinobumonogatari"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 96019,
-       "idMal": 93097,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Orokamonogatari",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 100815,
-       "idMal": 36999,
-       "type": "ANIME",
-       "format": "OVA",
-       "title": {
-        "romaji": "Zoku Owarimonogatari",
-        "english": "Zoku Owarimonogatari"
-       }
-      }
-     },
-     {
-      "relationType": "SIDE_STORY",
-      "node": {
-       "id": 180332,
-       "idMal": 59612,
-       "type": "ANIME",
-       "format": "SPECIAL",
-       "title": {
-        "romaji": "Monogatari Series: Off & Monster Season - Zankoku Douwa: Utsukushi-hime",
-        "english": "MONOGATARI Series: OFF & MONSTER Season - A Cruel Fairy Tale: The Beautiful Princess"
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 143763,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Nademonogatari",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 143762,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Wazamonogatari",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 100355,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Shinobumonogatari",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 183478,
-       "idMal": 59825,
-       "type": "ANIME",
-       "format": "MUSIC",
-       "title": {
-        "romaji": "UNDEAD",
-        "english": "UNDEAD"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 195448,
-       "idMal": 61968,
-       "type": "ANIME",
-       "format": null,
-       "title": {
-        "romaji": "MONOGATARI Series: OFF & MONSTER Season Wazamonogatari: Karen Ogre",
-        "english": null
-       }
-      }
-     }
-    ]
-   }
-  },
-  "192002": {
-   "id": 192002,
-   "idMal": 61595,
-   "title": {
-    "romaji": "I Byeore Piryohan",
-    "english": "Lost in Starlight",
-    "native": "이 별에 필요한"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 96,
-   "averageScore": 80,
-   "genres": [
-    "Drama",
-    "Music",
-    "Romance",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2025,
-    "month": 5,
-    "day": 30
-   },
-   "endDate": {
-    "year": 2025,
-    "month": 5
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx192002-sZCUa2OSDhZi.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192002-sZCUa2OSDhZi.jpg"
-   },
-   "trailer": {
-    "id": "VvMbyw_vIcA",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Zagubieni w świetle gwiazd",
-    "تائهان في فضاء الحب",
-    "再见星上人",
-    "再見星上人",
-    "Juste l'espace entre nous",
-    "Χαμένη στο Φως των Αστεριών",
-    "あの星に君がいる",
-    "Separados pelas Estrelas",
-    "Pierduți printre stele",
-    "Lo que le falta a esta estrella",
-    "เลือนหายในแสงดาว",
-    "Bir Yıldız Kadar Uzak"
-   ],
-   "relations": {
-    "edges": []
-   }
-  }
- },
+ "jw": {},
+ "al": {},
  "suche": {
-  "Tokyo Ghoul": [
+  "Orange 2016": [
    {
-    "id": "ts20202",
+    "id": "ts41846",
     "typ": "SHOW",
-    "t": "Tokyo Ghoul",
+    "t": "Orange",
+    "y": 2016,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt",
+       "ru"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt",
+       "ru"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm11500",
+    "typ": "MOVIE",
+    "t": "Uhrwerk Orange",
+    "y": 1971,
+    "offers": []
+   },
+   {
+    "id": "ts29062",
+    "typ": "SHOW",
+    "t": "The Real Housewives of Orange County",
+    "y": 2006,
+    "offers": []
+   },
+   {
+    "id": "ts269382",
+    "typ": "SHOW",
+    "t": "PuraOre! Pride of Orange",
+    "y": 2021,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts528583",
+    "typ": "SHOW",
+    "t": "Secret Lives of Mormon Wives: Orange County",
+    "y": 2026,
+    "offers": []
+   }
+  ],
+  "My Roommate is a Cat": [
+   {
+    "id": "ts86176",
+    "typ": "SHOW",
+    "t": "My Roommate is a Cat",
+    "y": 2019,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja",
+       "ru"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja",
+       "ru"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts269256",
+    "typ": "SHOW",
+    "t": "My Roommate Is a Gumiho",
+    "y": 2021,
+    "offers": []
+   },
+   {
+    "id": "ts235780",
+    "typ": "SHOW",
+    "t": "My Roommate is a Detective",
+    "y": 2020,
+    "offers": []
+   },
+   {
+    "id": "tm266686",
+    "typ": "MOVIE",
+    "t": "A Star is Born",
+    "y": 2018,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "ca",
+       "cs",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "uk"
+      ],
+      "ut": [
+       "ar",
+       "bg",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "el",
+       "en",
+       "es",
+       "et",
+       "eu",
+       "fi",
+       "fr",
+       "hr",
+       "is",
+       "it",
+       "lt",
+       "lv",
+       "nl",
+       "nn",
+       "pl",
+       "pt",
+       "ro",
+       "sl",
+       "sv",
+       "th",
+       "tr"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "ca",
+       "cs",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "uk"
+      ],
+      "ut": [
+       "ar",
+       "bg",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "el",
+       "en",
+       "es",
+       "et",
+       "eu",
+       "fi",
+       "fr",
+       "hr",
+       "is",
+       "it",
+       "lt",
+       "lv",
+       "nl",
+       "nn",
+       "pl",
+       "pt",
+       "ro",
+       "sl",
+       "sv",
+       "th",
+       "tr"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "ca",
+       "cs",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "uk"
+      ],
+      "ut": [
+       "ar",
+       "bg",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "el",
+       "en",
+       "es",
+       "et",
+       "eu",
+       "fi",
+       "fr",
+       "hr",
+       "is",
+       "it",
+       "lt",
+       "lv",
+       "nl",
+       "nn",
+       "pl",
+       "pt",
+       "ro",
+       "sl",
+       "sv",
+       "th",
+       "tr"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "ca",
+       "cs",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "uk"
+      ],
+      "ut": [
+       "ar",
+       "bg",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "el",
+       "en",
+       "es",
+       "et",
+       "eu",
+       "fi",
+       "fr",
+       "hr",
+       "is",
+       "it",
+       "lt",
+       "lv",
+       "nl",
+       "nn",
+       "pl",
+       "pt",
+       "ro",
+       "sl",
+       "sv",
+       "th",
+       "tr"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts41943",
+    "typ": "SHOW",
+    "t": "This Is Us - Das ist Leben",
+    "y": 2016,
+    "offers": []
+   }
+  ],
+  "Barakamon": [
+   {
+    "id": "ts44040",
+    "typ": "SHOW",
+    "t": "Barakamon",
     "y": 2014,
     "offers": [
      {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   }
+  ],
+  "Perfect Blue": [
+   {
+    "id": "tm190768",
+    "typ": "MOVIE",
+    "t": "Perfect Blue",
+    "y": 1998,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
       "pl": "",
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": [
+       "fr"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": [
+       "fr"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts10722",
+    "typ": "SHOW",
+    "t": "Blue Bloods: Crime Scene New York",
+    "y": 2010,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
       "ton": [
        "de",
        "en",
        "es",
        "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm1327369",
+    "typ": "MOVIE",
+    "t": "Perfect Days",
+    "y": 2023,
+    "offers": []
+   },
+   {
+    "id": "ts304470",
+    "typ": "SHOW",
+    "t": "BLUE LOCK",
+    "y": 2022,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
        "hi",
+       "id",
+       "it",
        "ja",
+       "pl",
        "pt",
-       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
        "ta",
        "te",
        "th"
       ],
       "ut": [
+       "ar",
        "de",
        "en",
        "es",
        "fr",
        "id",
+       "it",
        "ms",
+       "pl",
        "pt",
+       "ru",
        "th",
        "vi",
        "zh"
@@ -4181,145 +686,22 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
+       "ar",
        "de",
        "en",
        "es",
        "fr",
        "hi",
+       "id",
+       "it",
        "ja",
+       "pl",
        "pt",
-       "ru",
        "ta",
        "te",
        "th"
       ],
       "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "ms",
-       "pt",
-       "th",
-       "vi",
-       "zh"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm299419",
-    "typ": "MOVIE",
-    "t": "Tokyo Ghoul - The Movie",
-    "y": 2017,
-    "offers": []
-   },
-   {
-    "id": "ts246259",
-    "typ": "SHOW",
-    "t": "Tokyo Ghoul:re",
-    "y": 2018,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm451127",
-    "typ": "MOVIE",
-    "t": "Tokyo Ghoul S",
-    "y": 2019,
-    "offers": []
-   },
-   {
-    "id": "ts249912",
-    "typ": "SHOW",
-    "t": "Tokyo Revengers",
-    "y": 2021,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "it",
-       "ja",
-       "pt",
-       "ru",
-       "th"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "it",
-       "ja",
-       "pt",
-       "ru",
-       "th"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "it",
-       "ja",
-       "pt",
-       "ru",
-       "th"
-      ],
-      "ut": [
        "ar",
        "de",
        "en",
@@ -4328,39 +710,7 @@
        "id",
        "it",
        "ms",
-       "pt",
-       "ru",
-       "th",
-       "vi",
-       "zh"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "it",
-       "ja",
-       "pt",
-       "ru",
-       "th"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "id",
-       "it",
-       "ms",
+       "pl",
        "pt",
        "ru",
        "th",
@@ -4369,1122 +719,21 @@
       ]
      }
     ]
-   }
-  ],
-  "Rascal Does Not Dream of a Dreaming Girl": [
+   },
    {
-    "id": "ts84280",
+    "id": "ts470781",
     "typ": "SHOW",
-    "t": "Rascal Does Not Dream of Bunny Girl Senpai",
-    "y": 2018,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "fr",
-       "ja",
-       "ru"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "pt"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "fr",
-       "ja",
-       "ru"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "pt"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm458025",
-    "typ": "MOVIE",
-    "t": "Rascal Does Not Dream of a Dreaming Girl",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "en"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "en"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm1322005",
-    "typ": "MOVIE",
-    "t": "Rascal Does Not Dream of a Sister Venturing Out",
-    "y": 2023,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "en",
-       "fr"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "en",
-       "fr"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm1362596",
-    "typ": "MOVIE",
-    "t": "Rascal Does Not Dream of a Knapsack Kid",
-    "y": 2023,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "en",
-       "fr"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "en",
-       "fr"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm2860461",
-    "typ": "MOVIE",
-    "t": "Rascal Does Not Dream of a Dear Friend",
-    "y": 2026,
-    "offers": []
-   }
-  ],
-  "The Invisible Man and His Soon-to-Be Wife": [
-   {
-    "id": "ts461341",
-    "typ": "SHOW",
-    "t": "Herr Unsichtbar und seine zukünftige Frau",
-    "y": 2026,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "ts504766",
-    "typ": "SHOW",
-    "t": "The Invisible Man and His Soon-to-Be Wife",
-    "y": 2026,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts23031",
-    "typ": "SHOW",
-    "t": "Der Unsichtbare",
-    "y": 1958,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en"
-      ],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm475412",
-    "typ": "MOVIE",
-    "t": "Der Unsichtbare",
-    "y": 2020,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "cs",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ja",
-       "pl",
-       "pt",
-       "ru",
-       "th",
-       "tr",
-       "uk"
-      ],
-      "ut": [
-       "ar",
-       "bg",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "et",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hr",
-       "hu",
-       "id",
-       "is",
-       "it",
-       "ja",
-       "ko",
-       "lt",
-       "lv",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "ru",
-       "sk",
-       "sl",
-       "sr",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "cs",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ja",
-       "pl",
-       "pt",
-       "ru",
-       "th",
-       "tr",
-       "uk"
-      ],
-      "ut": [
-       "ar",
-       "bg",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "et",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hr",
-       "hu",
-       "id",
-       "is",
-       "it",
-       "ja",
-       "ko",
-       "lt",
-       "lv",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "ru",
-       "sk",
-       "sl",
-       "sr",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "cs",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ja",
-       "pl",
-       "pt",
-       "ru",
-       "th",
-       "tr",
-       "uk"
-      ],
-      "ut": [
-       "ar",
-       "bg",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "et",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hr",
-       "hu",
-       "id",
-       "is",
-       "it",
-       "ja",
-       "ko",
-       "lt",
-       "lv",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "ru",
-       "sk",
-       "sl",
-       "sr",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "cs",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ja",
-       "pl",
-       "pt",
-       "ru",
-       "th",
-       "tr",
-       "uk"
-      ],
-      "ut": [
-       "ar",
-       "bg",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "et",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hr",
-       "hu",
-       "id",
-       "is",
-       "it",
-       "ja",
-       "ko",
-       "lt",
-       "lv",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "ru",
-       "sk",
-       "sl",
-       "sr",
-       "sv",
-       "th",
-       "tr"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts21230",
-    "typ": "SHOW",
-    "t": "Good Wife",
-    "y": 2009,
-    "offers": []
-   }
-  ],
-  "Kino's Journey": [
-   {
-    "id": "ts31702",
-    "typ": "SHOW",
-    "t": "Kino's Journey",
-    "y": 2003,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "ts75769",
-    "typ": "SHOW",
-    "t": "Kinos Reise: Die wunderschöne Welt - Die animierte Serie",
-    "y": 2017,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts439851",
-    "typ": "SHOW",
-    "t": "ZatsuTabi -That's Journey-",
+    "t": "Boston Blue",
     "y": 2025,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm973126",
-    "typ": "MOVIE",
-    "t": "The Last Journey",
-    "y": 2021,
-    "offers": []
-   },
-   {
-    "id": "tm69312",
-    "typ": "MOVIE",
-    "t": "Nina’s Journey",
-    "y": 2005,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   }
-  ],
-  "Magic Knight Rayearth": [
-   {
-    "id": "ts25996",
-    "typ": "SHOW",
-    "t": "Magic Knight Rayearth",
-    "y": 1994,
-    "offers": []
-   },
-   {
-    "id": "tm255722",
-    "typ": "MOVIE",
-    "t": "Magic Knight Rayearth",
-    "y": 1997,
-    "offers": []
-   },
-   {
-    "id": "ts219003",
-    "typ": "SHOW",
-    "t": "Marvels - Moon Knight",
-    "y": 2022,
-    "offers": []
-   },
-   {
-    "id": "tm1632881",
-    "typ": "MOVIE",
-    "t": "Practical Magic 2 – Zauberhafte Schwestern",
-    "y": 2026,
-    "offers": []
-   },
-   {
-    "id": "ts21699",
-    "typ": "SHOW",
-    "t": "Knight Rider",
-    "y": 2008,
     "offers": []
    }
   ],
-  "Detektiv Conan Halloween": [
+  "FLCL": [
    {
-    "id": "ts10145",
+    "id": "ts724",
     "typ": "SHOW",
-    "t": "Detektiv Conan",
-    "y": 1996,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm60816",
-    "typ": "MOVIE",
-    "t": "Conan, der Barbar",
-    "y": 1982,
-    "offers": []
-   },
-   {
-    "id": "tm161958",
-    "typ": "MOVIE",
-    "t": "Conan der Zerstörer",
-    "y": 1984,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en",
-       "es"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en",
-       "es"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en",
-       "es"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en",
-       "es"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts19957",
-    "typ": "SHOW",
-    "t": "Conan, der Abenteurer",
-    "y": 1997,
-    "offers": []
-   },
-   {
-    "id": "ts343424",
-    "typ": "SHOW",
-    "t": "Detektiv Conan: The Culprit Hanzawa",
-    "y": 2022,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   }
-  ],
-  "TsumaSho": [
-   {
-    "id": "ts442844",
-    "typ": "SHOW",
-    "t": "TsumaSho",
-    "y": 2024,
-    "offers": [
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts321581",
-    "typ": "SHOW",
-    "t": "Tsuma, Shogakusei ni Naru",
-    "y": 2022,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   }
-  ],
-  "Osomatsu Movie": [
-   {
-    "id": "tm1472679",
-    "typ": "MOVIE",
-    "t": "Scary Movie",
-    "y": 2026,
-    "offers": []
-   },
-   {
-    "id": "tm130374",
-    "typ": "MOVIE",
-    "t": "Scary Movie 3.5",
-    "y": 2003,
-    "offers": []
-   },
-   {
-    "id": "ts57185",
-    "typ": "SHOW",
-    "t": "Mr. Osomatsu",
-    "y": 2015,
+    "t": "FLCL",
+    "y": 2000,
     "offers": [
      {
       "pl": "cr",
@@ -5503,282 +752,23 @@
        "ja"
       ],
       "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
      }
     ]
    },
    {
-    "id": "tm79814",
-    "typ": "MOVIE",
-    "t": "Bee Movie - Das Honigkomplott",
-    "y": 2007,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Kids",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Kids",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm65847",
-    "typ": "MOVIE",
-    "t": "Superhero Movie",
-    "y": 2008,
-    "offers": []
-   }
-  ],
-  "The Royal Tutor Movie": [
-   {
-    "id": "ts56250",
+    "id": "ts86295",
     "typ": "SHOW",
-    "t": "The Royal Tutor",
-    "y": 2017,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "ru"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts7021",
-    "typ": "SHOW",
-    "t": "Aída",
-    "y": 2005,
-    "offers": []
-   },
-   {
-    "id": "tm1260258",
-    "typ": "MOVIE",
-    "t": "The Royal Nanny - Eine königliche Weihnachtsmission",
-    "y": 2022,
-    "offers": []
-   },
-   {
-    "id": "tm391",
-    "typ": "MOVIE",
-    "t": "The LEGO Movie 2",
-    "y": 2019,
-    "offers": []
-   },
-   {
-    "id": "tm838765",
-    "typ": "MOVIE",
-    "t": "A Christmas Prince - The Royal Baby",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   }
-  ],
-  "Takagi-san": [
-   {
-    "id": "ts77518",
-    "typ": "SHOW",
-    "t": "Nicht schon wieder, Takagi-san",
+    "t": "FLCL Progressive",
     "y": 2018,
     "offers": [
      {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "ja",
-       "ru"
-      ],
-      "ut": []
-     },
-     {
       "pl": "",
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "de",
-       "en",
-       "ja",
-       "ru"
+       "ja"
       ],
       "ut": [
-       "ar",
        "de",
        "en",
        "es",
@@ -5793,13 +783,9 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "de",
-       "en",
-       "ja",
-       "ru"
+       "ja"
       ],
       "ut": [
-       "ar",
        "de",
        "en",
        "es",
@@ -5810,69 +796,92 @@
       ]
      }
     ]
-   },
+   }
+  ],
+  "Mobile Suit Gundam The Origin Advent of the Red Comet": [
    {
-    "id": "ts426470",
+    "id": "ts90371",
     "typ": "SHOW",
-    "t": "Teasing Master Takagi-san",
-    "y": 2024,
+    "t": "Mobile Suit Gundam - The Origin - Advent of the Red Comet",
+    "y": 2019,
     "offers": [
      {
-      "pl": "nf",
+      "pl": "cr",
       "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
       "ut": []
      },
      {
-      "pl": "nf",
+      "pl": "cr",
       "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
       "ut": []
      }
     ]
    },
    {
-    "id": "ts20377",
-    "typ": "SHOW",
-    "t": "Die Straßen von San Francisco",
-    "y": 1972,
-    "offers": []
-   },
-   {
-    "id": "tm138310",
+    "id": "tm1523834",
     "typ": "MOVIE",
-    "t": "San Andreas",
-    "y": 2015,
-    "offers": []
-   },
-   {
-    "id": "ts517665",
-    "typ": "SHOW",
-    "t": "Dara-san of the Reiwa Era",
+    "t": "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe",
     "y": 2026,
     "offers": [
      {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts346094",
+    "typ": "SHOW",
+    "t": "Mobile Suit Gundam: The Witch from Mercury",
+    "y": 2022,
+    "offers": [
+     {
       "pl": "cr",
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "ja"
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
       ],
       "ut": []
      },
@@ -5881,7 +890,14 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "ja"
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
       ],
       "ut": []
      },
@@ -5890,22 +906,29 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "ja"
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
       ],
       "ut": [
+       "ar",
        "de",
        "en",
        "es",
        "fr",
+       "hi",
        "id",
        "it",
-       "ko",
        "ms",
        "pt",
        "ru",
        "th",
-       "vi",
-       "zh"
+       "vi"
       ]
      },
      {
@@ -5913,568 +936,49 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "ja"
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
       ],
       "ut": [
+       "ar",
        "de",
        "en",
        "es",
        "fr",
+       "hi",
        "id",
        "it",
-       "ko",
        "ms",
        "pt",
        "ru",
        "th",
-       "vi",
-       "zh"
-      ]
-     }
-    ]
-   }
-  ],
-  "Evangelion 3.0 You Can (Not) Redo": [
-   {
-    "id": "tm44524",
-    "typ": "MOVIE",
-    "t": "Evangelion: 3.0 - You can (not) redo",
-    "y": 2012,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm147221",
-    "typ": "MOVIE",
-    "t": "Evangelion: 2.0 You Can (Not) Advance",
-    "y": 2009,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "tm69719",
-    "typ": "MOVIE",
-    "t": "Evangelion: 1.0 You Are (Not) Alone",
-    "y": 2007,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "ts468314",
-    "typ": "SHOW",
-    "t": "Real Madrid: Man Muss Dich Lieben",
-    "y": 2025,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "en",
-       "es"
-      ],
-      "ut": [
-       "ar",
-       "ca",
-       "cs",
-       "da",
-       "de",
-       "en",
-       "es",
-       "eu",
-       "fi",
-       "fr",
-       "gl",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "en",
-       "es"
-      ],
-      "ut": [
-       "ar",
-       "ca",
-       "cs",
-       "da",
-       "de",
-       "en",
-       "es",
-       "eu",
-       "fi",
-       "fr",
-       "gl",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "en",
-       "es"
-      ],
-      "ut": [
-       "ar",
-       "ca",
-       "cs",
-       "da",
-       "de",
-       "en",
-       "es",
-       "eu",
-       "fi",
-       "fr",
-       "gl",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "en",
-       "es"
-      ],
-      "ut": [
-       "ar",
-       "ca",
-       "cs",
-       "da",
-       "de",
-       "en",
-       "es",
-       "eu",
-       "fi",
-       "fr",
-       "gl",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "en",
-       "es"
-      ],
-      "ut": [
-       "ar",
-       "ca",
-       "cs",
-       "da",
-       "de",
-       "en",
-       "es",
-       "eu",
-       "fi",
-       "fr",
-       "gl",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr"
+       "vi"
       ]
      }
     ]
    },
    {
-    "id": "ts76602",
-    "typ": "SHOW",
-    "t": "I Cannot Hug You",
-    "y": 2017,
-    "offers": []
-   }
-  ],
-  "Girls und Panzer das Finale": [
-   {
-    "id": "tm349176",
+    "id": "tm244777",
     "typ": "MOVIE",
-    "t": "Girls und Panzer - Das Finale: Teil 1",
-    "y": 2017,
+    "t": "Mobile Suit Gundam: The Origin IV - Eve of Destiny",
+    "y": 2016,
     "offers": []
    },
    {
-    "id": "ts27980",
-    "typ": "SHOW",
-    "t": "Girls und Panzer",
-    "y": 2012,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm425943",
+    "id": "tm200692",
     "typ": "MOVIE",
-    "t": "Girls und Panzer - Das Finale: Teil 2",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm222862",
-    "typ": "MOVIE",
-    "t": "Girls und Panzer - Der Film",
+    "t": "Mobile Suit Gundam: The Origin I - Blue-Eyed Casval",
     "y": 2015,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm993281",
-    "typ": "MOVIE",
-    "t": "Girls und Panzer - Das Finale: Teil 3",
-    "y": 2021,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de"
-      ],
-      "ut": [
-       "de"
-      ]
-     }
-    ]
+    "offers": []
    }
   ],
-  "Psycho-Pass Sinners of the System": [
-   {
-    "id": "tm376833",
-    "typ": "MOVIE",
-    "t": "Psycho-Pass: Sinners of the System - Case.1 (Schuld und Sühne)",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     }
-    ]
-   },
+  "Psycho-Pass Sinners of the System Case.2": [
    {
     "id": "ts20388",
     "typ": "SHOW",
@@ -6650,6 +1154,76 @@
     ]
    },
    {
+    "id": "tm376833",
+    "typ": "MOVIE",
+    "t": "Psycho-Pass: Sinners of the System - Case.1 (Schuld und Sühne)",
+    "y": 2019,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "pt"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
     "id": "tm441927",
     "typ": "MOVIE",
     "t": "Psycho-Pass: Sinners of the System - Case.3 (Jenseits von Liebe und Hass)",
@@ -6718,50 +1292,44 @@
     ]
    },
    {
-    "id": "tm1461977",
-    "typ": "MOVIE",
-    "t": "Blood & Sinners",
-    "y": 2025,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
     "id": "ts41306",
     "typ": "SHOW",
     "t": "Saints & Sinners",
     "y": 2016,
     "offers": []
+   },
+   {
+    "id": "tm145670",
+    "typ": "MOVIE",
+    "t": "The Garden of Sinners: Mordverdacht - Teil 2",
+    "y": 2009,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
    }
   ],
-  "Love Chunibyo": [
+  "Love Chunibyo Heart Throb": [
    {
     "id": "ts27994",
     "typ": "SHOW",
@@ -6791,6 +1359,35 @@
     ]
    },
    {
+    "id": "ts400650",
+    "typ": "SHOW",
+    "t": "All The Love Our Hearts Carry",
+    "y": 2026,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
     "id": "tm323877",
     "typ": "MOVIE",
     "t": "Love, Chunibyo & Other Delusions! Take on Me",
@@ -6805,16 +1402,747 @@
     "offers": []
    },
    {
-    "id": "tm166064",
-    "typ": "MOVIE",
-    "t": "Crazy, Stupid, Love",
+    "id": "ts41932",
+    "typ": "SHOW",
+    "t": "Moon Lovers: Scarlet Heart Ryeo",
+    "y": 2016,
+    "offers": []
+   }
+  ],
+  "Blue Exorcist Kyoto Saga": [
+   {
+    "id": "ts9246",
+    "typ": "SHOW",
+    "t": "Blue Exorcist",
     "y": 2011,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts56365",
+    "typ": "SHOW",
+    "t": "Blue Exorcist - Kyoto Saga",
+    "y": 2017,
     "offers": []
    },
    {
-    "id": "tm1876160",
+    "id": "tm73441",
     "typ": "MOVIE",
-    "t": "Love Me, Love Me",
+    "t": "Blue Exorcist: The Movie",
+    "y": 2012,
+    "offers": []
+   },
+   {
+    "id": "ts529703",
+    "typ": "SHOW",
+    "t": "One Piece",
+    "y": 1999,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th",
+       "zh"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th",
+       "zh"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "en",
+       "es",
+       "ja",
+       "pt",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi"
+      ]
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm135902",
+    "typ": "MOVIE",
+    "t": "Alles steht Kopf",
+    "y": 2015,
+    "offers": []
+   }
+  ],
+  "Blue Exorcist Shimane": [
+   {
+    "id": "ts9246",
+    "typ": "SHOW",
+    "t": "Blue Exorcist",
+    "y": 2011,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm73441",
+    "typ": "MOVIE",
+    "t": "Blue Exorcist: The Movie",
+    "y": 2012,
+    "offers": []
+   },
+   {
+    "id": "ts10722",
+    "typ": "SHOW",
+    "t": "Blue Bloods: Crime Scene New York",
+    "y": 2010,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm190768",
+    "typ": "MOVIE",
+    "t": "Perfect Blue",
+    "y": 1998,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": [
+       "fr"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "fr",
+       "ja"
+      ],
+      "ut": [
+       "fr"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts304470",
+    "typ": "SHOW",
+    "t": "BLUE LOCK",
+    "y": 2022,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   }
+  ],
+  "Blue Exorcist Beyond the Snow": [
+   {
+    "id": "ts9246",
+    "typ": "SHOW",
+    "t": "Blue Exorcist",
+    "y": 2011,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts20710",
+    "typ": "SHOW",
+    "t": "Beyond the Boundary",
+    "y": 2013,
+    "offers": []
+   },
+   {
+    "id": "tm3023866",
+    "typ": "MOVIE",
+    "t": "Clashing Through the Snow – Ein Weihnachts-Roadtrip",
     "y": 2026,
     "offers": [
      {
@@ -7118,104 +2446,82 @@
       ]
      }
     ]
-   }
-  ],
-  "Scissor Seven": [
+   },
    {
-    "id": "ts80720",
+    "id": "ts465468",
     "typ": "SHOW",
-    "t": "Scissor Seven",
+    "t": "Beyond the Bar",
+    "y": 2025,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm352147",
+    "typ": "MOVIE",
+    "t": "Beyond The Sky",
     "y": 2018,
     "offers": [
      {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "ts10558",
-    "typ": "SHOW",
-    "t": "Eureka Seven",
-    "y": 2005,
-    "offers": []
-   },
-   {
-    "id": "tm15897",
-    "typ": "MOVIE",
-    "t": "Sieben",
-    "y": 1995,
-    "offers": []
-   },
-   {
-    "id": "ts20252",
-    "typ": "SHOW",
-    "t": "Trinity Seven",
-    "y": 2014,
-    "offers": [
-     {
       "pl": "pv",
       "m": "FLATRATE",
       "pk": "Amazon Prime Video",
       "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": [
        "de"
-      ]
+      ],
+      "ut": []
      },
      {
       "pl": "pv",
       "m": "FLATRATE",
       "pk": "Amazon Prime Video",
       "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": [
        "de"
-      ]
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
       ],
       "ut": []
      },
      {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
       "ton": [
-       "ja"
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
+      "ton": [
+       "de"
       ],
       "ut": []
      },
@@ -7224,132 +2530,23 @@
       "m": "FLATRATE",
       "pk": "Amazon Prime Video with Ads",
       "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": [
        "de"
-      ]
+      ],
+      "ut": []
      },
      {
       "pl": "pv",
       "m": "FLATRATE",
       "pk": "Amazon Prime Video with Ads",
       "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": [
        "de"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "ja"
       ],
-      "ut": [
-       "de"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "ja"
-      ],
-      "ut": [
-       "de"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts314002",
-    "typ": "SHOW",
-    "t": "The Seven Deadly Sins",
-    "y": 2014,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
       "ut": []
      }
     ]
    }
   ],
-  "Kingdom Anime": [
-   {
-    "id": "ts41985",
-    "typ": "SHOW",
-    "t": "Animal Kingdom",
-    "y": 2016,
-    "offers": [
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     },
-     {
-      "pl": "nf",
-      "m": "FLATRATE",
-      "pk": "Netflix Standard with Ads",
-      "ton": [],
-      "ut": []
-     }
-    ]
-   },
-   {
-    "id": "ts20749",
-    "typ": "SHOW",
-    "t": "Kingdom",
-    "y": 2014,
-    "offers": []
-   },
+  "Kingdom 2012": [
    {
     "id": "ts43986",
     "typ": "SHOW",
@@ -7417,6 +2614,85 @@
     ]
    },
    {
+    "id": "ts20749",
+    "typ": "SHOW",
+    "t": "Kingdom",
+    "y": 2014,
+    "offers": []
+   },
+   {
+    "id": "ts41985",
+    "typ": "SHOW",
+    "t": "Animal Kingdom",
+    "y": 2016,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm143713",
+    "typ": "MOVIE",
+    "t": "2012 - Das Ende der Welt",
+    "y": 2009,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
     "id": "ts55762",
     "typ": "SHOW",
     "t": "Kingdom",
@@ -7458,20 +2734,1046 @@
       "ut": []
      }
     ]
+   }
+  ],
+  "Grimgar": [
+   {
+    "id": "ts42080",
+    "typ": "SHOW",
+    "t": "Grimgar, Ashes and Illusions",
+    "y": 2016,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   }
+  ],
+  "Okko": [
+   {
+    "id": "ts57991",
+    "typ": "SHOW",
+    "t": "OK K.O.! Neue Helden braucht die Welt",
+    "y": 2017,
+    "offers": []
    },
    {
-    "id": "ts34295",
-    "typ": "SHOW",
-    "t": "Kingdom",
+    "id": "tm413557",
+    "typ": "MOVIE",
+    "t": "Okko und ihre Geisterfreunde",
+    "y": 2018,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm1040315",
+    "typ": "MOVIE",
+    "t": "Jujutsu Kaisen 0",
+    "y": 2021,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     },
+     {
+      "pl": "cr",
+      "m": "ADS",
+      "pk": "Crunchyroll",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "ADS",
+      "pk": "Crunchyroll",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pl",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru",
+       "tr"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm79989",
+    "typ": "MOVIE",
+    "t": "A Man's Job",
     "y": 2007,
+    "offers": []
+   },
+   {
+    "id": "tm86246",
+    "typ": "MOVIE",
+    "t": "7 Zwerge - Männer allein im Wald",
+    "y": 2004,
     "offers": []
    }
   ],
-  "Blue Exorcist": [
+  "Fruits Basket Prelude": [
    {
-    "id": "ts9246",
+    "id": "tm1172108",
+    "typ": "MOVIE",
+    "t": "Fruits Basket - Prelude",
+    "y": 2022,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts87522",
     "typ": "SHOW",
-    "t": "Blue Exorcist",
+    "t": "Fruits Basket",
+    "y": 2019,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pl",
+       "pt",
+       "ru"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm1924970",
+    "typ": "MOVIE",
+    "t": "Forbidden Fruits",
+    "y": 2026,
+    "offers": []
+   },
+   {
+    "id": "ts22249",
+    "typ": "SHOW",
+    "t": "Kuroko’s Basketball",
+    "y": 2012,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm411869",
+    "typ": "MOVIE",
+    "t": "Prélude",
+    "y": 2019,
+    "offers": []
+   }
+  ],
+  "Saga of Tanya the Evil Movie": [
+   {
+    "id": "ts53433",
+    "typ": "SHOW",
+    "t": "Saga of Tanya the Evil",
+    "y": 2017,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "ru",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm437408",
+    "typ": "MOVIE",
+    "t": "Saga of Tanya the Evil: The Movie",
+    "y": 2019,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt",
+       "ru"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja",
+       "ru"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt",
+       "ru"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm109300",
+    "typ": "MOVIE",
+    "t": "Resident Evil - Genesis",
+    "y": 2002,
+    "offers": []
+   },
+   {
+    "id": "tm124924",
+    "typ": "MOVIE",
+    "t": "Tanz der Teufel",
+    "y": 1981,
+    "offers": []
+   },
+   {
+    "id": "tm142371",
+    "typ": "MOVIE",
+    "t": "New Moon – Biss zur Mittagsstunde",
+    "y": 2009,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   }
+  ],
+  "Evangelion 3.0+1.01": [
+   {
+    "id": "tm323222",
+    "typ": "MOVIE",
+    "t": "Evangelion: 3.0+1.01 Thrice Upon A Time",
+    "y": 2021,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts20983",
+    "typ": "SHOW",
+    "t": "Neon Genesis Evangelion",
+    "y": 1995,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm44524",
+    "typ": "MOVIE",
+    "t": "Evangelion: 3.0 - You can (not) redo",
+    "y": 2012,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm69719",
+    "typ": "MOVIE",
+    "t": "Evangelion: 1.0 You Are (Not) Alone",
+    "y": 2007,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm190835",
+    "typ": "MOVIE",
+    "t": "Neon Genesis Evangelion: The End of Evangelion",
+    "y": 1997,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   }
+  ],
+  "Evangelion 2.22": [
+   {
+    "id": "tm147221",
+    "typ": "MOVIE",
+    "t": "Evangelion: 2.0 You Can (Not) Advance",
+    "y": 2009,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts20983",
+    "typ": "SHOW",
+    "t": "Neon Genesis Evangelion",
+    "y": 1995,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm69719",
+    "typ": "MOVIE",
+    "t": "Evangelion: 1.0 You Are (Not) Alone",
+    "y": 2007,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm190835",
+    "typ": "MOVIE",
+    "t": "Neon Genesis Evangelion: The End of Evangelion",
+    "y": 1997,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm44524",
+    "typ": "MOVIE",
+    "t": "Evangelion: 3.0 - You can (not) redo",
+    "y": 2012,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   }
+  ],
+  "Puella Magi Madoka Magica": [
+   {
+    "id": "ts34087",
+    "typ": "SHOW",
+    "t": "Puella Magi Madoka Magica",
     "y": 2011,
     "offers": [
      {
@@ -7479,9 +3781,34 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts221923",
+    "typ": "SHOW",
+    "t": "Magia Record: Puella Magi Madoka Magica Side Story",
+    "y": 2020,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
        "en",
        "es",
-       "fr",
        "ja",
        "pt"
       ],
@@ -7494,7 +3821,6 @@
       "ton": [
        "en",
        "es",
-       "fr",
        "ja",
        "pt"
       ],
@@ -7505,27 +3831,20 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "de",
        "en",
        "es",
-       "fr",
        "ja",
-       "pt"
+       "pt",
+       "ru"
       ],
       "ut": [
-       "ar",
        "de",
        "en",
        "es",
        "fr",
-       "id",
        "it",
-       "ms",
        "pt",
-       "ru",
-       "th",
-       "vi",
-       "zh"
+       "ru"
       ]
      },
      {
@@ -7533,50 +3852,80 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "de",
        "en",
        "es",
-       "fr",
        "ja",
-       "pt"
+       "pt",
+       "ru"
       ],
       "ut": [
-       "ar",
        "de",
        "en",
        "es",
        "fr",
-       "id",
        "it",
-       "ms",
        "pt",
-       "ru",
-       "th",
-       "vi",
-       "zh"
+       "ru"
       ]
      }
     ]
    },
    {
-    "id": "tm73441",
+    "id": "tm1378115",
     "typ": "MOVIE",
-    "t": "Blue Exorcist: The Movie",
+    "t": "Puella Magi Madoka Magica Der Film - Walpurgisnacht: Rising",
+    "y": 2026,
+    "offers": []
+   },
+   {
+    "id": "tm183772",
+    "typ": "MOVIE",
+    "t": "Mahou Shoujo Madoka Magica the Movie (Part 3): The Story of the Rebellion",
+    "y": 2013,
+    "offers": []
+   },
+   {
+    "id": "tm44646",
+    "typ": "MOVIE",
+    "t": "Mahou Shoujo Madoka Magica the Movie (Part 1): The Story of the Beginning",
     "y": 2012,
     "offers": []
+   }
+  ],
+  "K-ON": [
+   {
+    "id": "ts23917",
+    "typ": "SHOW",
+    "t": "K-ON!",
+    "y": 2009,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
    },
    {
-    "id": "ts56365",
-    "typ": "SHOW",
-    "t": "Blue Exorcist - Kyoto Saga",
-    "y": 2017,
-    "offers": []
-   },
-   {
-    "id": "ts10722",
-    "typ": "SHOW",
-    "t": "Blue Bloods: Crime Scene New York",
-    "y": 2010,
+    "id": "tm1457029",
+    "typ": "MOVIE",
+    "t": "Konklave",
+    "y": 2024,
     "offers": [
      {
       "pl": "pv",
@@ -7584,19 +3933,10 @@
       "pk": "Amazon Prime Video",
       "ton": [
        "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt"
+       "en"
       ],
       "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt"
+       "de"
       ]
      },
      {
@@ -7605,13 +3945,358 @@
       "pk": "Amazon Prime Video",
       "ton": [
        "de",
+       "en"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "en"
+      ],
+      "ut": [
+       "de"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts44928",
+    "typ": "SHOW",
+    "t": "Konosuba: God's Blessing on This Wonderful World!",
+    "y": 2016,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
        "en",
        "es",
        "fr",
-       "it",
-       "pt"
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
       ],
       "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "ms",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "ms",
+       "pl",
+       "pt",
+       "ru",
+       "th",
+       "vi"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm179021",
+    "typ": "MOVIE",
+    "t": "Königreich der Himmel",
+    "y": 2005,
+    "offers": []
+   },
+   {
+    "id": "ts353947",
+    "typ": "SHOW",
+    "t": "KonoSuba - An Explosion on This Wonderful World!",
+    "y": 2023,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt",
+       "th"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt",
+       "ru"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ja",
+       "pt",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt",
+       "ru"
+      ]
+     }
+    ]
+   }
+  ],
+  "Mushishi": [
+   {
+    "id": "ts26050",
+    "typ": "SHOW",
+    "t": "Mushi-Shi",
+    "y": 2005,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja"
+      ],
+      "ut": [
+       "ar",
        "de",
        "en",
        "es",
@@ -7621,39 +4306,14 @@
       ]
      },
      {
-      "pl": "pv",
+      "pl": "",
       "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
+      "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt"
+       "ja"
       ],
       "ut": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt"
-      ],
-      "ut": [
+       "ar",
        "de",
        "en",
        "es",
@@ -7665,17 +4325,16 @@
     ]
    },
    {
-    "id": "tm190768",
-    "typ": "MOVIE",
-    "t": "Perfect Blue",
-    "y": 1998,
+    "id": "ts569432",
+    "typ": "SHOW",
+    "t": "Mushishi: Zoku Shou",
+    "y": 2014,
     "offers": [
      {
       "pl": "cr",
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "fr",
        "ja"
       ],
       "ut": []
@@ -7685,34 +4344,9 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "fr",
        "ja"
       ],
       "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "fr"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "fr",
-       "ja"
-      ],
-      "ut": [
-       "fr"
-      ]
      }
     ]
    }
