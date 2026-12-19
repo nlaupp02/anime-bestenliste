@@ -1,0 +1,10729 @@
+{
+ "stand": "2026-12-19",
+ "ton": [
+  {
+   "k": "One Piece",
+   "app": "teil",
+   "jw": {
+    "cr": [
+     "en",
+     "es",
+     "hi",
+     "ja",
+     "pt",
+     "ru",
+     "ta",
+     "te",
+     "th",
+     "zh"
+    ],
+    "nf": []
+   }
+  },
+  {
+   "k": "Rascal Does Not Dream of Bunny Girl Senpai",
+   "app": "de",
+   "jw": {
+    "cr": [
+     "en",
+     "fr",
+     "ja"
+    ],
+    "nf": []
+   }
+  },
+  {
+   "k": "My Teen Romantic Comedy SNAFU",
+   "app": "de",
+   "jw": {
+    "nf": [],
+    "cr": [
+     "ja"
+    ]
+   }
+  },
+  {
+   "k": "Naruto Shippuden",
+   "app": "teil",
+   "jw": {
+    "nf": [],
+    "cr": [
+     "en",
+     "hi",
+     "ja",
+     "ta",
+     "te"
+    ]
+   }
+  },
+  {
+   "k": "My Love Story with Yamada-kun at Lv999",
+   "app": "de",
+   "jw": {
+    "nf": [],
+    "cr": [
+     "en",
+     "hi",
+     "ja"
+    ]
+   }
+  },
+  {
+   "k": "Naruto",
+   "app": "de",
+   "jw": {
+    "nf": [],
+    "cr": [
+     "en",
+     "hi",
+     "ja",
+     "ta",
+     "te"
+    ]
+   }
+  },
+  {
+   "k": "The Misfit of Demon King Academy",
+   "app": "teil",
+   "jw": {
+    "cr": [
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ],
+    "nf": []
+   }
+  },
+  {
+   "k": "Brave Story",
+   "app": "de",
+   "jw": {
+    "cr": [
+     "ja"
+    ]
+   }
+  }
+ ],
+ "kandidaten": [
+  {
+   "jw": "ts22244",
+   "objectType": "SHOW",
+   "title": "Steins;Gate",
+   "original": "Steins;Gate",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 8.8,
+   "votes": 99158,
+   "warGone": false,
+   "al": {
+    "id": 9253,
+    "mal": 9253,
+    "t": "Steins;Gate",
+    "romaji": "Steins;Gate",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 89,
+    "pop": 613712,
+    "g": [
+     "Drama",
+     "Psychological",
+     "Sci-Fi",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts569432",
+   "objectType": "SHOW",
+   "title": "Mushishi: Zoku Shou",
+   "original": "Mushishi Zoku Shou",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.8,
+   "votes": 3725,
+   "warGone": false,
+   "al": {
+    "id": 20595,
+    "mal": 21939,
+    "t": "MUSHI-SHI The Next Passage",
+    "romaji": "Mushishi Zoku Shou",
+    "f": "TV",
+    "eps": 10,
+    "min": 24,
+    "s": 86,
+    "pop": 69407,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Mystery",
+     "Psychological",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "MUSHI-SHI OVA"
+    ]
+   }
+  },
+  {
+   "jw": "ts417748",
+   "objectType": "SHOW",
+   "title": "Monogatari Series: Off & Monster Season",
+   "original": "Monogatari: Off & Monster Season",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 812,
+   "warGone": false,
+   "al": {
+    "id": 173533,
+    "mal": 57864,
+    "t": "MONOGATARI Series: OFF & MONSTER Season",
+    "romaji": "Monogatari Series: Off & Monster Season",
+    "f": "ONA",
+    "eps": 14,
+    "min": 23,
+    "s": 86,
+    "pop": 43924,
+    "g": [
+     "Drama",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Zoku Owarimonogatari"
+    ]
+   }
+  },
+  {
+   "jw": "ts29406",
+   "objectType": "SHOW",
+   "title": "Gintama",
+   "original": "銀魂",
+   "year": 2006,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.7,
+   "votes": 22880,
+   "warGone": true,
+   "al": {
+    "id": 918,
+    "mal": 918,
+    "t": "Gintama",
+    "romaji": "Gintama",
+    "f": "TV",
+    "eps": 201,
+    "min": 25,
+    "s": 85,
+    "pop": 304678,
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts26050",
+   "objectType": "SHOW",
+   "title": "Mushi-Shi",
+   "original": "蟲師",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.5,
+   "votes": 16699,
+   "warGone": false,
+   "al": {
+    "id": 457,
+    "mal": 457,
+    "t": "MUSHI-SHI",
+    "romaji": "Mushishi",
+    "f": "TV",
+    "eps": 26,
+    "min": 25,
+    "s": 85,
+    "pop": 199696,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Mystery",
+     "Psychological",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2005,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts435860",
+   "objectType": "SHOW",
+   "title": "Atelier of Witch Hat",
+   "original": "とんがり帽子のアトリエ",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ar",
+     "de",
+     "en",
+     "es",
+     "fr",
+     "it",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 9995,
+   "warGone": false,
+   "al": {
+    "id": 147105,
+    "mal": 51553,
+    "t": "Witch Hat Atelier",
+    "romaji": "Tongari Boushi no Atelier",
+    "f": "ONA",
+    "eps": 13,
+    "min": 24,
+    "s": 85,
+    "pop": 246325,
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm190768",
+   "objectType": "MOVIE",
+   "title": "Perfect Blue",
+   "original": "PERFECT BLUE",
+   "year": 1998,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "fr",
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 130362,
+   "warGone": false,
+   "al": {
+    "id": 437,
+    "mal": 437,
+    "t": "Perfect Blue",
+    "romaji": "PERFECT BLUE",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 82,
+    "s": 85,
+    "pop": 253745,
+    "g": [
+     "Drama",
+     "Horror",
+     "Psychological",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1998,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm323222",
+   "objectType": "MOVIE",
+   "title": "Evangelion: 3.0+1.01 Thrice Upon A Time",
+   "original": "シン・エヴァンゲリオン劇場版:||",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 8,
+   "votes": 19350,
+   "warGone": false,
+   "al": {
+    "id": 3786,
+    "mal": 3786,
+    "t": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+    "romaji": "Shin Evangelion Movie:||",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 155,
+    "s": 85,
+    "pop": 120912,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Evangelion: 3.0 You Can (Not) Redo"
+    ]
+   }
+  },
+  {
+   "jw": "ts79723",
+   "objectType": "SHOW",
+   "title": "Steins;Gate 0",
+   "original": "シュタインズ・ゲート ゼロ",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 8.4,
+   "votes": 16557,
+   "warGone": false,
+   "al": {
+    "id": 21127,
+    "mal": 30484,
+    "t": "Steins;Gate 0",
+    "romaji": "Steins;Gate 0",
+    "f": "TV",
+    "eps": 23,
+    "min": 24,
+    "s": 84,
+    "pop": 228989,
+    "g": [
+     "Drama",
+     "Psychological",
+     "Sci-Fi",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Steins;Gate 0: 23β -Divide by Zero-"
+    ]
+   }
+  },
+  {
+   "jw": "tm1575536",
+   "objectType": "MOVIE",
+   "title": "Jujutsu Kaisen: Hidden Inventory / Premature Death - The Movie",
+   "original": "劇場版総集編 呪術廻戦 懐玉・玉折",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": []
+   },
+   "imdb": 7.9,
+   "votes": 3188,
+   "warGone": false,
+   "al": {
+    "id": 192809,
+    "mal": 59654,
+    "t": "JUJUTSU KAISEN: Hidden Inventory / Premature Death – The Movie",
+    "romaji": "Jujutsu Kaisen: Kaigyoku・Gyokusetsu",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 111,
+    "s": 84,
+    "pop": 33540,
+    "g": [
+     "Action",
+     "Drama",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts33772",
+   "objectType": "SHOW",
+   "title": "Nichijou – Das ganz normale Leben",
+   "original": "日常",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 4788,
+   "warGone": true,
+   "al": {
+    "id": 10165,
+    "mal": 10165,
+    "t": "Nichijou - My Ordinary Life",
+    "romaji": "Nichijou",
+    "f": "TV",
+    "eps": 26,
+    "min": 23,
+    "s": 83,
+    "pop": 247350,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts34087",
+   "objectType": "SHOW",
+   "title": "Puella Magi Madoka Magica",
+   "original": "魔法少女まどか☆マギカ",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.2,
+   "votes": 15338,
+   "warGone": false,
+   "al": {
+    "id": 9756,
+    "mal": 9756,
+    "t": "Puella Magi Madoka Magica",
+    "romaji": "Mahou Shoujo Madoka☆Magica",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 83,
+    "pop": 337678,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Mahou Shoujo",
+     "Psychological",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts256764",
+   "objectType": "SHOW",
+   "title": "Heaven Official's Blessing",
+   "original": "天官赐福",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja",
+     "zh"
+    ]
+   },
+   "imdb": 8.2,
+   "votes": 4433,
+   "warGone": false,
+   "al": {
+    "id": 113260,
+    "mal": 40730,
+    "t": "Heaven Official's Blessing",
+    "romaji": "Tian Guan Ci Fu",
+    "f": "ONA",
+    "eps": 11,
+    "min": 25,
+    "s": 83,
+    "pop": 64420,
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts89560",
+   "objectType": "SHOW",
+   "title": "Given",
+   "original": "ギヴン",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "ja",
+     "pt",
+     "ru"
+    ]
+   },
+   "imdb": 8.2,
+   "votes": 7519,
+   "warGone": false,
+   "al": {
+    "id": 108430,
+    "mal": 39533,
+    "t": "given",
+    "romaji": "Given",
+    "f": "TV",
+    "eps": 11,
+    "min": 23,
+    "s": 83,
+    "pop": 215966,
+    "g": [
+     "Drama",
+     "Music",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1054881",
+   "objectType": "MOVIE",
+   "title": "Laid-Back Camp: The Movie",
+   "original": "Eiga yurukyan",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 700,
+   "warGone": false,
+   "al": {
+    "id": 104460,
+    "mal": 38475,
+    "t": "Laid-Back Camp The Movie",
+    "romaji": "Yuru Camp△ Movie",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 120,
+    "s": 83,
+    "pop": 40303,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Laid-Back Camp Season 2"
+    ]
+   }
+  },
+  {
+   "jw": "tm1367764",
+   "objectType": "MOVIE",
+   "title": "BOCCHI THE ROCK! Recap Part 1",
+   "original": "劇場総集編ぼっち・ざ・ろっく！Re:",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 301,
+   "warGone": false,
+   "al": {
+    "id": 165253,
+    "mal": 55357,
+    "t": "BOCCHI THE ROCK! Recap Part 1",
+    "romaji": "Bocchi the Rock! Re:",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 92,
+    "s": 83,
+    "pop": 26797,
+    "g": [
+     "Comedy",
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": [
+     "Bocchi the Rock!: Hoshi no Ashiato"
+    ]
+   }
+  },
+  {
+   "jw": "ts82304",
+   "objectType": "SHOW",
+   "title": "Der Begründer des Diabolismus",
+   "original": "魔道祖师",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 8.4,
+   "votes": 3717,
+   "warGone": false,
+   "al": {
+    "id": 101972,
+    "mal": 37208,
+    "t": "The Founder of Diabolism",
+    "romaji": "Modao Zushi",
+    "f": "ONA",
+    "eps": 15,
+    "min": 24,
+    "s": 82,
+    "pop": 71231,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts44040",
+   "objectType": "SHOW",
+   "title": "Barakamon",
+   "original": "ばらかもん",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 8.2,
+   "votes": 5488,
+   "warGone": false,
+   "al": {
+    "id": 20722,
+    "mal": 22789,
+    "t": "Barakamon",
+    "romaji": "Barakamon",
+    "f": "TV",
+    "eps": 12,
+    "min": 22,
+    "s": 82,
+    "pop": 156470,
+    "g": [
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Handa-kun"
+    ]
+   }
+  },
+  {
+   "jw": "ts20548",
+   "objectType": "SHOW",
+   "title": "Monogatari",
+   "original": "化物語",
+   "year": 2009,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 8519,
+   "warGone": false,
+   "al": {
+    "id": 5081,
+    "mal": 5081,
+    "t": "Bakemonogatari",
+    "romaji": "Bakemonogatari",
+    "f": "TV",
+    "eps": 15,
+    "min": 24,
+    "s": 82,
+    "pop": 351727,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Mystery",
+     "Psychological",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2009,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Nekomonogatari Black"
+    ]
+   }
+  },
+  {
+   "jw": "tm1296010",
+   "objectType": "MOVIE",
+   "title": "Miss Kobayashi's Dragon Maid: Ein einsamer Drache sehnt sich nach Liebe",
+   "original": "小林さんちのメイドラゴン さみしがりやの竜",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 628,
+   "warGone": false,
+   "al": {
+    "id": 181839,
+    "mal": 59897,
+    "t": "Miss Kobayashi's Dragon Maid: A lonely dragon wants to be loved",
+    "romaji": "Kobayashi-san Chi no Maidragon: Samishigariya no Ryuu",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 105,
+    "s": 82,
+    "pop": 28565,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Miss Kobayashi’s Dragon Maid S: Japanese Hospitality (The Attendant Is a Dragon)"
+    ]
+   }
+  },
+  {
+   "jw": "tm1172108",
+   "objectType": "MOVIE",
+   "title": "Fruits Basket - Prelude",
+   "original": "フルーツバスケット－prelude－",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 1275,
+   "warGone": false,
+   "al": {
+    "id": 136192,
+    "mal": 49310,
+    "t": "Fruits Basket -prelude-",
+    "romaji": "Fruits Basket: prelude",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 88,
+    "s": 82,
+    "pop": 50843,
+    "g": [
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Fruits Basket The Final Season"
+    ]
+   }
+  },
+  {
+   "jw": "ts453582",
+   "objectType": "SHOW",
+   "title": "Go For It, Nakamura-kun!!",
+   "original": "ガンバレ！中村くん！！",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 8,
+   "votes": 1371,
+   "warGone": false,
+   "al": {
+    "id": 180228,
+    "mal": 59551,
+    "t": "Go For It, Nakamura-kun!!",
+    "romaji": "Ganbare! Nakamura-kun!!",
+    "f": "ONA",
+    "eps": 13,
+    "min": 24,
+    "s": 81,
+    "pop": 35698,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm147221",
+   "objectType": "MOVIE",
+   "title": "Evangelion: 2.0 You Can (Not) Advance",
+   "original": "ヱヴァンゲリヲン新劇場版：破",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.9,
+   "votes": 29878,
+   "warGone": false,
+   "al": {
+    "id": 3784,
+    "mal": 3784,
+    "t": "Evangelion: 2.0 You Can (Not) Advance",
+    "romaji": "Evangelion Shin Movie: Ha",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 112,
+    "s": 81,
+    "pop": 137651,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2009,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Evangelion: 1.0 You Are (Not) Alone"
+    ]
+   }
+  },
+  {
+   "jw": "ts27586",
+   "objectType": "SHOW",
+   "title": "Magi: The Labyrinth of Magic",
+   "original": "マギ",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 4889,
+   "warGone": true,
+   "al": {
+    "id": 18115,
+    "mal": 18115,
+    "t": "Magi: The Kingdom of Magic",
+    "romaji": "Magi: The kingdom of magic",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 81,
+    "pop": 172435,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Magi: The Labyrinth of Magic"
+    ]
+   }
+  },
+  {
+   "jw": "ts296477",
+   "objectType": "SHOW",
+   "title": "Sasaki and Miyano",
+   "original": "佐々木と宮野",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 3389,
+   "warGone": false,
+   "al": {
+    "id": 126288,
+    "mal": 44055,
+    "t": "Sasaki and Miyano",
+    "romaji": "Sasaki to Miyano",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 81,
+    "pop": 84279,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm860438",
+   "objectType": "MOVIE",
+   "title": "In This Corner (and Other Corners) of the World",
+   "original": "この世界の（さらにいくつもの）片隅に",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 14301,
+   "warGone": false,
+   "al": {
+    "id": 112135,
+    "mal": null,
+    "t": "In This Corner (and Other Corners) of the World",
+    "romaji": "Kono Sekai no (Sara ni Ikutsumono) Katasumi ni",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 168,
+    "s": 81,
+    "pop": 6605,
+    "g": [
+     "Drama",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm316409",
+   "objectType": "MOVIE",
+   "title": "Black Butler: Book of the Atlantic",
+   "original": "黒執事 Book of the Atlantic",
+   "year": 2017,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 2128,
+   "warGone": true,
+   "al": {
+    "id": 21425,
+    "mal": 31812,
+    "t": "Black Butler: Book of the Atlantic",
+    "romaji": "Kuroshitsuji: Book of the Atlantic",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 101,
+    "s": 81,
+    "pop": 53670,
+    "g": [
+     "Action",
+     "Comedy",
+     "Fantasy",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2017,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Black Butler: Book of Murder"
+    ]
+   }
+  },
+  {
+   "jw": "tm437408",
+   "objectType": "MOVIE",
+   "title": "Saga of Tanya the Evil: The Movie",
+   "original": "劇場版 幼女戦記",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 2560,
+   "warGone": false,
+   "al": {
+    "id": 100878,
+    "mal": 37055,
+    "t": "Saga of Tanya the Evil - the Movie -",
+    "romaji": "Youjo Senki Movie",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 98,
+    "s": 81,
+    "pop": 107451,
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Saga of Tanya the Evil",
+     "Saga of Tanya the Evil: Operation Desert Pasta"
+    ]
+   }
+  },
+  {
+   "jw": "tm993281",
+   "objectType": "MOVIE",
+   "title": "Girls und Panzer - Das Finale: Teil 3",
+   "original": "ガールズ＆パンツァー 最終章 第3話",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 320,
+   "warGone": false,
+   "al": {
+    "id": 124115,
+    "mal": 39166,
+    "t": "Girls und Panzer das Finale - Part 3",
+    "romaji": "Girls und Panzer: Saishuushou 3",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 48,
+    "s": 81,
+    "pop": 13759,
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Girls und Panzer das Finale - Part 2"
+    ]
+   }
+  },
+  {
+   "jw": "ts186408",
+   "objectType": "SHOW",
+   "title": "Eizouken ni wa Te wo Dasu na!",
+   "original": "Eizouken ni wa Te wo Dasu na!",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 8.1,
+   "votes": 2567,
+   "warGone": false,
+   "al": {
+    "id": 109298,
+    "mal": 39792,
+    "t": "Keep Your Hands Off Eizouken!",
+    "romaji": "Eizouken ni wa Te wo Dasu na!",
+    "f": "TV",
+    "eps": 12,
+    "min": 25,
+    "s": 80,
+    "pop": 118085,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts11257",
+   "objectType": "SHOW",
+   "title": "Chihayafuru",
+   "original": "ちはやふる",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.1,
+   "votes": 1979,
+   "warGone": true,
+   "al": {
+    "id": 10800,
+    "mal": 10800,
+    "t": "Chihayafuru",
+    "romaji": "Chihayafuru",
+    "f": "TV",
+    "eps": 25,
+    "min": 22,
+    "s": 80,
+    "pop": 125863,
+    "g": [
+     "Drama",
+     "Romance",
+     "Slice of Life",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm878088",
+   "objectType": "MOVIE",
+   "title": "Given",
+   "original": "Eiga Given",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 3538,
+   "warGone": false,
+   "al": {
+    "id": 111734,
+    "mal": 40421,
+    "t": "Given The Movie",
+    "romaji": "Given Movie",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 60,
+    "s": 80,
+    "pop": 97167,
+    "g": [
+     "Drama",
+     "Music",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": [
+     "given"
+    ]
+   }
+  },
+  {
+   "jw": "tm1436678",
+   "objectType": "MOVIE",
+   "title": "Given: The Movie - Hiiragi Mix",
+   "original": "映画 ギヴン 柊mix",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 622,
+   "warGone": false,
+   "al": {
+    "id": 162987,
+    "mal": 54791,
+    "t": "given The Movie: Hiiragi Mix",
+    "romaji": "Given: Hiiragi mix",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 70,
+    "s": 80,
+    "pop": 21291,
+    "g": [
+     "Drama",
+     "Music",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": [
+     "Given The Movie"
+    ]
+   }
+  },
+  {
+   "jw": "tm425943",
+   "objectType": "MOVIE",
+   "title": "Girls und Panzer - Das Finale: Teil 2",
+   "original": "ガールズ＆パンツァー 最終章 第2話",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 447,
+   "warGone": false,
+   "al": {
+    "id": 107208,
+    "mal": 38081,
+    "t": "Girls und Panzer das Finale - Part 2",
+    "romaji": "Girls und Panzer: Saishuushou 2",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 54,
+    "s": 80,
+    "pop": 16536,
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Girls und Panzer das Finale - Part 1"
+    ]
+   }
+  },
+  {
+   "jw": "tm941382",
+   "objectType": "MOVIE",
+   "title": "Stand by Me Doraemon 2",
+   "original": "STAND BY ME ドラえもん2",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.5,
+   "votes": 6430,
+   "warGone": false,
+   "al": {
+    "id": 122575,
+    "mal": 40853,
+    "t": "STAND BY ME Doraemon 2",
+    "romaji": "STAND BY ME Doraemon 2",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 96,
+    "s": 80,
+    "pop": 8117,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "STAND BY ME Doraemon"
+    ]
+   }
+  },
+  {
+   "jw": "ts423974",
+   "objectType": "SHOW",
+   "title": "The Leveling of Solo Leveling",
+   "original": "THE LEVELING OF SOLO LEVELING",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 455,
+   "warGone": false,
+   "al": {
+    "id": 151807,
+    "mal": 52299,
+    "t": "Solo Leveling",
+    "romaji": "Ore dake Level Up na Ken",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 80,
+    "pop": 472049,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1591913",
+   "objectType": "MOVIE",
+   "title": "Lost in Starlight",
+   "original": "이 별에 필요한",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7,
+   "votes": 6656,
+   "warGone": false,
+   "al": {
+    "id": 192002,
+    "mal": 61595,
+    "t": "Lost in Starlight",
+    "romaji": "I Byeore Piryohan",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 96,
+    "s": 80,
+    "pop": 13395,
+    "g": [
+     "Drama",
+     "Music",
+     "Romance",
+     "Sci-Fi"
+    ],
+    "land": "KR",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts39022",
+   "objectType": "SHOW",
+   "title": "Thunderbolt Fantasy",
+   "original": "Thunderbolt Fantasy -東離劍遊紀",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 259,
+   "warGone": false,
+   "al": {
+    "id": 98143,
+    "mal": null,
+    "t": "Thunderbolt Fantasy: Sword Travels in the East",
+    "romaji": "Thunderbolt Fantasy: Touriken Yuuki",
+    "f": "TV",
+    "eps": 13,
+    "min": 23,
+    "s": 79,
+    "pop": 5805,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Thunderbolt Fantasy - Bewitching Melody of the West"
+    ]
+   }
+  },
+  {
+   "jw": "ts724",
+   "objectType": "SHOW",
+   "title": "FLCL",
+   "original": "フリクリ",
+   "year": 2000,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 22357,
+   "warGone": false,
+   "al": {
+    "id": 227,
+    "mal": 227,
+    "t": "FLCL",
+    "romaji": "FLCL",
+    "f": "OVA",
+    "eps": 6,
+    "min": 25,
+    "s": 79,
+    "pop": 212668,
+    "g": [
+     "Action",
+     "Comedy",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2000,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts34950",
+   "objectType": "SHOW",
+   "title": "Kill la Kill",
+   "original": "キルラキル",
+   "year": 2013,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 20231,
+   "warGone": true,
+   "al": {
+    "id": 18679,
+    "mal": 18679,
+    "t": "Kill la Kill",
+    "romaji": "Kill la Kill",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 79,
+    "pop": 424822,
+    "g": [
+     "Action",
+     "Comedy",
+     "Ecchi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts90371",
+   "objectType": "SHOW",
+   "title": "Mobile Suit Gundam - The Origin - Advent of the Red Comet",
+   "original": "機動戦士ガンダム THE ORIGIN 前夜 赤い彗星",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 350,
+   "warGone": false,
+   "al": {
+    "id": 108039,
+    "mal": 39592,
+    "t": "Mobile Suit Gundam: The Origin - Advent of the Red Comet",
+    "romaji": "Kidou Senshi Gundam: THE ORIGIN - Zenya Akai Suisei",
+    "f": "TV",
+    "eps": 13,
+    "min": 25,
+    "s": 79,
+    "pop": 9538,
+    "g": [
+     "Action",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts346948",
+   "objectType": "SHOW",
+   "title": "Throne of Seal",
+   "original": "神印王座",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 1732,
+   "warGone": false,
+   "al": {
+    "id": 146409,
+    "mal": 51335,
+    "t": "Throne of Seal",
+    "romaji": "Shen Yin Wangzuo",
+    "f": "ONA",
+    "eps": 26,
+    "min": 20,
+    "s": 79,
+    "pop": 3467,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts67953",
+   "objectType": "SHOW",
+   "title": "Kodomo no omocha",
+   "original": "こどものおもちゃ",
+   "year": 1996,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 661,
+   "warGone": false,
+   "al": {
+    "id": 1486,
+    "mal": 1486,
+    "t": "Kodocha",
+    "romaji": "Kodomo no Omocha",
+    "f": "TV",
+    "eps": 102,
+    "min": 22,
+    "s": 79,
+    "pop": 21289,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1996,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts397864",
+   "objectType": "SHOW",
+   "title": "Ôkami to kôshinryô: merchant meets the wise wolf",
+   "original": "Ookami to Koushinryou: Merchant Meets the Wise Wolf",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 1558,
+   "warGone": false,
+   "al": {
+    "id": 145728,
+    "mal": 51122,
+    "t": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
+    "romaji": "Ookami to Koushinryou: MERCHANT MEETS THE WISE WOLF",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 79,
+    "pop": 103668,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts35475",
+   "objectType": "SHOW",
+   "title": "Pretty Cure Go! Princess",
+   "original": "Go! プリンセスプリキュア",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 191,
+   "warGone": false,
+   "al": {
+    "id": 21001,
+    "mal": 28669,
+    "t": "Go! Princess Precure",
+    "romaji": "Go! Princess Precure",
+    "f": "TV",
+    "eps": 50,
+    "min": 24,
+    "s": 79,
+    "pop": 9012,
+    "g": [
+     "Action",
+     "Fantasy",
+     "Mahou Shoujo"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80720",
+   "objectType": "SHOW",
+   "title": "Scissor Seven",
+   "original": "刺客伍六七",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 8.4,
+   "votes": 6640,
+   "warGone": false,
+   "al": {
+    "id": 107912,
+    "mal": 38409,
+    "t": "Scissor Seven",
+    "romaji": "Cike Wu Liuqi",
+    "f": "ONA",
+    "eps": 10,
+    "min": 16,
+    "s": 78,
+    "pop": 61499,
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Mystery",
+     "Romance"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm363418",
+   "objectType": "MOVIE",
+   "title": "Attack on Titan - Movie Teil 3: Gebrüll des Erwachens",
+   "original": "劇場版 進撃の巨人 覚醒の咆哮",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 7128,
+   "warGone": false,
+   "al": {
+    "id": 100465,
+    "mal": 36702,
+    "t": "Attack on Titan: The Roar of Awakening",
+    "romaji": "Shingeki no Kyojin Season 2: Kakusei no Houkou",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 120,
+    "s": 78,
+    "pop": 26865,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Mystery"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Attack on Titan Part II: Wings of Freedom"
+    ]
+   }
+  },
+  {
+   "jw": "ts47734",
+   "objectType": "SHOW",
+   "title": "Yuri!!! on Ice",
+   "original": "ユーリ!!! on ICE",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "hi",
+     "ja",
+     "pt",
+     "ta",
+     "te"
+    ]
+   },
+   "imdb": 8.2,
+   "votes": 13394,
+   "warGone": false,
+   "al": {
+    "id": 21709,
+    "mal": 32995,
+    "t": "Yuri!!! on ICE",
+    "romaji": "Yuuri!!! on ICE",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 78,
+    "pop": 236341,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts466449",
+   "objectType": "SHOW",
+   "title": "Maimerodi to Kuromi",
+   "original": "My Melody & Kuromi",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 8.1,
+   "votes": 805,
+   "warGone": false,
+   "al": {
+    "id": 186043,
+    "mal": 60726,
+    "t": "My Melody & Kuromi",
+    "romaji": "My Melody & Kuromi",
+    "f": "ONA",
+    "eps": 12,
+    "min": 13,
+    "s": 78,
+    "pop": 5310,
+    "g": [
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts58289",
+   "objectType": "SHOW",
+   "title": "Mobile Suit Zeta Gundam",
+   "original": "機動戦士Zガンダム",
+   "year": 1985,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 2056,
+   "warGone": true,
+   "al": {
+    "id": 85,
+    "mal": 85,
+    "t": "Mobile Suit Zeta Gundam",
+    "romaji": "Kidou Senshi Ζ Gundam",
+    "f": "TV",
+    "eps": 50,
+    "min": 24,
+    "s": 78,
+    "pop": 28976,
+    "g": [
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1985,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Mobile Suit Gundam",
+     "Mobile Suit Gundam 0083: Stardust Memory",
+     "Mobile Suit Gundam III: Encounters in Space"
+    ]
+   }
+  },
+  {
+   "jw": "ts23917",
+   "objectType": "SHOW",
+   "title": "K-ON!",
+   "original": "けいおん!",
+   "year": 2009,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 6184,
+   "warGone": true,
+   "al": {
+    "id": 5680,
+    "mal": 5680,
+    "t": "K-ON!",
+    "romaji": "K-ON!",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 78,
+    "pop": 287976,
+    "g": [
+     "Comedy",
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2009,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts84397",
+   "objectType": "SHOW",
+   "title": "Bloom Into You",
+   "original": "やがて君になる",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 2925,
+   "warGone": false,
+   "al": {
+    "id": 101573,
+    "mal": 37786,
+    "t": "Bloom Into You",
+    "romaji": "Yagate Kimi ni Naru",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 78,
+    "pop": 141583,
+    "g": [
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts33973",
+   "objectType": "SHOW",
+   "title": "Sket Dance",
+   "original": "SKET DANCE",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 510,
+   "warGone": true,
+   "al": {
+    "id": 9863,
+    "mal": 9863,
+    "t": "SKET Dance",
+    "romaji": "SKET DANCE",
+    "f": "TV",
+    "eps": 77,
+    "min": 24,
+    "s": 78,
+    "pop": 47986,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1053108",
+   "objectType": "MOVIE",
+   "title": "BanG Dream! Poppin’ Dream!",
+   "original": "BanG Dream! Poppin'Dream!",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 83,
+   "warGone": false,
+   "al": {
+    "id": 117765,
+    "mal": 41782,
+    "t": "BanG Dream! Poppin' Dream!",
+    "romaji": "BanG Dream! Poppin' Dream!",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 70,
+    "s": 78,
+    "pop": 7163,
+    "g": [
+     "Music"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "BanG Dream! 3rd Season"
+    ]
+   }
+  },
+  {
+   "jw": "tm69719",
+   "objectType": "MOVIE",
+   "title": "Evangelion: 1.0 You Are (Not) Alone",
+   "original": "ヱヴァンゲリヲン新劇場版：序",
+   "year": 2007,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.5,
+   "votes": 32789,
+   "warGone": false,
+   "al": {
+    "id": 2759,
+    "mal": 2759,
+    "t": "Evangelion: 1.0 You Are (Not) Alone",
+    "romaji": "Evangelion Shin Movie: Jo",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 100,
+    "s": 78,
+    "pop": 148601,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2007,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Neon Genesis Evangelion: The End of Evangelion"
+    ]
+   }
+  },
+  {
+   "jw": "ts346094",
+   "objectType": "SHOW",
+   "title": "Mobile Suit Gundam: The Witch from Mercury",
+   "original": "機動戦士ガンダム 水星の魔女",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "hi",
+     "ja",
+     "pt",
+     "ta",
+     "te",
+     "th"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 2094,
+   "warGone": false,
+   "al": {
+    "id": 139274,
+    "mal": 49828,
+    "t": "Mobile Suit Gundam: The Witch from Mercury",
+    "romaji": "Kidou Senshi Gundam: Suisei no Majo",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 78,
+    "pop": 75612,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": [
+     "Mobile Suit Gundam: The Witch from Mercury - PROLOGUE"
+    ]
+   }
+  },
+  {
+   "jw": "tm143372",
+   "objectType": "MOVIE",
+   "title": "Stand by Me Doraemon",
+   "original": "STAND BY ME ドラえもん",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.4,
+   "votes": 11610,
+   "warGone": false,
+   "al": {
+    "id": 20515,
+    "mal": 21469,
+    "t": "STAND BY ME Doraemon",
+    "romaji": "STAND BY ME Doraemon",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 95,
+    "s": 78,
+    "pop": 14370,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts286385",
+   "objectType": "SHOW",
+   "title": "LoveLive! Superstar!!",
+   "original": "ラブライブ！スーパースター!!",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 280,
+   "warGone": false,
+   "al": {
+    "id": 114979,
+    "mal": 41169,
+    "t": "Love Live! Superstar!!",
+    "romaji": "Love Live! Superstar!!",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 78,
+    "pop": 30460,
+    "g": [
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1005440",
+   "objectType": "MOVIE",
+   "title": "Sword Art Online - The Movie: Progressive - Aria of a starless Night",
+   "original": "Gekijôban Sôdo Âto Onrain Puroguresshibu Hoshi-naki Yoru no Aria",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 2801,
+   "warGone": false,
+   "al": {
+    "id": 124140,
+    "mal": 42916,
+    "t": "Sword Art Online the Movie -Progressive- Aria of a Starless Night",
+    "romaji": "Sword Art Online: Progressive - Hoshinaki Yoru no Aria",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 97,
+    "s": 78,
+    "pop": 103468,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm201259",
+   "objectType": "MOVIE",
+   "title": "Attack on Titan - Movie Teil 2: Flügel der Freiheit",
+   "original": "劇場版「進撃の巨人」後編～自由の翼～",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 4574,
+   "warGone": false,
+   "al": {
+    "id": 20692,
+    "mal": 23777,
+    "t": "Attack on Titan Part II: Wings of Freedom",
+    "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 120,
+    "s": 77,
+    "pop": 32855,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Attack on Titan Part I: Crimson Bow and Arrow"
+    ]
+   }
+  },
+  {
+   "jw": "ts44829",
+   "objectType": "SHOW",
+   "title": "Skip Beat!",
+   "original": "スキップ・ビート！",
+   "year": 2008,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 1930,
+   "warGone": true,
+   "al": {
+    "id": 4722,
+    "mal": 4722,
+    "t": "Skip Beat!",
+    "romaji": "Skip Beat!",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 77,
+    "pop": 46137,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2008,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts3666",
+   "objectType": "SHOW",
+   "title": "Coil: A Circle of Children",
+   "original": "電脳コイル",
+   "year": 2007,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.7,
+   "votes": 1163,
+   "warGone": false,
+   "al": {
+    "id": 2164,
+    "mal": 2164,
+    "t": "Den-noh Coil",
+    "romaji": "Dennou Coil",
+    "f": "TV",
+    "eps": 26,
+    "min": 25,
+    "s": 77,
+    "pop": 44437,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Mystery",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2007,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts382871",
+   "objectType": "SHOW",
+   "title": "Die Pokémon-Concierge",
+   "original": "ポケモンコンシェルジュ",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.5,
+   "votes": 3697,
+   "warGone": false,
+   "al": {
+    "id": 162147,
+    "mal": 54633,
+    "t": "Pokémon Concierge",
+    "romaji": "Pokémon Concierge",
+    "f": "ONA",
+    "eps": 4,
+    "min": 18,
+    "s": 77,
+    "pop": 10769,
+    "g": [
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm222837",
+   "objectType": "MOVIE",
+   "title": "High Speed! - Free! Starting Days",
+   "original": "映画 ハイ☆スピード！-Free! Starting Days-",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 753,
+   "warGone": false,
+   "al": {
+    "id": 21158,
+    "mal": 30415,
+    "t": "High Speed! -Free! Starting Days-",
+    "romaji": "High☆Speed!: Free! Starting Days",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 110,
+    "s": 77,
+    "pop": 27981,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Slice of Life",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm842641",
+   "objectType": "MOVIE",
+   "title": "Ein Fremder am Strand",
+   "original": "海辺のエトランゼ",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 4466,
+   "warGone": false,
+   "al": {
+    "id": 112788,
+    "mal": 40615,
+    "t": "The Stranger by the Shore",
+    "romaji": "Umibe no Étranger",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 59,
+    "s": 77,
+    "pop": 83332,
+    "g": [
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts253807",
+   "objectType": "SHOW",
+   "title": "Scumbag System",
+   "original": "穿书自救指南",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 715,
+   "warGone": false,
+   "al": {
+    "id": 108978,
+    "mal": 38990,
+    "t": "Scumbag System",
+    "romaji": "Chuan Shu Zijiu Zhinan",
+    "f": "ONA",
+    "eps": 10,
+    "min": 20,
+    "s": 76,
+    "pop": 8503,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts86176",
+   "objectType": "SHOW",
+   "title": "My Roommate is a Cat",
+   "original": "同居人はひざ、時々、頭のうえ。",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja",
+     "ru"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 1166,
+   "warGone": false,
+   "al": {
+    "id": 103874,
+    "mal": 38145,
+    "t": "My Roommate is a Cat",
+    "romaji": "Doukyonin wa Hiza, Tokidoki, Atama no Ue.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 76,
+    "pop": 59466,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm235059",
+   "objectType": "MOVIE",
+   "title": "Attack on Titan - Movie Teil 1: Feuerroter Pfeil und Bogen",
+   "original": "劇場版「進撃の巨人」前編〜紅蓮の弓矢〜",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 4723,
+   "warGone": false,
+   "al": {
+    "id": 20691,
+    "mal": 23775,
+    "t": "Attack on Titan Part I: Crimson Bow and Arrow",
+    "romaji": "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 118,
+    "s": 76,
+    "pop": 31350,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts7449",
+   "objectType": "SHOW",
+   "title": "D.Gray-man",
+   "original": "D.Gray-man",
+   "year": 2006,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 5163,
+   "warGone": true,
+   "al": {
+    "id": 1482,
+    "mal": 1482,
+    "t": "D.Gray-man",
+    "romaji": "D.Gray-man",
+    "f": "TV",
+    "eps": 103,
+    "min": 23,
+    "s": 76,
+    "pop": 120289,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts362861",
+   "objectType": "SHOW",
+   "title": "The Magical Revolution of the Reincarnated Princess and the Genius Young Lady",
+   "original": "転生王女と天才令嬢の魔法革命",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 2924,
+   "warGone": false,
+   "al": {
+    "id": 153629,
+    "mal": 52736,
+    "t": "The Magical Revolution of the Reincarnated Princess and the Genius Young Lady",
+    "romaji": "Tensei Oujo to Tensai Reijou no Mahou Kakumei",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 76,
+    "pop": 93533,
+    "g": [
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts27994",
+   "objectType": "SHOW",
+   "title": "Love, Chunibyo & Other Delusions",
+   "original": "中二病でも恋がしたい!",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 6924,
+   "warGone": false,
+   "al": {
+    "id": 14741,
+    "mal": 14741,
+    "t": "Love, Chunibyo & Other Delusions",
+    "romaji": "Chuunibyou demo Koi ga Shitai!",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 76,
+    "pop": 364163,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2012,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm40103",
+   "objectType": "MOVIE",
+   "title": "Mobile Suit Gundam - Char's Counter Attack",
+   "original": "機動戦士ガンダム 逆襲のシャア",
+   "year": 1988,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 2724,
+   "warGone": false,
+   "al": {
+    "id": 87,
+    "mal": 87,
+    "t": "Mobile Suit Gundam: Char's Counterattack",
+    "romaji": "Kidou Senshi Gundam: Gyakushuu no Char",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 119,
+    "s": 76,
+    "pop": 19103,
+    "g": [
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1988,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Mobile Suit Gundam ZZ"
+    ]
+   }
+  },
+  {
+   "jw": "tm441927",
+   "objectType": "MOVIE",
+   "title": "Psycho-Pass: Sinners of the System - Case.3 (Jenseits von Liebe und Hass)",
+   "original": "Psycho-Pass: Sinners of the System Case.3 - Onshuu no Kanata ni",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1331,
+   "warGone": false,
+   "al": {
+    "id": 104990,
+    "mal": 37442,
+    "t": "PSYCHO-PASS: Sinners of the System 3 - On the Other Side of Love and Hate",
+    "romaji": "PSYCHO-PASS Sinners of the System Case 3: Onshuu no Kanata ni ____",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 67,
+    "s": 76,
+    "pop": 32496,
+    "g": [
+     "Action",
+     "Psychological",
+     "Sci-Fi",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "PSYCHO-PASS: Sinners of the System 1 - Crime and Punishment"
+    ]
+   }
+  },
+  {
+   "jw": "ts41846",
+   "objectType": "SHOW",
+   "title": "Orange",
+   "original": "Orange",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt",
+     "ru"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 6671,
+   "warGone": false,
+   "al": {
+    "id": 21647,
+    "mal": 32729,
+    "t": "Orange",
+    "romaji": "orange",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 75,
+    "pop": 242025,
+    "g": [
+     "Drama",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts75632",
+   "objectType": "SHOW",
+   "title": "Cardcaptor Sakura: Clear Card Arc",
+   "original": "カードキャプターさくら クリアカード編",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 1016,
+   "warGone": false,
+   "al": {
+    "id": 97881,
+    "mal": 33354,
+    "t": "Cardcaptor Sakura: Clear Card",
+    "romaji": "Cardcaptor Sakura: Clear Card-hen",
+    "f": "TV",
+    "eps": 22,
+    "min": 25,
+    "s": 75,
+    "pop": 33812,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Mahou Shoujo",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Cardcaptor Sakura the Movie 2: The Sealed Card",
+     "Cardcaptor Sakura: Clear Card Prologue – Sakura and the Two Bears"
+    ]
+   }
+  },
+  {
+   "jw": "ts39260",
+   "objectType": "SHOW",
+   "title": "Yakitate!! Japan",
+   "original": "焼きたて!!ジャぱん",
+   "year": 2004,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 572,
+   "warGone": true,
+   "al": {
+    "id": 28,
+    "mal": 28,
+    "t": "Yakitate!! Japan",
+    "romaji": "Yakitate!! Japan",
+    "f": "TV",
+    "eps": 69,
+    "min": 24,
+    "s": 75,
+    "pop": 20607,
+    "g": [
+     "Comedy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts36105",
+   "objectType": "SHOW",
+   "title": "Sergeant Keroro",
+   "original": "ケロロ軍曹",
+   "year": 2004,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 912,
+   "warGone": false,
+   "al": {
+    "id": 516,
+    "mal": 516,
+    "t": "Sgt. Frog",
+    "romaji": "Keroro Gunsou",
+    "f": "TV",
+    "eps": 358,
+    "min": 23,
+    "s": 75,
+    "pop": 18059,
+    "g": [
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts385224",
+   "objectType": "SHOW",
+   "title": "Mr Ginpachi in Class 3Z",
+   "original": "3-Nen Z-Gumi Ginpachi-sensei",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 590,
+   "warGone": false,
+   "al": {
+    "id": 162890,
+    "mal": 54757,
+    "t": "GINTAMA - Mr. Ginpachi's Zany Class",
+    "romaji": "3-nen Z-gumi Ginpachi-sensei",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 75,
+    "pop": 15508,
+    "g": [
+     "Comedy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts471811",
+   "objectType": "SHOW",
+   "title": "I Want to Love You Till Your Dying Day",
+   "original": "Kimi ga shinu made koi o shitai",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.5,
+   "votes": 881,
+   "warGone": false,
+   "al": {
+    "id": 187260,
+    "mal": 61126,
+    "t": "I Want to Love You Till Your Dying Day",
+    "romaji": "Kimi ga Shinu made Koi wo Shitai",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 75,
+    "pop": 61740,
+    "g": [
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm313945",
+   "objectType": "MOVIE",
+   "title": "World's Greatest First Love - The Case of Takafumi Yokozawa",
+   "original": "劇場版 世界一初恋 -横澤隆史の場合-",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.5,
+   "votes": 684,
+   "warGone": false,
+   "al": {
+    "id": 20371,
+    "mal": 20371,
+    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love: The Case of Takafumi Yokozawa",
+    "romaji": "Sekaiichi Hatsukoi Movie: Yokozawa Takafumi no Baai",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 50,
+    "s": 75,
+    "pop": 11233,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts456430",
+   "objectType": "SHOW",
+   "title": "Let's Go Karaoke!",
+   "original": "Karaoke Iko!",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 273,
+   "warGone": false,
+   "al": {
+    "id": 183127,
+    "mal": 60131,
+    "t": "Let's Go Karaoke!",
+    "romaji": "Karaoke Iko!",
+    "f": "TV",
+    "eps": 5,
+    "min": 24,
+    "s": 75,
+    "pop": 10180,
+    "g": [
+     "Comedy",
+     "Music"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts53139",
+   "objectType": "SHOW",
+   "title": "Flip Flappers",
+   "original": "フリップフラッパーズ",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 524,
+   "warGone": false,
+   "al": {
+    "id": 21714,
+    "mal": 32979,
+    "t": "FLIP FLAPPERS",
+    "romaji": "Flip Flappers",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 75,
+    "pop": 69407,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Mahou Shoujo",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts406593",
+   "objectType": "SHOW",
+   "title": "Tadaima, Okaeri",
+   "original": "ただいま、おかえり",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 562,
+   "warGone": false,
+   "al": {
+    "id": 169698,
+    "mal": 56768,
+    "t": "Tadaima, Okaeri",
+    "romaji": "Tadaima, Okaeri",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 75,
+    "pop": 16930,
+    "g": [
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts496174",
+   "objectType": "SHOW",
+   "title": "BanG Dream! YUME∞MITA",
+   "original": "バンドリ！ ゆめ∞みた",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 92,
+   "warGone": false,
+   "al": {
+    "id": 198376,
+    "mal": 62430,
+    "t": "BanG Dream! YUME∞MITA",
+    "romaji": "BanG Dream! Yume∞Mita",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 75,
+    "pop": 8975,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1505926",
+   "objectType": "MOVIE",
+   "title": "Fuuto PI: The Portrait of Kamen Rider Skull",
+   "original": "風都探偵 仮面ライダースカルの肖像",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 115,
+   "warGone": false,
+   "al": {
+    "id": 178774,
+    "mal": 59186,
+    "t": "Fuuto PI: The Portrait of Kamen Rider Skull",
+    "romaji": "Fuuto Tantei: Kamen Rider Skull no Shouzou",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 82,
+    "s": 75,
+    "pop": 3565,
+    "g": [
+     "Action",
+     "Drama",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Fuuto PI"
+    ]
+   }
+  },
+  {
+   "jw": "tm222836",
+   "objectType": "MOVIE",
+   "title": "Arpeggio of Blue Steel: Ars Nova - Cadenza",
+   "original": "劇場版 蒼き鋼のアルペジオ ‐アルス・ノヴァ‐ Cadenza",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 119,
+   "warGone": false,
+   "al": {
+    "id": 20764,
+    "mal": 24921,
+    "t": "Arpeggio of Blue Steel - Cadenza",
+    "romaji": "Aoki Hagane no Arpeggio: Ars Nova - Cadenza",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 105,
+    "s": 75,
+    "pop": 8394,
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Arpeggio of Blue Steel",
+     "Arpeggio of Blue Steel - DC"
+    ]
+   }
+  },
+  {
+   "jw": "ts461255",
+   "objectType": "SHOW",
+   "title": "A Ninja and an Assassin Under One Roof",
+   "original": "忍者と殺し屋のふたりぐらし",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 329,
+   "warGone": false,
+   "al": {
+    "id": 177120,
+    "mal": 58725,
+    "t": "A Ninja and an Assassin Under One Roof",
+    "romaji": "Ninja to Koroshiya no Futarigurashi",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 75,
+    "pop": 31187,
+    "g": [
+     "Comedy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts43986",
+   "objectType": "SHOW",
+   "title": "Kingdom",
+   "original": "キングダム",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 8.8,
+   "votes": 7336,
+   "warGone": false,
+   "al": {
+    "id": 12031,
+    "mal": 12031,
+    "t": "Kingdom",
+    "romaji": "Kingdom",
+    "f": "TV",
+    "eps": 38,
+    "min": 25,
+    "s": 74,
+    "pop": 62749,
+    "g": [
+     "Action",
+     "Drama"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2012,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts281929",
+   "objectType": "SHOW",
+   "title": "Invincible",
+   "original": "INVINCIBLE",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "ar",
+     "cs",
+     "de",
+     "el",
+     "en",
+     "es",
+     "fr",
+     "he",
+     "hi",
+     "hu",
+     "id",
+     "it",
+     "ja",
+     "kn",
+     "ml",
+     "ms",
+     "nl",
+     "pl",
+     "pt",
+     "ro",
+     "ta",
+     "te",
+     "th",
+     "tr",
+     "vi"
+    ]
+   },
+   "imdb": 8.7,
+   "votes": 358245,
+   "warGone": false,
+   "al": {
+    "id": 153964,
+    "mal": 52871,
+    "t": "I'm invincible",
+    "romaji": "Watashi wa Saikyou",
+    "f": "MUSIC",
+    "eps": 1,
+    "min": 4,
+    "s": 74,
+    "pop": 2534,
+    "g": [],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "New Genesis"
+    ]
+   }
+  },
+  {
+   "jw": "ts378103",
+   "objectType": "SHOW",
+   "title": "D4DJ All Mix",
+   "original": "D4DJ All Mix",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 8.5,
+   "votes": 10,
+   "warGone": false,
+   "al": {
+    "id": 147216,
+    "mal": 51586,
+    "t": "D4DJ All Mix",
+    "romaji": "D4DJ All Mix",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 74,
+    "pop": 7775,
+    "g": [
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "D4DJ Double Mix"
+    ]
+   }
+  },
+  {
+   "jw": "ts12978",
+   "objectType": "SHOW",
+   "title": "Space Adventure Cobra",
+   "original": "スペースコブラ",
+   "year": 1982,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "fr",
+     "ja"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 1113,
+   "warGone": false,
+   "al": {
+    "id": 2451,
+    "mal": 2451,
+    "t": "Space Adventure Cobra",
+    "romaji": "Space Cobra",
+    "f": "TV",
+    "eps": 31,
+    "min": 24,
+    "s": 74,
+    "pop": 9312,
+    "g": [
+     "Action",
+     "Adventure",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1982,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts86365",
+   "objectType": "SHOW",
+   "title": "Rilakkuma und Kaoru",
+   "original": "リラックマとカオルさん",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 8.2,
+   "votes": 2105,
+   "warGone": false,
+   "al": {
+    "id": 99230,
+    "mal": 35777,
+    "t": "Rilakkuma and Kaoru",
+    "romaji": "Rilakkuma to Kaoru-san",
+    "f": "ONA",
+    "eps": 13,
+    "min": 11,
+    "s": 74,
+    "pop": 7147,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts36581",
+   "objectType": "SHOW",
+   "title": "Wolf's Rain",
+   "original": "WOLF'S RAIN",
+   "year": 2003,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 9059,
+   "warGone": false,
+   "al": {
+    "id": 202,
+    "mal": 202,
+    "t": "Wolf's Rain",
+    "romaji": "Wolf's Rain",
+    "f": "TV",
+    "eps": 26,
+    "min": 23,
+    "s": 74,
+    "pop": 62819,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Mystery",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2003,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts31637",
+   "objectType": "SHOW",
+   "title": "Last Exile",
+   "original": "LAST EXILE",
+   "year": 2003,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 4177,
+   "warGone": false,
+   "al": {
+    "id": 97,
+    "mal": 97,
+    "t": "Last Exile",
+    "romaji": "Last Exile",
+    "f": "TV",
+    "eps": 26,
+    "min": 24,
+    "s": 74,
+    "pop": 36878,
+    "g": [
+     "Action",
+     "Adventure",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2003,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts77518",
+   "objectType": "SHOW",
+   "title": "Nicht schon wieder, Takagi-san",
+   "original": "からかい上手の高木さん",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "ja",
+     "ru"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 3909,
+   "warGone": false,
+   "al": {
+    "id": 99468,
+    "mal": 35860,
+    "t": "Teasing Master Takagi-san",
+    "romaji": "Karakai Jouzu no Takagi-san",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 74,
+    "pop": 174146,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm244645",
+   "objectType": "MOVIE",
+   "title": "Kuroko’s Basketball - Winter Cup Highlights Movie 1 Shadow and Light",
+   "original": "黒子のバスケ ウインターカップ総集編　～影と光～",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 709,
+   "warGone": false,
+   "al": {
+    "id": 102093,
+    "mal": 32869,
+    "t": "Winter Cup Highlights Episode 1 – Winter Cup Highlights -Shadow and Light-",
+    "romaji": "Kuroko no Basket: Winter Cup Soushuuhen - Kage to Hikari",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 87,
+    "s": 74,
+    "pop": 9357,
+    "g": [
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts42080",
+   "objectType": "SHOW",
+   "title": "Grimgar, Ashes and Illusions",
+   "original": "灰と幻想のグリムガル",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 4405,
+   "warGone": false,
+   "al": {
+    "id": 21428,
+    "mal": 31859,
+    "t": "Grimgar of Fantasy and Ash",
+    "romaji": "Hai to Gensou no Grimgar",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 74,
+    "pop": 188763,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm105278",
+   "objectType": "MOVIE",
+   "title": "InuYasha - Der Film 2:  Das Traumschloss im Inneren der Spiegel",
+   "original": "犬夜叉 鏡の中の夢幻城",
+   "year": 2002,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 2620,
+   "warGone": false,
+   "al": {
+    "id": 450,
+    "mal": 450,
+    "t": "InuYasha the Movie 2: The Castle Beyond the Looking Glass",
+    "romaji": "Inuyasha: Kagami no Naka no Mugenjo",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 99,
+    "s": 74,
+    "pop": 18622,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2002,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm282699",
+   "objectType": "MOVIE",
+   "title": "Kabaneri of the Iron Fortress: Gebündeltes Licht",
+   "original": "甲鉄城のカバネリ 総集編｛前編｝集う光",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 59,
+   "warGone": false,
+   "al": {
+    "id": 98662,
+    "mal": 33519,
+    "t": "Kabaneri of the Iron Fortress: Light That Gathers",
+    "romaji": "Koutetsujou no Kabaneri Soushuuhen Zenpen: Tsudou Hikari",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 107,
+    "s": 74,
+    "pop": 15271,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Horror",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts58041",
+   "objectType": "SHOW",
+   "title": "Tsuredure Children",
+   "original": "徒然チルドレン",
+   "year": 2017,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja",
+     "ru"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 2944,
+   "warGone": false,
+   "al": {
+    "id": 98291,
+    "mal": 34902,
+    "t": "Tsuredure Children",
+    "romaji": "Tsurezure Children",
+    "f": "TV_SHORT",
+    "eps": 12,
+    "min": 13,
+    "s": 74,
+    "pop": 201316,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2017,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts224775",
+   "objectType": "SHOW",
+   "title": "The Milionaire Detective: Balance Unlimited",
+   "original": "富豪刑事 Balance:UNLIMITED",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 3081,
+   "warGone": false,
+   "al": {
+    "id": 114888,
+    "mal": 41120,
+    "t": "The Millionaire Detective - Balance: UNLIMITED",
+    "romaji": "Fugou Keiji: Balance:UNLIMITED",
+    "f": "TV",
+    "eps": 11,
+    "min": 23,
+    "s": 74,
+    "pop": 166444,
+    "g": [
+     "Action",
+     "Comedy",
+     "Mystery",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts274231",
+   "objectType": "SHOW",
+   "title": "The Idaten Deities Know Only Peace",
+   "original": "Heion Sedai no Idaten-tachi",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 775,
+   "warGone": false,
+   "al": {
+    "id": 122434,
+    "mal": 42625,
+    "t": "The Idaten Deities Know Only Peace",
+    "romaji": "Heion Sedai no Idaten-tachi",
+    "f": "TV",
+    "eps": 11,
+    "min": 23,
+    "s": 74,
+    "pop": 63183,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts29956",
+   "objectType": "SHOW",
+   "title": "The World God Only Knows",
+   "original": "神のみぞ知るセカイ",
+   "year": 2010,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1498,
+   "warGone": true,
+   "al": {
+    "id": 8525,
+    "mal": 8525,
+    "t": "The World God Only Knows",
+    "romaji": "Kami nomi zo Shiru Sekai",
+    "f": "TV",
+    "eps": 12,
+    "min": 23,
+    "s": 74,
+    "pop": 138214,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2010,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "The World God Only Knows: Flag 0"
+    ]
+   }
+  },
+  {
+   "jw": "tm413557",
+   "objectType": "MOVIE",
+   "title": "Okko und ihre Geisterfreunde",
+   "original": "若おかみは小学生！",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 2715,
+   "warGone": false,
+   "al": {
+    "id": 101478,
+    "mal": 37682,
+    "t": "Okko's Inn",
+    "romaji": "Wakaokami wa Shougakusei! (Movie)",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 94,
+    "s": 74,
+    "pop": 8916,
+    "g": [
+     "Drama",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1081461",
+   "objectType": "MOVIE",
+   "title": "Dakaichi - I’m Being Harassed by the Sexiest Man of the Year",
+   "original": "劇場版 抱かれたい男1位に脅されています。～スペイン編～",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 380,
+   "warGone": false,
+   "al": {
+    "id": 132545,
+    "mal": 48780,
+    "t": "DAKAICHI -I'm being harassed by the sexiest man of the year- the Movie: Spain Arc",
+    "romaji": "Dakaretai Otoko 1-i ni Odosarete Imasu.: Spain-hen",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 78,
+    "s": 74,
+    "pop": 13029,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": [
+     "DAKAICHI -I'm being harassed by the sexiest man of the year-"
+    ]
+   }
+  },
+  {
+   "jw": "tm143302",
+   "objectType": "MOVIE",
+   "title": "Star Blazers 2199 - Space Battleship Yamato - Odyssey of the Celestial Arc",
+   "original": "宇宙戦艦ヤマト2199 星巡る方舟",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 257,
+   "warGone": false,
+   "al": {
+    "id": 20690,
+    "mal": 23249,
+    "t": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
+    "romaji": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 111,
+    "s": 74,
+    "pop": 4621,
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts454930",
+   "objectType": "SHOW",
+   "title": "This Monster Wants to Eat Me",
+   "original": "私を喰べたい、ひとでなし",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 691,
+   "warGone": false,
+   "al": {
+    "id": 183385,
+    "mal": 60168,
+    "t": "This Monster Wants to Eat Me",
+    "romaji": "Watashi wo Tabetai, Hitodenashi",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 74,
+    "pop": 45914,
+    "g": [
+     "Drama",
+     "Horror",
+     "Psychological",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts255407",
+   "objectType": "SHOW",
+   "title": "Dragon Quest: Dais Abenteuer",
+   "original": "ドラゴンクエスト ダイの大冒険",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 1609,
+   "warGone": false,
+   "al": {
+    "id": 114099,
+    "mal": 40906,
+    "t": "Dragon Quest: The Adventure of Dai",
+    "romaji": "Dragon Quest: Dai no Daibouken (2020)",
+    "f": "TV",
+    "eps": 100,
+    "min": 24,
+    "s": 73,
+    "pop": 24584,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts26925",
+   "objectType": "SHOW",
+   "title": "Polar Bear Cafe",
+   "original": "しろくまカフェ",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 402,
+   "warGone": true,
+   "al": {
+    "id": 12815,
+    "mal": 12815,
+    "t": "Polar Bear's Café",
+    "romaji": "Shirokuma Cafe",
+    "f": "TV",
+    "eps": 50,
+    "min": 24,
+    "s": 73,
+    "pop": 22590,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2012,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts385380",
+   "objectType": "SHOW",
+   "title": "Captain Tsubasa - Die Junioren",
+   "original": "Captain Tsubasa: Junior Youth-hen",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 751,
+   "warGone": false,
+   "al": {
+    "id": 163024,
+    "mal": 54803,
+    "t": "Captain Tsubasa: Junior Youth Arc",
+    "romaji": "Captain Tsubasa: Season 2 - Junior Youth-hen",
+    "f": "TV",
+    "eps": 39,
+    "min": 22,
+    "s": 73,
+    "pop": 5378,
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Captain Tsubasa (2018)"
+    ]
+   }
+  },
+  {
+   "jw": "ts19187",
+   "objectType": "SHOW",
+   "title": "Kleine Katze Chi",
+   "original": "チーズスイートホーム",
+   "year": 2008,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.8,
+   "votes": 438,
+   "warGone": false,
+   "al": {
+    "id": 3841,
+    "mal": 3841,
+    "t": "Chi's Sweet Home",
+    "romaji": "Chi's Sweet Home",
+    "f": "TV_SHORT",
+    "eps": 104,
+    "min": 3,
+    "s": 73,
+    "pop": 13287,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2008,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts34625",
+   "objectType": "SHOW",
+   "title": "Sekaiichi Hatsukoi: The World’s Greatest First Love",
+   "original": "世界一初恋",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 1981,
+   "warGone": false,
+   "al": {
+    "id": 11123,
+    "mal": 11123,
+    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love Season 2",
+    "romaji": "Sekaiichi Hatsukoi 2",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 22479,
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": [
+     "Sekai Ichi Hatsukoi - The World's Greatest First Love"
+    ]
+   }
+  },
+  {
+   "jw": "ts34293",
+   "objectType": "SHOW",
+   "title": "YuruYuri",
+   "original": "ゆるゆり",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.5,
+   "votes": 840,
+   "warGone": false,
+   "al": {
+    "id": 10495,
+    "mal": 10495,
+    "t": "YuruYuri",
+    "romaji": "Yuru Yuri",
+    "f": "TV",
+    "eps": 12,
+    "min": 23,
+    "s": 73,
+    "pop": 90355,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts391450",
+   "objectType": "SHOW",
+   "title": "NieR: Automata Ver 1.1a",
+   "original": "NieR: Automata Ver 1.1a",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 3395,
+   "warGone": false,
+   "al": {
+    "id": 145665,
+    "mal": 51105,
+    "t": "NieR:Automata Ver1.1a",
+    "romaji": "NieR:Automata Ver1.1a",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 124402,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Mystery",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts520240",
+   "objectType": "SHOW",
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "original": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "hi",
+     "ja",
+     "ta",
+     "te",
+     "th"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 472,
+   "warGone": false,
+   "al": {
+    "id": 207329,
+    "mal": 63431,
+    "t": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+    "romaji": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 63867,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "RELEASING",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts374256",
+   "objectType": "SHOW",
+   "title": "I'm in Love with the Villainess",
+   "original": "私の推しは悪役令嬢。",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "fr",
+     "hi",
+     "it",
+     "ja",
+     "pt",
+     "ta",
+     "te"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 1832,
+   "warGone": false,
+   "al": {
+    "id": 158704,
+    "mal": 53833,
+    "t": "I'm in Love with the Villainess",
+    "romaji": "Watashi no Oshi wa Akuyaku Reijou.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 70969,
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts75769",
+   "objectType": "SHOW",
+   "title": "Kinos Reise: Die wunderschöne Welt - Die animierte Serie",
+   "original": "キノの旅 -the Beautiful World- the Animated Series",
+   "year": 2017,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 962,
+   "warGone": false,
+   "al": {
+    "id": 98448,
+    "mal": 35079,
+    "t": "Kino's Journey -the Beautiful World- the Animated Series",
+    "romaji": "Kino no Tabi -the Beautiful World- the Animated Series",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 56402,
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Psychological",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2017,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm89764",
+   "objectType": "MOVIE",
+   "title": "InuYasha - Der Film 4: Die Insel Hourai im Flammenmeer",
+   "original": "犬夜叉 紅蓮の蓬莱島",
+   "year": 2004,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 2250,
+   "warGone": false,
+   "al": {
+    "id": 449,
+    "mal": 449,
+    "t": "InuYasha the Movie 4: Fire on the Mystic Island",
+    "romaji": "Inuyasha: Guren no Houraijima",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 88,
+    "s": 73,
+    "pop": 16923,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm49405",
+   "objectType": "MOVIE",
+   "title": "InuYasha - Der Film 1: Gefühle, die die Zeit überwinden",
+   "original": "犬夜叉 時代を越える想い",
+   "year": 2001,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 3145,
+   "warGone": false,
+   "al": {
+    "id": 452,
+    "mal": 452,
+    "t": "InuYasha the Movie: Affections Touching Across Time",
+    "romaji": "Inuyasha: Toki wo Koeru Omoi",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 100,
+    "s": 73,
+    "pop": 19319,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2001,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts224303",
+   "objectType": "SHOW",
+   "title": "The Daily Life of the Immortal King",
+   "original": "仙王的日常生活",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "hi",
+     "ta",
+     "te",
+     "zh"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 4651,
+   "warGone": false,
+   "al": {
+    "id": 114121,
+    "mal": 41094,
+    "t": "The Daily Life of the Immortal King",
+    "romaji": "Xian Wang De Richang Shenghuo",
+    "f": "ONA",
+    "eps": 15,
+    "min": 18,
+    "s": 73,
+    "pop": 147898,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts26428",
+   "objectType": "SHOW",
+   "title": "Yu-Gi-Oh! 5D’s",
+   "original": "遊☆戯☆王5D's",
+   "year": 2008,
+   "p": [
+    "cr",
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ],
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 2511,
+   "warGone": false,
+   "al": {
+    "id": 3972,
+    "mal": 3972,
+    "t": "Yu-Gi-Oh! 5D's",
+    "romaji": "Yu☆Gi☆Oh! 5D's",
+    "f": "TV",
+    "eps": 154,
+    "min": 24,
+    "s": 73,
+    "pop": 32679,
+    "g": [
+     "Action",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2008,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Yu-Gi-Oh! GX"
+    ]
+   }
+  },
+  {
+   "jw": "ts431685",
+   "objectType": "SHOW",
+   "title": "Twilight Out of Focus",
+   "original": "黄昏アウトフォーカス",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "hi",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 784,
+   "warGone": false,
+   "al": {
+    "id": 166700,
+    "mal": 55844,
+    "t": "Twilight Out of Focus",
+    "romaji": "Tasogare Outfocus",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 73,
+    "pop": 22944,
+    "g": [
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm76032",
+   "objectType": "MOVIE",
+   "title": "The Piano Forest",
+   "original": "Piano no mori",
+   "year": 2007,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "fr",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1966,
+   "warGone": false,
+   "al": {
+    "id": 2594,
+    "mal": 2594,
+    "t": "Piano no Mori",
+    "romaji": "Piano no Mori",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 100,
+    "s": 73,
+    "pop": 15829,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Music"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2007,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts38101",
+   "objectType": "SHOW",
+   "title": "Pretty Cure Splash Star",
+   "original": "ふたりはプリキュア Splash Star",
+   "year": 2006,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 174,
+   "warGone": false,
+   "al": {
+    "id": 1534,
+    "mal": 1534,
+    "t": "PreCure Splash Star",
+    "romaji": "Futari wa Precure: Splash☆Star",
+    "f": "TV",
+    "eps": 49,
+    "min": 24,
+    "s": 73,
+    "pop": 6018,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Mahou Shoujo"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts488641",
+   "objectType": "SHOW",
+   "title": "GROW UP SHOW -Sunflower Circus-",
+   "original": "グロウアップショウ ～ひまわりのサーカス団～",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 168,
+   "warGone": false,
+   "al": {
+    "id": 196017,
+    "mal": 62051,
+    "t": "Grow Up Show",
+    "romaji": "Grow Up Show: Himawari no Circus-dan",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 73,
+    "pop": 11325,
+    "g": [
+     "Adventure",
+     "Slice of Life",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts17008",
+   "objectType": "SHOW",
+   "title": "Captain Tsubasa - Super Kickers 2006",
+   "original": "キャプテン翼",
+   "year": 2001,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 1954,
+   "warGone": false,
+   "al": {
+    "id": 1614,
+    "mal": 1614,
+    "t": "Captain Tsubasa (2001)",
+    "romaji": "Captain Tsubasa (2001)",
+    "f": "TV",
+    "eps": 52,
+    "min": 24,
+    "s": 72,
+    "pop": 11588,
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2001,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts9246",
+   "objectType": "SHOW",
+   "title": "Blue Exorcist",
+   "original": "青の祓魔師",
+   "year": 2011,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 17674,
+   "warGone": false,
+   "al": {
+    "id": 9919,
+    "mal": 9919,
+    "t": "Blue Exorcist",
+    "romaji": "Ao no Exorcist",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 72,
+    "pop": 471645,
+    "g": [
+     "Action",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2011,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts365568",
+   "objectType": "SHOW",
+   "title": "Days with My Step Sister",
+   "original": "義妹生活",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "hi",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 2349,
+   "warGone": false,
+   "al": {
+    "id": 152681,
+    "mal": 52481,
+    "t": "Days with My Stepsister",
+    "romaji": "Gimai Seikatsu",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 72,
+    "pop": 85700,
+    "g": [
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts23830",
+   "objectType": "SHOW",
+   "title": "Tegami Bachi: Letter Bee",
+   "original": "テガミバチ",
+   "year": 2009,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 108,
+   "warGone": true,
+   "al": {
+    "id": 6444,
+    "mal": 6444,
+    "t": "Letter Bee",
+    "romaji": "Tegami Bachi",
+    "f": "TV",
+    "eps": 25,
+    "min": 20,
+    "s": 72,
+    "pop": 22873,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2009,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts292000",
+   "objectType": "SHOW",
+   "title": "Koi wa Sekai Seifuku no Ato de",
+   "original": "Koi wa Sekai Seifuku no Ato de",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "fr",
+     "ja",
+     "pt"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1357,
+   "warGone": false,
+   "al": {
+    "id": 132010,
+    "mal": 48643,
+    "t": "Love After World Domination",
+    "romaji": "Koi wa Sekai Seifuku no Ato de",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 72,
+    "pop": 89052,
+    "g": [
+     "Action",
+     "Comedy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm162820",
+   "objectType": "MOVIE",
+   "title": "The Garden of Sinners: Recalled Out Summer",
+   "original": "劇場版 空の境界 未来福音 the Garden of sinners/recalled out summer",
+   "year": 2013,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1181,
+   "warGone": false,
+   "al": {
+    "id": 20697,
+    "mal": 22763,
+    "t": "the Garden of sinners: recalled out summer –extra chorus–",
+    "romaji": "Kara no Kyoukai: Mirai Fukuin - extra chorus",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 32,
+    "s": 72,
+    "pop": 19001,
+    "g": [
+     "Drama",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts75774",
+   "objectType": "SHOW",
+   "title": "Our love has always been 10 centimeters apart.",
+   "original": "いつだって僕らの恋は10センチだった。",
+   "year": 2017,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 1078,
+   "warGone": false,
+   "al": {
+    "id": 98977,
+    "mal": 36220,
+    "t": "Our love has always been 10 centimeters apart.",
+    "romaji": "Itsudatte Bokura no Koi wa 10 cm Datta.",
+    "f": "TV",
+    "eps": 6,
+    "min": 24,
+    "s": 72,
+    "pop": 68814,
+    "g": [
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2017,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts28998",
+   "objectType": "SHOW",
+   "title": "Gundam Wing",
+   "original": "新機動戦記ガンダムW",
+   "year": 1995,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 8,
+   "votes": 5472,
+   "warGone": false,
+   "al": {
+    "id": 90,
+    "mal": 90,
+    "t": "Mobile Suit Gundam Wing",
+    "romaji": "Shin Kidou Senki Gundam Wing",
+    "f": "TV",
+    "eps": 49,
+    "min": 24,
+    "s": 71,
+    "pop": 32737,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1995,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts3805",
+   "objectType": "SHOW",
+   "title": "Afro Samurai",
+   "original": "Afro Samurai",
+   "year": 2007,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 20783,
+   "warGone": true,
+   "al": {
+    "id": 1292,
+    "mal": 1292,
+    "t": "Afro Samurai",
+    "romaji": "Afro Samurai",
+    "f": "TV",
+    "eps": 5,
+    "min": 27,
+    "s": 71,
+    "pop": 90240,
+    "g": [
+     "Action",
+     "Adventure"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2007,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts33977",
+   "objectType": "SHOW",
+   "title": "Pretty Cure 5 Yes",
+   "original": "Yes！プリキュア5",
+   "year": 2007,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 47,
+   "warGone": false,
+   "al": {
+    "id": 1932,
+    "mal": 1932,
+    "t": "Yes! Precure 5",
+    "romaji": "Yes! Precure 5",
+    "f": "TV",
+    "eps": 49,
+    "min": 24,
+    "s": 71,
+    "pop": 7419,
+    "g": [
+     "Action",
+     "Comedy",
+     "Fantasy",
+     "Mahou Shoujo",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2007,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts84141",
+   "objectType": "SHOW",
+   "title": "Goblin Slayer",
+   "original": "ゴブリンスレイヤー",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 13952,
+   "warGone": false,
+   "al": {
+    "id": 101165,
+    "mal": 37349,
+    "t": "GOBLIN SLAYER",
+    "romaji": "Goblin Slayer",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 312291,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80099",
+   "objectType": "SHOW",
+   "title": "Isekai Izakaya - Japanese Food From Another World",
+   "original": "異世界居酒屋〜古都アイテーリアの居酒屋のぶ〜",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 179,
+   "warGone": false,
+   "al": {
+    "id": 97873,
+    "mal": 34420,
+    "t": "Isekai Izakaya: Japanese Food From Another World",
+    "romaji": "Isekai Izakaya: Koto Aitheria no Izakaya Nobu.",
+    "f": "ONA",
+    "eps": 24,
+    "min": 15,
+    "s": 71,
+    "pop": 17040,
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts6051",
+   "objectType": "SHOW",
+   "title": "Boogiepop wa Warawanai: Boogiepop Phantom",
+   "original": "ブギーポップは笑わない Boogiepop Phantom",
+   "year": 2000,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 1354,
+   "warGone": false,
+   "al": {
+    "id": 369,
+    "mal": 369,
+    "t": "Boogiepop Phantom",
+    "romaji": "Boogiepop wa Warawanai: Boogiepop Phantom",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 45143,
+    "g": [
+     "Drama",
+     "Horror",
+     "Mystery",
+     "Psychological",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2000,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts21514",
+   "objectType": "SHOW",
+   "title": "Tsubasa Chronicle",
+   "original": "ツバサ･クロニクル",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 1490,
+   "warGone": false,
+   "al": {
+    "id": 177,
+    "mal": 177,
+    "t": "Tsubasa RESERVoir CHRoNiCLE",
+    "romaji": "Tsubasa Chronicle",
+    "f": "TV",
+    "eps": 26,
+    "min": 25,
+    "s": 71,
+    "pop": 38698,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2005,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80091",
+   "objectType": "SHOW",
+   "title": "Major 2nd",
+   "original": "メジャーセカンド",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 98,
+   "warGone": false,
+   "al": {
+    "id": 100306,
+    "mal": 36565,
+    "t": "MAJOR 2nd",
+    "romaji": "Major 2nd",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 71,
+    "pop": 10037,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Major: Message"
+    ]
+   }
+  },
+  {
+   "jw": "ts290643",
+   "objectType": "SHOW",
+   "title": "Super Crooks",
+   "original": "Super Crooks",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "imdb": 7.1,
+   "votes": 4345,
+   "warGone": false,
+   "al": {
+    "id": 109946,
+    "mal": 48453,
+    "t": "Super Crooks",
+    "romaji": "Super Crooks",
+    "f": "ONA",
+    "eps": 13,
+    "min": 25,
+    "s": 71,
+    "pop": 41736,
+    "g": [
+     "Action",
+     "Drama",
+     "Supernatural",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1450358",
+   "objectType": "MOVIE",
+   "title": "Cherry Magic! Thirty Years of Virginity Can Make You a Wizard?!",
+   "original": "30-sai made Doutei dato Mahoutsukai ni Nareru Rashii",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": []
+   },
+   "imdb": 8.3,
+   "votes": 10,
+   "warGone": false,
+   "al": {
+    "id": 176470,
+    "mal": 58549,
+    "t": "30-sai made Doutei da to Mahou Tsukai ni Nareru Rashii: Tokubetsu-hen",
+    "romaji": "30-sai made Doutei da to Mahou Tsukai ni Nareru Rashii: Tokubetsu-hen",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 60,
+    "s": 70,
+    "pop": 4301,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts236022",
+   "objectType": "SHOW",
+   "title": "Fairies Albums",
+   "original": "百妖谱",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 81,
+   "warGone": false,
+   "al": {
+    "id": 114136,
+    "mal": 41224,
+    "t": "Fairies Albums",
+    "romaji": "Bai Yao Pu",
+    "f": "ONA",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 6783,
+    "g": [
+     "Fantasy",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts311960",
+   "objectType": "SHOW",
+   "title": "Drowning Sorrows in Raging Fire",
+   "original": "烈火浇愁",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 101,
+   "warGone": false,
+   "al": {
+    "id": 126368,
+    "mal": 44064,
+    "t": "Drowning Sorrows in Raging Fire",
+    "romaji": "Lie Huo Jiao Chou",
+    "f": "ONA",
+    "eps": 12,
+    "min": 20,
+    "s": 70,
+    "pop": 3512,
+    "g": [
+     "Action",
+     "Drama",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts84403",
+   "objectType": "SHOW",
+   "title": "Dakaichi -My Number 1-",
+   "original": "抱かれたい男1位に脅されています。",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 2216,
+   "warGone": false,
+   "al": {
+    "id": 101381,
+    "mal": 37597,
+    "t": "DAKAICHI -I'm being harassed by the sexiest man of the year-",
+    "romaji": "Dakaretai Otoko 1-i ni Odosarete Imasu.",
+    "f": "TV",
+    "eps": 13,
+    "min": 25,
+    "s": 70,
+    "pop": 45487,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts87471",
+   "objectType": "SHOW",
+   "title": "Darwin’s Game",
+   "original": "ダーウィンズゲーム",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 4507,
+   "warGone": true,
+   "al": {
+    "id": 105190,
+    "mal": 38656,
+    "t": "Darwin's Game",
+    "romaji": "Darwin's Game",
+    "f": "TV",
+    "eps": 11,
+    "min": 24,
+    "s": 70,
+    "pop": 178062,
+    "g": [
+     "Action",
+     "Mystery",
+     "Sci-Fi",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts20063",
+   "objectType": "SHOW",
+   "title": "Aldnoah.Zero",
+   "original": "アルドノア・ゼロ",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 2763,
+   "warGone": true,
+   "al": {
+    "id": 20632,
+    "mal": 22729,
+    "t": "ALDNOAH.ZERO",
+    "romaji": "Aldnoah.Zero",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 105643,
+    "g": [
+     "Action",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts36812",
+   "objectType": "SHOW",
+   "title": "Attack on Titan: Junior High",
+   "original": "進撃！巨人中学校",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 3078,
+   "warGone": false,
+   "al": {
+    "id": 21281,
+    "mal": 31374,
+    "t": "Attack on Titan: Junior High",
+    "romaji": "Shingeki! Kyojin Chuugakkou",
+    "f": "TV",
+    "eps": 12,
+    "min": 18,
+    "s": 70,
+    "pop": 71760,
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts27220",
+   "objectType": "SHOW",
+   "title": "Gun X Sword",
+   "original": "ガン×ソード",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 693,
+   "warGone": false,
+   "al": {
+    "id": 411,
+    "mal": 411,
+    "t": "Gun x Sword",
+    "romaji": "Gun × Sword",
+    "f": "TV",
+    "eps": 26,
+    "min": 24,
+    "s": 70,
+    "pop": 16505,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2005,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm145906",
+   "objectType": "MOVIE",
+   "title": "Afro Samurai: Resurrection",
+   "original": "Afro Samurai: Resurrection",
+   "year": 2009,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 10292,
+   "warGone": false,
+   "al": {
+    "id": 4970,
+    "mal": 4970,
+    "t": "Afro Samurai: Resurrection",
+    "romaji": "Afro Samurai: Resurrection",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 100,
+    "s": 70,
+    "pop": 23020,
+    "g": [
+     "Action"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2009,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Afro Samurai",
+     "Afro Samurai the Movie"
+    ]
+   }
+  },
+  {
+   "jw": "ts88978",
+   "objectType": "SHOW",
+   "title": "Mix - Meisei Story",
+   "original": "MIX",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 131,
+   "warGone": false,
+   "al": {
+    "id": 103555,
+    "mal": 38098,
+    "t": "MIX",
+    "romaji": "MIX: MEISEI STORY",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 70,
+    "pop": 9371,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance",
+     "Slice of Life",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Touch: CROSS ROAD - Kaze no Yukue"
+    ]
+   }
+  },
+  {
+   "jw": "ts466294",
+   "objectType": "SHOW",
+   "title": "The Water Magician",
+   "original": "水属性の魔法使い",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 2620,
+   "warGone": false,
+   "al": {
+    "id": 186052,
+    "mal": 60732,
+    "t": "The Water Magician",
+    "romaji": "Mizu Zokusei no Mahou Tsukai",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 101956,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts328090",
+   "objectType": "SHOW",
+   "title": "The Reincarnation of the Strongest Exorcist in Another World",
+   "original": "最強陰陽師の異世界転生記",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "fr",
+     "hi",
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 3081,
+   "warGone": false,
+   "al": {
+    "id": 144553,
+    "mal": 50932,
+    "t": "The Reincarnation of the Strongest Exorcist in Another World",
+    "romaji": "Saikyou Onmyouji no Isekai Tenseiki",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 70,
+    "pop": 104946,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts375504",
+   "objectType": "SHOW",
+   "title": "The Many Sides of Voice Actor Radio",
+   "original": "声優ラジオのウラオモテ",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "hi",
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 381,
+   "warGone": false,
+   "al": {
+    "id": 159039,
+    "mal": 53912,
+    "t": "The Many Sides of Voice Actor Radio",
+    "romaji": "Seiyuu Radio no Uraomote",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 29370,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts219171",
+   "objectType": "SHOW",
+   "title": "Oresuki: Are you the only one who loves me?",
+   "original": "俺を好きなのはお前だけかよ",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 1996,
+   "warGone": true,
+   "al": {
+    "id": 104464,
+    "mal": 38483,
+    "t": "ORESUKI: Are you the only one who loves me?",
+    "romaji": "Ore wo Suki nano wa Omae dake ka yo",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 143700,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Ecchi",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts269383",
+   "objectType": "SHOW",
+   "title": "Selection Project",
+   "original": "SELECTION PROJECT",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7,
+   "votes": 97,
+   "warGone": false,
+   "al": {
+    "id": 126790,
+    "mal": 44275,
+    "t": "Selection Project",
+    "romaji": "SELECTION PROJECT",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 70,
+    "pop": 18901,
+    "g": [
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts380326",
+   "objectType": "SHOW",
+   "title": "Left-Hand Layup!",
+   "original": "左手上篮",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 121,
+   "warGone": false,
+   "al": {
+    "id": 131485,
+    "mal": 51288,
+    "t": "Left-Hand Layup!",
+    "romaji": "Zuoshou Shanglan",
+    "f": "ONA",
+    "eps": 8,
+    "min": 21,
+    "s": 69,
+    "pop": 5906,
+    "g": [
+     "Sports"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts59417",
+   "objectType": "SHOW",
+   "title": "Desert Punk",
+   "original": "砂ぼうず",
+   "year": 2004,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 1660,
+   "warGone": false,
+   "al": {
+    "id": 25,
+    "mal": 25,
+    "t": "Desert Punk",
+    "romaji": "Sunabouzu",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 69,
+    "pop": 30789,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Ecchi",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80094",
+   "objectType": "SHOW",
+   "title": "Detektei Layton: Katrielles rätselhafte Fälle",
+   "original": "レイトン ミステリー探偵社 ～カトリーのナゾトキファイル～",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 57,
+   "warGone": false,
+   "al": {
+    "id": 100785,
+    "mal": 37023,
+    "t": "Layton Mystery Tanteisha: Katri no Nazotoki File",
+    "romaji": "Layton Mystery Tanteisha: Katri no Nazotoki File",
+    "f": "TV",
+    "eps": 50,
+    "min": 23,
+    "s": 69,
+    "pop": 7392,
+    "g": [
+     "Adventure",
+     "Mystery"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts4594",
+   "objectType": "SHOW",
+   "title": "Fate/Stay Night",
+   "original": "Fate/stay night",
+   "year": 2006,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 7935,
+   "warGone": false,
+   "al": {
+    "id": 356,
+    "mal": 356,
+    "t": "Fate/stay night",
+    "romaji": "Fate/stay night",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 69,
+    "pop": 193973,
+    "g": [
+     "Action",
+     "Fantasy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Fate/Zero Season 2"
+    ]
+   }
+  },
+  {
+   "jw": "ts15638",
+   "objectType": "SHOW",
+   "title": "Elfen Lied",
+   "original": "エルフェンリート",
+   "year": 2004,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 42676,
+   "warGone": false,
+   "al": {
+    "id": 226,
+    "mal": 226,
+    "t": "Elfen Lied",
+    "romaji": "Elfen Lied",
+    "f": "TV",
+    "eps": 13,
+    "min": 25,
+    "s": 68,
+    "pop": 284216,
+    "g": [
+     "Action",
+     "Drama",
+     "Ecchi",
+     "Horror",
+     "Psychological",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts27099",
+   "objectType": "SHOW",
+   "title": "Guyver: The Bioboosted Armor",
+   "original": "強殖装甲ガイバー",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 983,
+   "warGone": false,
+   "al": {
+    "id": 1374,
+    "mal": 1374,
+    "t": "Guyver: The Bioboosted Armor",
+    "romaji": "Kyoushoku Soukou Guyver (TV)",
+    "f": "TV",
+    "eps": 26,
+    "min": 23,
+    "s": 68,
+    "pop": 4937,
+    "g": [
+     "Adventure",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2005,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts35329",
+   "objectType": "SHOW",
+   "title": "Saint Seiya - Soul of Gold",
+   "original": "聖闘士星矢 黄金魂 -soul of gold-",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 1295,
+   "warGone": false,
+   "al": {
+    "id": 20928,
+    "mal": 28215,
+    "t": "Saint Seiya Soul of Gold",
+    "romaji": "Saint Seiya: Ougon Tamashii -soul of gold-",
+    "f": "ONA",
+    "eps": 13,
+    "min": 24,
+    "s": 68,
+    "pop": 7888,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts267878",
+   "objectType": "SHOW",
+   "title": "Quan Zhi Fa Shi",
+   "original": "Quan Zhi Fa Shi",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 887,
+   "warGone": false,
+   "al": {
+    "id": 99200,
+    "mal": 34300,
+    "t": "Full-Time Magister",
+    "romaji": "Quanzhi Fashi",
+    "f": "ONA",
+    "eps": 12,
+    "min": 18,
+    "s": 68,
+    "pop": 40883,
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts53435",
+   "objectType": "SHOW",
+   "title": "Spiritpact",
+   "original": "灵契",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 498,
+   "warGone": false,
+   "al": {
+    "id": 98031,
+    "mal": 33605,
+    "t": "Spiritpact",
+    "romaji": "Ling Qi",
+    "f": "ONA",
+    "eps": 20,
+    "min": 14,
+    "s": 67,
+    "pop": 23407,
+    "g": [
+     "Action",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm134794",
+   "objectType": "MOVIE",
+   "title": "Dragonball Z: Resurrection 'F'",
+   "original": "ドラゴンボールZ 復活の「F」",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "fr",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 24254,
+   "warGone": false,
+   "al": {
+    "id": 20778,
+    "mal": 25389,
+    "t": "Dragon Ball Z: Resurrection 'F'",
+    "romaji": "Dragon Ball Z: Fukkatsu no \"F\"",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 107,
+    "s": 67,
+    "pop": 62368,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Dragon Ball Z: Battle of Gods"
+    ]
+   }
+  },
+  {
+   "jw": "ts41612",
+   "objectType": "SHOW",
+   "title": "Locodol",
+   "original": "普通の女子校生が【ろこどる】やってみた。",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.8,
+   "votes": 107,
+   "warGone": false,
+   "al": {
+    "id": 20611,
+    "mal": 22189,
+    "t": "Locodol",
+    "romaji": "Futsuu no Joshikousei ga [Locodol] Yatte Mita.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 66,
+    "pop": 13370,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts27189",
+   "objectType": "SHOW",
+   "title": "Junjo Romantica",
+   "original": "純情ロマンチカ",
+   "year": 2008,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 2313,
+   "warGone": false,
+   "al": {
+    "id": 3092,
+    "mal": 3092,
+    "t": "Junjo Romantica",
+    "romaji": "Junjou Romantica",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 66,
+    "pop": 39383,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2008,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts20206",
+   "objectType": "SHOW",
+   "title": "Love Stage!!",
+   "original": "LOVE STAGE!!",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 1688,
+   "warGone": false,
+   "al": {
+    "id": 20520,
+    "mal": 21105,
+    "t": "LOVE STAGE!!",
+    "romaji": "LOVE STAGE!!",
+    "f": "TV",
+    "eps": 10,
+    "min": 23,
+    "s": 66,
+    "pop": 54455,
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts53340",
+   "objectType": "SHOW",
+   "title": "Fushigi Yuugi",
+   "original": "ふしぎ遊戯",
+   "year": 1995,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.7,
+   "votes": 1338,
+   "warGone": true,
+   "al": {
+    "id": 380,
+    "mal": 380,
+    "t": "Mysterious Play OVA",
+    "romaji": "Fushigi Yuugi OVA",
+    "f": "OVA",
+    "eps": 3,
+    "min": 28,
+    "s": 65,
+    "pop": 4019,
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1996,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Fushigi Yugi: The Mysterious Play"
+    ]
+   }
+  },
+  {
+   "jw": "ts297028",
+   "objectType": "SHOW",
+   "title": "The Defective",
+   "original": "残次品·放逐星空",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "es",
+     "pt",
+     "zh"
+    ]
+   },
+   "imdb": 7.5,
+   "votes": 37,
+   "warGone": false,
+   "al": {
+    "id": 115833,
+    "mal": 40885,
+    "t": "The Defective",
+    "romaji": "Can Ci Pin: Fangzhu Xingkong",
+    "f": "ONA",
+    "eps": 16,
+    "min": 18,
+    "s": 65,
+    "pop": 1397,
+    "g": [
+     "Action",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts37701",
+   "objectType": "SHOW",
+   "title": "Kickers",
+   "original": "がんばれ!キッカーズ",
+   "year": 1986,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 1327,
+   "warGone": false,
+   "al": {
+    "id": 3053,
+    "mal": 3053,
+    "t": "Fight! Kickers",
+    "romaji": "Ganbare! Kickers",
+    "f": "TV",
+    "eps": 26,
+    "min": 23,
+    "s": 65,
+    "pop": 2301,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1986,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts41360",
+   "objectType": "SHOW",
+   "title": "Genesis Climber Mospeada",
+   "original": "機甲創世記モスピーダ",
+   "year": 1983,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 327,
+   "warGone": false,
+   "al": {
+    "id": 3670,
+    "mal": 3670,
+    "t": "Genesis Climber Mospeada",
+    "romaji": "Kikou Souseiki Mospeada",
+    "f": "TV",
+    "eps": 25,
+    "min": 23,
+    "s": 65,
+    "pop": 3446,
+    "g": [
+     "Action",
+     "Mecha"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1983,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts374095",
+   "objectType": "SHOW",
+   "title": "Lee’s Detective Agency",
+   "original": "鲤氏侦探事务所",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 39,
+   "warGone": false,
+   "al": {
+    "id": 140665,
+    "mal": 53852,
+    "t": "Lee's Detective Agency",
+    "romaji": "Lee Shi Zhentan Shiwusuo",
+    "f": "ONA",
+    "eps": 6,
+    "min": 10,
+    "s": 64,
+    "pop": 2246,
+    "g": [
+     "Action",
+     "Comedy"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts52957",
+   "objectType": "SHOW",
+   "title": "Gakuen Handsome",
+   "original": "学園ハンサム",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.6,
+   "votes": 41,
+   "warGone": false,
+   "al": {
+    "id": 21837,
+    "mal": 33392,
+    "t": "Gakuen Handsome",
+    "romaji": "Gakuen Handsome",
+    "f": "TV_SHORT",
+    "eps": 12,
+    "min": 3,
+    "s": 63,
+    "pop": 15634,
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts253340",
+   "objectType": "SHOW",
+   "title": "Shenmue",
+   "original": "Shenmue the Animation",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.3,
+   "votes": 637,
+   "warGone": false,
+   "al": {
+    "id": 123752,
+    "mal": 42808,
+    "t": "Shenmue the Animation",
+    "romaji": "Shenmue the Animation",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 63,
+    "pop": 7722,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts57334",
+   "objectType": "SHOW",
+   "title": "Future Card Buddyfight",
+   "original": "フューチャーカード バディファイト",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 102,
+   "warGone": false,
+   "al": {
+    "id": 19067,
+    "mal": 19067,
+    "t": "Future Card Buddyfight",
+    "romaji": "Future Card Buddyfight",
+    "f": "TV",
+    "eps": 64,
+    "min": 25,
+    "s": 63,
+    "pop": 3566,
+    "g": [
+     "Action",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts28221",
+   "objectType": "SHOW",
+   "title": "Robotech",
+   "original": "Robotech",
+   "year": 1985,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en"
+    ]
+   },
+   "imdb": 8.5,
+   "votes": 4081,
+   "warGone": false,
+   "al": {
+    "id": 4503,
+    "mal": 4503,
+    "t": "Super Dimensional Cavalry Southern Cross",
+    "romaji": "Choujikuu Kidan Southern Cross",
+    "f": "TV",
+    "eps": 23,
+    "min": 23,
+    "s": 61,
+    "pop": 2696,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1984,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts63851",
+   "objectType": "SHOW",
+   "title": "Polo",
+   "original": "Polo, l'explorateur de l'imaginaire",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 8.3,
+   "votes": 29,
+   "warGone": false,
+   "al": {
+    "id": 21336,
+    "mal": 31491,
+    "t": "Hantsu × Trash",
+    "romaji": "Hantsu × Trash",
+    "f": "OVA",
+    "eps": 3,
+    "min": 14,
+    "s": 46,
+    "pop": 8305,
+    "g": [
+     "Comedy",
+     "Ecchi",
+     "Romance",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts76480",
+   "objectType": "SHOW",
+   "title": "Million Doll",
+   "original": "ミリオンドール",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "imdb": 7.4,
+   "votes": 83,
+   "warGone": false,
+   "al": {
+    "id": 21044,
+    "mal": 29941,
+    "t": "Million Doll",
+    "romaji": "Million Doll",
+    "f": "TV_SHORT",
+    "eps": 11,
+    "min": 4,
+    "s": 43,
+    "pop": 3509,
+    "g": [
+     "Drama",
+     "Music"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts389368",
+   "objectType": "SHOW",
+   "title": "Bastions",
+   "original": "베스티언즈",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ko"
+    ]
+   },
+   "imdb": 7.9,
+   "votes": 60,
+   "warGone": false,
+   "al": {
+    "id": 164875,
+    "mal": 55305,
+    "t": "BASTIONS",
+    "romaji": "BASTIONS",
+    "f": "ONA",
+    "eps": 5,
+    "min": 14,
+    "s": 38,
+    "pop": 200,
+    "g": [
+     "Comedy",
+     "Music"
+    ],
+    "land": "KR",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts71218",
+   "objectType": "SHOW",
+   "title": "Sylvanian Families mini episodes -ivy-",
+   "original": "Sylvanian Families",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 8,
+   "votes": 91,
+   "warGone": false,
+   "al": {
+    "id": 187052,
+    "mal": 36265,
+    "t": "Calico Critters: Mini Episodes",
+    "romaji": "Sylvanian Families: Mini Story",
+    "f": "TV_SHORT",
+    "eps": 12,
+    "min": 3,
+    "s": null,
+    "pop": 58,
+    "g": [
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2017,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  }
+ ],
+ "fehler": "",
+ "offen": 361,
+ "ohneAniList": [
+  {
+   "title": "Avatar - Der Herr der Elemente",
+   "original": "Avatar: The Last Airbender",
+   "year": 2005,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 9.3
+  },
+  {
+   "title": "Rick and Morty",
+   "original": "Rick and Morty",
+   "year": 2013,
+   "p": [
+    "nf"
+   ],
+   "imdb": 9
+  },
+  {
+   "title": "Attack on Titan: The Last Attack",
+   "original": "劇場版「進撃の巨人」完結編 THE LAST ATTACK",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "imdb": 8.9
+  },
+  {
+   "title": "Max & Maestro",
+   "original": "Max & Maestro",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.9
+  },
+  {
+   "title": "BoJack Horseman",
+   "original": "BoJack Horseman",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.8
+  },
+  {
+   "title": "Kurukshetra: The Great War of Mahabharata",
+   "original": "Kurukshetra: The Great War of Mahabharata",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.8
+  },
+  {
+   "title": "Ella, Oskar und Huu",
+   "original": "Ella, Oscar & Hoo",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.8
+  },
+  {
+   "title": "Bob's Beach",
+   "original": "Bob's Beach",
+   "year": 2003,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.8
+  },
+  {
+   "title": "Blue Eye Samurai",
+   "original": "Blue Eye Samurai",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.7
+  },
+  {
+   "title": "Zahlenblocks",
+   "original": "Numberblocks",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.7
+  },
+  {
+   "title": "Archer",
+   "original": "Archer",
+   "year": 2009,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Hilda",
+   "original": "Hilda",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Mü-Mo das Müllmobil",
+   "original": "Trash Truck",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Oonas und Babas Insel",
+   "original": "Puffin Rock",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Tumble Leaf",
+   "original": "Tumble Leaf",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Die großen Mythen",
+   "original": "Les Grands Mythes",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Zoofobia",
+   "original": "Zoofobia",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.6
+  },
+  {
+   "title": "Pantheon",
+   "original": "Pantheon",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.5
+  },
+  {
+   "title": "An der perforierten Linie abreißen",
+   "original": "Strappare lungo i bordi",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.5
+  },
+  {
+   "title": "Mahavatar Narsimha",
+   "original": "Mahavatar Narsimha",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.5
+  },
+  {
+   "title": "Antiks",
+   "original": "Antiks",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.5
+  },
+  {
+   "title": "Jessy und Nessy",
+   "original": "Jessy and Nessy",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.5
+  },
+  {
+   "title": "Love, Death & Robots",
+   "original": "Love, Death & Robots",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "Die fantastische Welt von Gumball",
+   "original": "The Amazing World of Gumball",
+   "year": 2011,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "Trolljäger",
+   "original": "Trollhunters: Tales of Arcadia",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "Fragestunde mit den StoryBots",
+   "original": "Ask the Storybots",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "Miraculous World: Paris, Geschichten von Shadybug und Claw Noir",
+   "original": "Miraculous World : Paris, Les Aventures de Toxinelle et Griffe Noire",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "The Legend of Vox Machina",
+   "original": "The Legend of Vox Machina",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "The Mighty Nein",
+   "original": "The Mighty Nein",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "Die Legenden von Paris",
+   "original": "L'Armée des Romantiques",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.4
+  },
+  {
+   "title": "HarmonQuest",
+   "original": "HarmonQuest",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Castlevania",
+   "original": "Castlevania",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Due Spicci: Das nötige Kleingeld",
+   "original": "Due spicci",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Headspace: Eine Meditationsanleitung",
+   "original": "Headspace Guide to Meditation",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Wakfu: The Quest for the Six Eliatrope Dofus",
+   "original": "Wakfu : La Quête des six Dofus Éliatropes",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Fallout",
+   "original": "Fallout",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Galactic Defense Force",
+   "original": "Galactic Defense Force",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Als die Tiere den Wald verließen",
+   "original": "The Animals of Farthing Wood",
+   "year": 1993,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Tim & Struppi",
+   "original": "The Adventures of Tintin",
+   "year": 1991,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "4 ½ Freunde",
+   "original": "Four and a Half Friends",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Menschenhandel - Eine kurze Geschichte der Sklaverei",
+   "original": "Les routes de l'esclavage",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Booba: Essens-Puzzle",
+   "original": "Booba: Food Puzzle",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "Vuk: Der kleine Fuchs",
+   "original": "Vuk",
+   "year": 1981,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
+   "title": "SpongeBob Schwammkopf",
+   "original": "SpongeBob SquarePants",
+   "year": 1999,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Es war einmal ... das Leben",
+   "original": "Il était une fois... la vie",
+   "year": 1987,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Mission Scooby-Doo",
+   "original": "Scooby-Doo! Mystery Incorporated",
+   "year": 2010,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "DreamWorks Dragons: Auf zu neuen Ufern",
+   "original": "Dragons: Race to the Edge",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Der Prinz der Drachen",
+   "original": "The Dragon Prince",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Enthüllungen zu Mitternacht",
+   "original": "The Midnight Gospel",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Die Tautropfentagebücher",
+   "original": "Dew Drop Diaries",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Wakfu",
+   "original": "Wakfu",
+   "year": 2008,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Geliebtes Meer",
+   "original": "Sea of Love",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Klaus",
+   "original": "Klaus",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Grand Theft Auto VI: Ein ausführlicher Blick",
+   "original": "Grand Theft Auto VI: An Extended Look",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Undone",
+   "original": "Undone",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Dino Dex",
+   "original": "Dino Dex",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Cave Club",
+   "original": "Cave Club",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Gus - Der klitzekleine Ritter",
+   "original": "Gus, le chevalier minus",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
+   "title": "Der unglaubliche digitale Zirkus",
+   "original": "The Amazing Digital Circus",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "Bee and PuppyCat",
+   "original": "Bee and PuppyCat",
+   "year": 2013,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "Grünes Ei mit Speck",
+   "original": "Green Eggs and Ham",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "Drachenzähmen leicht gemacht",
+   "original": "How to Train Your Dragon",
+   "year": 2010,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "Das fantastische Leben des Ibelin",
+   "original": "Ibelin",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "She-Ra und die Rebellen-Prinzessinnen",
+   "original": "She-Ra and the Princesses of Power",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.1
+  },
+  {
+   "title": "This World Can't Tear Me Down",
+   "original": "Questo mondo non mi renderà cattivo",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Oni: Die Geschichte der Donnergöttin",
+   "original": "ONI: Thunder God's Tale",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Masameer County",
+   "original": "محافظة مسامير",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "F is for Family",
+   "original": "F is for Family",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Big Tree City",
+   "original": "Big Tree City",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Lucas, die Spinne",
+   "original": "Lucas the Spider",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Maya und die Drei",
+   "original": "Maya and the Three",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Simon's Cat",
+   "original": "Simon's Cat",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Lou!",
+   "original": "Lou!",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Die Abenteuer des jungen Marco Polo",
+   "original": "Die Abenteuer des jungen Marco Polo",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Royal Enchantimals: Die Zauber-Zeremonie",
+   "original": "Royal Enchantimals: Royals Enchantment Ceremony",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Rudolph mit der roten Nase",
+   "original": "Rudolph the Red-Nosed Reindeer",
+   "year": 1964,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8
+  },
+  {
+   "title": "Dreamland",
+   "original": "Dreamland",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "The Garden of Sinners: Paradoxe Helix",
+   "original": "劇場版「空の境界」第五章 矛盾螺旋",
+   "year": 2008,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Ninjago: Wettkampf der Elemente",
+   "original": "Ninjago: Masters of Spinjitzu",
+   "year": 2011,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Solar Opposites",
+   "original": "Solar Opposites",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "LEGO Ninjago: Aufstieg der Drachen",
+   "original": "LEGO Ninjago: Dragons Rising",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Asterix & Obelix: Der Kampf der Häuptlinge",
+   "original": "Astérix & Obélix : Le Combat des chefs",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "My Daemon",
+   "original": "ดีมอนของผม",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Kid Cosmic",
+   "original": "Kid Cosmic",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Carmen Sandiego",
+   "original": "Carmen Sandiego",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Magie in Motown",
+   "original": "Motown Magic",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Shrek - Der tollkühne Held",
+   "original": "Shrek",
+   "year": 2001,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Helluva Boss",
+   "original": "Helluva Boss",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Batman & Bill",
+   "original": "Batman & Bill",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "My Little Pony: Freundschaft ist Magie - Das beste Geschenk",
+   "original": "My Little Pony: Best Gift Ever",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Haunted Hotel",
+   "original": "Haunted Hotel",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "My Little Pony: Freundschaft ist Magie",
+   "original": "My Little Pony: Friendship Is Magic",
+   "year": 2010,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "LEGO Friends: Das nächste Kapitel",
+   "original": "Lego Friends: The Next Chapter",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Deepa und Anoop",
+   "original": "Deepa & Anoop",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Barbie - Leben im Traumhaus",
+   "original": "Barbie: Life in the Dreamhouse",
+   "year": 2012,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Buddy Thunderstruck",
+   "original": "Buddy Thunderstruck",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Drachenzähmen leicht gemacht 2",
+   "original": "How to Train Your Dragon 2",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Ejen Ali the Movie",
+   "original": "Ejen Ali: The Movie",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Rabbids - Invasion Spezial - Mission zum Mars",
+   "original": "Les Lapins Crétins - Invasion : Objectif Mars",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Wenn irgendetwas passiert, liebe ich dich",
+   "original": "If Anything Happens I Love You",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Die Kuschelbären",
+   "original": "Trzy misie",
+   "year": 1984,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Hazbin Hotel",
+   "original": "Hazbin Hotel",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Droners",
+   "original": "Droners",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Supa Strikas",
+   "original": "Supa Strikas",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Bookaboo",
+   "original": "Bookaboo",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Die Königin der tausend Jahre",
+   "original": "新竹取物語 1000年女王",
+   "year": 1981,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Jonas und der verschwundene Schatz",
+   "original": "Szaffi",
+   "year": 1985,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Legend of Destruction",
+   "original": "אגדת חורבן",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.8
+  },
+  {
+   "title": "Inside Job",
+   "original": "Inside Job",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Tut Tut Cory Flitzer",
+   "original": "Go! Go! Cory Carson",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Ollies Odyssee",
+   "original": "Lost Ollie",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Big Mouth",
+   "original": "Big Mouth",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "DOTA: Dragon's Blood",
+   "original": "DOTA: Dragon's Blood",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "True Tunes",
+   "original": "True Tunes",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Jentry Chau vs. The Underworld",
+   "original": "Jentry Chau vs the Underworld",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Die tierischen Fälle von Kit & Sam",
+   "original": "The Creature Cases",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Fantasmi in città",
+   "original": "City of Ghosts",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Baumhausdetektive",
+   "original": "Treehouse Detectives",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Der größte Redenschreiber aller Zeiten",
+   "original": "The Baddest Speechwriter of All",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Hilda und der Bergkönig",
+   "original": "Hilda and the Mountain King",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Robocar POLI Special: The Story of the Desert Rescue",
+   "original": "로보카폴리 사막 구조대 이야기",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Meister Eder und sein Pumuckl",
+   "original": "Meister Eder und sein Pumuckl",
+   "year": 1982,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Lady Lockenlicht",
+   "original": "Lady Lovely Locks and the Pixietails",
+   "year": 1987,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Troy der Zug",
+   "original": "Troy the Train of Car City",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Halo: The Fall of Reach",
+   "original": "Halo: The Fall of Reach",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.7
+  },
+  {
+   "title": "Fafner: The Beyond",
+   "original": "蒼穹のファフナー THE BEYOND",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "InuYasha - Der Film 3: Die Schwerter, die die Welt unterwerfen",
+   "original": "映画犬夜叉 天下覇道の剣",
+   "year": 2003,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Bobo Siebenschläfer",
+   "original": "Bobo Siebenschläfer",
+   "year": 2014,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Jurassic World: Die Chaostheorie",
+   "original": "Jurassic World: Chaos Theory",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Long Story Short",
+   "original": "Long Story Short",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Der Befreier",
+   "original": "The Liberator",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "3 von oben",
+   "original": "3Below: Tales of Arcadia",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Centaurworld",
+   "original": "Centaurworld",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Gli Acchiappaglitch",
+   "original": "Glitch Techs",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Kibaoh Klashers",
+   "original": "Kibaoh Klashers",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Ray Gunn",
+   "original": "Ray Gunn",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Kung Fu Panda",
+   "original": "Kung Fu Panda",
+   "year": 2008,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Guillermo del Toros Pinocchio",
+   "original": "Guillermo del Toro's Pinocchio",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Die Mitchells gegen die Maschinen",
+   "original": "Mitchells Vs. The Machines",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Ejen Ali the Movie 2",
+   "original": "Ejen Ali the Movie 2",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Violet Evergarden: Erinnerungen",
+   "original": "ヴァイオレット・エヴァーガーデン 特別編集版",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Warehouse 13",
+   "original": "Warehouse 13",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Niko und das Schwert des Lichts",
+   "original": "Niko and the Sword of Light",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Galaxy Rangers",
+   "original": "The Adventures of the Galaxy Rangers",
+   "year": 1986,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "ARPO Robot Babysitter",
+   "original": "ARPO: Robot Babysitter",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Der wilde Planet",
+   "original": "La Planète sauvage",
+   "year": 1973,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Juzé",
+   "original": "Juzé",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Kuroko’s Basketball - Winter Cup Highlights Movie 3 Crossing the Door",
+   "original": "劇場版「黒子のバスケ」ウインターカップ総集編～扉の向こう～",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.6
+  },
+  {
+   "title": "Highschool D×D",
+   "original": "ハイスクールD×D",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Ziel",
+   "original": "Destino",
+   "year": 2003,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "The Garden of Sinners: Mordverdacht - Teil 2",
+   "original": "劇場版「空の境界」第七章 殺人考察（後）",
+   "year": 2009,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Miraculous - Le storie di Ladybug e Chat Noir",
+   "original": "Miraculous: Les aventures de Ladybug et Chat Noir",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Devil May Cry",
+   "original": "Devil May Cry",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Jurassic World: Neue Abenteuer",
+   "original": "Jurassic World Camp Cretaceous",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Unicorn Academy: Enthüllte Geheimnisse",
+   "original": "Unicorn Academy: Secrets Revealed",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Castlevania: Nocturne",
+   "original": "Castlevania: Nocturne",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Blood of Zeus",
+   "original": "Blood of Zeus",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "LOL House of Surprises",
+   "original": "L.O.L. Surprise! House of Surprises",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Beat Bugs",
+   "original": "Beat Bugs",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Cupcake und Dino: Dienste aller Art",
+   "original": "Cupcake & Dino - General Services",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Trailer Park Boys: The Animated Series",
+   "original": "Trailer Park Boys: The Animated Series",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Ice Age",
+   "original": "Ice Age",
+   "year": 2002,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Gipfel der Götter",
+   "original": "Le Sommet des dieux",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Nimona",
+   "original": "Nimona",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Wallace & Gromit: Vergeltung mit Flügeln",
+   "original": "Wallace & Gromit: Vengeance Most Fowl",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Ich habe meinen Körper verloren",
+   "original": "J'ai perdu mon corps",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Geschichten aus der Gruft",
+   "original": "Tales from the Cryptkeeper",
+   "year": 1993,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Die Pinguine aus Madagascar",
+   "original": "The Penguins of Madagascar",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Lost in Oz",
+   "original": "Lost in Oz",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Belfort & Lupin - Die Hunde von Versailles",
+   "original": "Belfort & Lupin",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Salamander: A Mystery",
+   "original": "Salamander",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "High 5 – Auf Siegestour",
+   "original": "Baskup Tony Parker",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Mrs. Brisby und das Geheimnis von Nimh",
+   "original": "The Secret of NIMH",
+   "year": 1982,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Die rote Schildkröte",
+   "original": "La Tortue rouge",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Frida",
+   "original": "Frida",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Maria und Mirabella",
+   "original": "Maria, Mirabela",
+   "year": 1982,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.5
+  },
+  {
+   "title": "Pettersson und Findus",
+   "original": "Pettersson und Findus",
+   "year": 2000,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Pokémon Horizonte: Die Serie",
+   "original": "Poketto monsutâ",
+   "year": 2023,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Masters of the Universe: Revolution",
+   "original": "Masters of the Universe: Revolution",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Monkey Wrench",
+   "original": "Monkey Wrench",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "The Cuphead Show!",
+   "original": "The Cuphead Show!",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Felipe Castanhari präsentiert: Unsere geheimnisvolle Welt",
+   "original": "Mundo Mistério",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Danger Mouse",
+   "original": "Danger Mouse",
+   "year": 1981,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Team Zenko Go",
+   "original": "Team Zenko Go",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Ben & Hollys kleines Königreich",
+   "original": "Ben & Holly's Little Kingdom",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Tuca & Bertie",
+   "original": "Tuca & Bertie",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Saturday Morning All Star Hits!",
+   "original": "Saturday Morning All Star Hits!",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Doozie's Doghouse",
+   "original": "Doozie's Doghouse",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Drachenzähmen leicht gemacht 3: Die geheime Welt",
+   "original": "How to Train Your Dragon: The Hidden World",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "KPop Demon Hunters",
+   "original": "K-Pop Demon Hunters",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Shrek 2 - Der tollkühne Held kehrt zurück",
+   "original": "Shrek 2",
+   "year": 2004,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "The Monster at the End of This Story",
+   "original": "The Monster at the End of This Story",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Sitara - Lass Mädchen ihren Traum erfüllen",
+   "original": "Sitara",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Entergalactic",
+   "original": "Entergalactic",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Invader ZIM: Enter the Florpus",
+   "original": "Invader ZIM: Enter the Florpus",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Die kleine Raupe Nimmersatt und vier weitere lustige Abenteuer",
+   "original": "The World of Eric Carle",
+   "year": 1993,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Benjamin Blümchen (3D-Animationsserie)",
+   "original": "Benjamin Blümchen (3D-Animationsserie)",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Timm Thaler",
+   "original": "Timm Thaler",
+   "year": 1979,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Der kleine Bär",
+   "original": "Little Bear",
+   "year": 1995,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Killer Drones - Death of the King",
+   "original": "Murder Drones",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Barbie Vlogs",
+   "original": "Barbie Vlogs",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Die Stinky & Dirty Show",
+   "original": "The Stinky & Dirty Show",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Sherazade – Geschichten aus 1001 Nacht",
+   "original": "Sherazade: The Untold Stories",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Unser Sandmännchen",
+   "original": "Unser Sandmännchen",
+   "year": 1959,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Ted der Zug",
+   "original": "Learn with Ted the Train",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Superbuch",
+   "original": "Superbook",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Mein Freund Tyrano",
+   "original": "ずっとずっといっしょだよ",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Ruben Brandt Collector",
+   "original": "Ruben Brandt: A Gyűjtő",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Allegro non troppo",
+   "original": "Allegro non troppo",
+   "year": 1976,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "Ico - Das kleine Wildpferd",
+   "original": "Ico, el Caballito Valiente",
+   "year": 1983,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
+   "title": "The Roots of To Your Eternity",
+   "original": "The Roots of To Your Eternity",
+   "year": 2025,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "The Garden of Sinners: Verbliebener Sinn für Schmerz",
+   "original": "劇場版「空の境界」第三章 痛覚残留",
+   "year": 2008,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Bass X Machina",
+   "original": "Bass X Machina",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Shaun das Schaf",
+   "original": "Shaun the Sheep",
+   "year": 2007,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Heidi",
+   "original": "Heidi",
+   "year": 2015,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Mermaid Magic: Die magische Welt der Meerjungfrauen",
+   "original": "Mermaid Magic",
+   "year": 2024,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Eine dunkle & grimmige Geschichte",
+   "original": "A Tale Dark & Grimm",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Unten am Fluss",
+   "original": "Watership Down",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "My Dad the Bounty Hunter",
+   "original": "My Dad the Bounty Hunter",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Die Legenden",
+   "original": "Las Leyendas",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Sing: Holiday Dance-Off",
+   "original": "Sing: Holiday Dance-Off",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Sing - Die Show deines Lebens",
+   "original": "Sing 2",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Kung Fu Panda 2",
+   "original": "Kung Fu Panda 2",
+   "year": 2011,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Turilas & Jäärä",
+   "original": "Turilas & Jäärä",
+   "year": 2001,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Secret Level",
+   "original": "Secret Level",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Oiski! Poiski! - Neues von Noahs Insel",
+   "original": "Noah’s Island",
+   "year": 1997,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Matchbox Adventures",
+   "original": "Matchbox Adventures",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Bob und Margaret",
+   "original": "Bob and Margaret",
+   "year": 1998,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Zeichentrickserie Leo der Lastwagen",
+   "original": "Leo the Truck",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Zoom - Der weiße Delfin",
+   "original": "Oum le dauphin blanc",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Glennkill: Ein Schafskrimi",
+   "original": "The Sheep Detectives",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Frosty, der Schneemann",
+   "original": "Frosty the Snowman",
+   "year": 1969,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Vip - Mein Bruder, der Supermann",
+   "original": "Vip, mio fratello superuomo",
+   "year": 1968,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Anja und die vier Jahreszeiten",
+   "original": "世界名作童話　森は生きている",
+   "year": 1980,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Captivated, By You",
+   "original": "夢中さ、きみに。",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Detektiv Conan Movie 26: Das schwarze U-Boot",
+   "original": "Meitantei Konan Kurogane no Sabumarin",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Disenchantment",
+   "original": "Disenchantment",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Twilight of the Gods",
+   "original": "Twilight of the Gods",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Pretty Guardian Sailor Moon Cosmos: Der Film",
+   "original": "",
+   "year": 0,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Sonic Prime",
+   "original": "Sonic Prime",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "The Hollow",
+   "original": "The Hollow",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Carol & The End of the World",
+   "original": "Carol & The End of the World",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Gudetama: An Eggcellent Adventure",
+   "original": "ぐでたま 〜母をたずねてどんくらい〜",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Jack, der Monsterschreck",
+   "original": "The Last Kids on Earth",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Brown and Friends",
+   "original": "Brown and Friends",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Swapped – Getauscht",
+   "original": "Swapped",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Shaun das Schaf: Wollige Bescherung",
+   "original": "Shaun the Sheep: The Flight Before Christmas",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "LEGO Friends: Das nächste Kapitel: Neuanfang",
+   "original": "Lego Friends: The Next Chapter: New Beginnings",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Der Wunschdrache",
+   "original": "Wish Dragon",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "The Witcher: Nightmare of the Wolf",
+   "original": "The Witcher: Nightmare of the Wolf",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Seventeen",
+   "original": "Diecisiete",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Apollo 10½: Eine Kindheit im Weltraumzeitalter",
+   "original": "Apollo 10½: A Space Age Childhood",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Willy Fog: La vuelta al mundo en 80 dias",
+   "original": "Willy Fog: la vuelta al mundo en 80 días",
+   "year": 1995,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Miraculous World: New York, United Heroez",
+   "original": "Miraculous World : New York, les héros unis",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Batman: Caped Crusader",
+   "original": "Batman: Caped Crusader",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Cosmo und Wanda - Wenn Elfen helfen",
+   "original": "The Fairly OddParents",
+   "year": 2001,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Jim Henson's Dog City",
+   "original": "Dog City",
+   "year": 1992,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Die Schlümpfe",
+   "original": "The Smurfs",
+   "year": 1981,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Coco, der neugierige Affe",
+   "original": "Curious George",
+   "year": 2006,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "King Julien",
+   "original": "All Hail King Julien",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Lucky Luke",
+   "original": "Lucky Luke",
+   "year": 1984,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Der kleine Drache Kokosnuss",
+   "original": "Der kleine Drache Kokosnuss",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Hot Wheels City",
+   "original": "Hot Wheels City",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Enchantimals",
+   "original": "Enchantimals: Tales From Everwilde",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Miffy & Freunde",
+   "original": "Miffy and Friends",
+   "year": 2003,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Annabell und die fliegenden Rentiere",
+   "original": "Annabelle's Wish",
+   "year": 1997,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Anastasia",
+   "original": "Anastasia",
+   "year": 1997,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Nussa: The Movie",
+   "original": "Nussa",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Sag mir, wo du stehst",
+   "original": "Sag mir, wo du stehst",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Animal Adventures: Save the Forest",
+   "original": "Animal Adventures: Save the Forest",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.2
+  },
+  {
+   "title": "Peace Maker Kurogane - Belief & Friend",
+   "original": "PEACE MAKER 鐵 前篇 想道~オモウミチ~",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Kase-san and Morning Glories",
+   "original": "あさがおと加瀬さん。",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Mascha und der Bär",
+   "original": "Маша и Медведь",
+   "year": 2009,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Hunde im All",
+   "original": "Dogs in Space",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Ein Lustiges Hundeleben",
+   "original": "Go, Dog. Go!",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Human Resources",
+   "original": "Human Resources",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Die sechs Hände der Rache",
+   "original": "Seis Manos",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Dee und ihre Freunde in Oz",
+   "original": "Dee & Friends in Oz",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Danger Mouse",
+   "original": "Danger Mouse",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "True und das Regenbogenreich",
+   "original": "True and the Rainbow Kingdom",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Luna Petunia",
+   "original": "Luna Petunia",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Hotel Transsilvanien",
+   "original": "Hotel Transylvania",
+   "year": 2012,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "In Waves",
+   "original": "In Waves",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Sing",
+   "original": "Sing",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Kung Fu Panda 3",
+   "original": "Kung Fu Panda 3",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Thomas & seine Freunde: Wirklich Nützliche Loks",
+   "original": "Thomas & Friends: Really Helpful Engines",
+   "year": 2026,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Angelas Weihnachtswunsch",
+   "original": "Angela's Christmas Wish",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Rote Robin",
+   "original": "Robin Robin",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "BoJack Horseman Christmas Special: Sabrina's Christmas Wish",
+   "original": "BoJack Horseman Christmas Special",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Iti mapukpukaw",
+   "original": "Iti Mapukpukaw",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Totally Spies!",
+   "original": "Totally Spies !",
+   "year": 2002,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Dino der Dinosaurier",
+   "original": "Dino the Dinosaur",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Costume Quest",
+   "original": "Costume Quest",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Toms Lackierwerkstatt",
+   "original": "Tom's Paint Shop in Car City",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Do, Re & Mi",
+   "original": "Do, Re & Mi",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Der karierte Ninja",
+   "original": "Ternet Ninja",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Der wildeste Westen",
+   "original": "West and Soda",
+   "year": 1965,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Oliver und Olivia - Zwei freche Spatzen",
+   "original": "Fuglekrigen i Kanøfleskoven",
+   "year": 1990,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Onyx Equinox",
+   "original": "Onyx Equinox",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Bobobo-bo Bo-bobo",
+   "original": "ボボボーボ・ボーボボ",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Shin Koihime musô: Otome tairan",
+   "original": "Shin Koihime musô: Otome tairan",
+   "year": 2010,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Captain Laserhawk: A Blood Dragon Remix",
+   "original": "Captain Laserhawk: A Blood Dragon Remix",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Pacific Rim: The Black",
+   "original": "Pacific Rim: The Black",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Gabby's Dollhouse",
+   "original": "Gabby's Dollhouse",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Spirit Rangers",
+   "original": "Spirit Rangers",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Larva Family",
+   "original": "Larva Family",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Trese: Hüterin der Stadt",
+   "original": "Trese",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Die Oktonauten auf dem Festland",
+   "original": "Octonauts: Above & Beyond",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Die Legenden - Meister der Mythen",
+   "original": "Las Leyendas: Creaturas Ocultas",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Angelas Weihnachten",
+   "original": "Angela's Christmas",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Chips und Toffel: Chips macht Urlaub",
+   "original": "Chip and Potato: Chip's Holiday",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Leo",
+   "original": "Leo",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Das Seeungeheuer",
+   "original": "The Sea Beast",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  }
+ ]
+}
