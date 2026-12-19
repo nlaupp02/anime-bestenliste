@@ -379,6 +379,18 @@ html.prisc .tiles { grid-auto-rows: 1fr; }
 /* V518: Lieblingsgenre mit goldenem Stern, eine übrige Kachel am Ende über die ganze Breite (V546: der Balken unten für den gesehen-Anteil ist wieder weg) */
 .tile .tn em { font-style: normal; } /* ruhig: gleiche Farbe wie „Titel“ – Gold nur beim Stern */
 .tile .fv { margin-left: 6px; font-size: .8em; color: var(--gold); vertical-align: .08em; }
+/* V579: Neu bei den Genres – „· 3 neu“ auf der Kachel (seit dem letzten Öffnen des Genres), im Genre oben die Reihe „Neu dazugekommen“ (letzte 30 Tage) zum Wischen */
+.tile .tn .gnw { color: var(--hanko); font-weight: 800; }
+html.prisc .tile .tn .gnw { color: #FF6FA8; }
+.gnew[hidden] { display: none; }
+.gnew { margin: 0 0 8px; }
+.gnew .pf-sh { margin: 2px 0 2px; }
+.shelf.hrow { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 10px 6px 10px 2px; margin: 0 -6px 0 -2px; }
+.shelf.hrow::-webkit-scrollbar { display: none; }
+.shelf.hrow li { flex: 0 0 100px; scroll-snap-align: start; }
+.shelf.hrow .sc { position: relative; }
+.shelf.hrow li.nw .sc::after { content: "NEU"; position: absolute; left: 6px; bottom: 6px; background: var(--hanko); color: #fff; border-radius: 5px; padding: 2px 6px 1px; font-size: 10px; font-weight: 800; letter-spacing: .1em; line-height: 1.2; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+html.prisc .shelf.hrow li.nw .sc::after { background: #FF6FA8; color: #2A0A18; }
 @media (max-width: 540px) { .tiles > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles > .tile:last-child:nth-child(odd) .gcv { width: 45%; } }
 .gbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .gback { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--chip); border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
@@ -2746,7 +2758,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V578</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V579</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -2823,6 +2835,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     <div class="pf-sh" id="pfSeenH" hidden><b>GESEHEN<i id="pfSeenN"></i></b><button type="button" id="pfSeenAll">Alle ›</button></div>
     <p class="favg" id="favg" hidden></p>
     <div class="gbar" id="gbar" hidden><button type="button" class="gback" id="gback">← Alle Genres</button><h3 id="gtitle"></h3></div>
+    <section class="gnew" id="gNew" hidden aria-label="Neu dazugekommen"><div class="pf-sh"><b>NEU DAZUGEKOMMEN<i>letzte 30 Tage</i></b></div><ul class="shelf hrow" id="gNewRow"></ul></section>
     <div class="tiles" id="tiles" hidden></div>
     <section class="dt" id="dayTip" hidden aria-label="Tipp des Tages"><div class="dt-body" id="dtBody"></div></section>
     <section class="news" id="news" hidden aria-label="News"></section>
@@ -4383,6 +4396,24 @@ const addedDay = {};
 Object.entries(ADDED).forEach(([d, keys]) => keys.forEach(k => { if (!addedDay[k] || d > addedDay[k]) addedDay[k] = d; }));
 // Neu in der Liste: zuletzt eingetragene zuerst, innerhalb eines Tages wie unter „Sortieren“ eingestellt
 const byAddedOf = list => [...list].sort((a, b) => (addedDay[b.key] || "").localeCompare(addedDay[a.key] || ""));
+// V579: Neu bei den Genres. Pro Genre (im Priscilla-Modus pro Thema) merkt sich das Gerät, welche neuen Titel man dort schon gesehen hat.
+// Als neu zählen Titel, die ab dem Vortag des ersten Starts mit dieser Version eingetragen wurden (base) und im Genre noch nicht geöffnet wurden.
+const KEY_GNEW = "cr-top100-gnew";
+const gNew = (() => {
+  const x = load(KEY_GNEW, {});
+  if (typeof x.base !== "string") { const d = new Date(Date.now() - 864e5); x.base = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  if (!x.ack || typeof x.ack !== "object" || Array.isArray(x.ack)) x.ack = {};
+  try { localStorage.setItem(KEY_GNEW, JSON.stringify(x)); } catch (e) {}
+  return x;
+})();
+const gNewOf = (g, list) => { const a = new Set(gNew.ack[g] || []); return list.filter(it => (addedDay[it.key] || "") >= gNew.base && !a.has(it.id)); };
+// Genre geöffnet: seine neuen Titel gelten ab jetzt als gesehen (die Kachel zeigt sie nicht mehr), in der Reihe bleiben sie für diesen Besuch markiert
+function gNewAck(g, list) {
+  const n = gNewOf(g, list); if (!n.length) return n;
+  gNew.ack[g] = [...(gNew.ack[g] || []), ...n.map(it => it.id)].slice(-400);
+  try { localStorage.setItem(KEY_GNEW, JSON.stringify(gNew)); } catch (e) {}
+  return n;
+}
 // Hauptgenre für „Deine Lieblingsgenres“: meist das erste Genre, bei diesen Titeln passt ein anderes besser
 const MAIN_G = {"Yatagarasu": "Fantasy", "Raven of the Inner Palace": "Mystery", "Though I Am an Inept Villainess": "Romance", "Saga of Tanya the Evil": "Isekai", "Mobile Suit Gundam": "Sci-Fi", "Mobile Suit Gundam Wing": "Sci-Fi", "Mobile Suit Gundam 00": "Sci-Fi"};
 let neuView = false; // eigene Ansicht „Neu in der Liste“ (nur im Reiter Alle, wird nicht gespeichert)
@@ -5106,7 +5137,7 @@ function renderTiles() {
     const f = prisc ? list.find(x => !used.has(x.id)) || list[0] : FEATURED[g] && passes(FEATURED[g]) ? FEATURED[g] : list[0];
     if (f) used.add(f.id);
     const u = f ? coverOf(f) : "";
-    return `<button type="button" class="tile${g === fav ? " fav" : ""}" data-g="${g}"><b>${g}${g === fav ? `<span class="fv" aria-label="${favWord()}">★</span>` : ""}</b><span class="tn">${list.length} Titel</span>` +
+    return `<button type="button" class="tile${g === fav ? " fav" : ""}" data-g="${g}"><b>${g}${g === fav ? `<span class="fv" aria-label="${favWord()}">★</span>` : ""}</b><span class="tn">${list.length} Titel${(nw => nw ? ` · <em class="gnw">${nw} neu</em>` : "")(gNewOf(g, list).length)}</span>` +
       `${u ? `<img class="gcv" src="${esc(coverBg(u))}" alt="" decoding="sync" draggable="false" aria-hidden="true" data-cv="rm">` : ""}</button>`; // V543: sofort gezeichnet (decoding="sync"), im selben Bild wie die Kachel
   }).join("");
   // Unverändert (z. B. schon im Hintergrund vorbereitet): Kacheln stehen lassen, dann ist der Reiter sofort da
@@ -5800,7 +5831,7 @@ async function coverAll() {
 // Gemerkt-Reihe, Gemerkt-Liste, Regal im Freundes-Profil. Sie stehen dann beim Hinscrollen und beim Zurückkommen im selben Bild da.
 var cvTwT = 0;
 function cvTwins() {
-  document.querySelectorAll('#shelf img[loading="lazy"], #pfSvRow img[loading="lazy"], #cmp img[loading="lazy"], #fpShelf img[loading="lazy"]').forEach(im => {
+  document.querySelectorAll('#shelf img[loading="lazy"], #pfSvRow img[loading="lazy"], #gNewRow img[loading="lazy"], #cmp img[loading="lazy"], #fpShelf img[loading="lazy"]').forEach(im => {
     const li = im.closest("li[data-id]"), it = li && IT369.get(li.dataset.id);
     if (it && cvInMem(it)) im.loading = "eager";
   });
@@ -6143,6 +6174,21 @@ function placeCards(list) {
   for (let k = tails.length ? tails[tails.length - 1] : -1; k >= 0; k = prev[k]) keep[k] = 1;
   for (let i = els.length - 1; i >= 0; i--) if (!keep[i]) L.insertBefore(els[i], i + 1 < els.length ? els[i + 1] : null);
 }
+// V579: Im geöffneten Genre oben die Reihe „Neu dazugekommen“ (letzte 30 Tage, das Neueste zuerst, höchstens 20). Kam 30 Tage nichts dazu, verschwindet sie. Antippen öffnet die Karte.
+let gNewHere = { g: "", ids: new Set() };
+function gNewRow(list) {
+  const box = $("#gNew"), row = $("#gNewRow"), on = state.view === "genres" && !!state.g2 && !state.q;
+  if (!on) { box.hidden = true; return; }
+  const fresh = gNewHere.g !== state.g2;
+  if (fresh) gNewHere = { g: state.g2, ids: new Set(gNewAck(state.g2, items.filter(inSel)).map(it => it.id)) };
+  const L = byAddedOf(list.filter(isRecent)).slice(0, 20);
+  box.hidden = !L.length; if (!L.length) return;
+  const have = new Map([...row.children].map(li => [li.dataset.id, li])), want = new Set(L.map(it => it.id));
+  have.forEach((li, id) => { if (!want.has(id)) li.remove(); });
+  let pv = null;
+  L.forEach((it, i) => { const li = shelfLi(it, have.get(it.id), i < 6); li.classList.toggle("nw", gNewHere.ids.has(it.id)); const at = pv ? pv.nextElementSibling : row.firstElementChild; if (at !== li) row.insertBefore(li, at); pv = li; });
+  if (fresh) row.scrollLeft = 0;
+}
 function render() {
   if (state.view !== "seen") { $("#shelf").hidden = true; $("#favg").hidden = true; $("#pfSaved").hidden = true; $("#pfSeenH").hidden = true; $("#pfSw").hidden = true; } // V490: Umschalter gehört nur ins Profil (Genres, News, Chats rendern ohne Regal)
   if (state.view !== "saved") $("#cmp").hidden = true;
@@ -6174,6 +6220,7 @@ function render() {
   $("#tiles").hidden = !tilesView;
   $("#gbar").hidden = !(state.view === "genres" && state.g2);
   $("#list").hidden = tilesView;
+  if (state.view !== "genres" || tilesView) { $("#gNew").hidden = true; gNewHere.g = ""; }
   if (tilesView) {
     renderTiles();
     const e0 = $("#empty"); e0.hidden = tileCount > 0; e0.textContent = "Kein Titel passt zu diesen Filtern. Setz einzelne Filter zurück oder leere die Suche.";
@@ -6184,6 +6231,7 @@ function render() {
   $("#list").classList.toggle("nv", neuView);
   const list = filtered(), show = new Set(list.map(it => it.id)), gName = state.view === "genres" ? state.g2 : "";
   if (state.view !== "seen") placeCards(list);
+  gNewRow(list);
   byMine.forEach(it => {
     const el = cardEls.get(it.id), on = show.has(it.id) || (el === shelfEl && state.view === "seen" && saved.has(it.id)); // V440: gemerkter Titel, im Profil aus der Reihe geöffnet
     if (el.hidden === on) el.hidden = !on;
@@ -6484,6 +6532,8 @@ function closeShelf() {
 }
 $("#shelf").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
 $("#pfSvRow").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
+$("#gNewRow").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) openShelf(li.dataset.id); });
+$("#gNewRow").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
 $("#pfSvRow").addEventListener("keydown", e => { const li = e.target.closest("li[data-id]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShelf(li.dataset.id); } });
 $("#goneShelf").addEventListener("click", e => { const li = e.target.closest("li[data-gone]"); if (li) openGone(li.dataset.gone); });
 $("#goneShelf").addEventListener("keydown", e => { const li = e.target.closest("li[data-gone]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openGone(li.dataset.gone); } });
