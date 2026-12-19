@@ -1,7 +1,13 @@
 {
- "t": 1797694235,
+ "t": 1797709975,
  "serien": 654,
  "auto": [
+  {
+   "k": "A Tale of the Secret Saint",
+   "alt": "läuft gerade",
+   "neu": "13 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
   {
    "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
    "alt": "3 Staffeln, Staffel 3 läuft gerade",
@@ -25,6 +31,18 @@
    "alt": "24 Folgen, läuft gerade",
    "neu": "24 Folgen",
    "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Ranma ½",
+   "alt": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 36 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Romelia War Chronicle",
+   "alt": "12 Folgen, läuft gerade",
+   "neu": "12 Folgen",
+   "grund": "Staffel ist zu Ende"
   }
  ],
  "pruefen": [
@@ -43,6 +61,12 @@
    "k": "Die Tagebücher der Apothekerin",
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 60 Folgen",
+   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Ranma ½",
+   "text": "3 Staffeln, Staffel 3 läuft gerade",
+   "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
   },
   {
