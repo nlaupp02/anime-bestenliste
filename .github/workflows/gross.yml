@@ -5,6 +5,19 @@
 name: Große Prüfung
 on:
   workflow_dispatch:
+    inputs:
+      jw:
+        description: "Nur Details: JustWatch-IDs (mit | getrennt)"
+        required: false
+        default: ""
+      al:
+        description: "Nur Details: AniList-IDs (mit | getrennt)"
+        required: false
+        default: ""
+      suche:
+        description: "Nur Details: Titel für die JustWatch-Suche (mit | getrennt)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -20,17 +33,26 @@ jobs:
         with:
           node-version: 20
       - name: Verfügbarkeit aller Titel
+        if: inputs.jw == '' && inputs.al == '' && inputs.suche == ''
         run: node tools/verfuegbar.js
         continue-on-error: true
       - name: Ton und neue Titel
+        if: inputs.jw == '' && inputs.al == '' && inputs.suche == ''
         run: node tools/gross.js
         continue-on-error: true
+      - name: Details zu ausgewählten Titeln
+        if: inputs.jw != '' || inputs.al != '' || inputs.suche != ''
+        run: node tools/gross.js details
+        env:
+          DETAILS_JW: ${{ inputs.jw }}
+          DETAILS_AL: ${{ inputs.al }}
+          DETAILS_SUCHE: ${{ inputs.suche }}
       - name: Speichern
         if: always()
         run: |
           git config user.name "verfuegbar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in verfuegbar.json tools/jw-ids.json gross.json; do [ -f "$f" ] && git add "$f"; done
+          for f in verfuegbar.json tools/jw-ids.json gross.json gross-details.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Große Prüfung: Daten Stand $(date -u +%F)"
             git pull --rebase

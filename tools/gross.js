@@ -114,7 +114,35 @@ const al2 = m => m && {
   vor: m.relations.edges.filter(e => e.relationType === "PREQUEL" && e.node.type === "ANIME").map(e => e.node.title.english || e.node.title.romaji)
 };
 
-(async () => {
+// Einzelabfrage für die ausgewählten Titel (Untertitel, Tonsprachen, Links, Cover, Starttermin), Ergebnis gross-details.json
+async function details() {
+  const sp = k => String(process.env[k] || "").split("|").map(x => x.trim()).filter(Boolean);
+  const out = { jw: {}, al: {}, suche: {} };
+  const jwIds = sp("DETAILS_JW");
+  for (let i = 0; i < jwIds.length; i += 20) {
+    const res = await jwNodes(jwIds.slice(i, i + 20)) || {};
+    for (const [id, n] of Object.entries(res)) out.jw[id] = { t: n.content && n.content.title, y: n.content && n.content.originalReleaseYear,
+      offers: (n.offers || []).map(o => ({ pl: platOf(o), m: o.monetizationType, pk: o.package && o.package.clearName, url: o.standardWebURL, ton: o.audioLanguages, ut: o.subtitleLanguages })).filter(o => o.pl) };
+    await sleep(600);
+  }
+  for (const q of sp("DETAILS_SUCHE")) {
+    const j = await post(JW, `query($q: String!, $c: Country!, $l: Language!) { popularTitles(country: $c, first: 5, filter: { searchQuery: $q }) { edges { node { ...M ...S } } } } ${frag()}`, { q, ...V });
+    out.suche[q] = j && j.data ? j.data.popularTitles.edges.map(e => e.node).map(n => ({ id: n.id, typ: n.objectType, t: n.content.title, y: n.content.originalReleaseYear,
+      offers: (n.offers || []).map(o => ({ pl: platOf(o), m: o.monetizationType, pk: o.package && o.package.clearName, ton: o.audioLanguages, ut: o.subtitleLanguages })).filter(o => o.pl || /crunchyroll|netflix|prime/i.test(o.pk || "")) })) : (j && j.err || lastErr);
+    await sleep(500);
+  }
+  const alIds = sp("DETAILS_AL").map(Number);
+  for (let i = 0; i < alIds.length; i += 25) {
+    const j = await post(AL, `query($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids) { id idMal title { romaji english native } format episodes duration averageScore genres status startDate { year month day } endDate { year month } coverImage { medium large } trailer { id site } synonyms relations { edges { relationType node { id idMal type format title { romaji english } } } } } } }`, { ids: alIds.slice(i, i + 25) });
+    if (j && j.data) for (const m of j.data.Page.media) out.al[m.id] = m;
+    await sleep(800);
+  }
+  fs.writeFileSync(path.join(ROOT, "gross-details.json"), JSON.stringify(out, null, 1) + "\n");
+  console.log(`Details: ${Object.keys(out.jw).length} JustWatch, ${Object.keys(out.suche).length} Suchen, ${Object.keys(out.al).length} AniList`);
+}
+
+if (process.argv[2] === "details") details();
+else (async () => {
   const T0 = Date.now(), out = { stand: new Date().toISOString().slice(0, 10), ton: [], kandidaten: [], fehler: "" };
   // 1. Ton der bekannten Titel
   let ids = {}; try { ids = JSON.parse(fs.readFileSync(path.join(__dirname, "jw-ids.json"), "utf8")); } catch (e) {}
@@ -146,10 +174,10 @@ const al2 = m => m && {
     if (inList.has(n.id)) continue;
     const c = n.content || {}, names = [c.title, c.originalTitle].map(norm);
     if (names.some(x => x && known.has(x))) continue;
-    const ton = {};
-    for (const o of n.offers || []) { const pl = platOf(o); if (pl) (ton[pl] = ton[pl] || new Set()), (o.audioLanguages || []).forEach(l => ton[pl].add(l)); }
+    const ton = {}, ut = {};
+    for (const o of n.offers || []) { const pl = platOf(o); if (pl) { (ton[pl] = ton[pl] || new Set()), (o.audioLanguages || []).forEach(l => ton[pl].add(l)); (ut[pl] = ut[pl] || new Set()), (o.subtitleLanguages || []).forEach(l => ut[pl].add(l)); } }
     cands.push({ jw: n.id, objectType: n.objectType, title: c.title, original: c.originalTitle, year: c.originalReleaseYear,
-      p: [...p], ton: Object.fromEntries(Object.entries(ton).map(([k, s]) => [k, [...s]])), imdb: c.scoring && c.scoring.imdbScore, votes: c.scoring && c.scoring.imdbVotes,
+      p: [...p], ton: Object.fromEntries(Object.entries(ton).map(([k, s]) => [k, [...s]])), ut: Object.fromEntries(Object.entries(ut).map(([k, s]) => [k, [...s]])), imdb: c.scoring && c.scoring.imdbScore, votes: c.scoring && c.scoring.imdbVotes,
       warGone: names.some(x => x && gone.has(x)) });
   }
   console.log(`Kandidaten vor AniList: ${cands.length}`);
