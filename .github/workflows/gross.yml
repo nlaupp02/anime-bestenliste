@@ -1,0 +1,38 @@
+# Große Prüfung – läuft nur auf Anfrage (Claude startet sie, wenn Nico eine große Prüfung möchte), ohne KI.
+# 1. tools/verfuegbar.js: Läuft jeder Titel noch auf seiner Plattform? (verfuegbar.json, tools/jw-ids.json)
+# 2. tools/gross.js: Tonsprachen der Titel und alle Animes im Abo bei Crunchyroll, Netflix und Prime Video in Deutschland,
+#    die noch nicht in der Liste sind (gross.json). Claude prüft die Ergebnisse danach und schlägt Änderungen vor.
+name: Große Prüfung
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verfuegbar
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verfügbarkeit aller Titel
+        run: node tools/verfuegbar.js
+        continue-on-error: true
+      - name: Ton und neue Titel
+        run: node tools/gross.js
+        continue-on-error: true
+      - name: Speichern
+        if: always()
+        run: |
+          git config user.name "verfuegbar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in verfuegbar.json tools/jw-ids.json gross.json; do [ -f "$f" ] && git add "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Große Prüfung: Daten Stand $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
