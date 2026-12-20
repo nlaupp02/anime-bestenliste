@@ -2788,7 +2788,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V583</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V584</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4985,7 +4985,7 @@ const noteOf = it => [it.note, /läuft gerade/i.test(it.len) ? "Die Wertung kann
 // V581: Glocke in der Karte (nur Serien; sichtbar, sobald gesehen – dann ist das Lesezeichen weg)
 const bellBtn = (it, show) => { const on = bells.has(it.key); return `<button type="button" class="btn bell" id="bl-${it.id}" data-id="${it.id}" data-act="bell" aria-pressed="${on}" aria-label="${on ? "Glocke an: Mitteilung bei Neuem zur nächsten Staffel" : "Glocke: Mitteilung bei Neuem zur nächsten Staffel"}"${show ? "" : " hidden"}>${on ? ICON.bellOn : ICON.bell}</button>`; };
 function bellUpd(id) { const b = document.getElementById("bl-" + id), it = IT369.get(id); if (!b || !it) return; const on = bells.has(it.key); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Glocke an: Mitteilung bei Neuem zur nächsten Staffel" : "Glocke: Mitteilung bei Neuem zur nächsten Staffel"); b.innerHTML = on ? ICON.bellOn : ICON.bell; }
-const bellSync = () => { if (CHAT_REAL === true) chatNet.watchSync(true); };
+const bellSync = () => { if (CHAT_REAL === true) try { chatNet.watchSync(true); } catch (e) {} }; // V584: ein Fehler beim Anmelden darf den Hinweis nicht verhindern
 async function bellTap(id) {
   const it = IT369.get(id); if (!it) return;
   const on = !bells.has(it.key);
@@ -4996,9 +4996,10 @@ async function bellTap(id) {
     if (st !== "on") { const r = await chatNet.pushOn(); acctPushUpd(); if (r !== "on") { toast(r === "denied" ? "Mitteilungen sind in den iPhone-Einstellungen für diese App aus." : "Mitteilungen wurden nicht eingeschaltet.", null, 5000); return; } }
   }
   on ? bells.add(it.key) : bells.delete(it.key);
-  store(KEY_BELL, [...bells]); bellUpd(id); bellSync(); newsSig = "";
+  store(KEY_BELL, [...bells]); bellUpd(id); newsSig = "";
   if (on) { const b = document.getElementById("bl-" + id); if (b) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); } }
   bellNote(on, on ? bellToast(it) : "Keine Mitteilungen mehr zu dieser Serie.");
+  bellSync();
 }
 const bellMk = it => bells.has(it.key) ? '<i class="nw-bl" aria-label="Glocke an">🔔</i>' : "";
 // V583: eigener Hinweis für die Glocke – dunkle Karte mit Glocke im Kreis, Überschrift und einer kurzen Zeile (statt des weißen Hinweises)
@@ -12197,7 +12198,7 @@ var chatNet = (() => {
     try {
       if (!pushTest() && (await Notification.requestPermission()) !== "granted") return Notification.permission === "denied" ? "denied" : "off";
       const j = await pushSub(); if (!j || !j.endpoint) return "off";
-      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); return "on";
+      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); watchSync(true); return "on";
     } catch (e) { return "off"; }
   }
   async function pushRooms() {
@@ -12216,7 +12217,25 @@ var chatNet = (() => {
     Object.keys(P.rooms).forEach(r => { if (!now.has(r)) { delete P.rooms[r]; api("/r/" + r + "/p/" + P.id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); } });
     P.ep = j.endpoint; saveP();
   }
+  // V584: Glocken beim Dienst anmelden – dieses Gerät und die Titel mit Glocke (fehlte seit V581, deshalb kam beim Tippen kein Hinweis und keine Mitteilung).
+  // Ohne Glocke oder ohne Mitteilungen: abmelden. Sonst neu anmelden, wenn sich etwas geändert hat, und höchstens alle 3 Tage zur Sicherheit.
+  async function watchSync(force) {
+    try {
+      const keys = typeof bells === "object" && bells ? [...bells].slice(0, 500) : [];
+      if (pushState() !== "on" || !keys.length) {
+        if (P.id && P.wt) { const r = await api("/w/" + P.id, { method: "DELETE" }); if (r.status === 200) { P.wt = 0; P.ws = ""; saveP(); } }
+        return;
+      }
+      const j = await pushSub(); if (!j || !j.endpoint || !j.keys) return;
+      if (!P.id) { P.id = E2E.id(); saveP(); }
+      const sig = j.endpoint + "|" + keys.slice().sort().join("\n");
+      if (!force && P.ws === sig && Date.now() - (P.wt || 0) < 3 * 864e5) return;
+      const r = await api("/w/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, keys }) });
+      if (r.status === 200) { P.ws = sig; P.wt = Date.now(); saveP(); }
+    } catch (e) {}
+  }
   async function pushOff() {
+    if (P.id && P.wt) api("/w/" + P.id, { method: "DELETE" }).catch(() => {}); P.wt = 0; P.ws = ""; // V584: Glocken beim Dienst mit abmelden
     const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
     rooms.forEach(r => { if (id) api("/r/" + r + "/p/" + id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); });
     if (pushTest()) return;
@@ -12259,7 +12278,7 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {
@@ -12285,7 +12304,7 @@ if (CHAT_REAL) {
   const chatFromNote = uid => { let n = 0; const go = () => { if (chatNet.state === "on" && friends.some(f => f.uid === uid)) chatOpen(uid); else if (n++ < 40) setTimeout(go, 250); }; go(); };
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && typeof e.data.chat === "string") chatFromNote(e.data.chat); if (e.data && typeof e.data.news === "string") bellOpen(e.data.news); });
   { const m = /^#news=(.+)$/.exec(location.hash); if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} bellOpen(decodeURIComponent(m[1])); } } // V581: Tipp auf eine Glocken-Mitteilung
-  setTimeout(() => chatNet.watchSync(false), 8000); // V581: Glocken beim Dienst frisch halten (höchstens alle 3 Tage neu)
+  setTimeout(() => { try { chatNet.watchSync(false); } catch (e) {} }, 8000); // V581: Glocken beim Dienst frisch halten (höchstens alle 3 Tage neu)
   { const m = /^#chat=(.+)$/.exec(location.hash); if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} chatFromNote(decodeURIComponent(m[1])); } }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { chatBadgeN = -1; chatBadges(); chatNet.wake(); } else chatNet.sleep(); }); // chatBadgeN: der Hintergrund-Dienst kann inzwischen weitergezählt haben
   window.addEventListener("online", () => chatNet.wake()); window.addEventListener("pagehide", () => chatNet.sleep());

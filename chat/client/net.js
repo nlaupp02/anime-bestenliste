@@ -446,7 +446,7 @@ var chatNet = (() => {
     try {
       if (!pushTest() && (await Notification.requestPermission()) !== "granted") return Notification.permission === "denied" ? "denied" : "off";
       const j = await pushSub(); if (!j || !j.endpoint) return "off";
-      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); return "on";
+      if (!P.id) P.id = E2E.id(); P.on = 1; P.rooms = {}; saveP(); await pushRooms(); watchSync(true); return "on";
     } catch (e) { return "off"; }
   }
   async function pushRooms() {
@@ -465,7 +465,25 @@ var chatNet = (() => {
     Object.keys(P.rooms).forEach(r => { if (!now.has(r)) { delete P.rooms[r]; api("/r/" + r + "/p/" + P.id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); } });
     P.ep = j.endpoint; saveP();
   }
+  // V584: Glocken beim Dienst anmelden – dieses Gerät und die Titel mit Glocke (fehlte seit V581, deshalb kam beim Tippen kein Hinweis und keine Mitteilung).
+  // Ohne Glocke oder ohne Mitteilungen: abmelden. Sonst neu anmelden, wenn sich etwas geändert hat, und höchstens alle 3 Tage zur Sicherheit.
+  async function watchSync(force) {
+    try {
+      const keys = typeof bells === "object" && bells ? [...bells].slice(0, 500) : [];
+      if (pushState() !== "on" || !keys.length) {
+        if (P.id && P.wt) { const r = await api("/w/" + P.id, { method: "DELETE" }); if (r.status === 200) { P.wt = 0; P.ws = ""; saveP(); } }
+        return;
+      }
+      const j = await pushSub(); if (!j || !j.endpoint || !j.keys) return;
+      if (!P.id) { P.id = E2E.id(); saveP(); }
+      const sig = j.endpoint + "|" + keys.slice().sort().join("\n");
+      if (!force && P.ws === sig && Date.now() - (P.wt || 0) < 3 * 864e5) return;
+      const r = await api("/w/" + P.id, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, keys }) });
+      if (r.status === 200) { P.ws = sig; P.wt = Date.now(); saveP(); }
+    } catch (e) {}
+  }
   async function pushOff() {
+    if (P.id && P.wt) api("/w/" + P.id, { method: "DELETE" }).catch(() => {}); P.wt = 0; P.ws = ""; // V584: Glocken beim Dienst mit abmelden
     const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
     rooms.forEach(r => { if (id) api("/r/" + r + "/p/" + id, { method: "DELETE" }).catch(() => {}); chatBlobs.del("p:" + r); });
     if (pushTest()) return;
@@ -508,5 +526,5 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
 })();
