@@ -1818,15 +1818,22 @@ html.prisc .chat-ov { --cbg: #130A11; --glass: rgba(62, 44, 56, .88); }
 .ch-q img { width: 44px; height: 44px; object-fit: cover; flex: none; display: block; }
 /* Anime-Tipp und Datei in der Blase */
 .ch-tc, .ch-f { display: flex; gap: 10px; align-items: center; border-radius: 14px; margin: -3px -8px 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ch-tc { background: rgba(0, 0, 0, .26); padding: 8px; min-width: 216px; color: var(--ink); }
+/* V586: Tipp im Chat größer – Poster-Karte wie ein Foto mit Text (Breite wie ein Foto, Text darunter in der Blase) */
+.ch-b.tcb { padding: 3px; max-width: none; width: calc(min(262px, 68vw) + 6px); }
+.ch-b.tcb .ch-q { margin: 3px 3px 6px; }
+.ch-tc { display: block; margin: 0; padding: 0; overflow: hidden; border-radius: 17px; background: rgba(0, 0, 0, .26); color: var(--ink); }
 .ch-b.r .ch-tc { background: rgba(17, 19, 31, .9); }
-.ch-tc img, .ch-tc .ph { width: 40px; height: 57px; border-radius: 7px; object-fit: cover; flex: none; background: var(--chip); display: block; }
-.ch-tc .tx { min-width: 0; flex: 1; display: block; }
-.ch-tc .tx small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--gold); }
-.ch-tc .tx b { display: block; font-size: 15px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-tc .tx i { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-tc .stamp { flex: none; }
+.ch-tc .hero { position: relative; display: block; height: 148px; overflow: hidden; background: var(--chip); }
+.ch-tc .hero .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(16px) saturate(1.25) brightness(.62); }
+.ch-tc .hero .cv, .ch-tc .hero .ph { position: absolute; left: 12px; bottom: 12px; display: block; width: 88px; height: 125px; border-radius: 9px; object-fit: cover; background: var(--sheet); box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+.ch-tc .hero small { position: absolute; left: 112px; right: 10px; top: 14px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--gold); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.ch-tc .hero .stamp { position: absolute; right: 12px; bottom: 12px; }
+.ch-tc .tx { display: grid; gap: 3px; padding: 10px 12px 10px; }
+.ch-tc .tx b { font-size: 17px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-tc .tx i { display: block; font-style: normal; font-size: 13px; line-height: 1.3; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-tc .tx i.ok { display: flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; } .ch-tc .tx i.ok svg { width: 13px; height: 13px; flex: none; }
+.ch-tc .ft { display: flow-root; font-size: 13px; line-height: 1.3; color: var(--muted); } .ch-tc .ft .de { color: var(--ok); font-weight: 700; }
+.ch-tc .ft .ch-t { top: 2px; color: var(--ink); }
 .ch-tc:active, .ch-f:active, .ch-q:active { opacity: .8; }
 /* V445: Link-Vorschau (nur Titel aus der Liste und die eigene App, alles aus der App selbst) */
 .ch-b.lpw { width: min(300px, 80%); }
@@ -2787,7 +2794,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V585</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V586</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -10189,10 +10196,12 @@ function chatMsgHTML(m, f) {
     const g = `<div class="ch-g n${Math.min(n, 4)}${vd1 ? " vd" : ""}"${n === 1 ? ` style="--ar:${arS}"` : ""}>` + m.im.slice(0, 4).map((x, i) => `<button type="button" class="ch-im${x.v ? " vd" : ""}" data-vw="${i}" aria-label="${x.v ? "Video" : "Foto"} ansehen">${chatImTag(x) ? `<img${chatImTag(x)} alt="" draggable="false">` : ""}${x.v ? `<span class="pl">${I.play}</span>${x.d ? `<em>${chatDur(x.d)}</em>` : ""}` : ""}${i === 0 && pr != null ? chatPrRing(m.k, pr) : ""}${i === 3 && n > 4 ? `<span class="more">+${n - 4}</span>` : ""}</button>`).join("") + "</div>";
     return q || txt ? `<div class="ch-b ${r} cap"${n === 1 ? ` style="--ar:${arS}"` : ""}>${q}${g}<div class="ch-cx">${txt}${meta}</div>${rx}</div>` : `<div class="ch-b ${r} pic">${g}${meta}${rx}</div>`;
   }
-  if (m.t === "tip") {
+  if (m.t === "tip") { // V586: Tipp größer – Poster-Karte (Cover groß vor seinem unscharfen Abbild, „Tipp von …“, Wertung; darunter ganzer Titel, Stand, Ton · Folgen)
     const it = items.find(i => i.id === m.id); if (!it) return "";
-    const u = coverOf(it);
-    return `<div class="ch-b ${r}">${q}<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}">${u ? `<img${coverAttrs(u)} data-ik="c${it.id}" alt="" decoding="sync" draggable="false">` : `<span class="ph"></span>`}<span class="tx"><small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><b>${esc(shortT(it.title))}</b>${chatTipSt(it, mine, f)}</span><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></div>${txt}${meta}${rx}</div>`;
+    const u = coverOf(it), im = (c, k) => `<img${coverAttrs(u)} class="${c}" data-ik="${k}${it.id}" alt="" decoding="sync" draggable="false">`;
+    const ton = it.dub === "de" || it.dub === "teil" ? `<span class="de">${DUB[it.dub]}</span> · ` : it.dub === "sub" ? "Untertitel · " : "";
+    const card = `<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}"><span class="hero">${u ? im("bg", "b") + im("cv", "c") : `<span class="ph"></span>`}<small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></span><span class="tx"><b>${esc(it.title)}</b>${chatTipSt(it, mine, f)}<span class="ft">${ton}${esc(it.len || "")}${txt ? "" : meta}</span></span></div>`;
+    return `<div class="ch-b ${r} tcb">${q}${card}${txt ? `<div class="ch-cx">${txt}${meta}</div>` : ""}${rx}</div>`;
   }
   if (m.t === "file") return `<div class="ch-b ${r}">${q}<div class="ch-f" role="button" tabindex="0" data-fl>${chatFileIc(m.f.n)}<span><b>${esc(m.f.n)}</b><small>${chatSize(m.f.s)}</small></span></div>${txt}${meta}${rx}</div>`;
   const em = !m.re && chatEmo(m.x);
