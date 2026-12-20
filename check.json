@@ -1,11 +1,17 @@
 {
- "t": 1797744831,
+ "t": 1797758913,
  "serien": 654,
  "auto": [
   {
    "k": "A Tale of the Secret Saint",
    "alt": "läuft gerade",
    "neu": "13 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Aoashi",
+   "alt": "2 Staffeln, Staffel 2 läuft gerade",
+   "neu": "2 Staffeln · 36 Folgen",
    "grund": "Staffel ist zu Ende"
   },
   {
@@ -50,6 +56,12 @@
    "k": "A Wild Last Boss Appeared!",
    "text": "2 Staffeln, Staffel 2 läuft gerade",
    "grund": "Staffel bei AniList beendet (12 Folgen)"
+  },
+  {
+   "k": "Aoashi",
+   "text": "2 Staffeln, Staffel 2 läuft gerade",
+   "neu": "2 Staffeln · 36 Folgen",
+   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
   },
   {
    "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
