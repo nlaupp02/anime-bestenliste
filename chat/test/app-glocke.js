@@ -1,5 +1,5 @@
 // V584: Glocke von Anfang bis Ende (echte App, echter Dienst in miniflare, echter verschlüsselter Versand).
-// Tippen auf die Glocke → Hinweis „Glocke an“ ist zu sehen (auch im offenen Fenster aus dem Profil) → Gerät ist beim Dienst angemeldet →
+// Tippen auf die Glocke → Hinweis „Glocke an“ ist oben als Banner zu sehen (auch im offenen Fenster aus dem Profil) → Gerät ist beim Dienst angemeldet →
 // ein neues Ereignis in news.json kommt als Mitteilung an. Glocke aus → Hinweis „Glocke aus“, Gerät abgemeldet, keine Mitteilung mehr.
 // Aufruf: node chat/test/app-glocke.js   (Playwright: Pfad in PLAYWRIGHT, sonst /opt/npm-tools/node_modules/playwright)
 const crypto = require("crypto"), http = require("http"), fs = require("fs"), path = require("path");
@@ -43,8 +43,8 @@ const hk = async (ikm, salt, info, n) => new Uint8Array(await S.deriveBits({ nam
   const p = await ctx.newPage(); p.on("pageerror", e => errs.push(String(e)));
   const W = (fn, arg, t) => p.waitForFunction(fn, arg, { timeout: t || 8000 }).then(() => true, () => false);
   const P = () => p.evaluate(() => JSON.parse(localStorage.getItem("cr-top100-chatpush") || "{}"));
-  const note = () => p.evaluate(() => { const t = document.getElementById("toast"), r = t.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    return { shown: !t.hidden && r.height > 0, on: t.classList.contains("tb-on"), tb: t.classList.contains("tb"), head: (t.querySelector("b") || {}).textContent || "", front: !!top && t.contains(top) }; });
+  const note = () => p.evaluate(() => { const t = document.getElementById("bellBan"); if (!t) return { shown: false }; const r = t.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { shown: !t.hidden && r.height > 0, on: t.classList.contains("on"), tb: r.top < 120, head: (t.querySelector("b") || {}).textContent || "", front: !!top && t.contains(top) }; }); // V585: Banner oben (tb = steht oben)
   try {
     await p.goto(APP + "/index.html"); await W(() => window.__appUp === true && !document.getElementById("boot"), null, 30000);
     // 1) Glocke in der Liste an
