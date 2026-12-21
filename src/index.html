@@ -264,9 +264,12 @@ main { padding-block: 18px calc(max(16px, env(safe-area-inset-bottom, 0px)) + 76
 .btn svg { width: 13px; height: 13px; flex: none; }
 .btn.cr { color: var(--ink); border-color: var(--ink); margin-right: auto; }
 @media (hover: hover) { .btn.cr:hover { background: var(--ink); color: var(--paper); } }
-.btn[aria-pressed="true"].save { color: var(--ink); border-color: var(--ink); }
+/* V589: eine Regel für Gemerkt, Gesehen und Glocke – an = das Zeichen ist weiß und ausgefüllt, das Kästchen bleibt grau.
+   Vorher: Gemerkt mit weißem Rand, Gesehen als grüner Kasten, Glocke als goldener Kasten – neben dem orangen Crunchyroll-Knopf zu bunt. */
+.btn[aria-pressed="true"].save, .btn[aria-pressed="true"].seen { color: var(--ink); }
 .btn[aria-pressed="true"].save svg path { fill: currentColor; }
-.btn[aria-pressed="true"].seen { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.btn .sn1, .btn.seen[aria-pressed="true"] .sn0 { display: none; } /* Gesehen: aus = Haken, an = Haken im ausgefüllten Kreis (beide stecken im Zeichen) */
+.btn.seen[aria-pressed="true"] .sn1 { display: inline; }
 /* Gesehene Titel kann man nicht mehr merken: der Merken-Knopf ist dann ausgeblendet */
 .btn[hidden] { display: none; }
 /* Kompakte Karte: Beschreibung auf 3 Zeilen, „Mehr lesen“ klappt auf; Gesehen und Merken als Symbol-Knöpfe in einer Zeile */
@@ -327,7 +330,8 @@ html.covers #list > .card .cbody > .frw .pf-stack { margin-left: 0; }
 .nw-bl svg { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; }
 .nw-bw { margin: 0 0 14px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--gold) 9%, transparent); color: var(--ink); font-size: 14px; line-height: 1.4; }
 .nw-bw button { display: block; margin: 10px 0 0; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--gold); color: #1a1208; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
-.foot .btn.bell[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 15%, var(--paper)); } /* wie „Gesehen“: Rand, Zeichen und leichte Füllung in der Farbe */
+.foot .btn.bell[aria-pressed="true"] { color: var(--ink); } /* V589: wie Gemerkt und Gesehen – weiß und ausgefüllt, ohne Gold */
+.foot .btn.seen[aria-pressed="true"] svg, .foot .btn.save[aria-pressed="true"] svg, .foot .btn.bell[aria-pressed="true"] svg { width: 18px; height: 18px; } /* an: eine Spur größer */
 @container (max-width: 430px) {
   .foot:has(.btn.bell:not([hidden])) .btn.seen[aria-pressed="true"] { width: 42px; padding: 0; }
   .foot:has(.btn.bell:not([hidden])) .btn.seen[aria-pressed="true"] .bt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -2795,7 +2799,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V588</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V589</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -4977,7 +4981,7 @@ function sync() {
 
 const ICON = {
   save: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h10v13l-5-3.2-5 3.2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
-  seen: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  seen: '<svg class="sn0" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="sn1" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zM6.23 11.27 6.67 11.52 7.18 11.51 7.61 11.24 12.11 6.24 12.33 5.80 12.30 5.31 12.04 4.89 11.60 4.67 11.11 4.70 10.69 4.96 6.86 9.22 5.27 7.63 4.85 7.38 4.35 7.38 3.93 7.63 3.68 8.05 3.68 8.55 3.93 8.97z"/></svg>',
   out: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5L7 9M11.5 9.5v4h-9v-9h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M5.2 4.4L8 1.6l2.8 2.8M4.6 6.8H3.5v7.2h9V6.8h-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   // V582: rundere Glocke (wie die iPhone-Glocke): aus = Umriss, an = gefüllt mit Klang-Bögen
