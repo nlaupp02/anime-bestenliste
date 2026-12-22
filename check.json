@@ -1,5 +1,5 @@
 {
- "t": 1797934770,
+ "t": 1797975064,
  "serien": 654,
  "auto": [
   {
@@ -61,6 +61,12 @@
    "alt": "12 Folgen, läuft gerade",
    "neu": "12 Folgen",
    "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "The Cold Sato-san is Only Sweet to Me",
+   "alt": "12 Folgen, läuft gerade",
+   "neu": "12 Folgen",
+   "grund": "Staffel ist zu Ende"
   }
  ],
  "pruefen": [
@@ -80,6 +86,11 @@
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Chitose Is in the Ramune Bottle",
+   "text": "18 Folgen, Teil 2 läuft gerade",
+   "grund": "Staffel bei AniList beendet (11 Folgen)"
   },
   {
    "k": "Die Tagebücher der Apothekerin",

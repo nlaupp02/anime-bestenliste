@@ -1,11 +1,23 @@
 {
- "t": 1797934770,
+ "t": 1797975064,
  "liste": [
+  {
+   "k": "The Cold Sato-san is Only Sweet to Me",
+   "w": 7.8,
+   "c": 6.5,
+   "grund": "AniList-Community schwach (unter 6,6); Staffel am 22.12.2026 zu Ende gegangen"
+  },
   {
    "k": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
    "w": 7.2,
    "c": 7.8,
    "grund": "Staffel am 21.12.2026 zu Ende gegangen"
+  },
+  {
+   "k": "Chitose Is in the Ramune Bottle",
+   "w": 7.4,
+   "c": 7.6,
+   "grund": "Staffel am 22.12.2026 zu Ende gegangen"
   }
  ],
  "fehler": ""
