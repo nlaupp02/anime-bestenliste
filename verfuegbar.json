@@ -1,8 +1,13 @@
 {
- "stand": "2026-12-19",
- "geprueft": 806,
- "zugeordnet": 761,
+ "stand": "2026-12-23",
+ "geprueft": 813,
+ "zugeordnet": 768,
  "weg": [
+  {
+   "k": "Fairy Tail",
+   "p": "cr",
+   "grund": "bei JustWatch kein Crunchyroll-Angebot im Abo mehr"
+  },
   {
    "k": "Tokyo Ghoul",
    "p": "cr",
@@ -27,11 +32,6 @@
    "k": "Mr. Osomatsu: The Movie",
    "p": "cr",
    "grund": "bei JustWatch kein Crunchyroll-Angebot im Abo mehr (nur über den Namen zugeordnet)"
-  },
-  {
-   "k": "The Royal Tutor: The Movie",
-   "p": "cr",
-   "grund": "bei JustWatch kein Crunchyroll-Angebot im Abo mehr (nur über den Namen zugeordnet)"
   }
  ],
  "link": [
@@ -39,6 +39,16 @@
    "k": "Demon Slayer: Kimetsu no Yaiba",
    "p": "pv",
    "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.2e4645b8-af42-463c-8664-11ae9f7c9b6c"
+  },
+  {
+   "k": "Oshi no Ko – Mein Star",
+   "p": "pv",
+   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.9ef94d23-592c-4bdd-b132-ca9a4f462b10"
+  },
+  {
+   "k": "Karakuri Circus",
+   "p": "pv",
+   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.7a703deb-b9b7-463f-ac9e-d1e3bed0bdec"
   }
  ],
  "ohne": [
@@ -84,9 +94,9 @@
   "Attack on Titan: Flügel der Freiheit",
   "Backflip!! The Movie",
   "FUUTO PI: Portrait of Kamen Rider Skull",
-  "Magical Circle Guru-Guru",
   "Wonderful Precure!",
-  "Police in a Pod"
+  "Police in a Pod",
+  "The Irregular at Magic High School: Reminiscence Arc"
  ],
  "offen": 0,
  "fehler": ""
