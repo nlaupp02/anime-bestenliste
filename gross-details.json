@@ -1,264 +1,62 @@
 {
- "jw": {
-  "tm363418": {
-   "t": "Attack on Titan - Movie Teil 3: Gebrüll des Erwachens",
-   "y": 2018,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9UQK0MQ",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GX9UQK0MQ",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm1040315": {
-   "t": "Jujutsu Kaisen 0",
-   "y": 2021,
-   "offers": [
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ac388135-ac50-4c7b-9116-df2bf4a0b2f3",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": [
-      "ar",
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "pl",
-      "pt",
-      "ru",
-      "tr"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ac388135-ac50-4c7b-9116-df2bf4a0b2f3",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": [
-      "ar",
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "pl",
-      "pt",
-      "ru",
-      "tr"
-     ]
-    },
-    {
-     "pl": "cr",
-     "m": "ADS",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMTE00194450/jujutsu-kaisen-0",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00194450PLPL",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "th"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "ADS",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMTE00194450/jujutsu-kaisen-0",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00194450PLPL",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "th"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ac388135-ac50-4c7b-9116-df2bf4a0b2f3",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": [
-      "ar",
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "pl",
-      "pt",
-      "ru",
-      "tr"
-     ]
-    },
-    {
-     "pl": "pv",
-     "m": "FLATRATE",
-     "pk": "Amazon Prime Video with Ads",
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ac388135-ac50-4c7b-9116-df2bf4a0b2f3",
-     "ton": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "ja",
-      "pt",
-      "ru"
-     ],
-     "ut": [
-      "ar",
-      "de",
-      "en",
-      "es",
-      "fr",
-      "it",
-      "pl",
-      "pt",
-      "ru",
-      "tr"
-     ]
-    }
-   ]
-  },
-  "tm179569": {
-   "t": "K-ON! The Movie",
-   "y": 2011,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GWDU8K7EW",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GWDU8K7EW",
-     "ton": [
-      "de",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
-  },
-  "tm1172108": {
-   "t": "Fruits Basket - Prelude",
-   "y": 2022,
-   "offers": [
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00119156DEDE",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    },
-    {
-     "pl": "cr",
-     "m": "FLATRATE",
-     "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GMEE00119156DEDE",
-     "ton": [
-      "de",
-      "en",
-      "ja"
-     ],
-     "ut": []
-    }
-   ]
+ "jw": {},
+ "al": {
+  "139386": {
+   "id": 139386,
+   "idMal": 49338,
+   "title": {
+    "romaji": "Hakuouki OVA (2021)",
+    "english": "Hakuoki ~Demon of the Fleeting Blossom~ (2021)",
+    "native": "薄桜鬼"
+   },
+   "format": "OVA",
+   "episodes": 3,
+   "duration": 27,
+   "averageScore": 66,
+   "genres": [
+    "Action",
+    "Drama",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2021,
+    "month": 11,
+    "day": 13
+   },
+   "endDate": {
+    "year": 2022,
+    "month": 1
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx139386-B4hpiRGaIJLo.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx139386-B4hpiRGaIJLo.jpg"
+   },
+   "trailer": {
+    "id": "OZMnmQq1FiY",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "薄桜鬼 OVA (2021)"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 6895,
+       "idMal": 6895,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Hakuouki",
+        "english": "Hakuoki ~Demon of the Fleeting Blossom~"
+       }
+      }
+     }
+    ]
+   }
   }
  },
- "al": {},
  "suche": {}
 }
