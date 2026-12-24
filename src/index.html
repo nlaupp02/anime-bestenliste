@@ -2805,7 +2805,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V595</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V596</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9967,6 +9967,11 @@ var KB_UNBLOCK = -2, KB_VV_IN = 21, KB_VV_OUT = 22, KB_SYS = 20, KB_TAPOUT = 24,
 // (auf die Bestätigung) – die Tastatur schob sich kurz über das Feld. Jetzt fährt sie immer gleich nach der Pause los, aber bis zur Bestätigung höchstens
 // bis 45 % (KB_CAP): Kommt doch noch eine zweite Pause, steht sie dann nur ein Stück vor und wartet, bis die Tastatur sie eingeholt hat.
 var KB_CAP = .55; // V595: .45 → .55 – die Bestätigung kommt jetzt erst nach drei Bildern (~50 ms), bei 45 % (~63 ms) war dafür zu wenig Luft
+// V596: KB_CAP0 – Deckel bis zum ersten normalen Bild nach dem Start (die Leiste erreicht ihn erst nach ~30 ms, das nächste Bild hebt ihn vorher an).
+// KB_P2 – nach einer zweiten Pause (mit normalen Bildern dazwischen) fährt die Tastatur so viel später los (gemessen: 21 ms).
+// chatKbSeen – in dieser Sitzung war schon einmal eine Tastatur offen (beim allerersten Mal baut das iPhone sie in zwei Schritten auf).
+var KB_CAP0 = .14, KB_P2 = 21, chatKbSeen = false;
+try { if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (visualViewport.height < screen.height - 250) chatKbSeen = true; }); } catch (e) {}
 try { localStorage.removeItem("cr-top100-mess"); } catch (e) {} // V477: Messmodus wieder ausgebaut – alten Schalter aufräumen
 // V447: Fenster nach unten wegwischen wie bei iOS – am Kopf immer, in der Liste nur, wenn sie ganz oben steht. Das X bleibt.
 // Das Fenster folgt dem Finger; weit genug oder mit Schwung losgelassen geht es zu, sonst federt es zurück.
@@ -10071,19 +10076,35 @@ function chatGlideRetime(tk, p0, why, cap) {
 // war das noch nicht der Start: Die Leiste bleibt stehen, wo sie gerade ist, und fährt weiter, sobald die Tastatur sie eingeholt hat (kein Sprung zurück).
 function chatKbWatch() {
   const g0 = chatGl; if (!g0 || !g0.wait) return;
-  const id = g0.watch = (chatKbWatch.n = (chatKbWatch.n || 0) + 1), t0 = performance.now();
-  let last = 0, okN = 0;
-  // V595 (Aufnahme vom 24.12., Bild für Bild): Beim ersten Öffnen stand die Leiste beim Start der Tastatur schon bei 82 % – ein Sprung. Ihr Takt
-  // war ~120 ms zu früh gesetzt worden (erste von zwei Pausen bzw. eine frühe Größenmeldung), danach kam noch eine Pause, und in der steht der
-  // Bildschirm still: Die Leiste lief ungesehen weiter. Jetzt gilt: Solange der Start nicht durch drei normale Bilder hintereinander bestätigt ist,
-  // ist das Ende jeder Pause der Start der Tastatur – die Leiste beginnt dann von vorn (zu sehen war von der Fahrt davor nichts).
+  const id = g0.watch = (chatKbWatch.n = (chatKbWatch.n || 0) + 1), t0 = performance.now(), first = !chatKbSeen;
+  let last = 0, okN = 0, gaps = 0;
+  // V595/V596 (Aufnahmen vom 24.12., Bild für Bild): Solange der Start nicht durch drei normale Bilder hintereinander bestätigt ist, ist das Ende
+  // jeder Pause der Start der Tastatur (in einer Pause steht der Bildschirm still – was die Leiste davor gefahren ist, war nicht zu sehen).
+  // V596, drei Fälle aus der zweiten Aufnahme:
+  // 1. Erstes Öffnen nach dem Start der App: zwei Pausen mit normalen Bildern dazwischen. Nach der ersten fuhr die Leiste los (5,5 % zu sehen),
+  //    stand dann 130 ms und war danach 20 ms voraus – die Tastatur fährt nach so einer zweiten Pause ein gutes Bild später los (KB_P2).
+  //    Beim ersten Öffnen zählt die erste Pause deshalb gar nicht (meldet sich vorher die Größe, gilt die).
+  // 2. Zwei Pausen direkt hintereinander (ein einzelnes Bild mitten in der Pause): Die Leiste war bis zum Deckel (55 %) gelaufen, und genau dieses
+  //    eine Bild war nach der Pause zu sehen – ein Aufblitzen. Bis zum ersten normalen Bild gilt jetzt ein kleiner Deckel (KB_CAP0).
+  // 3. Kommt nach normalen Bildern noch eine Pause, bleibt die Leiste dort stehen, wo sie zuletzt zu sehen war, und fährt von dort weiter.
   const tick = ts => {
     const g = chatGl; if (!g || g.watch !== id) return;
-    const gap = last ? ts - last : 0; last = ts;
-    if (gap > 50) { // eine Pause ist eben zu Ende: jetzt fährt die Tastatur los
-      okN = 0; g.t1 = ts;
-      chatGlideRetime(ts + KB_UNBLOCK, g.wait ? null : 0, g.wait ? "nach Pause" : "noch eine Pause", KB_CAP);
-    } else if (gap && !g.wait && ++okN >= 3) { if (g.cap < 1) chatGlideRetime(g.tk, null, "bestätigt", 1); return; } // drei normale Bilder: das war der Start
+    const prev = last, gap = last ? ts - last : 0; last = ts;
+    if (gap > 50) { // eine Pause ist eben zu Ende
+      gaps++;
+      if (first && gaps === 1 && g.wait) okN = 0; // erstes Öffnen: die erste Pause ist noch nicht der Start
+      else {
+        const again = !g.wait, late = gaps > 1 && okN >= 1; g.t1 = ts;
+        chatGlideRetime(ts + KB_UNBLOCK + (late ? KB_P2 : 0), again ? chatGlideQ(g, prev) : null, again ? "noch eine Pause" : "nach Pause", KB_CAP0);
+        okN = 0;
+      }
+    } else if (gap) {
+      okN++;
+      if (!g.wait) {
+        if (okN >= 3) { if (g.cap < 1) chatGlideRetime(g.tk, null, "bestätigt", 1); return; } // drei normale Bilder: das war der Start
+        if (g.cap < KB_CAP) chatGlideRetime(g.tk, null, "erstes Bild", KB_CAP);
+      }
+    }
     if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
