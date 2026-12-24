@@ -2,7 +2,7 @@
 // Echte App mit einem langen Probe-Chat (3000 Nachrichten), in 4 Größen, als App und in Safari:
 // Öffnen ganz unten · Vorlauf im Leerlauf · beim Hochrollen wird nachgeladen, ohne scrollTop anzufassen und ohne dass etwas springt ·
 // nie leere Fläche · neue Nachricht unten verschiebt oben nichts · weiter Sprung · ganz oben alles da · Sprung zu alter Nachricht ·
-// Senden (Fenster wieder klein) · mittlerer und kleiner Chat · Öffnen mit ungelesenen Nachrichten.
+// Senden (seit V594: das Fenster bleibt stehen, nichts wird abgebaut und neu geladen) · mittlerer und kleiner Chat · Öffnen mit ungelesenen Nachrichten.
 // Aufruf: node chat/test/app-aeltere.js   (V=1 zeigt jeden Schritt; Playwright: Pfad in PLAYWRIGHT, sonst /opt/npm-tools/node_modules/playwright)
 const { chromium, devices } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -88,17 +88,17 @@ const SIZES = [[320, 568], [375, 667], [393, 852], [430, 932]];
     ok(g1.da && g1.vis && g1.spOk, `${tag} Sprung zu einer alten Nachricht ` + JSON.stringify(g1));
     ok(!errs.length, `${tag} keine Fehler (langer Chat) ` + JSON.stringify(errs.slice(0, 2)));
     await close();
-    // ---------- Senden: Fenster wieder klein, ganz unten; mittlerer Chat (120): alles da, Platzhalter weg; kleiner Chat (12): unten am Feld ----------
+    // ---------- Senden: Fenster bleibt (V594), ganz unten; mittlerer Chat (120): Vorlauf da; kleiner Chat (12): unten am Feld ----------
     ({ p, errs, close } = await start(w, h, 120, { safari }));
     await p.waitForTimeout(900);
     const a = await p.evaluate(() => { const ms = document.getElementById("chatMs"); return { rows: ms.querySelectorAll(".ch-m").length, sp: chatSpN, older: !!ms.querySelector(".ch-older"), run: Math.round(ms.scrollTop - chatSpH), gap: ms.scrollHeight - ms.scrollTop - ms.clientHeight }; });
     ok((a.rows === 120 && a.sp === -1 && !a.older || a.run >= 3000) && a.gap < 2, `${tag} mittlerer Chat: im Leerlauf Vorlauf da, ganz unten ` + JSON.stringify(a));
     await p.evaluate(() => { const i = document.getElementById("chatIn"); i.value = "Test senden"; chatSubmit(); }); await p.waitForTimeout(250);
     const b = await p.evaluate(() => { const ms = document.getElementById("chatMs"), sp = ms.firstElementChild; return { win: chatWin, rows: ms.querySelectorAll(".ch-m").length, sp: chatSpN, spH: Math.round(chatSpH), real: Math.round(sp.getBoundingClientRect().height), gap: ms.scrollHeight - ms.scrollTop - ms.clientHeight, last: ms.querySelector(".ch-m:last-of-type, .ch-m").parentNode.lastElementChild.textContent.slice(0, 11) }; });
-    ok(b.win === 40 && b.rows === 40 && b.sp === 81 && b.real === b.spH && b.gap < 2, `${tag} nach dem Senden: 40 gezeichnet, Platzhalter für den Rest, ganz unten ` + JSON.stringify(b));
+    ok(b.rows >= a.rows + 1 && b.win === b.rows && (b.sp < 0 || b.real === b.spH) && b.gap < 2 && b.last === "Test senden", `${tag} nach dem Senden: Fenster bleibt (nichts abgebaut), ganz unten ` + JSON.stringify([a.rows, b]));
     await p.waitForTimeout(900);
     const b2 = await p.evaluate(() => { const ms = document.getElementById("chatMs"); return { rows: ms.querySelectorAll(".ch-m").length, sp: chatSpN, run: Math.round(ms.scrollTop - chatSpH), gap: ms.scrollHeight - ms.scrollTop - ms.clientHeight }; });
-    ok((b2.rows === 121 && b2.sp === -1 || b2.run >= 3000) && b2.gap < 2, `${tag} danach im Leerlauf wieder Vorlauf, ganz unten ` + JSON.stringify(b2));
+    ok((b2.rows === 121 && b2.sp === -1 || b2.run >= 3000) && b2.rows >= b.rows && b2.gap < 2, `${tag} danach im Leerlauf weiter Vorlauf, ganz unten ` + JSON.stringify(b2));
     ok(!errs.length, `${tag} keine Fehler (mittlerer Chat) ` + JSON.stringify(errs.slice(0, 2)));
     await close();
     ({ p, errs, close } = await start(w, h, 12, { safari }));

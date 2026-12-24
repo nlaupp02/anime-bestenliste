@@ -2805,7 +2805,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V593</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V594</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5564,7 +5564,9 @@ const fmtDeDay = new Intl.DateTimeFormat("de-DE", { timeZone: TZ_DE, year: "nume
 const fmtDeDate = new Intl.DateTimeFormat("de-DE", { timeZone: TZ_DE, weekday: "short", day: "numeric", month: "short" });
 const fmtDeTime = new Intl.DateTimeFormat("de-DE", { timeZone: TZ_DE, hour: "2-digit", minute: "2-digit" });
 // Kalendertag in Deutschland als Zahl (für Heute/Morgen/Gestern)
-const deDay = t => { const p = {}; fmtDeDay.formatToParts(new Date(t)).forEach(x => { p[x.type] = +x.value; }); return Date.UTC(p.year, p.month - 1, p.day); };
+// V594: gemerkt je UTC-Stunde (der Tag wechselt in Deutschland immer zur vollen Stunde) – der Chat fragt das bei jedem Zeichnen für jede Nachricht ab
+const deDayC = new Map();
+const deDay = t => { const k = Math.floor(t / 36e5); let v = deDayC.get(k); if (v === undefined) { const p = {}; fmtDeDay.formatToParts(new Date(t)).forEach(x => { p[x.type] = +x.value; }); v = Date.UTC(p.year, p.month - 1, p.day); if (k === k) { if (deDayC.size > 20000) deDayC.clear(); deDayC.set(k, v); } } return v; };
 function dayLabel(t) {
   const d = Math.round((deDay(t) - deDay(Date.now())) / DAY_MS);
   return d === 0 ? "Heute" : d === 1 ? "Morgen" : d === -1 ? "Gestern" : fmtDeDate.format(new Date(t));
@@ -5576,7 +5578,8 @@ function soonText(x) {
 }
 const capFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
 // V397/V398: Uhrzeit zum Termin, immer in deutscher Zeit. Nur wenn die Crunchyroll-Zeit bekannt ist (tm), sonst nur der Tag.
-const hm = t => fmtDeTime.format(new Date(t));
+const hmC = new Map(); // V594: gemerkt je Minute
+const hm = t => { const k = Math.floor(t / 6e4); let v = hmC.get(k); if (v === undefined) { v = fmtDeTime.format(new Date(t)); if (k === k) { if (hmC.size > 20000) hmC.clear(); hmC.set(k, v); } } return v; };
 const dayTime = (t, tm) => dayLabel(t) + (tm ? ", " + hm(t) + " Uhr" : "");
 const dtWhen = (t, tm) => esc(dayLabel(t)) + (tm ? ", <span class=\"nw1\">" + hm(t) + " Uhr</span>" : "");
 
@@ -9394,7 +9397,8 @@ function chatBuild() {
   new MutationObserver(chatTopUpd).observe(chatPick, { attributes: true, attributeFilter: ["hidden"] }); // schwarze Statusleiste wie bei der GIF-Suche
   const inp = $("#chatIn"), go = $("#chatGo"), ms = $("#chatMs");
   if (window.ResizeObserver) new ResizeObserver(() => chatCin()).observe(chatOv.querySelector(".ch-in")); // Leiste wird höher (mehrzeilig, Antwort an …): unten mehr Platz
-  inp.addEventListener("input", () => { chatGoUpd(); chatGrow(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
+  { const act = () => { chatActAt = Date.now(); }; ["touchstart", "touchend", "pointerdown"].forEach(t => chatOv.addEventListener(t, act, { passive: true, capture: true })); } // V594: Vorlauf wartet, solange der Chat berührt wird
+  inp.addEventListener("input", () => { chatActAt = Date.now(); chatGoUpd(); chatGrow(); clearTimeout(chatDrT); chatDrT = setTimeout(chatTextSave, 500); if (CHAT_REAL && chatPf.ty && inp.value && chatUid) chatNet.typing(chatUid); });
   $("#chatMs").addEventListener("click", e => { if (!e.target.closest("[data-sysnum]")) return; chatTextSave(); $("#chatIn").blur(); chatSuOpen("ci"); chatSuGo("num"); }); // V557: Sicherheitsnummer geändert → gleich zum Vergleichen
   inp.addEventListener("focus", () => chatAttSet(false, "kb"));
   // V461: Das Feld wird losgelassen, ohne dass die App es wollte – meist das ✓ der Tastatur. Das iPhone schließt dann sofort und meldet die neue Größe
@@ -9558,7 +9562,7 @@ function chatBuild() {
   ms.addEventListener("wheel", () => { fdUser = true; }, { passive: true });
   // V509: nicht, während Leiste und Verlauf mit der Tastatur fahren (chatGl)
   ms.addEventListener("scroll", () => { fdLast = performance.now(); if (!fdUser || chatGl) return; if (!fdRaf) fdRaf = requestAnimationFrame(fdUpd); clearTimeout(fdT); fdT = setTimeout(() => { fd.classList.remove("on"); if (!fdTouch) fdUser = false; }, 1000); }, { passive: true });
-  ms.addEventListener("scroll", () => { chatMsMoved = Date.now(); if (chatSpN >= 0) { const st = ms.scrollTop, up = st < chatSpSt - .5; chatSpSt = st; clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 160); if (up && chatSpN > 0 && st - chatSpH < CHAT_RUN && !chatOldRaf) chatOldRaf = requestAnimationFrame(() => { chatOldRaf = 0; chatOlder(); }); } const far = ms.scrollHeight - ms.scrollTop - ms.clientHeight > 260, dn = $("#chatDn"); if (dn.hidden === far) { dn.hidden = !far; if (!far) dn.querySelector("i").hidden = true; } }, { passive: true });
+  ms.addEventListener("scroll", () => { chatMsMoved = Date.now(); if (chatSpN >= 0) { const st = ms.scrollTop, up = st < chatSpSt - .5; chatSpSt = st; clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 160); if (up && chatSpN > 0 && st - chatSpH < CHAT_RUN && !chatOldRaf && !chatKbBusy()) chatOldRaf = requestAnimationFrame(() => { chatOldRaf = 0; if (!chatKbBusy()) chatOlder(); }); } else if (chatWin > CHAT_TRIM) { clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 400); } const far = ms.scrollHeight - ms.scrollTop - ms.clientHeight > 260, dn = $("#chatDn"); if (dn.hidden === far) { dn.hidden = !far; if (!far) dn.querySelector("i").hidden = true; } }, { passive: true });
   // Finger: lange drücken = Menü, nach rechts wischen = antworten
   let tp = null;
   const tpEnd = ok => {
@@ -9808,6 +9812,7 @@ function chatBuild() {
     if (!same) chatGlideStop();
     if (glide) { gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top + oIn; a0 = gLast ? gLast.getBoundingClientRect().bottom + oMs : 0; }
     const near0 = chatNear(); gap0 = gMs.scrollHeight - gMs.scrollTop - gMs.clientHeight; // V456: weiter oben gelesen? Dann bleibt die Stelle stehen, statt nach unten zu springen
+    if (kb !== c.classList.contains("kbd")) chatKbAt = Date.now(); // V594: solange nichts nachladen (siehe chatKbBusy)
     c.classList.toggle("kbd", kb);
     // Fach ↔ Tastatur: Das Fach hängt unter der Leiste und fährt mit ihr – die Tastatur schiebt sich darüber bzw. gibt es frei (keine Lücke dazwischen)
     let attIn = false, attOut = false;
@@ -10236,6 +10241,13 @@ function chatCin() {
 // gezeichneten Nachrichten. Nachladen tauscht ein Stück Platzhalter gegen echte Zeilen: Der Platzhalter schrumpft genau um deren Höhe, darunter
 // verschiebt sich nichts und scrollTop wird nicht angefasst – der Schwung läuft weiter. Nachgeladen wird schon, wenn weniger als CHAT_RUN px
 // Gezeichnetes über dem Bild liegen (auch kurz nach dem Öffnen, im Leerlauf). Geschätzt wird nur im Stillstand neu (chatSpRest).
+// V594: Nachgeladen wird nie, während die Tastatur fährt (chatGl/chatKbPre) – das Zeichnen von 150 Zeilen mitten in der Fahrt ließ sie ruckeln und
+// brachte den Takt durcheinander (chatKbWatch hält eine Pause der Seite für den Start der Tastatur). Der Vorlauf im Leerlauf kommt jetzt in kleinen
+// Stücken (CHAT_STEP Zeilen, bis CHAT_IDLE px über dem Bild liegen) und wartet, solange getippt oder der Chat berührt wird (chatActAt).
+// Sehr lange Fenster (über CHAT_TRIM Zeilen, nach weitem Hochrollen) werden unten im Stillstand wieder auf CHAT_KEEP gekürzt – sonst kostet jede
+// neue Nachricht, jeder Haken und jedes „schreibt …“ das Durchgehen aller Zeilen.
+var CHAT_IDLE = 9000, CHAT_STEP = 30, CHAT_TRIM = 400, CHAT_KEEP = 120, chatActAt = 0, chatKbAt = 0;
+var chatKbBusy = () => !!chatGl || !!chatKbPre || Date.now() - chatKbAt < 500; // die Tastatur kommt oder geht gerade (chatKbAt: auch in Safari, wo nichts mitfährt)
 var CHAT_RUN = 3000, chatSpH = 0, chatSpN = -1, chatSpKeep = false, chatSpBusy = false, chatOldRaf = 0, chatTopK = "", chatSpSt = 0, chatSpWait = 0;
 // chatSpH: Höhe des Platzhalters · chatSpN: so viele Nachrichten stehen dafür (-1: kein Platzhalter, 0: nur noch ein Rest, der im Stillstand wegfällt)
 // chatSpKeep: alles ist gezeichnet, der Rest-Platzhalter bleibt aber bis zum Stillstand · chatTopK: älteste gezeichnete Nachricht (siehe chatRender)
@@ -10259,22 +10271,27 @@ function chatSpSync(stick) {
 // Im Stillstand (160 ms nach dem letzten Rollen, 500 ms nach dem Zeichnen): Schätzung auffrischen, Rest-Platzhalter entfernen, Vorlauf auffüllen.
 // Hier darf scrollTop nachgestellt werden – es rollt nichts, das man anhalten könnte, und zu sehen ist davon nichts.
 function chatSpRest() {
-  const ms = $("#chatMs"), sp = chatSpEl(); if (!ms || !sp || !chatUid || !chatOv || chatOv.hidden) return;
-  { const now = Date.now(), w = Math.max(chatMsMoved + 150, chatSpWait) - now; if (w > 0) { clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, w + 10); return; } } // rollt noch oder es wurde gerade gezeichnet (Senden, Öffnen): erst danach
-  const c = chatConv(chatUid), rest = c.m.length - chatWin, st = ms.scrollTop, near = chatNear();
+  const ms = $("#chatMs"); if (!ms || !chatUid || !chatOv || chatOv.hidden) return;
+  { const now = Date.now(), kb = chatKbBusy(), w = Math.max(chatMsMoved + 150, chatSpWait, chatActAt + 350, kb ? now + 250 : 0) - now; if (w > 0) { clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, w + 10); return; } } // rollt noch, es wurde gerade gezeichnet (Senden, Öffnen), getippt oder berührt, oder die Tastatur fährt: erst danach
+  const c = chatConv(chatUid);
+  // V594: weit hochgerollt gewesen und wieder unten: oben kürzen (der Platzhalter vertritt den Rest wieder)
+  if (chatWin > CHAT_TRIM && c.m.length > CHAT_TRIM && chatNear() && !chatSel && !chatFindSt) { chatWin = CHAT_KEEP; chatTopK = ""; chatSpKeep = false; chatNoIn = true; try { chatRender(true); } finally { chatNoIn = false; } return; }
+  const sp = chatSpEl(); if (!sp) return;
+  const rest = c.m.length - chatWin, st = ms.scrollTop, near = chatNear();
   if (rest <= 0) { const h = chatSpH; chatSpKeep = false; sp.remove(); chatSpH = 0; chatSpN = -1; if (h) ms.scrollTop = Math.max(0, st - h); if (near) chatScroll(); return; }
   const est = Math.round(rest * chatSpAvg(ms, chatWin));
   if (Math.abs(est - chatSpH) > 300) { sp.style.height = est + "px"; ms.scrollTop = st + est - chatSpH; chatSpH = est; if (near) chatScroll(); chatSpSt = ms.scrollTop; }
-  chatOlder();
+  const w0 = chatWin; chatOlder(false, ms.scrollTop - chatSpH < 0 ? 0 : CHAT_STEP, CHAT_IDLE); // steht leere Fläche im Bild (weiter Sprung), gleich ein großes Stück
+  if (chatWin !== w0 && chatSpEl()) { clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 70); } // weiter in kleinen Stücken, bis der Vorlauf steht
 }
-function chatOlder(force) {
+function chatOlder(force, max, goal) { // max: höchstens so viele Zeilen (Vorlauf im Leerlauf, in kleinen Stücken) · goal: bis so viel über dem Bild liegt (sonst CHAT_RUN)
   const ms = $("#chatMs"), sp = chatSpEl(); if (!ms || !chatUid || !sp || chatSpBusy || !chatOv || chatOv.hidden) return;
   const c = chatConv(chatUid), rest = c.m.length - chatWin; if (rest <= 0) return;
-  const run = ms.scrollTop - chatSpH; if (!force && run >= CHAT_RUN) return; // so viel Gezeichnetes liegt noch über dem Bild
+  const run = ms.scrollTop - chatSpH; if (!force && run >= (goal || CHAT_RUN)) return; // so viel Gezeichnetes liegt noch über dem Bild
   let row = sp.nextElementSibling; while (row && !row.classList.contains("ch-m")) row = row.nextElementSibling; // erste Nachricht: bleibt beim Zeichnen an ihrem Platz im Aufbau (ein Tagesstreifen kann nach oben wandern)
   if (!row) row = ms.lastElementChild; if (!row || row === sp) return;
   const near = chatNear(), Y = () => row.getBoundingClientRect().bottom + ms.scrollTop;
-  const n = Math.min(rest, 600, Math.max(150, Math.ceil((2 * CHAT_RUN - run) / chatSpAvg(ms, chatWin)))); // mindestens 150, bei schnellem Rollen so viele, dass wieder gut Vorlauf da ist
+  const n = max ? Math.min(rest, max) : Math.min(rest, 600, Math.max(150, Math.ceil((2 * CHAT_RUN - run) / chatSpAvg(ms, chatWin)))); // beim Rollen mindestens 150, bei schnellem Rollen so viele, dass wieder gut Vorlauf da ist
   const y0 = Y(), h0 = chatSpH;
   if (n === rest) chatSpKeep = true; // die letzten: der Platzhalter bleibt erst noch stehen (unten)
   chatWin += n; chatSpBusy = true; chatNoIn = true;
@@ -10293,7 +10310,7 @@ function chatOlder(force) {
 function chatRender(bottom) {
   if (!chatOv || chatOv.hidden) return;
   const f = chatF(); if (!f) return;
-  $("#chatAv").innerHTML = frFace(f); $("#chatName").textContent = f.name; chatMuUpd(); // „schreibt …“ steht nicht mehr im Kopf, nur noch als drei Punkte unten im Chat
+  { const av = $("#chatAv"), fh = frFace(f), nm = $("#chatName"); if (av._h !== fh) { av.innerHTML = fh; av._h = fh; } if (nm.textContent !== f.name) nm.textContent = f.name; } // V594: Kopf nur anfassen, wenn sich etwas geändert hat (vorher bei jedem Zeichnen neu gebaut)
   const c = chatConv(chatUid), box = $("#chatMs"), stick = bottom || chatNear(), want = [];
   const grp = (a, b) => !!a && !!b && a.from === b.from && !a.del && !b.del && Math.abs(a.at - b.at) < 120e3 && deDay(a.at) === deDay(b.at);
   let lastDay = -1;
@@ -10352,7 +10369,7 @@ function chatRender(bottom) {
   have.forEach(el => el.remove());
   chatImgs(box); chatTimes(); chatMarks(); chatFixUpd(); chatMuUpd();
   if (chatFindSt && chatFindSt.hits.length) { const hk = chatFindSt.hits[chatFindSt.i], he = [...box.children].find(x => x.dataset.k === hk); if (he) he.classList.add("hit"); }
-  if (!chatSpBusy) { chatSpSync(stick); if (chatSpN >= 0) { chatSpWait = Date.now() + 500; clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 510); } } // V588: Platzhalter abgleichen; eine halbe Sekunde später im Leerlauf Vorlauf holen
+  if (!chatSpBusy) { chatSpSync(stick); if (chatSpN >= 0 || chatWin > CHAT_TRIM) { chatSpWait = Date.now() + 500; clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 510); } } // V588: Platzhalter abgleichen; eine halbe Sekunde später im Leerlauf Vorlauf holen
   if (stick) chatScroll();
   if (chatSpN >= 0 && !chatSpBusy) chatSpSt = box.scrollTop; // springt der Chat selbst (Senden, neue Nachricht), zählt das nicht als Hochrollen
 }
@@ -10938,7 +10955,7 @@ function chatSend(t, x, extra, to) { // to: V469 – Tipp von einer Titelkarte a
     chatDraft.re = ""; chatDraftRender();
   }
   c.m.push(m);
-  if (here) { c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT); chatWin = CHAT_W0; chatTopK = ""; chatSpKeep = false; } // springt eh nach unten: oben wieder weniger zeichnen
+  if (here) { c.rMe = chatNow(); chatNewK = ""; delete c.dr; clearTimeout(chatDrT); if (chatWin > CHAT_TRIM) { chatWin = CHAT_KEEP; chatTopK = ""; chatSpKeep = false; } } // V594: das Fenster bleibt stehen (vorher: bei jedem Senden auf 40 gekürzt und eine halbe Sekunde später 150 Zeilen neu gezeichnet – mitten im Weitertippen). Nur sehr lange Fenster werden gekürzt.
   if (!CHAT_REAL && c.m.length > 300) c.m.splice(0, c.m.length - 300).forEach(chatDrop);
   chatSave(1); if (here) chatRender(true); chatListUpd();
   if (CHAT_DEMO) chatDemoReply(uid, m); else if (CHAT_REAL) chatNet.send(uid, m.k);
