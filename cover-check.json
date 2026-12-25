@@ -1,5 +1,5 @@
 {
- "t": 1798230418,
+ "t": 1798231215,
  "titel": 814,
  "bilder": 1643,
  "server": {
@@ -57,6 +57,50 @@
  "weg": [],
  "wegTitel": 31,
  "ok": 807,
+ "kandidaten": {
+  "Air Gear": [
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/11/18227.jpg",
+    "w": 225,
+    "h": 327,
+    "was": ""
+   },
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/11/18227l.jpg",
+    "w": 309,
+    "h": 450,
+    "was": ""
+   }
+  ],
+  "Die Abenteuer des Sherlock Holmes": [
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/4/75723.jpg",
+    "w": 225,
+    "h": 319,
+    "was": ""
+   },
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/4/75723l.jpg",
+    "w": 318,
+    "h": 450,
+    "was": ""
+   }
+  ],
+  "Pokémon": [
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/1787/140239.jpg",
+    "w": 225,
+    "h": 317,
+    "was": ""
+   },
+   {
+    "u": "https://cdn.myanimelist.net/images/anime/1787/140239l.jpg",
+    "w": 426,
+    "h": 600,
+    "was": ""
+   }
+  ]
+ },
  "vorschlag": {
   "Scott Pilgrim hebt ab": [
    {
