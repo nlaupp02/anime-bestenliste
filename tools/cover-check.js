@@ -145,6 +145,18 @@ async function suggest(k) {
     if (!(r.b && !okG) && best.w >= 300 && ar <= 0.8 && ar >= 0.55) out.ok++;
   }
   for (const k of gone) { const r = gres[k], n = r.rn || {}; if (!r.u) out.weg.push({ k, was: "kein Cover eingetragen" }); else if (!(n.st === 200 && n.w)) out.weg.push({ k, u: r.u, was: n.why || "Status " + n.st }); }
+  // Kandidaten: Adressen aus tools/cover-kandidaten.json ({ "Titel": ["Adresse", …] }) laden und messen (auch die große Fassung, wie die App sie
+  // bilden würde), bevor sie in die App kommen. Die Datei ist nur ein Merkzettel für die Prüfung, die App liest sie nicht.
+  try {
+    const kf = path.join(__dirname, "cover-kandidaten.json");
+    if (fs.existsSync(kf)) {
+      out.kandidaten = {};
+      for (const [k, L] of Object.entries(JSON.parse(fs.readFileSync(kf, "utf8")))) {
+        out.kandidaten[k] = [];
+        for (const u of L) for (const v of [u, bigOf(u)].filter(Boolean)) { const r = await get(v); out.kandidaten[k].push({ u: v, w: r.w || 0, h: r.h || 0, was: r.w ? "" : r.why || "Status " + r.st }); await wait(300); }
+      }
+    }
+  } catch (e) { console.log("Kandidaten: " + e.message); }
   out.vorschlag = {};
   for (const k of [...out.fehlt, ...out.tot.map(x => x.k), ...out.klein.map(x => x.k)].slice(0, 30)) { try { out.vorschlag[k] = await suggest(k); } catch (e) { out.vorschlag[k] = []; } }
   fs.writeFileSync(path.join(ROOT, "cover-check.json"), JSON.stringify(out, null, 1) + "\n");
