@@ -1,0 +1,101 @@
+// Cover-Prüfung (V602), ohne KI: lädt für jeden Titel der Liste das Cover so, wie die App es zeigt – die normale Fassung und, wo es sie gibt,
+// die große (die nimmt jedes Handy) – und meldet, was auffällt:
+//   fehlt   der Titel hat gar keine Cover-Adresse
+//   tot     die normale Fassung lädt nicht (kein Bild, Fehler vom Server)
+//   gross   nur die große Fassung lädt nicht (die App fällt dann auf die normale zurück – unscharf auf dem iPhone)
+//   klein   das beste ladbare Bild ist schmaler als 300 Pixel (auf dem iPhone unscharf)
+//   form    kein Hochformat wie ein Plakat (breiter als 0,8 : 1 oder schmaler als 0,55 : 1) – wird in der App stark beschnitten
+//   weg     Titel, die nicht mehr in der Liste sind, aber im Profil unter „Gesehen“ stehen bleiben (GONE): Cover fehlt oder lädt nicht
+// Die Adressen kommen aus src/index.html, in derselben Reihenfolge wie in der App (coverOf): COVER_URL, sonst COVER0 (AniList), sonst COVER_MAL.
+// Was ein einzelnes Gerät sich früher gemerkt hat (Speicher „cr-top100-covers-v2“), kann die Prüfung nicht sehen.
+// Aufruf: node tools/cover-check.js   → cover-check.json   (läuft bei GitHub über .github/workflows/cover.yml; nur auf Anfrage)
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, ".."), s = fs.readFileSync(path.join(ROOT, "src", "index.html"), "utf8");
+const grab = (name, re) => { const m = s.match(re); if (!m) throw new Error(name + " nicht gefunden"); return Function("return " + m[1])(); };
+const titles = [];
+for (const name of ["DATA", "EXTRA"]) {
+  const a = s.indexOf("const " + name + " = ["), b = s.indexOf("\n];", a); if (a < 0 || b < 0) throw new Error(name + " nicht gefunden");
+  Function("return " + s.slice(s.indexOf("[", a), b + 2))().forEach(d => { if (Array.isArray(d) && typeof d[0] === "string") titles.push(d[0]); });
+}
+const gone = []; { const a = s.indexOf("const GONE = ["), b = s.indexOf("\n];", a); if (a >= 0 && b >= 0) Function("return " + s.slice(s.indexOf("[", a), b + 2))().forEach(d => { if (Array.isArray(d) && typeof d[0] === "string") gone.push(d[0]); }); }
+const GONE_COV = (() => { try { return grab("GONE_COV", /const GONE_COV = (\{.*?\});/s); } catch (e) { return {}; } })();
+const COV_PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
+const COVER0 = grab("COVER0", /const COVER0 = (\{.*?\});/s), COVER_URL = grab("COVER_URL", /const COVER_URL = (\{[\s\S]*?\n\});/), COVER_MAL = grab("COVER_MAL", /const COVER_MAL = (\{.*?\});/s);
+const coverOf = k => { const u = COVER_URL[k] || (COVER0[k] ? COV_PRE + COVER0[k] : "") || COVER_MAL[k]; return u && u.startsWith("https://") ? u : ""; };
+// wie bigOf in der App
+const bigOf = u => /\/cover\/medium\/[bn]x\d/.test(u) ? u.replace("/cover/medium/", "/cover/large/")
+  : /^https:\/\/cdn\.myanimelist\.net\/images\/anime\/\d+\/\d+\.jpg$/.test(u) ? u.replace(/\.jpg$/, "l.jpg") : "";
+
+// Breite und Höhe aus den ersten Bytes (JPEG, PNG, WebP, GIF)
+function size(b) {
+  try {
+    if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), t: "png" };
+    if (b.length > 10 && b.slice(0, 3).toString() === "GIF") return { w: b.readUInt16LE(6), h: b.readUInt16LE(8), t: "gif" };
+    if (b.length > 30 && b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP") {
+      const f = b.slice(12, 16).toString();
+      if (f === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff, t: "webp" };
+      if (f === "VP8L") { const n = b.readUInt32LE(21); return { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1, t: "webp" }; }
+      if (f === "VP8X") return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3), t: "webp" };
+    }
+    if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0xff) { i++; continue; }
+        if (m >= 0xd0 && m <= 0xd9) { i += 2; continue; }
+        const len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5), t: "jpg" };
+        i += 2 + len;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function get(u) {
+  let last = { st: 0, why: "Netz" };
+  for (let k = 0; k < 4; k++) {
+    if (k) await wait(1500 * k + Math.random() * 500);
+    try {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 25000);
+      const r = await fetch(u, { signal: ac.signal, redirect: "follow", headers: { accept: "image/avif,image/webp,image/*,*/*;q=0.8" } });
+      const ty = r.headers.get("content-type") || "";
+      if (r.status !== 200) { clearTimeout(t); last = { st: r.status, why: "Status " + r.status }; try { await r.arrayBuffer(); } catch (e) {} if (r.status === 404 || r.status === 403 || r.status === 410) { if (k >= 1) return last; } continue; }
+      const b = Buffer.from(await r.arrayBuffer()); clearTimeout(t);
+      const d = size(b);
+      if (!/^image\//.test(ty) && !d) { last = { st: 200, why: "kein Bild (" + (ty || "ohne Typ") + ")" }; continue; }
+      if (!d) return { st: 200, bytes: b.length, why: "Größe nicht lesbar" };
+      return { st: 200, bytes: b.length, w: d.w, h: d.h, ty: d.t };
+    } catch (e) { last = { st: 0, why: e && e.name === "AbortError" ? "Zeit abgelaufen" : "Netz" }; }
+  }
+  return last;
+}
+(async () => {
+  const jobs = [], res = {};
+  titles.forEach(k => { const u = coverOf(k), b = u && bigOf(u); res[k] = { u, b }; if (u) jobs.push([k, "n", u]); if (b) jobs.push([k, "g", b]); });
+  const gres = {}; gone.forEach(k => { const u = GONE_COV[k] || ""; gres[k] = { u }; if (u) jobs.push(["\u0000" + k, "n", u]); });
+  // je Server nur wenige gleichzeitig (höflich bleiben)
+  const byHost = {}; jobs.forEach(j => { const h = new URL(j[2]).host; (byHost[h] = byHost[h] || []).push(j); });
+  let done = 0;
+  await Promise.all(Object.keys(byHost).map(async h => {
+    const q = byHost[h], n = /anilist/.test(h) ? 6 : 3; let i = 0;
+    await Promise.all(Array.from({ length: n }, async () => { while (i < q.length) { const [k, w, u] = q[i++]; (k[0] === "\u0000" ? gres[k.slice(1)] : res[k])[w === "n" ? "rn" : "rg"] = await get(u); if (++done % 200 === 0) console.log(`${done} von ${jobs.length} …`); await wait(/anilist/.test(h) ? 40 : 250); } }));
+  }));
+  const out = { t: Math.floor(Date.now() / 1000), titel: titles.length, bilder: jobs.length, server: Object.fromEntries(Object.keys(byHost).map(h => [h, byHost[h].length])), fehlt: [], tot: [], gross: [], klein: [], form: [], weg: [], wegTitel: gone.length, ok: 0 };
+  for (const k of titles) {
+    const r = res[k];
+    if (!r.u) { out.fehlt.push(k); continue; }
+    const n = r.rn || {}, g = r.rg || null, okN = n.st === 200 && n.w, okG = g && g.st === 200 && g.w;
+    if (!okN) { out.tot.push({ k, u: r.u, was: n.why || "Status " + n.st, gross: okG ? "die große Fassung lädt" : "" }); continue; }
+    if (r.b && !okG) out.gross.push({ k, u: r.b, was: (g && (g.why || "Status " + g.st)) || "?" });
+    const best = okG && g.w > n.w ? g : n, ar = best.w / best.h;
+    if (best.w < 300) out.klein.push({ k, u: okG && g.w > n.w ? r.b : r.u, w: best.w, h: best.h });
+    if (ar > 0.8 || ar < 0.55) out.form.push({ k, u: r.u, w: best.w, h: best.h, v: Math.round(ar * 100) / 100 });
+    if (!(r.b && !okG) && best.w >= 300 && ar <= 0.8 && ar >= 0.55) out.ok++;
+  }
+  for (const k of gone) { const r = gres[k], n = r.rn || {}; if (!r.u) out.weg.push({ k, was: "kein Cover eingetragen" }); else if (!(n.st === 200 && n.w)) out.weg.push({ k, u: r.u, was: n.why || "Status " + n.st }); }
+  fs.writeFileSync(path.join(ROOT, "cover-check.json"), JSON.stringify(out, null, 1) + "\n");
+  console.log(`Cover: ${out.titel} Titel, ${out.bilder} Bilder geladen – in Ordnung ${out.ok} · fehlt ${out.fehlt.length} · tot ${out.tot.length} · große Fassung fehlt ${out.gross.length} · klein ${out.klein.length} · Format ${out.form.length} · nicht mehr in der Liste: ${out.weg.length} von ${out.wegTitel} auffällig`);
+  [["fehlt", out.fehlt.map(k => ({ k }))], ["tot", out.tot], ["gross", out.gross], ["klein", out.klein], ["form", out.form], ["weg", out.weg]].forEach(([n, L]) => L.slice(0, 40).forEach(x => console.log(`  ${n}: ${x.k}${x.u ? " · " + x.u : ""}${x.was ? " · " + x.was : ""}${x.w ? ` · ${x.w}×${x.h}` : ""}`)));
+})().catch(e => { console.error(e); process.exit(1); });

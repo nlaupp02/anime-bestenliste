@@ -1,0 +1,32 @@
+# Cover-Prüfung – läuft nur auf Anfrage (Claude startet sie, wenn Nico die Cover prüfen lassen möchte), ohne KI.
+# tools/cover-check.js lädt jedes Cover so, wie die App es zeigt (normale und große Fassung), und schreibt nach cover-check.json,
+# was fehlt, nicht lädt, zu klein ist oder kein Plakat-Format hat. Claude sieht das Ergebnis danach durch und bessert aus.
+name: Cover prüfen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cover
+  cancel-in-progress: false
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Cover laden
+        run: node tools/cover-check.js
+      - name: Speichern
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cover-check.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cover-Prüfung: Stand $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
