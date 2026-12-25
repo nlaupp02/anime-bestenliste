@@ -2810,7 +2810,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V606</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V607</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9859,8 +9859,8 @@ function chatBuild() {
     const kb = fullH - vh > 120, sig = h + "|" + t, same = sig === fitSig && !!c.style.height;
     if (kb && !pre && chatGlideOk) { const k = Math.round(fullH - vh), o = load(KEY_KBH, null); if (!o || o.w !== innerWidth || Math.abs(o.k - k) > 1) store(KEY_KBH, { w: innerWidth, k }); } // Höhe der Tastatur merken (für den Start beim nächsten Tipp ins Feld)
     // V468: Die Größenmeldung ist da, die Leiste wartet aber noch (keine Pause gesehen): Die Tastatur fährt schon seit ~21 ms
-    const real = () => { if (!kb || pre || !chatGl) return; if (chatGl.wait) { chatGlideRetime(performance.now() - KB_VV_IN, null, "Größe", 1); chatRecOpen(performance.now(), 0, 0, 0, 0, 1); } else if (chatGl.cap < 1) chatGlideRetime(chatGl.tk, null, "Größe", 1); }; // V473: die Meldung bestätigt auch
-    const glide = !same && chatGlideOk && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
+    const real = () => { if (!kb || pre || !chatGl) return; if (chatKbB) { if (chatGl.wait) { chatGl.w = KB_B_W; chatGlideRetime(performance.now() + KB_B_LAG, null, "B", 1); } return; } if (chatGl.wait) { chatGlideRetime(performance.now() - KB_VV_IN, null, "Größe", 1); chatRecOpen(performance.now(), 0, 0, 0, 0, 1); } else if (chatGl.cap < 1) chatGlideRetime(chatGl.tk, null, "Größe", 1); }; // V473: die Meldung bestätigt auch
+    const glide = !same && chatGlideOk && !(chatKbB && !kb) && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
     const gIn = c.querySelector(".ch-in"), gMs = c.querySelector(".ch-ms"), att = $("#chatAtt");
     let gLast = null, y0 = 0, a0 = 0, gap0 = 0;
     // Stand vorher: Platz plus das Stück, das eine laufende Fahrt noch fehlt (aus ihrem Takt berechnet), dann die Fahrt anhalten
@@ -9884,7 +9884,7 @@ function chatBuild() {
       // Ohne Vorwarnung (nur die Größenmeldung des iPhones): Die Tastatur ist schon ein Stück unterwegs (gemessen ~21 ms), die Leiste holt das auf.
       // V605: Schließen aus der App heraus – der Takt beginnt jetzt, am Ende der Umrechnung (einmal; spätere Aufrufe behalten ihn)
       if (pre && chatKbPre && chatKbPre.close && chatKbPre.lead != null) { chatKbPre.tk = performance.now() + chatKbPre.lead; chatKbPre.lead = null; }
-      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { prev: pv, tk: pre ? (wait ? tkPre : chatKbPre.tk) : now - (kb ? KB_VV_IN : KB_VV_OUT), wait, w: kb ? KB_W : KB_WC });
+      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { prev: pv, tk: pre ? (wait ? tkPre : chatKbPre.tk) : chatKbB ? now + KB_B_LAG : now - (kb ? KB_VV_IN : KB_VV_OUT), wait, w: chatKbB && !pre ? KB_B_W : kb ? KB_W : KB_WC });
       const g = chatGl;
       if (g && (attIn || attOut)) chatGlideAdd(att, g.amp);
       if (attOut) { const e0 = g && g.end; const done = () => { att.classList.remove("go"); att.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) att.hidden = true; }; if (g) g.end = () => { if (e0) e0(); done(); }; else done(); }
@@ -9895,7 +9895,7 @@ function chatBuild() {
   // etwa 35 ms, wenn die App das Feld selbst loslässt (Wischen nach unten).
   chatKbAway = how => { // die Tastatur geht: Leiste (und ggf. Fach) fahren mit ihr nach unten. how: "sys" (✓), "tap" (Tipp daneben/＋), sonst die App selbst
     const c = chatOv.firstElementChild;
-    if (!chatGlideOk || chatOv.hidden || !c.classList.contains("kbd") || !fullH || (chatKbPre && chatKbPre.close)) return false;
+    if (!chatGlideOk || chatKbB || chatOv.hidden || !c.classList.contains("kbd") || !fullH || (chatKbPre && chatKbPre.close)) return false;
     // V597: Erst melden, dann umrechnen. Dass das Feld losgelassen ist, schickt die Seite dem iPhone erst, wenn die laufende Aufgabe fertig ist – vorher
     // fährt die Tastatur nicht los. Bisher rechnete die App in genau dieser Aufgabe den Chat um (chatFit: je nach Zahl der Zeilen verschieden lang), und
     // die Tastatur fuhr mal 22, mal 30, mal 38 ms nach dem Loslassen los (Aufnahmen vom 24.12.: mal auf den Punkt, mal fuhr die Leiste 14 ms zu früh).
@@ -9922,7 +9922,7 @@ function chatBuild() {
     // V522: Test aus V520 (Leiste startet sofort, KB_TAP) zurückgenommen – in der Aufnahme fuhr die Leiste der Tastatur ~90 ms voraus, und das iPhone
     // zeichnete den Cursor (blaue Linie) während der Fahrt an falscher Stelle oben. Die Leiste wartet wieder auf den Start der Tastatur.
     chatRecD.o = { t0: performance.now(), t1: 0, gaps: 0, big: 0, per: 0, first: 0, late: 0, size: 0 }; // V597: Messzeile
-    chatKbPre = { h: fullH - kh.k, until: Date.now() + 700 }; chatFit(); chatKbWatch(); // V468: die Leiste wartet auf den Start der Tastatur
+    chatKbPre = { h: fullH - kh.k, until: Date.now() + 700 }; chatFit(); if (!chatKbB) chatKbWatch(); // V468: die Leiste wartet auf den Start der Tastatur (B: auf die Größenmeldung)
     setTimeout(() => { if (chatKbPre && !chatKbPre.close) { chatKbPre = null; chatFit(); } }, 720); // kam keine Tastatur (z. B. mit angeschlossener Tastatur): zurück
   };
   if (vv) { vv.addEventListener("resize", chatFit); vv.addEventListener("scroll", chatFit); vv.addEventListener("resize", chatGifFit); vv.addEventListener("scroll", chatGifFit); }
@@ -10025,6 +10025,14 @@ var kbP = (t, w) => { if (t <= 0) return 0; if (t >= KB_MS) return 1; const x = 
 function kbFrames(dy) { const L = []; for (let t = 0; t < KB_MS; t += 8) L.push({ offset: t / KB_MS, transform: "translate3d(0," + (dy * (1 - kbP(t))).toFixed(2) + "px,0)" }); L.push({ offset: 1, transform: "translate3d(0,0,0)" }); return L; }
 var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
 var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
+// V607: Der Chat geht mit der Tastatur jetzt so um wie die andere Web-App aus der Aufnahme vom 25.12. (23:26) – Nico fand sie deutlich flüssiger und
+// wollte nur noch diese Art. Dort hängt nichts an der Tastatur: Beim Öffnen rutschen Leiste und Nachrichten in einem eigenen, festen Zug hoch
+// (beginnt ~50 ms nach der Tastatur, fertig nach ~150 ms, das Feld kommt hinter der Tastatur hervor), beim Schließen bleibt alles stehen und
+// springt in einem Schritt an seinen Platz, sobald das iPhone die neue Größe meldet. Kein Vorausberechnen, kein Nachstellen unterwegs – also
+// auch nichts, was gegen die Tastatur ruckeln kann.
+// Das Mitfahren Bild für Bild (V456–V605: chatKbWatch, chatKbAway, Messzeile) steht noch im Code, ist aber abgeschaltet (chatKbB = true) –
+// falls es doch wieder gebraucht wird, genügt chatKbB = false.
+var chatKbB = true, KB_B_LAG = 30, KB_B_W = 45;
 // V468: Takt der Tastatur – gemessen mit einem Messmodus (Aufnahme vom 13.12., 17:27), Bild für Bild an die Kurve angepasst:
 // - Tipp ins Feld: Das iPhone baut erst die Tastatur auf und zeichnet so lange nichts (die Seite bekommt keine Bilder: Pausen von 0,1–0,2 s, beim ersten Mal
 //   auch zwei hintereinander). Die Tastatur fuhr jedes Mal 4–7 ms nach dem ersten Bild nach der (letzten) Pause los: 117 ms bzw. 203 ms nach dem Tipp.
