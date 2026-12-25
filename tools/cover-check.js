@@ -80,11 +80,12 @@ async function api(u, body) {
     if (k) await wait(2500 * k);
     try {
       const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
-      const r = await fetch(u, body ? { method: "POST", signal: ac.signal, headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) } : { signal: ac.signal, headers: { accept: "application/json" } });
+      const r = await fetch(u, body ? { method: "POST", signal: ac.signal, headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) } : { signal: ac.signal, headers: { accept: "application/vnd.api+json, application/json", "user-agent": "anime-bestenliste-cover-check (github.com/nlaupp02/anime-bestenliste)" } });
       clearTimeout(t);
       if (r.status === 200) return await r.json();
+      console.log(`  Abfrage ${new URL(u).host}: Status ${r.status}`);
       if (r.status === 404) return null;
-    } catch (e) {}
+    } catch (e) { console.log(`  Abfrage ${new URL(u).host}: ${e && e.name === "AbortError" ? "Zeit abgelaufen" : "Netz"}`); }
   }
   return null;
 }
@@ -106,6 +107,17 @@ async function suggest(k) {
       if (!u) continue;
       const r = await get(u); out.push({ quelle: "MyAnimeList " + f, titel: j.data.title || "", mal: malId, u, w: r.w || 0, h: r.h || 0 }); await wait(300);
     }
+  }
+  // Kitsu (dritte Quelle, große Plakate): Suche nach dem Namen; nur Treffer, deren Name passt
+  const names = [q, ...(ms[0] && ms[0].title ? [ms[0].title.english, ms[0].title.romaji] : [])].filter(Boolean), norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  await wait(400);
+  const kj = await api("https://kitsu.io/api/edge/anime?page[limit]=5&filter[text]=" + encodeURIComponent(names[names.length - 1] || q));
+  for (const a of (kj && kj.data) || []) {
+    const at = a.attributes || {}, all = [at.canonicalTitle, ...Object.values(at.titles || {}), ...(at.abbreviatedTitles || [])].map(norm);
+    if (!names.some(n => all.includes(norm(n)))) continue;
+    const pi = at.posterImage || {};
+    for (const f of ["medium", "large", "original"]) { const u = pi[f]; if (!u) continue; const r = await get(u); out.push({ quelle: "Kitsu " + f, titel: at.canonicalTitle || "", kitsu: a.id, u, w: r.w || 0, h: r.h || 0 }); await wait(200); }
+    break;
   }
   return out;
 }
