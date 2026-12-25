@@ -2808,7 +2808,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V604</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V605</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9877,7 +9877,9 @@ function chatBuild() {
     if (attOut) att.style.bottom = -att.offsetHeight + "px";
     if (glide) {
       // Ohne Vorwarnung (nur die Größenmeldung des iPhones): Die Tastatur ist schon ein Stück unterwegs (gemessen ~21 ms), die Leiste holt das auf.
-      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { prev: pv, tk: pre ? tkPre : now - (kb ? KB_VV_IN : KB_VV_OUT), wait, w: kb ? KB_W : KB_WC });
+      // V605: Schließen aus der App heraus – der Takt beginnt jetzt, am Ende der Umrechnung (einmal; spätere Aufrufe behalten ihn)
+      if (pre && chatKbPre && chatKbPre.close && chatKbPre.lead != null) { chatKbPre.tk = performance.now() + chatKbPre.lead; chatKbPre.lead = null; }
+      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { prev: pv, tk: pre ? (wait ? tkPre : chatKbPre.tk) : now - (kb ? KB_VV_IN : KB_VV_OUT), wait, w: kb ? KB_W : KB_WC });
       const g = chatGl;
       if (g && (attIn || attOut)) chatGlideAdd(att, g.amp);
       if (attOut) { const e0 = g && g.end; const done = () => { att.classList.remove("go"); att.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) att.hidden = true; }; if (g) g.end = () => { if (e0) e0(); done(); }; else done(); }
@@ -9893,13 +9895,15 @@ function chatBuild() {
     // fährt die Tastatur nicht los. Bisher rechnete die App in genau dieser Aufgabe den Chat um (chatFit: je nach Zahl der Zeilen verschieden lang), und
     // die Tastatur fuhr mal 22, mal 30, mal 38 ms nach dem Loslassen los (Aufnahmen vom 24.12.: mal auf den Punkt, mal fuhr die Leiste 14 ms zu früh).
     // Jetzt endet die Aufgabe sofort, umgerechnet wird gleich danach – der Takt (tk) zählt weiter ab dem Loslassen.
-    const t0 = performance.now(), r = { a: 0, e: 0, c: 0, f: 0 }, kind = how === "sys" ? 2 : how === "tap" ? 1 : 3;
-    chatKbPre = { h: fullH, until: Date.now() + 700, close: true, tk: t0 + (how === "sys" ? KB_SYS : how === "tap" ? KB_TAPOUT : KB_OWN) };
-    setTimeout(() => {
-      if (!chatKbPre || !chatKbPre.close) return;
-      if (document.activeElement === $("#chatIn")) { chatKbPre = null; return; } // gleich wieder im Feld: die Tastatur bleibt
-      const t1 = performance.now(); chatFit(); r.a = t1 - t0; r.e = performance.now() - t1;
-    }, 0);
+    // V605 (Aufnahme vom 25.12., 23:28, Bild für Bild): Das war falsch herum. Die Fahrt der Leiste kam so erst 1–2 Bilder NACH dem Start der
+    // Tastatur auf den Bildschirm (sie entsteht in einer späteren Aufgabe, und bis das iPhone sie zeigt, vergeht noch ein Bild): Die Tastatur war
+    // schon bis zu 68 Punkte weg, dann sprang die Leiste ~100 Punkte hinterher – genau das Ruckeln beim Schließen. Der Takt selbst stimmte
+    // (Kurve der Leiste im Mittel 1 ms hinter der Tastatur, ±4). Deshalb wieder wie bis V596 im selben Schritt umrechnen – die Fahrt ist dann
+    // vor der Tastatur beim iPhone –, aber der Takt zählt erst ab dem Ende der Umrechnung (lead, siehe chatFit): Die Tastatur fährt erst los,
+    // wenn diese Aufgabe fertig ist, wie lange die Umrechnung dauert (je nach Zahl der Zeilen), verschiebt also nichts mehr.
+    const t0 = performance.now(), r = { a: 0, e: 0, c: 0, f: 0 }, kind = how === "sys" ? 2 : how === "tap" ? 1 : 3, lead = how === "sys" ? KB_SYS : how === "tap" ? KB_TAPOUT : KB_OWN;
+    chatKbPre = { h: fullH, until: Date.now() + 700, close: true, tk: t0 + lead, lead };
+    chatFit(); r.e = performance.now() - t0;
     requestAnimationFrame(ts => { r.c = ts - t0; requestAnimationFrame(t2 => { r.f = t2 - ts; }); });
     setTimeout(() => chatRecShow(kind, [r.a * 4, Math.max(0, chatRecD.vc - t0) * 2, Math.max(0, r.c) * 8, document.querySelectorAll("#chatMs .ch-m").length / 2, r.e * 4, r.f * 8]), 460); // Messzeile
     setTimeout(() => { if (chatKbPre && chatKbPre.close) { chatKbPre = null; chatFit(); } }, 720); // kam keine Meldung: so lassen, wie es wirklich ist
@@ -10042,22 +10046,30 @@ var KB_CAP0 = .14, KB_P2 = 21, chatKbSeen = false;
 // V597: Messzeile für die Bildschirmaufnahme. Bild für Bild messbar ist nur, was zu sehen ist – wann die Seite was gemeldet bekam, steht in keiner
 // Aufnahme. Nach jeder Fahrt der Tastatur zeigt die App deshalb 3 s lang 13 × 4 graue Kästchen (je 2 Punkte, zusammen 26 × 8) ganz oben links
 // in der Ecke: Am iPhone liegen sie unter der runden Bildschirmecke (Radius 55 Punkte: bei x = 26 reicht sie 8,3 Punkte tief), in der Aufnahme
-// sind sie zu sehen. Auslesen: python3 tools/messzeile.py bild.png. Aufbau, spaltenweise von oben nach unten: 2 Bit Art (0 = auf,
+// sind sie zu sehen (seit V605 unten links, siehe chatRecShow). Auslesen: python3 tools/messzeile.py bild.png. Aufbau, spaltenweise von oben nach unten: 2 Bit Art (0 = auf,
 // 1 = Tipp daneben, 2 = ✓, 3 = App), 1 Bit Marke (immer hell), dann 6 Werte mit je 8 Bit (höchstes zuerst).
 // Zu: Umrechnung begann nach … (×4 ms) · Größenmeldung nach … (×2) · nächstes Bild nach … (×8) · Zeilen (÷2) · Dauer der Umrechnung (×4) · Bildabstand (×8)
 // Auf: Ende der Pause nach … (÷2 ms) · Größenmeldung danach … (+64, ×2) · Pausen + 16 erstes Mal + 32 späte Pause + 64 Start über die Größe ·
 //      Zeilen (÷2) · Länge der Pause (÷2) · Bildabstand danach (×8)
 var chatRecD = { vo: 0, vc: 0, o: null }, chatRecT = 0;
 try { if (window.visualViewport) visualViewport.addEventListener("resize", () => { const t = performance.now(); if (visualViewport.height < screen.height - 250) { chatKbSeen = true; chatRecD.vo = t; } else chatRecD.vc = t; }); } catch (e) {}
+// V605: Oben war sie in der Aufnahme nicht zu lesen – den Streifen unter der Uhr zeichnet das iPhone unscharf. Jetzt unten links (dieselbe Ecke,
+// gespiegelt). Dort liegt bei offener Tastatur die Tastatur: Die Werte vom Öffnen werden deshalb gemerkt und nach dem nächsten Schließen gezeigt –
+// erst 1,5 s die Werte vom Schließen, dann 1,5 s die vom Öffnen davor. Auslesen: python3 tools/messzeile.py bild.png
+function chatRecDraw(kind, v) {
+  let el = document.getElementById("chatRec");
+  if (!el) { el = document.createElement("div"); el.id = "chatRec"; el.setAttribute("aria-hidden", "true"); el.style.cssText = "position:fixed;left:0;top:" + (Math.max(screen.height, innerHeight) - 8) + "px;width:26px;height:8px;z-index:2147483000;pointer-events:none;overflow:hidden"; document.body.appendChild(el); }
+  const bits = [kind >> 1 & 1, kind & 1, 1];
+  v.forEach(x => { x = Math.max(0, Math.min(255, Math.round(x) || 0)); for (let i = 7; i >= 0; i--) bits.push(x >> i & 1); });
+  el.innerHTML = bits.map((b, i) => '<i style="position:absolute;left:' + (i >> 2) * 2 + 'px;top:' + (i & 3) * 2 + 'px;width:2px;height:2px;background:' + (b ? "#787878" : "#2b2b2b") + '"></i>').join("");
+}
 function chatRecShow(kind, v) {
   try {
     if (!chatGlideOk || !chatOv || chatOv.hidden) return;
-    let el = document.getElementById("chatRec");
-    if (!el) { el = document.createElement("div"); el.id = "chatRec"; el.setAttribute("aria-hidden", "true"); el.style.cssText = "position:fixed;left:0;top:0;width:26px;height:8px;z-index:2147483000;pointer-events:none;overflow:hidden"; document.body.appendChild(el); }
-    const bits = [kind >> 1 & 1, kind & 1, 1];
-    v.forEach(x => { x = Math.max(0, Math.min(255, Math.round(x) || 0)); for (let i = 7; i >= 0; i--) bits.push(x >> i & 1); });
-    el.innerHTML = bits.map((b, i) => '<i style="position:absolute;left:' + (i >> 2) * 2 + 'px;top:' + (i & 3) * 2 + 'px;width:2px;height:2px;background:' + (b ? "#787878" : "#2b2b2b") + '"></i>').join("");
-    clearTimeout(chatRecT); chatRecT = setTimeout(() => { el.innerHTML = ""; }, 3000);
+    if (kind === 0) { chatRecD.open = v; return; } // Öffnen: merken (unten liegt jetzt die Tastatur)
+    const clear = () => { const el = document.getElementById("chatRec"); if (el) el.innerHTML = ""; };
+    chatRecDraw(kind, v); clearTimeout(chatRecT);
+    chatRecT = setTimeout(() => { const o = chatRecD.open; chatRecD.open = null; if (!o) { clear(); return; } try { chatRecDraw(0, o); } catch (e) {} chatRecT = setTimeout(clear, 1500); }, 1500);
   } catch (e) {}
 }
 function chatRecOpen(ts, gap, gaps, first, late, size) { // Tastatur kommt: Werte sammeln, 470 ms nach dem Start zeigen (dann steht alles)
