@@ -2588,6 +2588,8 @@ html:not(.app) #shelfOv.pk { padding-bottom: 40px; }
 .tr-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(232, 234, 243, .22); background: rgba(255, 255, 255, .08); color: var(--ink); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tr-x svg { width: 18px; height: 18px; } .tr-x:active { opacity: .7; }
 .tr-act.foot { margin-top: 0; justify-content: flex-start; }
+.tr-act.foot .btn.seen { border-radius: 0 6px 6px 0; } /* V606: der Haken schließt die Gruppe rechts ab (war hier eckig – die Rundung galt nur in der Karte) … */
+.tr-act.foot:has(.btn.bell) .btn.seen { border-radius: 0; } /* … außer es folgt die Glocke (wie in der Karte) */
 /* V568: Teilen und Merken rechts als zusammenhängende Gruppe, wie in der Liste */
 .tr-end { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: rgba(8, 9, 16, .88); }
 .tr-end b { font-size: 16px; }
@@ -2808,7 +2810,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V605</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V606</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5681,10 +5683,12 @@ function trFill(key) {
     it.dub === "de" || it.dub === "teil" ? `<span class="${it.dub}">${DUB[it.dub]}</span>` : it.dub === "sub" ? "<span>Untertitel</span>" : ""].filter(Boolean).join("") : "";
   trActFill(it);
 }
+// V606: Glocke auch im Trailer-Fenster – wie in der Karte nur bei gesehenen Serien, rechts neben dem Haken (ohne eigene Kennung: die gehört der Karte)
+const trBell = it => { const on = bells.has(it.key); return `<button type="button" class="btn bell" data-id="${it.id}" data-act="bell" aria-pressed="${on}" aria-label="${on ? "Glocke an: Mitteilung bei Neuem zur nächsten Staffel" : "Glocke: Mitteilung bei Neuem zur nächsten Staffel"}">${on ? ICON.bellOn : ICON.bell}</button>`; };
 function trActFill(it) {
   const sv = it && saved.has(it.id), sn = it && seen.has(it.id);
   $("#trAct").innerHTML = it ? `${pfBtns(it)}<button type="button" class="btn shr" data-id="${it.id}" data-act="share" aria-label="Teilen">${ICON.share}</button>` +
-    (sn ? `<button type="button" class="btn seen" data-id="${it.id}" aria-pressed="true" disabled>${ICON.seen}<span class="bt">Gesehen</span></button>`
+    (sn ? `<button type="button" class="btn seen" data-id="${it.id}" aria-pressed="true" disabled>${ICON.seen}<span class="bt">Gesehen</span></button>` + (it.type === "S" ? trBell(it) : "")
         : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${sv}">${ICON.save}<span class="bt">${sv ? "Gemerkt" : "Merken"}</span></button>`) : "";
 }
 const trExt = yt => `<a class="tr-ext" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener"><span class="trp">${V_PLAY}</span><b>Trailer auf YouTube öffnen</b><small>Im Artifact lässt sich das Video nicht einbetten. In der echten App läuft es direkt hier.</small></a>`;
@@ -5735,6 +5739,7 @@ trOv.addEventListener("click", e => {
   const id = b.dataset.id, act = b.dataset.act;
   if (act === "watch") { pfOpen(id); return; }
   if (act === "share") { trClose(); tipOrShare(id); return; } // das Teilen-Fenster braucht den Platz, der Trailer geht dafür zu
+  if (act === "bell") { const k = trKey; Promise.resolve(bellTap(id)).then(() => { if (!trOv.hidden && trKey === k) { trActFill(items.find(x => x.key === k)); const nb = $("#trAct .btn.bell"); if (nb && nb.getAttribute("aria-pressed") === "true") nb.classList.add("ring"); } }); return; } // V606
   if (act === "save") { const on = !saved.has(id); if (setMark(id, "save", on) === false) return;
     b.setAttribute("aria-pressed", String(on)); b.innerHTML = ICON.save + `<span class="bt">${on ? "Gemerkt" : "Merken"}</span>`; if (on) toast("Gemerkt"); }
 });
