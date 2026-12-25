@@ -21,6 +21,8 @@ const gone = []; { const a = s.indexOf("const GONE = ["), b = s.indexOf("\n];", 
 const GONE_COV = (() => { try { return grab("GONE_COV", /const GONE_COV = (\{.*?\});/s); } catch (e) { return {}; } })();
 const COV_PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
 const COVER0 = grab("COVER0", /const COVER0 = (\{.*?\});/s), COVER_URL = grab("COVER_URL", /const COVER_URL = (\{[\s\S]*?\n\});/), COVER_MAL = grab("COVER_MAL", /const COVER_MAL = (\{.*?\});/s);
+const ID_MAL = (() => { try { return grab("ID_MAL", /const ID_MAL = (\{.*?\});/s); } catch (e) { return {}; } })();
+const COVER_Q = (() => { try { return grab("COVER_Q", /const COVER_Q = (\{[\s\S]*?\n\});/); } catch (e) { return {}; } })();
 const coverOf = k => { const u = COVER_URL[k] || (COVER0[k] ? COV_PRE + COVER0[k] : "") || COVER_MAL[k]; return u && u.startsWith("https://") ? u : ""; };
 // wie bigOf in der App
 const bigOf = u => /\/cover\/medium\/[bn]x\d/.test(u) ? u.replace("/cover/medium/", "/cover/large/")
@@ -71,6 +73,42 @@ async function get(u) {
   }
   return last;
 }
+// Vorschläge: für Titel ohne Cover, mit totem oder zu kleinem Cover nach einem besseren suchen – bei AniList (über die MyAnimeList-Nummer oder
+// den Namen) und bei MyAnimeList (über Jikan). Jedes gefundene Bild wird geladen und gemessen. Eingetragen wird davon nichts von selbst.
+async function api(u, body) {
+  for (let k = 0; k < 3; k++) {
+    if (k) await wait(2500 * k);
+    try {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
+      const r = await fetch(u, body ? { method: "POST", signal: ac.signal, headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) } : { signal: ac.signal, headers: { accept: "application/json" } });
+      clearTimeout(t);
+      if (r.status === 200) return await r.json();
+      if (r.status === 404) return null;
+    } catch (e) {}
+  }
+  return null;
+}
+async function suggest(k) {
+  const out = [], mal = ID_MAL[k], q = COVER_Q[k] || k, F = "id idMal title{romaji english} coverImage{extraLarge large medium}";
+  const ani = await api("https://graphql.anilist.co", mal
+    ? { query: `query($m:Int){Media(idMal:$m,type:ANIME){${F}}}`, variables: { m: mal } }
+    : { query: `query($q:String){Page(perPage:3){media(search:$q,type:ANIME){${F}}}}`, variables: { q } });
+  const ms = ani && ani.data ? (ani.data.Media ? [ani.data.Media] : (ani.data.Page && ani.data.Page.media) || []) : [];
+  for (const m of ms) for (const f of ["medium", "large", "extraLarge"]) {
+    const u = m.coverImage && m.coverImage[f]; if (!u) continue;
+    const r = await get(u); out.push({ quelle: "AniList " + f, titel: (m.title && (m.title.english || m.title.romaji)) || "", anilist: m.id, mal: m.idMal || null, u, w: r.w || 0, h: r.h || 0 }); await wait(60);
+  }
+  const malId = mal || (ms[0] && ms[0].idMal);
+  if (malId) {
+    await wait(800);
+    const j = await api("https://api.jikan.moe/v4/anime/" + malId), im = j && j.data && j.data.images && j.data.images.jpg;
+    if (im) for (const [f, u] of [["normal", im.image_url], ["groß", im.large_image_url]]) {
+      if (!u) continue;
+      const r = await get(u); out.push({ quelle: "MyAnimeList " + f, titel: j.data.title || "", mal: malId, u, w: r.w || 0, h: r.h || 0 }); await wait(300);
+    }
+  }
+  return out;
+}
 (async () => {
   const jobs = [], res = {};
   titles.forEach(k => { const u = coverOf(k), b = u && bigOf(u); res[k] = { u, b }; if (u) jobs.push([k, "n", u]); if (b) jobs.push([k, "g", b]); });
@@ -95,6 +133,8 @@ async function get(u) {
     if (!(r.b && !okG) && best.w >= 300 && ar <= 0.8 && ar >= 0.55) out.ok++;
   }
   for (const k of gone) { const r = gres[k], n = r.rn || {}; if (!r.u) out.weg.push({ k, was: "kein Cover eingetragen" }); else if (!(n.st === 200 && n.w)) out.weg.push({ k, u: r.u, was: n.why || "Status " + n.st }); }
+  out.vorschlag = {};
+  for (const k of [...out.fehlt, ...out.tot.map(x => x.k), ...out.klein.map(x => x.k)].slice(0, 30)) { try { out.vorschlag[k] = await suggest(k); } catch (e) { out.vorschlag[k] = []; } }
   fs.writeFileSync(path.join(ROOT, "cover-check.json"), JSON.stringify(out, null, 1) + "\n");
   console.log(`Cover: ${out.titel} Titel, ${out.bilder} Bilder geladen – in Ordnung ${out.ok} · fehlt ${out.fehlt.length} · tot ${out.tot.length} · große Fassung fehlt ${out.gross.length} · klein ${out.klein.length} · Format ${out.form.length} · nicht mehr in der Liste: ${out.weg.length} von ${out.wegTitel} auffällig`);
   [["fehlt", out.fehlt.map(k => ({ k }))], ["tot", out.tot], ["gross", out.gross], ["klein", out.klein], ["form", out.form], ["weg", out.weg]].forEach(([n, L]) => L.slice(0, 40).forEach(x => console.log(`  ${n}: ${x.k}${x.u ? " · " + x.u : ""}${x.was ? " · " + x.was : ""}${x.w ? ` · ${x.w}×${x.h}` : ""}`)));
