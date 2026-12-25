@@ -326,7 +326,7 @@ html.covers #list > .card .cbody > .frw .pf-stack { margin-left: 0; }
 .btn .bt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* V581: Glocke statt Lesezeichen bei gesehenen Serien. An: gefüllt in Gold. Mit Glocke zeigt „Gesehen“ auf dem Handy nur den Haken (wie bei
    ungesehenen Karten), damit die Knöpfe in eine Zeile passen; auf breiten Karten (iPad, PC) bleibt der Text. */
-.foot .btn.bell { width: 42px; padding: 0; justify-content: center; flex: none; }
+.foot .btn.bell { width: 42px; padding: 0; justify-content: center; flex: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .foot .btn.bell[hidden] { display: none; }
 .foot .btn.bell svg { width: 17px; height: 17px; }
 .foot .btn.bell.ring svg { animation: bellRing .75s ease-out; transform-origin: 50% 14%; }
@@ -2805,7 +2805,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V599</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V600</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5020,6 +5020,35 @@ async function bellTap(id) {
   bellNote(on, on ? bellToast(it) : "Keine Mitteilungen mehr zu dieser Serie.");
   bellSync();
 }
+// V600: Glocke gedrückt halten (sie muss an sein) – die letzte Meldung zu dieser Serie kommt noch einmal aufs Handy, und zwar nur auf dieses:
+// Das Gerät fragt den Dienst mit seiner eigenen Kennung, alle anderen mit Glocke bekommen nichts. Meldungen bleiben 4 Tage abrufbar (so lange
+// stehen sie in news.json). Der Tipp, der beim Loslassen folgt, schaltet die Glocke nicht aus.
+const BELL_AGAIN = { ok: "Die letzte Meldung kommt gleich noch einmal – nur auf dieses Handy.", none: "Zu dieser Serie gibt es gerade keine Meldung zum Wiederholen.", wait: "Gerade erst geschickt – bitte kurz warten.",
+  push: "Mitteilungen sind auf diesem Handy aus.", quota: "Für heute oft genug wiederholt.", err: "Das hat gerade nicht geklappt. Bitte später noch einmal." };
+async function bellAgain(id) {
+  const it = IT369.get(id); if (!it || !bells.has(it.key) || CHAT_REAL !== true) return;
+  const b = document.getElementById("bl-" + id); if (b) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
+  let r = "err"; try { r = await chatNet.watchAgain(it.key); } catch (e) {}
+  if (r === "off" || r === "gone") { try { await chatNet.watchSync(true); r = await chatNet.watchAgain(it.key); } catch (e) { r = "err"; } } // Dienst kannte die Glocke nicht: anmelden, einmal neu versuchen
+  bellNote(true, BELL_AGAIN[r] || BELL_AGAIN.err);
+}
+let bellHoldT = 0, bellSkip = 0; // bellSkip: 1 = gedrückt gehalten, Finger noch drauf · sonst Zeitpunkt des Loslassens
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest && e.target.closest('.btn.bell[aria-pressed="true"]'); if (!b || (e.pointerType === "mouse" && e.button !== 0)) return;
+  const x0 = e.clientX, y0 = e.clientY, id = b.dataset.id;
+  const end = () => { clearTimeout(bellHoldT); document.removeEventListener("pointerup", up, true); document.removeEventListener("pointercancel", up, true); document.removeEventListener("pointermove", mv, true); };
+  const up = () => { end(); if (bellSkip === 1) bellSkip = Date.now(); };
+  const mv = ev => { if (bellSkip !== 1 && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) end(); };
+  clearTimeout(bellHoldT); bellSkip = 0;
+  document.addEventListener("pointerup", up, true); document.addEventListener("pointercancel", up, true); document.addEventListener("pointermove", mv, true);
+  bellHoldT = setTimeout(() => { bellSkip = 1; bellAgain(id); }, 600);
+}, true);
+document.addEventListener("click", e => {
+  if (!bellSkip || !(e.target.closest && e.target.closest(".btn.bell"))) return;
+  const held = bellSkip === 1 || Date.now() - bellSkip < 600; bellSkip = 0;
+  if (held) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest(".btn.bell")) e.preventDefault(); }); // langes Drücken: kein Menü
 const bellMk = it => bells.has(it.key) ? `<i class="nw-bl" role="img" aria-label="Glocke an">${ICON.bellFill}</i>` : "";
 // V585: Hinweis zur Glocke oben als Banner (gleiche Stelle und Bewegung wie die Leiste bei neuen Nachrichten). Tippen oder nach oben wischen blendet ihn aus.
 var bellBanT = 0;
@@ -12425,6 +12454,21 @@ var chatNet = (() => {
       if (r.status === 200) { P.ws = sig; P.wt = Date.now(); saveP(); }
     } catch (e) {}
   }
+  // V600: Glocke gedrückt halten – die letzte Meldung zu diesem Titel kommt noch einmal, nur auf dieses Gerät (der Dienst schickt sie an die
+  // Kennung dieses Geräts, niemand sonst bekommt etwas). Ergebnis: "ok" | "push" (Mitteilungen sind hier aus) | "off" (Glocke beim Dienst nicht an)
+  // | "none" (zu dem Titel gibt es gerade keine Meldung) | "wait" (eben erst geschickt) | "quota" | "gone" | "err"
+  async function watchAgain(key) {
+    try {
+      if (pushState() !== "on") return "push";
+      await watchSync(); if (!P.id || !P.wt) return "off"; // erst sicherstellen, dass die Glocken dieses Geräts beim Dienst stehen
+      const r = await api("/w/" + P.id + "/again", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: String(key) }) });
+      if (r.status === 200) return "ok";
+      let j = null; try { j = await r.json(); } catch (e) {}
+      const err = j && typeof j.err === "string" ? j.err : "";
+      if (err === "off") { P.ws = ""; saveP(); } // der Dienst kennt die Glocke nicht (mehr): beim nächsten Mal neu anmelden
+      return ["off", "none", "wait", "quota", "gone"].includes(err) ? err : "err";
+    } catch (e) { return "err"; }
+  }
   async function pushOff() {
     if (P.id && P.wt) api("/w/" + P.id, { method: "DELETE" }).catch(() => {}); P.wt = 0; P.ws = ""; // V584: Glocken beim Dienst mit abmelden
     const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
@@ -12469,7 +12513,7 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, watchAgain, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
 })();
 // </chat-net>
 function chatDemoSetup() {

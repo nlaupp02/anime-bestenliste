@@ -21,6 +21,9 @@ const DAY_ROOMS = 60;                  // neue Räume je Internet-Anschluss und 
 const NEWS_URL = "https://raw.githubusercontent.com/nlaupp02/anime-bestenliste/main/news.json";
 const WATCH_EVERY = 60 * 60e3;          // so oft schaut der Dienst nach (nur solange irgendein Gerät eine Glocke an hat)
 const WATCH_MAX = 2000, WATCH_KEYS = 500, DAY_WATCH = 200; // Geräte insgesamt, Titel je Gerät, Anmeldungen je Internet-Anschluss und Tag
+// V600: „noch einmal schicken“ – ein Gerät holt sich die letzte Meldung zu einem Titel mit Glocke selbst noch einmal. Sie geht nur an dieses
+// Gerät (seine Kennung ist der Schlüssel), alle anderen bekommen nichts. Höchstens alle 20 Sekunden je Gerät und 30-mal je Anschluss und Tag.
+const AGAIN_WAIT = 20e3, DAY_AGAIN = 30;
 const DAY_BLOB = 2 * 1073741824;       // hochgeladene Bytes je Internet-Anschluss und Tag
 const R2_MAX = 60e9;                   // R2: bis 10 GB kostenlos, darüber ca. 0,015–0,0185 $ je GB und Monat. Bei 60 GB höchstens knapp 1 € im Monat (mit MwSt.) – danach in den eingebauten Speicher
 const R2_SUM = "~r2-gesamt";           // Zähler für alles, was in R2 liegt (kein gültiger Name für einen Anschluss, von außen nicht erreichbar)
@@ -128,6 +131,13 @@ async function route(req, env) {
     const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=w&n=1&max=" + DAY_WATCH);
     if (q.status !== 200) return json({ err: "quota" }, 429);
     return push.fetch("https://do/w?id=" + p[2], { method: "PUT", body });
+  }
+  if (p[1] === "w" && RE_ID.test(p[2] || "") && p[3] === "again" && !p[4] && M === "POST") { // V600
+    const body = await req.text(); if (body.length > 600) return json({ err: "too big" }, 413);
+    const ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
+    const q = await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=wa&n=1&max=" + DAY_AGAIN);
+    if (q.status !== 200) return json({ err: "quota" }, 429);
+    return env.PUSH.get(env.PUSH.idFromName("v1")).fetch("https://do/w-again?id=" + p[2], { method: "POST", body });
   }
   if (p[1] === "w-run" && env.PUSH_TEST && M === "POST") return env.PUSH.get(env.PUSH.idFromName("v1")).fetch("https://do/w-run", { method: "POST" }); // nur in den Tests
   // ---- Räume: ohne Anmeldung, die Raum-Nummer ist der Schlüssel zur Tür ----
@@ -586,6 +596,7 @@ export class Push {
     }
     if (u.pathname === "/w") return this.watchPut(req, u.searchParams.get("id") || "");
     if (u.pathname === "/w-run" && req.method === "POST") return json(await this.watchRun());
+    if (u.pathname === "/w-again" && req.method === "POST") return this.watchAgain(req, u.searchParams.get("id") || "");
     return json({ err: "not found" }, 404);
   }
   okEndpoint(ep) { return typeof ep === "string" && ep.length <= 800 && (PUSH_HOSTS.test(ep) || (!!this.env.PUSH_TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(ep))); }
@@ -633,6 +644,25 @@ export class Push {
     }
     await this.ctx.storage.put("w-done", done);
     return { devices: W.size, events: ev.length, sent };
+  }
+  // V600: die letzte Meldung zu einem Titel noch einmal – nur an das Gerät, das fragt. Antworten: off = an diesem Gerät ist bei dem Titel keine
+  // Glocke an, wait = eben erst geschickt, none = zu dem Titel steht gerade keine Meldung in news.json (sie bleiben dort 4 Tage), gone = das Gerät
+  // gibt es beim Mitteilungs-Dienst nicht mehr. An der Liste der erledigten Ereignisse (w-done) ändert das nichts.
+  async watchAgain(req, id) {
+    if (!/^[A-Za-z0-9_-]{16,32}$/.test(id)) return json({ err: "id" }, 400);
+    let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ err: "bad" }, 400); }
+    const key = b && typeof b.k === "string" && b.k.length >= 1 && b.k.length <= 160 ? b.k : "";
+    if (!key) return json({ err: "bad" }, 400);
+    const d = await this.ctx.storage.get("w:" + id);
+    if (!d || !Array.isArray(d.k) || !d.k.includes(key)) return json({ err: "off" }, 404);
+    const now = Date.now(); if (d.r && now - d.r < AGAIN_WAIT) return json({ err: "wait" }, 429);
+    let news; try { const r = await fetch(this.env.NEWS_URL || NEWS_URL, { headers: { accept: "application/json" } }); if (!r.ok) return json({ err: "net" }, 502); news = await r.json(); } catch (e) { return json({ err: "net" }, 502); }
+    const ev = (Array.isArray(news && news.e) ? news.e : []).filter(x => Array.isArray(x) && x.length >= 5 && x[1] === key && typeof x[4] === "string").sort((a, c) => (+c[0] || 0) - (+a[0] || 0))[0];
+    if (!ev) return json({ err: "none" }, 404);
+    const st = await this.send({ endpoint: d.ep, p256dh: d.p, auth: d.a }, JSON.stringify({ n: { k: key.slice(0, 160), t: key.slice(0, 80), b: ev[4].slice(0, 180) } }), "normal");
+    if (st === 404 || st === 410) { await this.ctx.storage.delete("w:" + id); return json({ err: "gone" }, 410); }
+    await this.ctx.storage.put("w:" + id, { ...d, r: now });
+    return st >= 200 && st < 300 ? json({ ok: true }) : json({ err: "send" }, 502);
   }
   async alarm() {
     let r = null; try { r = await this.watchRun(); } catch (e) {}

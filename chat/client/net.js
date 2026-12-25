@@ -482,6 +482,21 @@ var chatNet = (() => {
       if (r.status === 200) { P.ws = sig; P.wt = Date.now(); saveP(); }
     } catch (e) {}
   }
+  // V600: Glocke gedrückt halten – die letzte Meldung zu diesem Titel kommt noch einmal, nur auf dieses Gerät (der Dienst schickt sie an die
+  // Kennung dieses Geräts, niemand sonst bekommt etwas). Ergebnis: "ok" | "push" (Mitteilungen sind hier aus) | "off" (Glocke beim Dienst nicht an)
+  // | "none" (zu dem Titel gibt es gerade keine Meldung) | "wait" (eben erst geschickt) | "quota" | "gone" | "err"
+  async function watchAgain(key) {
+    try {
+      if (pushState() !== "on") return "push";
+      await watchSync(); if (!P.id || !P.wt) return "off"; // erst sicherstellen, dass die Glocken dieses Geräts beim Dienst stehen
+      const r = await api("/w/" + P.id + "/again", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: String(key) }) });
+      if (r.status === 200) return "ok";
+      let j = null; try { j = await r.json(); } catch (e) {}
+      const err = j && typeof j.err === "string" ? j.err : "";
+      if (err === "off") { P.ws = ""; saveP(); } // der Dienst kennt die Glocke nicht (mehr): beim nächsten Mal neu anmelden
+      return ["off", "none", "wait", "quota", "gone"].includes(err) ? err : "err";
+    } catch (e) { return "err"; }
+  }
   async function pushOff() {
     if (P.id && P.wt) api("/w/" + P.id, { method: "DELETE" }).catch(() => {}); P.wt = 0; P.ws = ""; // V584: Glocken beim Dienst mit abmelden
     const rooms = new Set(Object.keys(P.rooms || {})), id = P.id; pairs.forEach(p => rooms.add(p.room)); P.on = 0; P.rooms = {}; P.ep = ""; saveP();
@@ -526,5 +541,5 @@ var chatNet = (() => {
     try { const p = pairs.get(uid) || await pairOf(uid); if (!p) return null; const r = await api("/r/" + p.room + "/s"); if (r.status !== 200) return null; const j = await r.json(); return { b: Math.max(0, +j.b || 0), db: Math.max(0, +j.db || 0), max: Math.max(0, +j.max || 0) }; } catch (e) { return null; }
   }
 
-  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
+  return { boot, stop, wake, sleep, touch, send, ev, read, typing, pull, gate, num, ready, pinSetup, pinRestore, pinChange, fresh, pushState, pushOn, pushOff, pushRooms, watchSync, watchAgain, gifOk, gifFind, gifFile, check, peerOk, usage, progress, get state() { return state; } };
 })();

@@ -1,6 +1,8 @@
 // V584: Glocke von Anfang bis Ende (echte App, echter Dienst in miniflare, echter verschlüsselter Versand).
 // Tippen auf die Glocke → Hinweis „Glocke an“ ist oben als Banner zu sehen (auch im offenen Fenster aus dem Profil) → Gerät ist beim Dienst angemeldet →
 // ein neues Ereignis in news.json kommt als Mitteilung an. Glocke aus → Hinweis „Glocke aus“, Gerät abgemeldet, keine Mitteilung mehr.
+// V600: Glocke gedrückt halten → die letzte Meldung kommt noch einmal, nur auf dieses Gerät (ein zweites Gerät mit derselben Glocke bekommt nichts),
+// die Glocke bleibt dabei an.
 // Aufruf: node chat/test/app-glocke.js   (Playwright: Pfad in PLAYWRIGHT, sonst /opt/npm-tools/node_modules/playwright)
 const crypto = require("crypto"), http = require("http"), fs = require("fs"), path = require("path");
 const REPO = path.resolve(__dirname, "../.."); process.chdir(path.join(REPO, "chat")); // miniflare startet nur aus dem chat-Ordner sauber
@@ -12,7 +14,7 @@ const TITLE = "Smoking Behind the Supermarket with You", ID = "smoking-behind-th
 let fails = 0; const ok = (c, t) => { console.log((c ? "  ✓ " : "  ✗ ") + t); if (!c) fails++; };
 const hk = async (ikm, salt, info, n) => new Uint8Array(await S.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, await S.importKey("raw", ikm, "HKDF", false, ["deriveBits"]), n * 8));
 (async () => {
-  const ua = await S.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]), uaPub = Buffer.from(await S.exportKey("raw", ua.publicKey)), auth = crypto.randomBytes(16), got = [];
+  const ua = await S.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]), uaPub = Buffer.from(await S.exportKey("raw", ua.publicKey)), auth = crypto.randomBytes(16), got = [], gotU = [];
   const openPush = async body => { const salt = body.subarray(0, 16), as = body.subarray(21, 86), ct = body.subarray(86);
     const secret = new Uint8Array(await S.deriveBits({ name: "ECDH", public: await S.importKey("raw", as, { name: "ECDH", namedCurve: "P-256" }, false, []) }, ua.privateKey, 256));
     const ikm = await hk(secret, auth, Buffer.concat([te.encode("WebPush: info\0"), uaPub, as]), 32), cek = await hk(ikm, salt, te.encode("Content-Encoding: aes128gcm\0"), 16), nonce = await hk(ikm, salt, te.encode("Content-Encoding: nonce\0"), 12);
@@ -20,7 +22,7 @@ const hk = async (ikm, salt, info, n) => new Uint8Array(await S.deriveBits({ nam
   let news = { t: 0, w: {}, m: {}, e: [] };
   const pushSrv = http.createServer((q, r) => {
     if (q.url === "/news.json") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify(news)); }
-    const c = []; q.on("data", d => c.push(d)); q.on("end", () => { got.push(Buffer.concat(c)); r.writeHead(201); r.end(); });
+    const c = []; q.on("data", d => c.push(d)); q.on("end", () => { got.push(Buffer.concat(c)); gotU.push(q.url); r.writeHead(201); r.end(); });
   }).listen(PUSHP, "127.0.0.1");
   const mf = new Miniflare({ modules: true, scriptPath: REPO + "/chat/worker/worker.js", compatibilityDate: "2025-09-01", host: "127.0.0.1", port: 8796,
     durableObjects: { ROOM: { className: "Room", useSQLite: true }, USER: { className: "User", useSQLite: true }, QUOTA: { className: "Quota", useSQLite: true }, FILES: { className: "Files", useSQLite: true }, PUSH: { className: "Push", useSQLite: true } },
@@ -58,6 +60,25 @@ const hk = async (ikm, salt, info, n) => new Uint8Array(await S.deriveBits({ nam
     const m = got.length ? await openPush(got[got.length - 1]) : null;
     ok(!!m && m.n && m.n.t === TITLE && /angekündigt/.test(m.n.b), "Mitteilung kommt verschlüsselt an: " + JSON.stringify(m));
     r = await run(); ok(r.sent === 0, "Dasselbe Ereignis kommt nur einmal");
+    // 2b) V600: Glocke gedrückt halten → dieselbe Meldung noch einmal, nur an dieses Gerät
+    const pr = await fetch(SRV + "/v1/w/anderesGeraet00001", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: `http://127.0.0.1:${PUSHP}/freund`, p256dh: b64u(uaPub), auth: b64u(auth), keys: [TITLE] }) });
+    ok(pr.status === 200, "zweites Gerät (Freund) hat dieselbe Glocke an");
+    await p.waitForTimeout(5200); // Hinweis „Glocke an“ vom Einschalten ist wieder weg
+    const cdp = await ctx.newCDPSession(p);
+    const hold = async ms => { const b = await p.locator(`#bl-${ID}`).first().boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await p.waitForTimeout(ms); await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); };
+    const n0 = got.length; await hold(900);
+    ok(await W(() => { const t = document.getElementById("bellBan"); return !!t && !t.hidden && /noch einmal/.test(t.textContent); }, null, 6000), "gedrückt gehalten: Hinweis „… kommt gleich noch einmal – nur auf dieses Handy“");
+    await p.waitForTimeout(400);
+    ok(got.length === n0 + 1 && gotU[gotU.length - 1] === "/nico", "genau eine Mitteilung, an dieses Gerät (" + gotU.slice(n0).join(", ") + ")");
+    const m2 = got.length > n0 ? await openPush(got[got.length - 1]) : null;
+    ok(!!m2 && m2.n && m2.n.t === TITLE && m2.n.b === "Neue Staffel angekündigt – startet voraussichtlich 2027", "es ist dieselbe Meldung: " + JSON.stringify(m2));
+    ok(!gotU.includes("/freund"), "der Freund mit derselben Glocke bekommt nichts");
+    ok(await p.evaluate(id => document.getElementById("bl-" + id).getAttribute("aria-pressed") === "true" && JSON.parse(localStorage.getItem("cr-top100-bell") || "[]").length === 1, ID), "die Glocke ist danach noch an");
+    r = await run(); ok(r.sent === 0, "für alle anderen bleibt die Meldung erledigt " + JSON.stringify(r));
+    await hold(900); ok(await W(() => { const t = document.getElementById("bellBan"); return !!t && !t.hidden && /kurz warten/.test(t.textContent); }, null, 6000), "gleich noch einmal gedrückt: „Gerade erst geschickt – bitte kurz warten.“");
+    ok(got.length === n0 + 1, "dabei kommt keine zweite Mitteilung");
+    await fetch(SRV + "/v1/w/anderesGeraet00001", { method: "DELETE" });
     // 3) Glocke aus → Hinweis „Glocke aus“, Gerät abgemeldet
     await p.waitForTimeout(5200);
     await p.locator(`#bl-${ID}`).first().tap(); await p.waitForTimeout(300);
