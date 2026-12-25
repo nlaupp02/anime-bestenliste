@@ -1,5 +1,5 @@
 {
- "t": 1798195212,
+ "t": 1798224174,
  "serien": 655,
  "auto": [
   {
@@ -28,6 +28,12 @@
   },
   {
    "k": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+   "alt": "12 Folgen, läuft gerade",
+   "neu": "12 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
+   "k": "Firefly Wedding",
    "alt": "12 Folgen, läuft gerade",
    "neu": "12 Folgen",
    "grund": "Staffel ist zu Ende"
@@ -125,6 +131,11 @@
    "text": "2 Staffeln, Staffel 2 läuft gerade",
    "neu": "2 Staffeln · 27 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Tokyo Revengers",
+   "text": "24 Folgen",
+   "grund": "Staffel bei AniList beendet (13 Folgen)"
   }
  ]
 }
