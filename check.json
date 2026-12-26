@@ -1,5 +1,5 @@
 {
- "t": 1798279595,
+ "t": 1798302540,
  "serien": 655,
  "auto": [
   {
@@ -98,6 +98,11 @@
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "Black Clover",
+   "text": "über 170 Folgen, läuft wieder",
+   "grund": "Staffel bei AniList beendet (13 Folgen)"
   },
   {
    "k": "Chitose Is in the Ramune Bottle",
