@@ -2810,7 +2810,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V610</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V611</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -9843,21 +9843,28 @@ function chatBuild() {
     // close: Das Feld ist losgelassen, die Tastatur geht gleich (chatKbGone) – bis das iPhone das meldet, gilt schon die volle Höhe
     if (chatKbPre) { const open = fullH - vh > 120; if ((chatKbPre.close ? !open : open) || Date.now() > chatKbPre.until) chatKbPre = null; else { vh = chatKbPre.h; pre = true; } }
     const now = performance.now(), wait = pre && !chatKbPre.close; // wartet auf die Größenmeldung des iPhones (real)
+    // V611: Die Tastatur geht (Feld losgelassen, chatKbGone): Leiste und Nachrichten fahren in einem festen Zug mit ihr runter. down gilt auch, solange
+    // diese Fahrt läuft – ändert sich dabei noch etwas (Meldung des iPhones mit etwas anderer Höhe), geht es von der Stelle weiter statt zu springen.
+    const down = (pre && !!chatKbPre.close) || (!(fullH - vh > 120) && !!chatGl && chatGl.amp < 0);
     const c = chatOv.firstElementChild, h = Math.round(vh), t = Math.round((vv ? vv.offsetTop : 0) - chatOv.getBoundingClientRect().top);
     // Tastatur kommt, und das iPhone hat die Seite dabei nicht verschoben (oben gleich geblieben): Leiste und Nachrichten rutschen an den neuen Platz.
-    // Dafür vorher merken, wo sie stehen (eine laufende Fahrt zählt mit) – nachher geht es von dort los. Geht die Tastatur, springt alles in einem Schritt.
+    // Dafür vorher merken, wo sie stehen (eine laufende Fahrt zählt mit) – nachher geht es von dort los. Geht die Tastatur, fahren sie seit V611 mit ihr
+    // runter (down); nur wenn das Loslassen des Felds nicht vorher gemeldet wurde (keine Vorwarnung), springt alles in einem Schritt.
     // Ändert sich während einer Fahrt noch etwas (zweite Meldung des iPhones), geht es von der Stelle weiter, an der gerade alles steht.
     const kb = fullH - vh > 120, sig = h + "|" + t, same = sig === fitSig && !!c.style.height;
     if (kb && !pre && chatGlideOk) { const k = Math.round(fullH - vh), o = load(KEY_KBH, null); if (!o || o.w !== innerWidth || Math.abs(o.k - k) > 1) store(KEY_KBH, { w: innerWidth, k }); } // Höhe der Tastatur merken (für den Start beim nächsten Tipp ins Feld)
     // Die Größenmeldung ist da (das iPhone schickt sie ~21 ms nach dem Start der Tastatur): Jetzt rutschen Leiste und Nachrichten in einem festen Zug hoch
     const real = () => { if (kb && !pre && chatGl && chatGl.wait) chatGlideRetime(performance.now() + KB_LAG); };
-    const glide = !same && chatGlideOk && kb && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
+    const glide = !same && chatGlideOk && (kb || down) && (kb !== c.classList.contains("kbd") || !!chatGl) && !!c.style.height && Math.abs(t - (parseFloat(c.style.top) || 0)) <= 2 && Date.now() - chatVisAt > 800 && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out");
     const gIn = c.querySelector(".ch-in"), gMs = c.querySelector(".ch-ms"), att = $("#chatAtt");
     let gLast = null, y0 = 0, a0 = 0, gap0 = 0;
     // Stand vorher: Platz plus das Stück, das eine laufende Fahrt noch fehlt (aus ihrem Takt berechnet), dann die Fahrt anhalten
     const oIn = chatGlideOff(gIn), oMs = chatGlideOff(gMs), pv = glide ? chatGlideSnap(now) : null;
     if (!same) chatGlideStop();
-    if (glide) { gLast = gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top + oIn; a0 = gLast ? gLast.getBoundingClientRect().bottom + oMs : 0; }
+    // V611: Leerer Chat – der Hinweis steht mittig in der Liste, er wandert also nur den halben Weg. Gemessen wird deshalb seine Mitte (vorher sein
+    // unterer Rand: er fuhr beim Öffnen fast aus dem Bild und sprang am Ende zurück), und die Liste wird für die Fahrt nicht verlängert (flat).
+    const gNone = gMs.querySelector(":scope > .ch-none"), gAt = el => { const r = el.getBoundingClientRect(); return gNone ? (r.top + r.bottom) / 2 : r.bottom; };
+    if (glide) { gLast = gNone || gMs.lastElementChild; y0 = gIn.getBoundingClientRect().top + oIn; a0 = gLast ? gAt(gLast) + oMs : 0; }
     const near0 = chatNear(); gap0 = gMs.scrollHeight - gMs.scrollTop - gMs.clientHeight; // V456: weiter oben gelesen? Dann bleibt die Stelle stehen, statt nach unten zu springen
     if (kb !== c.classList.contains("kbd")) chatKbAt = Date.now(); // V594: solange nichts nachladen (siehe chatKbBusy)
     c.classList.toggle("kbd", kb);
@@ -9873,7 +9880,7 @@ function chatBuild() {
     if (attOut) att.style.bottom = -att.offsetHeight + "px";
     if (glide) {
       // Mit Vorwarnung (Tipp ins Feld) wartet die Fahrt auf die Größenmeldung; ohne (Höhe der Tastatur noch nicht bekannt) geht es gleich los
-      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gLast.getBoundingClientRect().bottom : 0, { prev: pv, tk: wait ? now + 1000 : now + KB_LAG, wait, w: KB_W });
+      chatGlide(gIn, gMs, y0 - gIn.getBoundingClientRect().top, gLast ? a0 - gAt(gLast) : 0, { prev: pv, tk: wait ? now + 1000 : now + (kb ? KB_LAG : KB_OUT), wait, w: KB_W, flat: !!gNone });
       const g = chatGl;
       if (g && (attIn || attOut)) chatGlideAdd(att, g.amp);
       if (attOut) { const e0 = g && g.end; const done = () => { att.classList.remove("go"); att.style.bottom = ""; if (!chatAttPend && !c.classList.contains("att")) att.hidden = true; }; if (g) g.end = () => { if (e0) e0(); done(); }; else done(); }
@@ -9888,8 +9895,9 @@ function chatBuild() {
     chatKbPre = { h: fullH - kh.k, until: Date.now() + 700 }; chatFit();
     setTimeout(() => { if (chatKbPre && !chatKbPre.close) { chatKbPre = null; chatFit(); } }, 720); // kam keine Tastatur (z. B. mit angeschlossener Tastatur): zurück
   };
-  // V610: Die Tastatur geht gleich (Feld losgelassen): Der Chat springt sofort an seinen Platz ohne Tastatur – noch bevor sie sich bewegt. Vorher
+  // V610: Die Tastatur geht gleich (Feld losgelassen): Der Chat bekommt sofort seine Größe ohne Tastatur – noch bevor sie sich bewegt. Vorher
   // geschah das erst mit der Größenmeldung des iPhones, 50–65 ms nach dem Start: Leiste und Nachrichten hingen solange über einer wachsenden Lücke.
+  // V611: Statt dabei zu springen, fahren Leiste und Nachrichten von ihrem alten Platz mit der Tastatur runter (chatFit: down).
   chatKbGone = () => {
     const c = chatOv.firstElementChild;
     if (!chatGlideOk || chatOv.hidden || !fullH || chatKbPre || !c.classList.contains("kbd") || chatOv.classList.contains("sl") || chatOv.classList.contains("out")) return;
@@ -9999,8 +10007,14 @@ var I_CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6
 // Größenmeldung (KB_LAG 0): Die Leiste liegt dadurch immer ein Stück hinter der Tastatur (anfangs verdeckt, am Ende 2–5 Punkte) und kommt unter
 // ihr hervor an ihren Platz – nie mehr vor ihr. Weiter ein einziger Zug, nichts wird unterwegs nachgestellt.
 // Beim Schließen blieb alles 3 Bilder stehen, während die Tastatur schon ~100 Punkte weg war (die Größenmeldung kam 50–65 ms nach dem Start), und
-// sprang dann. Jetzt springt es schon beim Loslassen des Felds (chatKbGone), bevor sich die Tastatur bewegt – sie gibt den fertigen Stand frei.
-var KB_W = 24.2, KB_MS = 400, KB_LAG = 0, KB_ATT = 33;
+// sprang dann. Seit V610 bekommt der Chat seine Größe schon beim Loslassen des Felds (chatKbGone), bevor sich die Tastatur bewegt.
+// V611 (Aufnahme vom 26.12., 10:22, V610): Dieser Wechsel war in allen drei Durchgängen im selben Bild zu sehen, in dem die Tastatur losfuhr (sie
+// war da 1–16 Punkte weit, also 3–13 ms unterwegs) – das Loslassen des Felds ist damit ein verlässlicher Startschuss. Deshalb springt jetzt nichts
+// mehr: Leiste und Nachrichten fahren in einem festen Zug mit der Tastatur runter, auf ihrer Kurve (KB_W – beim Schließen in der Aufnahme auf
+// 0–5 Punkte bestätigt, Weg der Tastatur 385, der Leiste 362), Beginn KB_OUT vor dem Loslassen (ein Viertelbild Vorsprung: die Tastatur war beim
+// ersten Bild im Schnitt schon so weit). Die Tastatur ist etwas schneller als die Leiste (23 Punkte mehr Weg) und verdeckt deren unteren Rand,
+// bis beide unten ankommen – es entsteht keine Lücke. Beim Öffnen bleibt alles wie in V610.
+var KB_W = 24.2, KB_MS = 400, KB_LAG = 0, KB_OUT = -5, KB_ATT = 33;
 var kbP = (t, w) => { if (t <= 0) return 0; if (t >= KB_MS) return 1; const x = (w || KB_W) * t / 1000; return 1 - (1 + x) * Math.exp(-x); };
 var chatGlideOk = document.documentElement.classList.contains("standalone") && typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
 var chatVisAt = 0, chatGl = null, chatKbPre = null, KEY_KBH = "cr-top100-kbh";
@@ -10060,6 +10074,7 @@ function chatGlideOff(el) { const g = chatGl; if (!g) return 0; const x = g.an.f
 function chatGlideSnap(now) { const g = chatGl; return g ? { tk: g.tk, wait: g.wait, q: chatGlideQ(g, now), amp: g.amp, w: g.w } : null; }
 // dyIn / dyMs: so weit standen Leiste und Nachrichten vorher tiefer (+) oder höher (–) als jetzt.
 // o.tk: Takt der neuen Fahrt; o.wait: Takt noch unbekannt; o.prev: die eben angehaltene Fahrt – in dieselbe Richtung geht es in ihrem Takt ohne Ruck weiter.
+// o.flat: die Liste nicht verlängern (leerer Chat). dyIn / dyMs negativ: die Tastatur geht, alles fährt nach unten (V611).
 function chatGlide(inEl, ms, dyIn, dyMs, o) {
   o = o || {};
   if (Math.abs(dyIn) < 2 && Math.abs(dyMs) < 2) return;
@@ -10069,7 +10084,7 @@ function chatGlide(inEl, ms, dyIn, dyMs, o) {
   chatGl = g; inEl.parentElement.classList.add("gl");
   if (Math.abs(dyMs) >= 2) {
     // Tastatur kommt: Die Liste wird für die Fahrt oben um das Stück verlängert, das sie hochfährt – so bleiben die oberen Nachrichten zu sehen, bis sie unter dem Kopf verschwinden
-    if (dyMs > 0) { const ext = Math.round(dyMs * k), st = ms.scrollTop; ms.style.marginTop = -ext + "px"; ms.scrollTop = st - ext; g.end = () => { const s2 = ms.scrollTop; ms.style.marginTop = ""; ms.scrollTop = s2 + ext; }; } // oben länger, Inhalt bleibt stehen
+    if (dyMs > 0 && !o.flat) { const ext = Math.round(dyMs * k), st = ms.scrollTop; ms.style.marginTop = -ext + "px"; ms.scrollTop = st - ext; g.end = () => { const s2 = ms.scrollTop; ms.style.marginTop = ""; ms.scrollTop = s2 + ext; }; } // oben länger, Inhalt bleibt stehen
     chatGlideAdd(ms, dyMs * k);
   }
   if (Math.abs(dyIn) >= 2) chatGlideAdd(inEl, dyIn * k);
