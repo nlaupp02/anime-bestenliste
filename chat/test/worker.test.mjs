@@ -262,3 +262,49 @@ test("V523: Hochladen nur mit Pass – den gibt es nur angemeldet und mit mindes
   // vor dem Stichtag (Übergang) geht es noch ohne Pass
   assert.equal((await call(`/v1/r/${room()}/b/${id()}`, { method: "PUT", body: data, headers: { "content-length": String(data.length) } })).status, 200);
 });
+
+test("V614: Kreis – mit OWNER_UID bekommt nur der Betreiber und wer mit ihm befreundet ist einen Pass, Text geht für alle weiter", async () => {
+  // nico = Betreiber · lara ist mit nico befreundet · lucas nur mit lara (Freund eines Freundes) · fremd hat niemanden · wackel: Firebase antwortet nicht
+  const lists = { lara: ["nico", "lucas"], lucas: ["lara"], fremd: [], wackel: null, zwei: ["x", "nina"] };
+  const mk = async extra => { const m = new Miniflare(opts(true, { PASS_FROM: "0", FB_LISTS_JSON: JSON.stringify(lists), FB_FRIENDS_JSON: JSON.stringify({ nico: 1, lara: 2, lucas: 1, fremd: 0 }), ...extra })); await m.ready; return m; };
+  const mfK = await mk({ OWNER_UID: "nico" });
+  try {
+    const c = (p, o = {}) => mfK.dispatchFetch("http://chat.test" + p, o);
+    const pass = async uid => { const r = await c("/v1/pass", { method: "POST", headers: auth(uid) }); return { status: r.status, j: await r.json() }; };
+    const put = (r, i, d, ps) => c(`/v1/r/${r}/b/${i}`, { method: "PUT", body: d, headers: { "content-length": String(d.length), ...(ps ? { "x-pass": ps } : {}) } });
+    const R = room(), data = crypto.randomBytes(3000);
+    // der Betreiber selbst und sein Freund: Pass, Hochladen klappt
+    const pn = await pass("nico"); assert.equal(pn.status, 200); assert.match(pn.j.pass, /^\d{10}\.[A-Za-z0-9_-]{43}$/);
+    const pl = await pass("lara"); assert.equal(pl.status, 200);
+    assert.equal((await put(R, id(), data, pn.j.pass)).status, 200); assert.equal((await put(R, id(), data, pl.j.pass)).status, 200);
+    // Freund eines Freundes (hat Freunde, aber nicht den Betreiber), Konto ohne Freunde, unbekanntes Konto: kein Pass
+    for (const uid of ["lucas", "fremd", "unbekannt", "zwei"]) { const x = await pass(uid); assert.equal(x.status, 403, uid); assert.deepEqual(x.j, { err: "friend" }); }
+    // ohne Pass wird nichts gespeichert
+    assert.equal((await put(R, id(), data)).status, 401);
+    // Firebase antwortet nicht: 503 (die App versucht es später wieder), kein Pass aus Versehen
+    const pw = await pass("wackel"); assert.equal(pw.status, 503); assert.deepEqual(pw.j, { err: "check" });
+    // ohne Anmeldung oder mit falscher Unterschrift: wie bisher 401
+    assert.equal((await c("/v1/pass", { method: "POST" })).status, 401);
+    assert.equal((await c("/v1/pass", { method: "POST", headers: { authorization: "Bearer " + token("nico", {}, other.privateKey) } })).status, 401);
+    // Text braucht weiter keinen Pass – auch für Konten außerhalb des Kreises (Räume kennen keine Konten)
+    const r = await c(`/v1/r/${R}/m`, { method: "POST", body: crypto.randomBytes(256) }); assert.equal(r.status, 200);
+    // Zahlen zum Prüfen: zeigen nur, dass der Kreis an ist – nie die Kennung
+    const st = await (await c("/v1/pass")).json(); assert.equal(st.kreis, true); assert.equal(st.need, true); assert.ok(!JSON.stringify(st).includes("nico"));
+    assert.ok(st.last24h.ok >= 2 && st.last24h.friend >= 4 && st.last24h.check >= 1, JSON.stringify(st));
+  } finally { await mfK.dispose(); }
+  // mehrere Betreiber mit Komma (und Leerzeichen): jeder zählt; ungültige Einträge werden übergangen
+  const mf2 = await mk({ OWNER_UID: " nico , nina,,bö se " });
+  try {
+    const pass = async uid => (await mf2.dispatchFetch("http://chat.test/v1/pass", { method: "POST", headers: auth(uid) })).status;
+    assert.equal(await pass("nina"), 200); assert.equal(await pass("zwei"), 200); assert.equal(await pass("lara"), 200); assert.equal(await pass("lucas"), 403);
+  } finally { await mf2.dispose(); }
+  // ohne die Einstellung (oder leer): Regel wie bisher – mindestens ein Freund reicht
+  for (const extra of [{}, { OWNER_UID: "" }, { OWNER_UID: " , " }]) {
+    const mf0 = await mk(extra);
+    try {
+      const pass = async uid => (await mf0.dispatchFetch("http://chat.test/v1/pass", { method: "POST", headers: auth(uid) })).status;
+      assert.equal(await pass("lucas"), 200); assert.equal(await pass("fremd"), 403);
+      assert.equal((await (await mf0.dispatchFetch("http://chat.test/v1/pass")).json()).kreis, false);
+    } finally { await mf0.dispose(); }
+  }
+});

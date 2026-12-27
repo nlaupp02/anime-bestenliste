@@ -298,11 +298,19 @@ var chatNet = (() => {
   const progress = k => progM.has(k) ? progM.get(k) : null;
   // Hochladen mit Fortschritt (fetch kann den Upload-Fortschritt nicht melden)
   // V523: Hochladen geht nur mit einem Pass vom Dienst (nur für angemeldete Konten mit Freunden; im Pass steht kein Konto). Er gilt 12 Stunden und bleibt nur im Speicher.
-  let passV = null;
+  // V614: Der Dienst gibt den Pass nur noch dem Kreis des Betreibers (er selbst und seine Freunde). Sagt er ausdrücklich Nein (403 „friend“),
+  // merkt sich passNo das – dann wird das Foto nicht endlos neu versucht (das hielte auch alle Textnachrichten dahinter auf), sondern klar abgelehnt.
+  const PASS_NO_TEXT = "Fotos, Videos und Dateien gehen nur für Freunde von Nico.";
+  let passV = null, passNo = false;
   const passGet = async fresh => {
     if (!fresh && passV && passV.exp - 600 > Date.now() / 1000) return passV.p;
-    passV = null;
-    try { const r = await authed("/pass", "POST"); if (r.status !== 200) return ""; const j = await r.json(), exp = +String(j.pass || "").split(".")[0] || 0; if (exp) passV = { p: j.pass, exp }; } catch (e) {}
+    passV = null; passNo = false;
+    try {
+      const r = await authed("/pass", "POST");
+      if (r.status === 403) { let j = null; try { j = await r.json(); } catch (e) {} if (j && j.err === "friend") passNo = true; return ""; }
+      if (r.status !== 200) return "";
+      const j = await r.json(), exp = +String(j.pass || "").split(".")[0] || 0; if (exp) passV = { p: j.pass, exp };
+    } catch (e) {}
     return passV ? passV.p : "";
   };
   const putProg = (path, data, onp, pass) => new Promise((res, rej) => {
@@ -313,10 +321,12 @@ var chatNet = (() => {
   });
   async function uploads(p, m) { // Fotos und Dateien zuerst verschlüsselt hochladen
     const L = []; (m.im || []).forEach(x => { if (x.rk && !x.up) L.push([x, "k", "rk", "up"]); if (x.p && x.rp && !x.upp) L.push([x, "p", "rp", "upp"]); }); if (m.f && m.f.rk && !m.f.up) L.push([m.f, "k", "rk", "up"]);
+    if (!L.length) return ""; // V614: nur Text – dafür braucht es keinen Pass (sonst fragte jede Textnachricht eines Kontos ohne Pass beim Dienst nach)
     const B = []; for (const [o, kf] of L) { const blob = await chatBlobs.get(o[kf]); if (!blob) return "bad"; B.push(blob); }
     const tot = B.reduce((a, b) => a + b.size, 0), big = tot > PROG_MIN && typeof XMLHttpRequest === "function"; let done = 0;
-    if (big) prog(m.k, 0);
     let pass = await passGet();
+    if (!pass && passNo) return "lock"; // V614: Konto gehört nicht zum Kreis – gar nicht erst hochladen
+    if (big) prog(m.k, 0);
     try {
       for (let i = 0; i < L.length; i++) {
         const [o, kf, rf, flag] = L[i], blob = B[i], path = "/r/" + p.room + "/b/" + o[kf];
@@ -324,7 +334,7 @@ var chatNet = (() => {
         try {
           const put = () => big ? putProg(path, data, f => prog(m.k, (done + f * blob.size) / tot), pass) : api(path, { method: "PUT", body: data, headers: pass ? { "x-pass": pass } : {} });
           let r = await put();
-          if (r.status === 401) { pass = await passGet(true); if (pass) r = await put(); } // Pass abgelaufen oder Dienst neu: einmal neu holen
+          if (r.status === 401) { pass = await passGet(true); if (pass) r = await put(); else if (passNo) return "lock"; } // Pass abgelaufen oder Dienst neu: einmal neu holen · V614: kein Pass, weil das Konto nicht zum Kreis gehört
           if (r.status === 200 || r.status === 409) o[flag] = 1; else if (r.status === 413 || r.status === 507 || r.status === 400) return "bad"; else return "net";
         } catch (e) { return "net"; }
         done += blob.size; if (big) prog(m.k, done / tot);
@@ -354,6 +364,10 @@ var chatNet = (() => {
         if (it.m) {
           m = c.m.find(x => x.k === it.m); if (!m || m.del || !m.q) { drop(); continue; }
           const up = await uploads(p, m); if (up === "net") { fail = true; break; } if (up === "bad") { bad(m); continue; }
+          if (up === "lock") { // V614: Medien nur für den Kreis des Betreibers. Die Nachricht verschwindet wieder (sonst stünde sie für immer mit der Uhr da), ein Hinweis sagt warum – Text dahinter geht sofort weiter
+            drop(); const i = c.m.indexOf(m); if (i >= 0) { chatDrop(m); c.m.splice(i, 1); segOf(it.u).full = true; }
+            toast(PASS_NO_TEXT, null, 7000); touch(it.u); if (isOpen(it.u)) chatRender(); continue;
+          }
           e = evOf(m, p);
         }
         let pk; try { pk = await E2E.seal(p, e); } catch (x) { bad(m); continue; }

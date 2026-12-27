@@ -7,6 +7,8 @@
 //    die mit der PIN gesicherte Schlüssel-Kopie (mit Sperre nach 10 falschen Versuchen) und den „Pass“ fürs Hochladen.
 //  - Fotos, Videos und Dateien hochladen geht nur mit einem Pass (V523). Den bekommt nur, wer in der App angemeldet ist
 //    und dort mindestens einen Freund hat. Im Pass steht kein Konto, nur bis wann er gilt – so weiß der Dienst beim Hochladen nicht, wer es ist.
+//  - V614: Ist bei Cloudflare die geheime Einstellung OWNER_UID gesetzt, bekommt den Pass nur noch der Betreiber selbst und wer mit ihm
+//    befreundet ist (Speicherplatz nur für den eigenen Kreis). Text geht weiter für alle.
 // Es wird nichts mitgeschrieben (keine Logs).
 
 const VER = 1;
@@ -87,6 +89,27 @@ async function hasFriend(env, uid, tok) {
     if (!r.ok) return r.status === 403 || r.status === 404 ? false : null;
     const j = await r.json(); return Array.isArray(j.documents) && j.documents.length > 0;
   } catch (e) { return null; }
+}
+// V614: Kreis. OWNER_UID ist die Konto-Kennung des Betreibers (mehrere mit Komma). Sie steht bewusst nicht im Repo, sondern nur als
+// geheime Einstellung bei Cloudflare – wer sie nicht kennt, kann sich die Freundschaft nicht selbst eintragen. Ohne die Einstellung gilt
+// die Regel wie bisher (mindestens ein Freund), es geht also nichts kaputt, solange sie fehlt.
+const owners = env => String(env.OWNER_UID || "").split(",").map(s => s.trim()).filter(s => RE_UID.test(s)).slice(0, 4);
+// Darf das Konto hochladen? true / false, null = Firebase hat nicht geantwortet.
+// Gefragt wird wieder mit der Anmeldung des Nutzers selbst: Steht der Betreiber in seiner eigenen Freundesliste?
+async function inCircle(env, uid, tok) {
+  const own = owners(env);
+  if (!own.length) return hasFriend(env, uid, tok);
+  if (own.includes(uid)) return true;
+  if (env.FB_LISTS_JSON) { const l = JSON.parse(env.FB_LISTS_JSON)[uid]; return l === null ? null : own.some(o => (l || []).includes(o)); } // nur für die Tests (null = Firebase antwortet nicht)
+  let unknown = false;
+  for (const o of own) {
+    try {
+      const r = await fetch("https://firestore.googleapis.com/v1/projects/" + env.FB_PROJECT + "/databases/(default)/documents/friends/" + encodeURIComponent(uid) + "/list/" + encodeURIComponent(o) + "?mask.fieldPaths=at", { headers: { authorization: "Bearer " + tok } });
+      if (r.ok) return true;
+      if (r.status !== 403 && r.status !== 404) unknown = true;
+    } catch (e) { unknown = true; }
+  }
+  return unknown ? null : false;
 }
 // Geheimer Schlüssel für die Pässe: wird einmal zufällig erzeugt und bleibt im Speicher des Dienstes (nie nach außen)
 let passKey = null;
@@ -215,15 +238,15 @@ async function route(req, env) {
     return json({ err: "not found" }, 404);
   }
   // ---- ab hier nur mit Firebase-Anmeldung ----
-  if (p[1] === "pass") { // V523: Pass fürs Hochladen – nur für angemeldete Konten mit mindestens einem Freund
+  if (p[1] === "pass") { // V523: Pass fürs Hochladen – nur für angemeldete Konten mit mindestens einem Freund (V614: mit OWNER_UID nur für den Kreis des Betreibers)
     // Zum Prüfen: wie oft gab es in den letzten 24 Stunden einen Pass und warum nicht (nur Zahlen, nichts über Personen)
     const stat = env.QUOTA.get(env.QUOTA.idFromName("~pass-stat")), tally = k => stat.fetch("https://do/use?k=" + k + "&n=1&max=1000000").catch(() => {});
-    if (M === "GET") return json({ need: passNeeded(env), from: new Date(env.PASS_FROM != null ? +env.PASS_FROM : PASS_FROM).toISOString().slice(0, 10), last24h: await (await stat.fetch("https://do/all")).json() });
+    if (M === "GET") return json({ need: passNeeded(env), kreis: owners(env).length > 0, from: new Date(env.PASS_FROM != null ? +env.PASS_FROM : PASS_FROM).toISOString().slice(0, 10), last24h: await (await stat.fetch("https://do/all")).json() });
     if (M !== "POST") return json({ err: "method" }, 405);
     const uid = await fbUser(req, env); if (!uid) { await tally("auth"); return json({ err: "auth" }, 401); }
     const ip = await sha((req.headers.get("cf-connecting-ip") || "local") + "|" + day());
     if ((await env.QUOTA.get(env.QUOTA.idFromName(ip)).fetch("https://do/use?k=pass&n=1&max=" + DAY_PASS)).status !== 200) { await tally("quota"); return json({ err: "quota" }, 429); }
-    const f = await hasFriend(env, uid, (req.headers.get("authorization") || "").slice(7));
+    const f = await inCircle(env, uid, (req.headers.get("authorization") || "").slice(7));
     if (f === null) { await tally("check"); return json({ err: "check" }, 503); }
     if (!f) { await tally("friend"); return json({ err: "friend" }, 403); }
     await tally("ok");
