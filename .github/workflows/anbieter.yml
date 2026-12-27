@@ -1,0 +1,32 @@
+# Katalog-Abfrage – läuft nur auf Anfrage (Claude startet sie, wenn Nico neue Anbieter prüfen lassen möchte), ohne KI.
+# tools/anbieter.js fragt JustWatch Deutschland nach dem Anime-Angebot von Disney+ und ADN und schreibt es nach anbieter.json.
+# An der App ändert das nichts: Claude sieht das Ergebnis durch, bevor Titel in die Liste kommen.
+name: Anbieter prüfen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: anbieter
+  cancel-in-progress: false
+jobs:
+  anbieter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kataloge holen
+        run: node tools/anbieter.js
+      - name: Speichern
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add anbieter.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Anbieter-Katalog: Stand $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
