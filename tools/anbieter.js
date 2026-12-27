@@ -29,13 +29,17 @@ async function gql(query, variables, quiet) {
 
 (async () => {
   // 1. Anbieter in Deutschland: Kürzel von Disney+ und ADN heraussuchen (ohne die Zusatzkanäle bei Amazon)
-  let pk = await gql(`query($c: Country!) { packages(country: $c, platform: WEB) { packageId clearName shortName technicalName } }`, { c: "DE" });
+  // mit Zusatzkanälen fragen (sonst fehlen bei JustWatch manche Anbieter in der Liste), sonst ohne
+  let pk = await gql(`query($c: Country!) { packages(country: $c, platform: WEB, includeAddons: true) { packageId clearName shortName technicalName } }`, { c: "DE" }, true);
+  if (!pk.data || !pk.data.packages) pk = await gql(`query($c: Country!) { packages(country: $c, platform: WEB) { packageId clearName shortName technicalName } }`, { c: "DE" });
   if (!pk.data || !pk.data.packages) pk = await gql(`query($c: Country!) { packages(country: $c, platform: WEB) { packageId clearName shortName } }`, { c: "DE" });
   const all = (pk.data && pk.data.packages) || [];
   const pick = re => all.filter(p => re.test(p.clearName || "") && !/channel|kanal/i.test(p.clearName || ""));
-  const P = { dp: pick(/^disney\s*(plus|\+)$/i), adn: pick(/animation digital network|^adn$/i) };
+  const P = { dp: pick(/^disney\s*(plus|\+)$/i), adn: pick(/anim\w* digital network|^adn$/i) };
+  // Steht ADN nicht in der Anbieterliste, das Kürzel probieren, unter dem JustWatch ADN führt
+  if (!P.adn.length) P.adn = [{ packageId: 0, clearName: "ADN (Kürzel direkt)", shortName: "adn" }];
   console.log("Anbieter gesamt:", all.length, "· Disney+:", JSON.stringify(P.dp), "· ADN:", JSON.stringify(P.adn));
-  console.log("Anime-nahe Anbieter:", all.filter(p => /anime|adn|animation|crunchyroll|aniverse|akiba|disney|netflix|prime video$/i.test(p.clearName || "")).map(p => p.clearName + "=" + p.shortName).join(" | "));
+  console.log("Anime-nahe Anbieter:", all.filter(p => /anim|adn|crunchyroll|aniverse|akiba|disney|netflix|prime video$/i.test(p.clearName || "")).map(p => p.clearName + "=" + p.shortName).join(" | "));
 
   // 2. Welche Zusatzfelder kennt die Schnittstelle? Einzeln probieren, damit ein unbekanntes Feld nicht die ganze Abfrage kippt.
   const probe = async (where, field) => {
@@ -82,7 +86,7 @@ async function gql(query, variables, quiet) {
   // Disney+: nur Animation aus Japan (sonst käme der ganze Disney-Katalog); zur Sicherheit zusätzlich alles, was JustWatch dort als Animation aus China oder Korea führt
   if (sn(P.dp).length) for (const land of ["JP", "CN", "KR"]) { const L = await list("Disney+ Animation " + land, { packages: sn(P.dp), genres: ["ani"], productionCountries: [land] }); L.map(slim).forEach(x => { if (!res.dp.some(y => y.id === x.id)) res.dp.push(x); }); }
   // ADN: der ganze Katalog (ADN zeigt fast nur Anime; französische Trickserien werden später über das Land aussortiert)
-  if (sn(P.adn).length) (await list("ADN", { packages: sn(P.adn) })).map(slim).forEach(x => res.adn.push(x));
+  if (sn(P.adn).length) (await list("ADN", { packages: sn(P.adn) })).map(slim).forEach(x => { if (x.angebote.some(a => /anim\w* digital network|^adn/i.test(a.p) || a.k === "adn")) res.adn.push(x); });
   res.fehler = errs.slice(0, 20);
   fs.writeFileSync(OUT, JSON.stringify(res));
   console.log("Disney+:", res.dp.length, "Titel · ADN:", res.adn.length, "Titel · Abfragen:", calls, "· Fehler:", errs.length);
