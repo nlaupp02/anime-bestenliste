@@ -1,5 +1,5 @@
 {
- "t": 1798349624,
+ "t": 1798366976,
  "liste": [
   {
    "k": "Black Clover",
@@ -20,10 +20,22 @@
    "grund": "Staffel am 26.12.2026 zu Ende gegangen"
   },
   {
+   "k": "Blue Box",
+   "w": 8,
+   "c": 8.2,
+   "grund": "Staffel am 27.12.2026 zu Ende gegangen"
+  },
+  {
    "k": "Tokyo Revengers",
    "w": 7.6,
    "c": 7.7,
    "grund": "Staffel am 26.12.2026 zu Ende gegangen"
+  },
+  {
+   "k": "Ace of the Diamond",
+   "w": 8,
+   "c": 8.1,
+   "grund": "Staffel am 27.12.2026 zu Ende gegangen"
   }
  ],
  "fehler": ""
