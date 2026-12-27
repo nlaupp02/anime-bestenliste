@@ -2810,7 +2810,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V612</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V613</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -10401,6 +10401,14 @@ function chatRender(bottom) {
   if (chatPf.ty && chatTyping === chatUid) want.push({ key: "typing", cls: "ch-m l ty", html: `<div class="ch-ty" aria-label="${esc(f.name)} schreibt"><i></i><i></i><i></i></div>` });
   if (!c.m.length) want.push({ key: "none", cls: "ch-none", html: `<div class="nc"><span class="av">${frFace(f)}</span><b>${esc(f.name)}</b><span>Schreib die erste Nachricht oder über ＋ einen Anime-Tipp.</span><em><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Ende-zu-Ende verschlüsselt</em></div>` });
   const have = new Map([...box.children].map(el => [el.dataset.k, el])), first = !box.childElementCount;
+  // V613: Kommt unten etwas dazu (gesendet, angekommen, „schreibt …“), gleiten die Zeilen an ihren neuen Platz, statt in einem Bild zu springen.
+  // Dafür vorher merken, wo die sichtbaren Zeilen stehen (chatPushRows macht nachher den Rest). Nur wenn man unten steht – nicht beim ersten
+  // Zeichnen, beim Nachladen älterer Zeilen oder während der Chat herein- oder hinausfährt.
+  let pOld = null;
+  if (chatPushOk && stick && !first && !chatNoIn && !chatSpBusy && !document.hidden && !chatOv.classList.contains("sl") && !chatOv.classList.contains("out")) {
+    const top = box.getBoundingClientRect().top - 240; pOld = new Map();
+    for (let e = box.lastElementChild; e && pOld.size < 48; e = e.previousElementSibling) { const r = e.getBoundingClientRect(); if (r.bottom < top) break; pOld.set(e, r.top); }
+  }
   let prev = null;
   want.forEach(w => {
     let el = have.get(w.key);
@@ -10422,6 +10430,22 @@ function chatRender(bottom) {
   if (!chatSpBusy) { chatSpSync(stick); if (chatSpN >= 0 || chatWin > CHAT_TRIM) { chatSpWait = Date.now() + 500; clearTimeout(chatOldT); chatOldT = setTimeout(chatSpRest, 510); } } // V588: Platzhalter abgleichen; eine halbe Sekunde später im Leerlauf Vorlauf holen
   if (stick) chatScroll();
   if (chatSpN >= 0 && !chatSpBusy) chatSpSt = box.scrollTop; // springt der Chat selbst (Senden, neue Nachricht), zählt das nicht als Hochrollen
+  if (pOld) chatPushRows(box, pOld);
+}
+// V613: Die Zeilen stehen schon an ihrem neuen Platz – jede gleitet von dort, wo sie eben noch zu sehen war, dorthin (wie in WhatsApp und iMessage:
+// der Verlauf rutscht weich hoch, die neue Blase kommt von unten nach). Jede Zeile für sich: So stimmt es auch, wenn mittendrin etwas wegfällt
+// (die Linie „Neue Nachricht“ beim Antworten, „schreibt …“), und es verträgt sich mit der Fahrt der Tastatur, die die ganze Liste bewegt.
+// Fertige Animationen des Browsers (nur transform), sie laufen neben der Seite her. Mehr als ein Bildschirm Weg: springen wie bisher.
+var chatPushOk = typeof Element !== "undefined" && typeof Element.prototype.animate === "function" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var CHAT_PUSH_MS = 260, CHAT_PUSH_EASE = "cubic-bezier(.2, .8, .2, 1)";
+function chatPushRows(box, old) {
+  let e0 = null; old.forEach((y, el) => { if (el.isConnected) e0 = el; }); if (!e0) return; // oberste gemerkte Zeile, die es noch gibt
+  const L = []; for (let e = e0; e; e = e.nextElementSibling) { if (e._pa) { try { e._pa.cancel(); } catch (x) {} e._pa = null; } L.push(e); } // laufende Schübe enden: ihr Stand steckt schon in „old“
+  const tops = L.map(e => e.getBoundingClientRect().top); let dyPrev = 0, max = 0;
+  const D = L.map((e, i) => { const o = old.get(e), dy = o == null ? dyPrev : o - tops[i]; dyPrev = dy; if (Math.abs(dy) > max) max = Math.abs(dy); return dy; }); // neue Zeile: kommt mit der darüber
+  if (max < 2 || max > box.clientHeight * .9) return;
+  L.forEach((e, i) => { const dy = D[i]; if (Math.abs(dy) < 1) return;
+    try { const a = e.animate([{ transform: "translate3d(0," + dy.toFixed(1) + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: CHAT_PUSH_MS, easing: CHAT_PUSH_EASE }); e._pa = a; a.onfinish = a.oncancel = () => { if (e._pa === a) e._pa = null; }; } catch (x) {} });
 }
 // V472: wie bei WhatsApp zeigt jede Nachricht ihre eigene Zeit und ihre Haken (davor, wie bei Signal: bei mehreren hintereinander nur die letzte).
 // V537: chatFoot ging dafür trotzdem noch bei jedem Zeichnen alle Zeilen und den ganzen Verlauf durch, ohne etwas zu ändern – entfernt.
