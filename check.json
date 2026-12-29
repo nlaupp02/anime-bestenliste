@@ -1,6 +1,6 @@
 {
- "t": 1798457906,
- "serien": 655,
+ "t": 1798504794,
+ "serien": 653,
  "auto": [
   {
    "k": "A Tale of the Secret Saint",
@@ -51,6 +51,12 @@
    "grund": "Staffel ist zu Ende"
   },
   {
+   "k": "PSYREN",
+   "alt": "13 Folgen, läuft gerade",
+   "neu": "10 Folgen",
+   "grund": "Staffel ist zu Ende"
+  },
+  {
    "k": "Please Excuse My Younger Brothers",
    "alt": "24 Folgen, läuft gerade",
    "neu": "24 Folgen",
@@ -60,12 +66,6 @@
    "k": "Ranma ½",
    "alt": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-   "alt": "13 Folgen, läuft gerade",
-   "neu": "13 Folgen",
    "grund": "Staffel ist zu Ende"
   },
   {
@@ -84,12 +84,6 @@
    "k": "The Ramparts of Ice",
    "alt": "2 Staffeln, Staffel 2 läuft gerade",
    "neu": "2 Staffeln · 27 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "The Vermilion Mask",
-   "alt": "läuft gerade",
-   "neu": "12 Folgen",
    "grund": "Staffel ist zu Ende"
   }
  ],
