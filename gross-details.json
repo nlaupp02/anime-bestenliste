@@ -1,58 +1,14 @@
 {
  "jw": {
-  "tm880822": {
-   "t": "Mobile Suit Gundam Hathaway",
-   "y": 2021,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81439253",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81439253",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm1523834": {
-   "t": "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe",
-   "y": 2026,
-   "offers": [
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/82854665",
-     "ton": [],
-     "ut": []
-    },
-    {
-     "pl": "nf",
-     "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/82854665",
-     "ton": [],
-     "ut": []
-    }
-   ]
-  },
-  "tm162897": {
-   "t": "The Garden of Sinners: Recalled Out Summer - Extra Chorus",
-   "y": 2013,
+  "ts20548": {
+   "t": "Monogatari",
+   "y": 2009,
    "offers": [
     {
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GY8D2GJJY",
+     "url": "https://www.crunchyroll.com/watch/GEVUW339P",
      "ton": [
       "ja"
      ],
@@ -62,7 +18,7 @@
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/GY8D2GJJY",
+     "url": "https://www.crunchyroll.com/watch/GEVUW339P",
      "ton": [
       "ja"
      ],
@@ -70,15 +26,167 @@
     }
    ]
   },
-  "ts317329": {
-   "t": "KAKEGURUI TWIN",
+  "tm1143933": {
+   "t": "Sword Art Online: The Movie - Progressive: Scherzo of Deep Night",
    "y": 2022,
    "offers": [
     {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GX9UQW99E",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "pt"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GX9UQW99E",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "pt"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts27994": {
+   "t": "Love, Chunibyo & Other Delusions",
+   "y": 2012,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GG1U2M5E0",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GG1U2M5E0",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts41846": {
+   "t": "Orange",
+   "y": 2016,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GRZJGGKZ6",
+     "ton": [
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "pt",
+      "ru"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GRZJGGKZ6",
+     "ton": [
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "pt",
+      "ru"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts75632": {
+   "t": "Cardcaptor Sakura: Clear Card Arc",
+   "y": 2018,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GK9U3JDG1",
+     "ton": [
+      "en",
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GK9U3JDG1",
+     "ton": [
+      "en",
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts75774": {
+   "t": "Our love has always been 10 centimeters apart.",
+   "y": 2017,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GY5V454KY",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GY5V454KY",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "tm1359974": {
+   "t": "Mobile Suit Gundam SEED FREEDOM",
+   "y": 2024,
+   "offers": [
+    {
      "pl": "nf",
      "m": "FLATRATE",
      "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81176966",
+     "url": "https://www.netflix.com/title/81747912",
      "ton": [],
      "ut": []
     },
@@ -86,21 +194,181 @@
      "pl": "nf",
      "m": "FLATRATE",
      "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81176966",
+     "url": "https://www.netflix.com/title/81747912",
      "ton": [],
      "ut": []
     }
    ]
   },
-  "tm182660": {
-   "t": "A Certain Magical Index: The Movie －The Miracle of Endymion",
+  "ts33977": {
+   "t": "Pretty Cure 5 Yes",
+   "y": 2007,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G4VUW00Q8",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G4VUW00Q8",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts21514": {
+   "t": "Tsubasa Chronicle",
+   "y": 2005,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GJWU2M7VX",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GJWU2M7VX",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts79782": {
+   "t": "To Love Ru: Darkness",
+   "y": 2012,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.cab713ed-8211-0b9a-e9f1-c02e9c6dd1b2",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.cab713ed-8211-0b9a-e9f1-c02e9c6dd1b2",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.cab713ed-8211-0b9a-e9f1-c02e9c6dd1b2",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.cab713ed-8211-0b9a-e9f1-c02e9c6dd1b2",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    }
+   ]
+  },
+  "ts35062": {
+   "t": "Hayate the Combat Butler!!",
+   "y": 2007,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GY19XMXZR",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GY19XMXZR",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts44217": {
+   "t": "Love Lab",
    "y": 2013,
    "offers": [
     {
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G609Z9X76",
+     "url": "https://www.crunchyroll.com/watch/G6097J4E6",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G6097J4E6",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts555282": {
+   "t": "Magical Explorer",
+   "y": 2026,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GE00389419JAJP",
      "ton": [
       "en",
       "ja"
@@ -111,7 +379,7 @@
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G609Z9X76",
+     "url": "https://www.crunchyroll.com/watch/GE00389419JAJP",
      "ton": [
       "en",
       "ja"
@@ -120,21 +388,39 @@
     }
    ]
   },
-  "tm376833": {
-   "t": "Psycho-Pass: Sinners of the System - Case.1 (Schuld und Sühne)",
+  "ts80084": {
+   "t": "Drachenflieger",
+   "y": 2018,
+   "offers": [
+    {
+     "pl": "nf",
+     "m": "FLATRATE",
+     "pk": "Netflix",
+     "url": "https://www.netflix.com/title/80241960",
+     "ton": [],
+     "ut": []
+    },
+    {
+     "pl": "nf",
+     "m": "FLATRATE",
+     "pk": "Netflix Standard with Ads",
+     "url": "https://www.netflix.com/title/80241960",
+     "ton": [],
+     "ut": []
+    }
+   ]
+  },
+  "tm449709": {
+   "t": "Trinity Seven: Heavens Library & Crimson Lord",
    "y": 2019,
    "offers": [
     {
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G9DUED9DN",
+     "url": "https://www.crunchyroll.com/watch/GREX4W8NY",
      "ton": [
-      "de",
-      "en",
-      "es",
-      "ja",
-      "pt"
+      "ja"
      ],
      "ut": []
     },
@@ -142,139 +428,1443 @@
      "pl": "cr",
      "m": "FLATRATE",
      "pk": "Crunchyroll",
-     "url": "https://www.crunchyroll.com/watch/G9DUED9DN",
+     "url": "https://www.crunchyroll.com/watch/GREX4W8NY",
      "ton": [
-      "de",
-      "en",
-      "es",
-      "ja",
-      "pt"
+      "ja"
      ],
      "ut": []
     }
    ]
   },
-  "tm1065041": {
-   "t": "The Seven Deadly Sins: Cursed by Light",
-   "y": 2021,
+  "ts328090": {
+   "t": "The Reincarnation of the Strongest Exorcist in Another World",
+   "y": 2023,
    "offers": [
     {
-     "pl": "nf",
+     "pl": "cr",
      "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81263946",
-     "ton": [],
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GK9U3KV04",
+     "ton": [
+      "en",
+      "fr",
+      "hi",
+      "ja"
+     ],
      "ut": []
     },
     {
-     "pl": "nf",
+     "pl": "cr",
      "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81263946",
-     "ton": [],
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GK9U3KV04",
+     "ton": [
+      "en",
+      "fr",
+      "hi",
+      "ja"
+     ],
      "ut": []
     }
    ]
   },
-  "tm1137051": {
-   "t": "Bubble",
-   "y": 2022,
+  "ts369770": {
+   "t": "The Most Heretical Last Boss Queen - From Villainess to Savior",
+   "y": 2023,
    "offers": [
     {
-     "pl": "nf",
+     "pl": "pv",
      "m": "FLATRATE",
-     "pk": "Netflix",
-     "url": "https://www.netflix.com/title/81345945",
-     "ton": [],
-     "ut": []
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dc283138-c0f0-4d93-b436-abd241f2e224",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
     },
     {
-     "pl": "nf",
+     "pl": "pv",
      "m": "FLATRATE",
-     "pk": "Netflix Standard with Ads",
-     "url": "https://www.netflix.com/title/81345945",
-     "ton": [],
-     "ut": []
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dc283138-c0f0-4d93-b436-abd241f2e224",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dc283138-c0f0-4d93-b436-abd241f2e224",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dc283138-c0f0-4d93-b436-abd241f2e224",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    }
+   ]
+  },
+  "ts15638": {
+   "t": "Elfen Lied",
+   "y": 2004,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.edcfddde-4a43-47e2-b543-412077671dcd",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.edcfddde-4a43-47e2-b543-412077671dcd",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.edcfddde-4a43-47e2-b543-412077671dcd",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.edcfddde-4a43-47e2-b543-412077671dcd",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    }
+   ]
+  },
+  "ts4594": {
+   "t": "Fate/Stay Night",
+   "y": 2006,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.597438e9-7d8c-413e-b45c-59fc06c9d801",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.597438e9-7d8c-413e-b45c-59fc06c9d801",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.597438e9-7d8c-413e-b45c-59fc06c9d801",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.597438e9-7d8c-413e-b45c-59fc06c9d801",
+     "ton": [
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
     }
    ]
   }
  },
  "al": {
-  "11743": {
-   "id": 11743,
-   "idMal": 11743,
+  "177": {
+   "id": 177,
+   "idMal": 177,
    "title": {
-    "romaji": "Toaru Majutsu no Index: Endymion no Kiseki",
-    "english": "A Certain Magical Index: The Miracle of Endymion",
-    "native": "劇場版 とある魔術の禁書目録 エンデュミオンの奇蹟"
+    "romaji": "Tsubasa Chronicle",
+    "english": "Tsubasa RESERVoir CHRoNiCLE",
+    "native": "ツバサ・クロニクル"
    },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 90,
+   "format": "TV",
+   "episodes": 26,
+   "duration": 25,
    "averageScore": 71,
    "genres": [
-    "Action",
-    "Music",
-    "Sci-Fi"
+    "Adventure",
+    "Fantasy",
+    "Romance"
    ],
    "status": "FINISHED",
    "startDate": {
-    "year": 2013,
-    "month": 2,
-    "day": 23
+    "year": 2005,
+    "month": 4,
+    "day": 9
    },
    "endDate": {
-    "year": 2013,
-    "month": 2
+    "year": 2005,
+    "month": 10
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx11743-w4fFSBTi2TtW.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11743-w4fFSBTi2TtW.jpg"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx177-tU0wjdXRw5u8.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177-tU0wjdXRw5u8.png"
    },
-   "trailer": null,
+   "trailer": {
+    "id": "FsgJYZeKk78",
+    "site": "youtube"
+   },
    "synonyms": [
-    "Gekijouban To Aru Majutsu no Kinsho Mokuroku",
-    "อินเด็กซ์ คัมภีร์คาถาต้องห้าม เดอะ มูฟวี่ ",
-    "Movie Cấm thư ma thuật Index",
-    "Daftar Sihir Terlarang The Movie"
+    "Tsubasa Reservoir Chronicle"
    ],
    "relations": {
     "edges": [
      {
-      "relationType": "PARENT",
+      "relationType": "SEQUEL",
       "node": {
-       "id": 8937,
-       "idMal": 8937,
+       "id": 969,
+       "idMal": 969,
        "type": "ANIME",
        "format": "TV",
        "title": {
-        "romaji": "Toaru Majutsu no Index II",
-        "english": "A Certain Magical Index II"
+        "romaji": "Tsubasa Chronicle 2nd Season",
+        "english": "Tsubasa RESERVoir CHRoNiCLE 2nd Season"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30009,
+       "idMal": 9,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Tsubasa: RESERVoir CHRoNiCLE",
+        "english": "Tsubasa RESERVoir CHRoNiCLE"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 807,
+       "idMal": 807,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Tsubasa Chronicle: Tori Kago no Kuni no Himegimi",
+        "english": "Tsubasa Reservoir Chronicle the Movie: The Princess in the Birdcage Kingdom"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 861,
+       "idMal": 861,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "xxxHOLiC",
+        "english": "xxxHOLiC"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 232,
+       "idMal": 232,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Cardcaptor Sakura",
+        "english": "Cardcaptor Sakura"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 5678,
+       "idMal": 5678,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Kobato.",
+        "english": "Kobato"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 59,
+       "idMal": 59,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Chobits",
+        "english": "Chobits"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 435,
+       "idMal": 435,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Magic Knight Rayearth",
+        "english": "Magic Knight Rayearth"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 156,
+       "idMal": 156,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "X (TV)",
+        "english": "X (TV)"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 2768,
+       "idMal": 2768,
+       "type": "ANIME",
+       "format": "MUSIC",
+       "title": {
+        "romaji": "CLAMP in Wonderland 2",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "226": {
+   "id": 226,
+   "idMal": 226,
+   "title": {
+    "romaji": "Elfen Lied",
+    "english": "Elfen Lied",
+    "native": "エルフェンリート"
+   },
+   "format": "TV",
+   "episodes": 13,
+   "duration": 25,
+   "averageScore": 68,
+   "genres": [
+    "Action",
+    "Drama",
+    "Ecchi",
+    "Horror",
+    "Psychological",
+    "Romance",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2004,
+    "month": 7,
+    "day": 25
+   },
+   "endDate": {
+    "year": 2004,
+    "month": 10
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx226-MibyRKhIrnTe.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx226-MibyRKhIrnTe.png"
+   },
+   "trailer": {
+    "id": "3KgeAos9oNc",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Elfen Song",
+    "Elfic Song",
+    "妖精的旋律",
+    "Эльфийская песнь"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30933,
+       "idMal": 933,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Elfen Lied",
+        "english": "Elfen Lied"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 376,
+       "idMal": 376,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Elfen Lied: Tooriame nite - Arui wa, Shoujo wa Ikani Shite Sono Shinjou ni Itatta ka?",
+        "english": "Elfen Lied: Just How Did the Young Girl Arrive at Those Feelings?"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "356": {
+   "id": 356,
+   "idMal": 356,
+   "title": {
+    "romaji": "Fate/stay night",
+    "english": "Fate/stay night",
+    "native": "Fate/stay night"
+   },
+   "format": "TV",
+   "episodes": 24,
+   "duration": 24,
+   "averageScore": 68,
+   "genres": [
+    "Action",
+    "Fantasy",
+    "Romance",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2006,
+    "month": 1,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2006,
+    "month": 6
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx356-mTpMvtillumS.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx356-mTpMvtillumS.png"
+   },
+   "trailer": {
+    "id": "aFyxNcwl3U0",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "フェイト/ステイナイト",
+    "Судьба/Ночь схватки"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11741,
+       "idMal": 11741,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Fate/Zero 2nd Season",
+        "english": "Fate/Zero Season 2"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 10012,
+       "idMal": 10012,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Carnival Phantasm",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 6922,
+       "idMal": 6922,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Fate/stay night Movie: UNLIMITED BLADE WORKS",
+        "english": "Fate/stay night: Unlimited Blade Works (Movie)"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 12565,
+       "idMal": 12565,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Fate/Prototype",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 19603,
+       "idMal": 22297,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Fate/stay night: Unlimited Blade Works",
+        "english": "Fate/stay night: Unlimited Blade Works"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 20791,
+       "idMal": 25537,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Fate/stay night [Heaven's Feel] I. presage flower",
+        "english": "Fate/stay night [Heaven's Feel] I. presage flower"
+       }
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 14829,
+       "idMal": 14829,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Fate/kaleid liner Prisma☆Illya",
+        "english": "Fate/kaleid liner Prisma☆Illya"
+       }
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 100855,
+       "idMal": 37033,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Emiya-san Chi no Kyou no Gohan",
+        "english": "Today's Menu for the Emiya Family"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 30715,
+       "idMal": 715,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Fate/stay night",
+        "english": "Fate/stay night"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 98035,
+       "idMal": 34662,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Fate/Apocrypha",
+        "english": "Fate/Apocrypha"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 21717,
+       "idMal": 33047,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Fate/EXTRA Last Encore",
+        "english": "Fate/EXTRA Last Encore"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 97815,
+       "idMal": 34321,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Fate/Grand Order: First Order",
+        "english": "Fate/Grand Order: First Order"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 159559,
+       "idMal": 54041,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "16bit Sensation: ANOTHER LAYER",
+        "english": "16bit Sensation: Another Layer"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "1932": {
+   "id": 1932,
+   "idMal": 1932,
+   "title": {
+    "romaji": "Yes! Precure 5",
+    "english": "Yes! Precure 5",
+    "native": "Yes! プリキュア5"
+   },
+   "format": "TV",
+   "episodes": 49,
+   "duration": 24,
+   "averageScore": 71,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy",
+    "Mahou Shoujo",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2007,
+    "month": 2,
+    "day": 4
+   },
+   "endDate": {
+    "year": 2008,
+    "month": 1
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx1932-gcO8umGwWn33.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1932-gcO8umGwWn33.jpg"
+   },
+   "trailer": null,
+   "synonyms": [],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 3692,
+       "idMal": 3692,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Yes! Precure 5 GoGo!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 3051,
+       "idMal": 3051,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Yes! Precure 5: Kagami no Kuni no Miracle Daibouken!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 603,
+       "idMal": 603,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Futari wa Precure",
+        "english": "Precure"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 1534,
+       "idMal": 1534,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Futari wa Precure: Splash☆Star",
+        "english": "PreCure Splash Star"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 100661,
+       "idMal": 36593,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "HUGtto! Precure",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 5684,
+       "idMal": 5684,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Fresh Precure!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 7645,
+       "idMal": 7645,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Heartcatch Precure!",
+        "english": "Heartcatch Precure!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 16419,
+       "idMal": 16419,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Dokidoki! Precure",
+        "english": "Glitter Force Doki Doki"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 21001,
+       "idMal": 28669,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Go! Princess Precure",
+        "english": "Go! Princess Precure"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 98059,
+       "idMal": 34290,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Kirakira☆Precure a la Mode",
+        "english": "KIRA KIRA☆PRECURE A LA MODE"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 9893,
+       "idMal": 9893,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Suite Precure♪",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 21506,
+       "idMal": 31884,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Mahoutsukai Precure!",
+        "english": "Witchy Precure!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 20577,
+       "idMal": 21407,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "HappinessCharge Precure!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 12191,
+       "idMal": 12191,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Smile Precure!",
+        "english": "Glitter Force"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 5753,
+       "idMal": 5753,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars DX: Minna Tomodachi☆Kiseki no Zenin Daishuugou!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 8133,
+       "idMal": 8133,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars DX2: Kibou no Hikari☆Rainbow Jewel wo Mamore!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 9979,
+       "idMal": 9979,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars DX3: Mirai ni Todoke! Sekai wo Tsunagu☆Niji-iro no Hana",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 12221,
+       "idMal": 12221,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars New Stage: Mirai no Tomodachi",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 16442,
+       "idMal": 16442,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars New Stage 2: Kokoro no Tomodachi",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 20549,
+       "idMal": 21031,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars New Stage 3: Eien no Tomodachi",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 21137,
+       "idMal": 28511,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars: Haru no Carnival♪",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 21504,
+       "idMal": 32160,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars: Minna de Utau♪ Kiseki no Mahou!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 101908,
+       "idMal": 37501,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "HUGtto! Precure ♡ Futari wa Precure All Stars Memories",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 55925,
+       "idMal": 25925,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Yes! Precure 5",
+        "english": "Yes! Pretty Cure 5"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 105857,
+       "idMal": 38578,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Star☆Twinkle Precure",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 112748,
+       "idMal": 40610,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Healin' Good♥Precure",
+        "english": "Healin' Good Precure"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 126905,
+       "idMal": 44191,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Tropical-Rouge! Precure",
+        "english": "Tropical-Rouge! Precure"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 11569,
+       "idMal": 11569,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All-Stars DX the DANCE LIVE❤: Miracle Dance Stage e Youkoso",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 10549,
+       "idMal": 10549,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Precure All Stars GoGo Dream Live!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 142080,
+       "idMal": 50281,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Delicious Party♡Precure",
+        "english": "Delicious Party Precure"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 157883,
+       "idMal": 53716,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Hirogaru Sky! Precure",
+        "english": "Soaring Sky! Precure"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 159429,
+       "idMal": 54650,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Precure All Stars F",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 171030,
+       "idMal": 57390,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Wonderful Precure!",
+        "english": "Wonderful Precure!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 185073,
+       "idMal": 60407,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Kimi to Idol Precure♪",
+        "english": "You and Idol Precure ♪"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 188394,
+       "idMal": 61272,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "PetitCure: Precure Fairies",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 202957,
+       "idMal": 63042,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Meitantei Precure!",
+        "english": "Star Detective Precure!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 220286,
+       "idMal": 65548,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "FUNtasic Precure!",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "2026": {
+   "id": 2026,
+   "idMal": 2026,
+   "title": {
+    "romaji": "Hayate no Gotoku!",
+    "english": "Hayate the Combat Butler",
+    "native": "ハヤテのごとく！"
+   },
+   "format": "TV",
+   "episodes": 52,
+   "duration": 24,
+   "averageScore": 71,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2007,
+    "month": 4,
+    "day": 1
+   },
+   "endDate": {
+    "year": 2008,
+    "month": 3
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx2026-xoCa4unn5iOi.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2026-xoCa4unn5iOi.jpg"
+   },
+   "trailer": null,
+   "synonyms": [],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 5521,
+       "idMal": 5521,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Hayate no Gotoku!!: Atsu ga Natsuize - Mizugi-hen!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30696,
+       "idMal": 696,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Hayate no Gotoku!",
+        "english": "Hayate The Combat Butler"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 116267,
+       "idMal": 41389,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Tonikaku Kawaii",
+        "english": "TONIKAWA: Over The Moon For You"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 4038,
+       "idMal": 4038,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Zettai Karen Children",
+        "english": "Psychic Squad"
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 141212,
+       "idMal": 51533,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Tonikaku Kawaii: Seifuku",
+        "english": "TONIKAWA: Over The Moon For You ~Uniform~"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "5081": {
+   "id": 5081,
+   "idMal": 5081,
+   "title": {
+    "romaji": "Bakemonogatari",
+    "english": "Bakemonogatari",
+    "native": "化物語"
+   },
+   "format": "TV",
+   "episodes": 15,
+   "duration": 24,
+   "averageScore": 82,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Romance",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2009,
+    "month": 7,
+    "day": 3
+   },
+   "endDate": {
+    "year": 2010,
+    "month": 6
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx5081-9GocceQ5Z865.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5081-9GocceQ5Z865.jpg"
+   },
+   "trailer": {
+    "id": "X63_YYZjKxA",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Monster Tale",
+    "化物语",
+    "ปกรณัมของเหล่าภูต",
+    "Monogatari"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 15689,
+       "idMal": 15689,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Nekomonogatari (Kuro)",
+        "english": "Nekomonogatari Black"
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 11597,
+       "idMal": 11597,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Nisemonogatari",
+        "english": "Nisemonogatari"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 44893,
+       "idMal": 14893,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Bakemonogatari",
+        "english": "Bakemonogatari: Monster Tale"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 21520,
+       "idMal": 32268,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Koyomimonogatari",
+        "english": "Koyomimonogatari"
        }
       }
      },
      {
       "relationType": "OTHER",
       "node": {
-       "id": 20035,
-       "idMal": 20035,
+       "id": 106495,
+       "idMal": 30514,
        "type": "ANIME",
-       "format": "SPECIAL",
+       "format": "ONA",
        "title": {
-        "romaji": "Toaru Majutsu no Index: Endymion no Kiseki Special",
-        "english": "A Certain Magical Index Movie Special"
+        "romaji": "Nisekoimonogatari",
+        "english": "Nisekoimonogatari"
        }
       }
      },
      {
-      "relationType": "ADAPTATION",
+      "relationType": "CHARACTER",
       "node": {
-       "id": 78923,
-       "idMal": 48923,
+       "id": 54499,
+       "idMal": 24499,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Bakemonogatari Anime Complete Guidebook",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 101311,
+       "idMal": 113010,
        "type": "MANGA",
        "format": "MANGA",
        "title": {
-        "romaji": "Toaru Majutsu no Index: Endymion no Kiseki",
+        "romaji": "Bakemonogatari",
+        "english": "Bakemonogatari"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 143663,
+       "idMal": 51068,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Bakemonogatari PV",
         "english": null
        }
       }
@@ -282,68 +1872,261 @@
     ]
    }
   },
-  "20697": {
-   "id": 20697,
-   "idMal": 22763,
+  "13663": {
+   "id": 13663,
+   "idMal": 13663,
    "title": {
-    "romaji": "Kara no Kyoukai: Mirai Fukuin - extra chorus",
-    "english": "the Garden of sinners: recalled out summer –extra chorus–",
-    "native": "空の境界 未来福音 extra chorus"
+    "romaji": "To LOVE-Ru Darkness",
+    "english": "To Love Ru Darkness",
+    "native": "To LOVEる -とらぶる- ダークネス"
    },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 32,
-   "averageScore": 72,
+   "format": "TV",
+   "episodes": 12,
+   "duration": 24,
+   "averageScore": 71,
    "genres": [
+    "Comedy",
+    "Ecchi",
+    "Romance",
+    "Sci-Fi"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2012,
+    "month": 10,
+    "day": 6
+   },
+   "endDate": {
+    "year": 2012,
+    "month": 12
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx13663-kpsCFSRAutWM.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx13663-kpsCFSRAutWM.jpg"
+   },
+   "trailer": {
+    "id": "48QoMhZKYvg",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "To LOVE-Ru Trouble Darkness",
+    "To-Love-Ru Darkness",
+    "ToLoveRu Darkness"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 9181,
+       "idMal": 9181,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Motto To LOVE-Ru",
+        "english": "Motto To Love Ru"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 52519,
+       "idMal": 22519,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "To LOVE-Ru Darkness",
+        "english": "To Love Ru Darkness"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 13851,
+       "idMal": 13851,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "To LOVE-Ru Darkness OVA",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20995,
+       "idMal": 28979,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "To LOVE-Ru Darkness 2nd",
+        "english": "To Love Ru Darkness 2"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "14741": {
+   "id": 14741,
+   "idMal": 14741,
+   "title": {
+    "romaji": "Chuunibyou demo Koi ga Shitai!",
+    "english": "Love, Chunibyo & Other Delusions",
+    "native": "中二病でも恋がしたい!"
+   },
+   "format": "TV",
+   "episodes": 12,
+   "duration": 24,
+   "averageScore": 76,
+   "genres": [
+    "Comedy",
     "Drama",
-    "Mystery",
-    "Supernatural"
+    "Romance",
+    "Slice of Life"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2012,
+    "month": 10,
+    "day": 4
+   },
+   "endDate": {
+    "year": 2012,
+    "month": 12
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx14741-CGXEIeUe2roA.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14741-CGXEIeUe2roA.jpg"
+   },
+   "trailer": {
+    "id": "ud0fDdXHnYc",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Chu-2 Byo demo Koi ga Shitai!",
+    "Regardless of My Adolescent Delusions of Grandeur, I Want a Date!",
+    "Miłość, gimbaza i kosmiczna faza",
+    "中二病也要谈恋爱！"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 16934,
+       "idMal": 16934,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Chuunibyou demo Koi ga Shitai!: Kirameki no… Slapstick Noel",
+        "english": "Love, Chunibyo & Other Delusions: Glimmering...Explosive Festival (Slapstick Noel)"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 70099,
+       "idMal": 40099,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Chuunibyou demo Koi ga Shitai!",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 15687,
+       "idMal": 15687,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Chuunibyou demo Koi ga Shitai! Lite",
+        "english": "Love, Chunibyo & Other Delusions Lite"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 15879,
+       "idMal": 15879,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Chuunibyou demo Koi ga Shitai!: DEPTH OF FIELD - Ai to Nikushimi Gekijou",
+        "english": "Love, Chunibyo & Other Delusions: Depth of Field - Ai to Nikushimi Gekijou"
+       }
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 19021,
+       "idMal": 19021,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Takanashi Rikka Kai: Chuunibyou demo Koi ga Shitai! Movie",
+        "english": "Love, Chunibyo & Other Delusions: Rikka Version"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "16353": {
+   "id": 16353,
+   "idMal": 16353,
+   "title": {
+    "romaji": "Love Lab",
+    "english": "Love Lab",
+    "native": "恋愛ラボ"
+   },
+   "format": "TV",
+   "episodes": 13,
+   "duration": 24,
+   "averageScore": 71,
+   "genres": [
+    "Comedy",
+    "Romance"
    ],
    "status": "FINISHED",
    "startDate": {
     "year": 2013,
-    "month": 9,
-    "day": 28
+    "month": 6,
+    "day": 30
    },
    "endDate": {
     "year": 2013,
     "month": 9
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20697-ALO3Ek7gHvX9.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20697-ALO3Ek7gHvX9.jpg"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16353-vtAcsGobmaSA.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16353-vtAcsGobmaSA.png"
    },
-   "trailer": {
-    "id": "v6mcuqFpxt4",
-    "site": "youtube"
-   },
+   "trailer": null,
    "synonyms": [
-    "The Garden of Sinners: Future Gospel - Extra Chorus"
+    "Renai Lab"
    ],
    "relations": {
     "edges": [
      {
-      "relationType": "PARENT",
-      "node": {
-       "id": 14807,
-       "idMal": 14807,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Kara no Kyoukai: Mirai Fukuin",
-        "english": "the Garden of sinners -recalled out summer-"
-       }
-      }
-     },
-     {
       "relationType": "ADAPTATION",
       "node": {
-       "id": 40429,
-       "idMal": 10429,
+       "id": 58174,
+       "idMal": 28174,
        "type": "MANGA",
-       "format": "NOVEL",
+       "format": "MANGA",
        "title": {
-        "romaji": "Kara no Kyoukai: Mirai Fukuin - The Garden of Sinners/Recalled Out Summer",
+        "romaji": "Love Lab",
         "english": null
        }
       }
@@ -351,40 +2134,123 @@
     ]
    }
   },
-  "102649": {
-   "id": 102649,
-   "idMal": 37440,
+  "21647": {
+   "id": 21647,
+   "idMal": 32729,
    "title": {
-    "romaji": "PSYCHO-PASS Sinners of the System Case 1: Tsumi to Batsu",
-    "english": "PSYCHO-PASS: Sinners of the System 1 - Crime and Punishment",
-    "native": "PSYCHO-PASS サイコパス Sinners of the System Case.1 - 罪と罰"
+    "romaji": "orange",
+    "english": "Orange",
+    "native": "orange"
    },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 60,
-   "averageScore": 70,
+   "format": "TV",
+   "episodes": 13,
+   "duration": 24,
+   "averageScore": 75,
    "genres": [
-    "Action",
-    "Psychological",
-    "Sci-Fi",
-    "Thriller"
+    "Drama",
+    "Romance",
+    "Supernatural"
    ],
    "status": "FINISHED",
    "startDate": {
-    "year": 2019,
-    "month": 1,
-    "day": 25
+    "year": 2016,
+    "month": 7,
+    "day": 4
    },
    "endDate": {
-    "year": 2019,
-    "month": 1
+    "year": 2016,
+    "month": 9
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx102649-gfShc1x0QQZv.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx102649-gfShc1x0QQZv.jpg"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21647-zMUXNhcVyRyv.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21647-zMUXNhcVyRyv.png"
    },
    "trailer": {
-    "id": "MXlw5Bb0CRc",
+    "id": "NkqePv9i6Yw",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "オレンジ"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 65573,
+       "idMal": 35573,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "orange",
+        "english": "orange"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 97669,
+       "idMal": 34136,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "orange: Mirai",
+        "english": "Orange: Future"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 96581,
+       "idMal": 95211,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Orange",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "97881": {
+   "id": 97881,
+   "idMal": 33354,
+   "title": {
+    "romaji": "Cardcaptor Sakura: Clear Card-hen",
+    "english": "Cardcaptor Sakura: Clear Card",
+    "native": "カードキャプターさくら クリアカード編"
+   },
+   "format": "TV",
+   "episodes": 22,
+   "duration": 25,
+   "averageScore": 75,
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Mahou Shoujo",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2018,
+    "month": 1,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2018,
+    "month": 6
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx97881-QGpBWNtdCxrZ.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97881-QGpBWNtdCxrZ.png"
+   },
+   "trailer": {
+    "id": "nS8-sAm9M9U",
     "site": "youtube"
    },
    "synonyms": [],
@@ -393,12 +2259,38 @@
      {
       "relationType": "ADAPTATION",
       "node": {
-       "id": 105321,
-       "idMal": 124182,
+       "id": 87296,
+       "idMal": 98374,
        "type": "MANGA",
        "format": "MANGA",
        "title": {
-        "romaji": "PSYCHO-PASS Sinners of the System",
+        "romaji": "Cardcaptor Sakura: Clear Card-hen",
+        "english": "Cardcaptor Sakura: Clear Card"
+       }
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 372,
+       "idMal": 372,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Cardcaptor Sakura Movie: Fuinsareta Card",
+        "english": "Cardcaptor Sakura the Movie 2: The Sealed Card"
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 163326,
+       "idMal": 54916,
+       "type": "ANIME",
+       "format": null,
+       "title": {
+        "romaji": "Cardcaptor Sakura: Clear Card-hen (Zoku-hen)",
         "english": null
        }
       }
@@ -406,267 +2298,79 @@
      {
       "relationType": "PREQUEL",
       "node": {
-       "id": 104382,
-       "idMal": 37441,
+       "id": 98554,
+       "idMal": 35320,
        "type": "ANIME",
-       "format": "MOVIE",
+       "format": "OVA",
        "title": {
-        "romaji": "PSYCHO-PASS Sinners of the System Case 2: First Guardian",
-        "english": "PSYCHO-PASS: Sinners of the System 2 - First Guardian"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 104990,
-       "idMal": 37442,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "PSYCHO-PASS Sinners of the System Case 3: Onshuu no Kanata ni ____",
-        "english": "PSYCHO-PASS: Sinners of the System 3 - On the Other Side of Love and Hate"
+        "romaji": "Cardcaptor Sakura: Clear Card-hen - Prologue Sakura to Futatsu no Kuma",
+        "english": "Cardcaptor Sakura: Clear Card Prologue – Sakura and the Two Bears"
        }
       }
      }
     ]
    }
   },
-  "105595": {
-   "id": 105595,
-   "idMal": 37765,
+  "98977": {
+   "id": 98977,
+   "idMal": 36220,
    "title": {
-    "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
-    "english": "Mobile Suit Gundam Hathaway",
-    "native": "機動戦士ガンダム 閃光のハサウェイ"
+    "romaji": "Itsudatte Bokura no Koi wa 10 cm Datta.",
+    "english": "Our love has always been 10 centimeters apart.",
+    "native": "いつだって僕らの恋は10センチだった。"
    },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 95,
-   "averageScore": 78,
+   "format": "TV",
+   "episodes": 6,
+   "duration": 24,
+   "averageScore": 72,
    "genres": [
-    "Action",
     "Drama",
-    "Mecha",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2021,
-    "month": 6,
-    "day": 11
-   },
-   "endDate": {
-    "year": 2021,
-    "month": 6
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx105595-40ugr6S9NfOb.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105595-40ugr6S9NfOb.jpg"
-   },
-   "trailer": {
-    "id": "3BJ51sNNkqU",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Mobile Suit Gundam: Hathaway's Flash",
-    "غاندام هاثاواي فلاش",
-    "โมบิลสูทกันดั้ม ฮาธาเวย์ส แฟลช"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "ADAPTATION",
-      "node": {
-       "id": 35206,
-       "idMal": 5206,
-       "type": "MANGA",
-       "format": "NOVEL",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 101554,
-       "idMal": 37764,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Kidou Senshi Gundam NT",
-        "english": "Mobile Suit Gundam Narrative"
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 113971,
-       "idMal": 38716,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway - Circe no Majo",
-        "english": "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe"
-       }
-      }
-     },
-     {
-      "relationType": "ALTERNATIVE",
-      "node": {
-       "id": 132002,
-       "idMal": null,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "CHARACTER",
-      "node": {
-       "id": 212323,
-       "idMal": 64205,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Shounen to Gundam - Kidou Senshi Gundam 50-shuunen: Road to 50 - Prologue Movie",
-        "english": "A boy with GUNDAM | Mobile Suit Gundam 50th Anniversary - Road to 50 - Prologue Movie"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "107625": {
-   "id": 107625,
-   "idMal": 39175,
-   "title": {
-    "romaji": "Cider no You ni Kotoba ga Wakiagaru",
-    "english": "Words Bubble Up Like Soda Pop",
-    "native": "サイダーのように言葉が湧き上がる"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 87,
-   "averageScore": 73,
-   "genres": [
     "Romance",
     "Slice of Life"
    ],
    "status": "FINISHED",
    "startDate": {
-    "year": 2021,
-    "month": 7,
-    "day": 22
+    "year": 2017,
+    "month": 11,
+    "day": 25
    },
    "endDate": {
-    "year": 2021,
-    "month": 7
+    "year": 2017,
+    "month": 12
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx107625-2UIAI4TRwXz0.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107625-2UIAI4TRwXz0.jpg"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx98977-CpZkd98fWj32.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98977-CpZkd98fWj32.jpg"
    },
    "trailer": {
-    "id": "EMPnetBr9OM",
+    "id": "9y9JtkUiuz4",
     "site": "youtube"
    },
-   "synonyms": [
-    "Palavras que Borbulham como Refrigerante",
-    "Palabras que burbujean como un refresco",
-    "מילים מתפצפצות כמו גזוז",
-    "Nos mots comme des bulles",
-    "ถ้อยคำเอ่อล้นด้วยหัวใจรัก"
-   ],
+   "synonyms": [],
    "relations": {
     "edges": [
      {
-      "relationType": "ADAPTATION",
+      "relationType": "ALTERNATIVE",
       "node": {
-       "id": 117235,
-       "idMal": 139141,
-       "type": "MANGA",
-       "format": "MANGA",
-       "title": {
-        "romaji": "Cider no You ni Kotoba ga Wakiagaru",
-        "english": "Words Bubble Up Like Soda Pop"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "113971": {
-   "id": 113971,
-   "idMal": 38716,
-   "title": {
-    "romaji": "Kidou Senshi Gundam: Senkou no Hathaway - Circe no Majo",
-    "english": "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe",
-    "native": "機動戦士ガンダム 閃光のハサウェイ キルケーの魔女"
-   },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 108,
-   "averageScore": 79,
-   "genres": [
-    "Action",
-    "Drama",
-    "Mecha",
-    "Sci-Fi"
-   ],
-   "status": "FINISHED",
-   "startDate": {
-    "year": 2026,
-    "month": 1,
-    "day": 30
-   },
-   "endDate": {
-    "year": 2026,
-    "month": 1
-   },
-   "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx113971-GIit95PnSGvt.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113971-GIit95PnSGvt.jpg"
-   },
-   "trailer": {
-    "id": "_mZod4M6nDQ",
-    "site": "youtube"
-   },
-   "synonyms": [
-    "Mobile Suit Gundam Hathaway's Flash 2",
-    "機動戦士ガンダム 閃光のハサウェイ2",
-    "Kidou Senshi Gundam: Senkou no Hathaway 2"
-   ],
-   "relations": {
-    "edges": [
-     {
-      "relationType": "PREQUEL",
-      "node": {
-       "id": 105595,
-       "idMal": 37765,
+       "id": 21296,
+       "idMal": 31245,
        "type": "ANIME",
        "format": "MOVIE",
        "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
-        "english": "Mobile Suit Gundam Hathaway"
+        "romaji": "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
+        "english": "I've Always Liked You"
        }
       }
      },
      {
-      "relationType": "ADAPTATION",
+      "relationType": "SEQUEL",
       "node": {
-       "id": 35206,
-       "idMal": 5206,
-       "type": "MANGA",
-       "format": "NOVEL",
+       "id": 117913,
+       "idMal": 41132,
+       "type": "ANIME",
+       "format": "MUSIC",
        "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
+        "romaji": "Tokyo Autumn Session",
         "english": null
        }
       }
@@ -674,25 +2378,12 @@
      {
       "relationType": "ALTERNATIVE",
       "node": {
-       "id": 132002,
-       "idMal": null,
+       "id": 87036,
+       "idMal": 86655,
        "type": "MANGA",
-       "format": "MANGA",
+       "format": "NOVEL",
        "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
-        "english": null
-       }
-      }
-     },
-     {
-      "relationType": "SEQUEL",
-      "node": {
-       "id": 187477,
-       "idMal": 38717,
-       "type": "ANIME",
-       "format": "MOVIE",
-       "title": {
-        "romaji": "Kidou Senshi Gundam: Senkou no Hathaway Movie 3 (Provisional Title)",
+        "romaji": "Kokuhaku Yokou Renshuu Series",
         "english": null
        }
       }
@@ -700,172 +2391,597 @@
     ]
    }
   },
-  "128740": {
-   "id": 128740,
-   "idMal": 46420,
+  "100673": {
+   "id": 100673,
+   "idMal": 36884,
    "title": {
-    "romaji": "Nanatsu no Taizai: Hikari ni Norowareshi Mono-tachi",
-    "english": "The Seven Deadly Sins: Cursed by Light",
-    "native": "七つの大罪 光に呪われし者たち"
+    "romaji": "Hisone to Maso-tan",
+    "english": "Dragon Pilot: Hisone & Masotan",
+    "native": "ひそねとまそたん"
    },
-   "format": "MOVIE",
-   "episodes": 1,
-   "duration": 80,
-   "averageScore": 70,
+   "format": "TV",
+   "episodes": 12,
+   "duration": 25,
+   "averageScore": 71,
    "genres": [
     "Action",
-    "Adventure",
     "Comedy",
-    "Ecchi",
-    "Fantasy"
+    "Drama",
+    "Fantasy",
+    "Romance"
    ],
    "status": "FINISHED",
    "startDate": {
-    "year": 2021,
-    "month": 7,
-    "day": 2
+    "year": 2018,
+    "month": 4,
+    "day": 13
    },
    "endDate": {
-    "year": 2021,
-    "month": 7
+    "year": 2018,
+    "month": 6
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx128740-xpjfCO2kpFdz.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128740-xpjfCO2kpFdz.png"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx100673-AXPJdjIXRRED.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx100673-AXPJdjIXRRED.jpg"
    },
    "trailer": {
-    "id": "s4U5ipjy6Vk",
+    "id": "eHdeaxvdrFc",
     "site": "youtube"
    },
    "synonyms": [
-    "Los siete pecados capitales: La maldición de la luz",
-    "ศึกตํานาน 7 อัศวิน: สาปแห่งแสง",
-    "Сім смертних гріхів: Прокляття світла",
-    "Семь смертных грехов: Проклятие света"
+    "HisoMaso",
+    "Hisone y Masotan: A Lomos del Dragón",
+    "Pilotos de Dragão - Hisone to Masotan",
+    "هيسونا والتنين",
+    "Smocza pilotka: Hisone i Masotan",
+    "Drachenflieger"
    ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 101118,
+       "idMal": 112637,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Hisone to Maso-tan: Nao no Sora",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 128372,
+       "idMal": 39448,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Hisone to Maso-tan Digest Douga",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "103631": {
+   "id": 103631,
+   "idMal": 37986,
+   "title": {
+    "romaji": "Trinity Seven Movie - Tenkuu Toshokan to Shinku no Maou",
+    "english": "Trinity Seven: Heavens Library & Crimson Lord",
+    "native": "劇場版トリニティセブン -天空図書館と真紅の魔王"
+   },
+   "format": "MOVIE",
+   "episodes": 1,
+   "duration": 60,
+   "averageScore": 71,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi",
+    "Fantasy",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2019,
+    "month": 3,
+    "day": 29
+   },
+   "endDate": {
+    "year": 2019,
+    "month": 3
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx103631-LUdp603NQ36A.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103631-LUdp603NQ36A.jpg"
+   },
+   "trailer": {
+    "id": "1KQdv6sidmY",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Trinity Seven Movie 2"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 54822,
+       "idMal": 24822,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Trinity Seven: 7-nin no Mahoutsukai",
+        "english": "Trinity Seven: The Seven Magicians"
+       }
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21874,
+       "idMal": 33581,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Trinity Seven Movie - Yuukyuu Toshokan to Renkinjutsu Shoujo",
+        "english": "Trinity Seven: Eternal Library & Alchemic Girl"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "134761": {
+   "id": 134761,
+   "idMal": 49073,
+   "title": {
+    "romaji": "Kidou Senshi Gundam SEED FREEDOM",
+    "english": "Mobile Suit Gundam SEED FREEDOM",
+    "native": "機動戦士ガンダムSEED FREEDOM"
+   },
+   "format": "MOVIE",
+   "episodes": 1,
+   "duration": 135,
+   "averageScore": 72,
+   "genres": [
+    "Action",
+    "Drama",
+    "Mecha",
+    "Romance",
+    "Sci-Fi"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2024,
+    "month": 1,
+    "day": 26
+   },
+   "endDate": {
+    "year": 2024,
+    "month": 1
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx134761-UCVG3V6t6gJq.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx134761-UCVG3V6t6gJq.jpg"
+   },
+   "trailer": {
+    "id": "Gsj6ToFTGgc",
+    "site": "youtube"
+   },
+   "synonyms": [],
    "relations": {
     "edges": [
      {
       "relationType": "PREQUEL",
       "node": {
-       "id": 116752,
-       "idMal": 41491,
+       "id": 183692,
+       "idMal": 60230,
        "type": "ANIME",
-       "format": "TV",
+       "format": "MOVIE",
        "title": {
-        "romaji": "Nanatsu no Taizai: Funnu no Shinpan",
-        "english": "The Seven Deadly Sins: Dragon's Judgement"
-       }
-      }
-     },
-     {
-      "relationType": "SPIN_OFF",
-      "node": {
-       "id": 141352,
-       "idMal": 50315,
-       "type": "ANIME",
-       "format": "ONA",
-       "title": {
-        "romaji": "Nanatsu no Taizai: Ensa no Edinburgh - Zenpen",
-        "english": "The Seven Deadly Sins: Grudge of Edinburgh Part 1"
+        "romaji": "Kidou Senshi Gundam SEED FREEDOM ZERO",
+        "english": "Mobile Suit Gundam SEED FREEDOM ZERO"
        }
       }
      },
      {
       "relationType": "ADAPTATION",
       "node": {
-       "id": 74485,
-       "idMal": 44485,
+       "id": 189296,
+       "idMal": null,
        "type": "MANGA",
-       "format": "MANGA",
+       "format": "NOVEL",
        "title": {
-        "romaji": "Nanatsu no Taizai",
-        "english": "The Seven Deadly Sins"
+        "romaji": "Kidou Senshi Gundam SEED FREEDOM",
+        "english": null
        }
       }
      },
      {
-      "relationType": "SEQUEL",
+      "relationType": "ALTERNATIVE",
       "node": {
-       "id": 148862,
-       "idMal": 51794,
-       "type": "ANIME",
-       "format": "TV",
+       "id": 216057,
+       "idMal": 177455,
+       "type": "MANGA",
+       "format": "MANGA",
        "title": {
-        "romaji": "Nanatsu no Taizai: Mokushiroku no Yonkishi",
-        "english": "The Seven Deadly Sins: Four Knights of the Apocalypse"
+        "romaji": "Kidou Senshi Gundam SEED FREEDOM ASTRAY",
+        "english": null
        }
       }
      }
     ]
    }
   },
-  "141351": {
-   "id": 141351,
-   "idMal": 50339,
+  "140999": {
+   "id": 140999,
+   "idMal": 50275,
    "title": {
-    "romaji": "Kakegurui Twin",
-    "english": "Kakegurui Twin",
-    "native": "賭ケグルイ双"
+    "romaji": "Sword Art Online: Progressive - Kuraki Yuuyami no Scherzo",
+    "english": "Sword Art Online the Movie -Progressive- Scherzo of Deep Night",
+    "native": "劇場版 ソードアート・オンライン プログレッシブ 冥き夕闇のスケルツォ"
    },
-   "format": "ONA",
-   "episodes": 6,
-   "duration": 27,
-   "averageScore": 71,
+   "format": "MOVIE",
+   "episodes": 1,
+   "duration": 100,
+   "averageScore": 77,
    "genres": [
-    "Drama",
-    "Mystery",
-    "Psychological"
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Romance"
    ],
    "status": "FINISHED",
    "startDate": {
     "year": 2022,
-    "month": 8,
-    "day": 4
+    "month": 10,
+    "day": 22
    },
    "endDate": {
     "year": 2022,
-    "month": 8
+    "month": 10
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx141351-47JtghppCwMu.png",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141351-47JtghppCwMu.png"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx140999-8nRYAPkywhbl.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140999-8nRYAPkywhbl.jpg"
    },
    "trailer": {
-    "id": "VVMh5dvGB1g",
+    "id": "W0u617Ncch4",
     "site": "youtube"
    },
    "synonyms": [
-    "โคตรเซียนโรงเรียนพนัน ภาค Twin",
-    "Compulsive Gambler Twin",
-    "Шалений азарт. Затятий двійник",
-    "Двойной азарт"
+    "Sword Art Online: Progressive - Scherzo of Dark Night",
+    "SAO Progressive",
+    "SAOP",
+    "Sword Art Online : Progressive - สแกรโซแห่งสนธยาโศก",
+    "Sword Art Online: Progressive - Scherzo de una profunda oscuridad",
+    "Sword Art Online Progressive: Scherzo do Crepúsculo Sombrio "
    ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 114614,
+       "idMal": 125771,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Sword Art Online: Progressive - Kuraki Yuuyami no Scherzo",
+        "english": "Sword Art Online Progressive Scherzo of Deep Night"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 73921,
+       "idMal": 43921,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Sword Art Online: Progressive",
+        "english": "Sword Art Online Progressive"
+       }
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 124140,
+       "idMal": 42916,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Sword Art Online: Progressive - Hoshinaki Yoru no Aria",
+        "english": "Sword Art Online the Movie -Progressive- Aria of a Starless Night"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "144553": {
+   "id": 144553,
+   "idMal": 50932,
+   "title": {
+    "romaji": "Saikyou Onmyouji no Isekai Tenseiki",
+    "english": "The Reincarnation of the Strongest Exorcist in Another World",
+    "native": "最強陰陽師の異世界転生記"
+   },
+   "format": "TV",
+   "episodes": 13,
+   "duration": 24,
+   "averageScore": 70,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Romance",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2023,
+    "month": 1,
+    "day": 8
+   },
+   "endDate": {
+    "year": 2023,
+    "month": 4
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx144553-Q5M7iNLHMuCl.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx144553-Q5M7iNLHMuCl.jpg"
+   },
+   "trailer": {
+    "id": "6bYBB5ZF5a8",
+    "site": "youtube"
+   },
+   "synonyms": [],
    "relations": {
     "edges": [
      {
       "relationType": "ADAPTATION",
       "node": {
-       "id": 96626,
-       "idMal": 95347,
+       "id": 123085,
+       "idMal": 143701,
        "type": "MANGA",
-       "format": "MANGA",
+       "format": "NOVEL",
        "title": {
-        "romaji": "Kakegurui Twin",
-        "english": "Kakegurui Twin"
+        "romaji": "Saikyou Onmyouji no Isekai Tenseiki: Geboku no Youkaidomo ni Kurabete Monster ga Yowai Sugirundaga",
+        "english": "The Reincarnation of the Strongest Exorcist in Another World"
        }
       }
      },
      {
-      "relationType": "PARENT",
+      "relationType": "ALTERNATIVE",
       "node": {
-       "id": 98314,
-       "idMal": 34933,
+       "id": 123544,
+       "idMal": 131025,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Saikyou Onmyouji no Isekai Tenseiki: Geboku no Youkaidomo ni Kurabete Monster ga Yowai Sugirundaga @comic",
+        "english": "The Reincarnation of the Strongest Exorcist In Another World"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 162802,
+       "idMal": 54683,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Saikyou Onmyouji Mini",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "156040": {
+   "id": 156040,
+   "idMal": 53438,
+   "title": {
+    "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu.",
+    "english": "The Most Heretical Last Boss Queen: From Villainess to Savior",
+    "native": "悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。"
+   },
+   "format": "TV",
+   "episodes": 12,
+   "duration": 24,
+   "averageScore": 70,
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2023,
+    "month": 7,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2023,
+    "month": 9
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx156040-qWlfbAk6GJJR.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156040-qWlfbAk6GJJR.png"
+   },
+   "trailer": {
+    "id": "euuksRO5YuU",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "โศกนาฏกรรมของตัวร้ายสุดแกร่งอย่างราชินีลาสบอสจะขอถวายตัวเพื่อปวงชน",
+    "Ratu sang Bos Terakhir Paling Gila yang Akan Menjadi Sumber Tragedi Ingin Berjuang Demi Seluruh Rakyatnya",
+    "ラス為",
+    "LasTame"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 117207,
+       "idMal": 125511,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu.",
+        "english": "The Most Heretical Last Boss Queen: From Villainess to Savior"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 125554,
+       "idMal": 138320,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu.",
+        "english": "The Most Heretical Last Boss Queen: From Villainess to Savior"
+       }
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 167470,
+       "idMal": 56095,
+       "type": "ANIME",
+       "format": "MUSIC",
+       "title": {
+        "romaji": "Kyuuseishu",
+        "english": "Kyuseishu"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 169373,
+       "idMal": 55957,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu. mini",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 172702,
+       "idMal": 161754,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu. To The Savior",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 195268,
+       "idMal": 61931,
        "type": "ANIME",
        "format": "TV",
        "title": {
-        "romaji": "Kakegurui",
-        "english": "Kakegurui"
+        "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu. Season 2",
+        "english": "The Most Heretical Last Boss Queen: From Villainess to Savior Season 2"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "169581": {
+   "id": 169581,
+   "idMal": 56733,
+   "title": {
+    "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+    "english": "Magical Explorer",
+    "native": "マジカル★エクスプローラー　エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる"
+   },
+   "format": "ONA",
+   "episodes": 13,
+   "duration": 24,
+   "averageScore": 71,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Ecchi",
+    "Fantasy",
+    "Romance"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2026,
+    "month": 9,
+    "day": 27
+   },
+   "endDate": {
+    "year": 2026,
+    "month": 12
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx169581-UlAviVH36Hxi.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169581-UlAviVH36Hxi.png"
+   },
+   "trailer": {
+    "id": "XqrBfyUNYZs",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Magical Explorer: Reborn as a Side Character in a Fantasy Dating Sim",
+    "Majieku",
+    "マジエク",
+    "แมจิคัล เอกซ์พลอเรอร์"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 116031,
+       "idMal": 129305,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "english": "Magical☆Explorer"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 114050,
+       "idMal": 137259,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "english": "Magical☆Explorer"
        }
       }
      }
@@ -874,12 +2990,162 @@
   }
  },
  "suche": {
-  "Mobile Suit Gundam: Char's Counterattack": [
+  "Cardcaptor Sakura": [
    {
-    "id": "tm40103",
+    "id": "ts22286",
+    "typ": "SHOW",
+    "t": "Card Captor Sakura",
+    "y": 1998,
+    "offers": []
+   },
+   {
+    "id": "tm61092",
     "typ": "MOVIE",
-    "t": "Mobile Suit Gundam - Char's Counter Attack",
-    "y": 1988,
+    "t": "Cardcaptor Sakura - Die Reise nach Hongkong",
+    "y": 1999,
+    "offers": []
+   },
+   {
+    "id": "tm24847",
+    "typ": "MOVIE",
+    "t": "Cardcaptor Sakura: Die versiegelte Karte",
+    "y": 2000,
+    "offers": []
+   },
+   {
+    "id": "ts75632",
+    "typ": "SHOW",
+    "t": "Cardcaptor Sakura: Clear Card Arc",
+    "y": 2018,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "en",
+       "ja"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts56245",
+    "typ": "SHOW",
+    "t": "Sakura Quest",
+    "y": 2017,
+    "offers": []
+   }
+  ],
+  "Trinity Seven": [
+   {
+    "id": "ts20252",
+    "typ": "SHOW",
+    "t": "Trinity Seven",
+    "y": 2014,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de",
+       "ja"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm273084",
+    "typ": "MOVIE",
+    "t": "Trinity Seven: Eternity Library & Alchemic Girl",
+    "y": 2017,
     "offers": [
      {
       "pl": "cr",
@@ -907,7 +3173,12 @@
        "ja"
       ],
       "ut": [
-       "en"
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
       ]
      },
      {
@@ -918,123 +3189,27 @@
        "ja"
       ],
       "ut": [
-       "en"
+       "de",
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt"
       ]
      }
     ]
    },
    {
-    "id": "ts346094",
-    "typ": "SHOW",
-    "t": "Mobile Suit Gundam: The Witch from Mercury",
-    "y": 2022,
+    "id": "tm449709",
+    "typ": "MOVIE",
+    "t": "Trinity Seven: Heavens Library & Crimson Lord",
+    "y": 2019,
     "offers": [
      {
       "pl": "cr",
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "en",
-       "es",
-       "hi",
-       "ja",
-       "pt",
-       "ta",
-       "te",
-       "th"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
-       "es",
-       "hi",
-       "ja",
-       "pt",
-       "ta",
-       "te",
-       "th"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "es",
-       "hi",
-       "ja",
-       "pt",
-       "ta",
-       "te",
-       "th"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "id",
-       "it",
-       "ms",
-       "pt",
-       "ru",
-       "th",
-       "vi"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "es",
-       "hi",
-       "ja",
-       "pt",
-       "ta",
-       "te",
-       "th"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "id",
-       "it",
-       "ms",
-       "pt",
-       "ru",
-       "th",
-       "vi"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ts38116",
-    "typ": "SHOW",
-    "t": "Mobile Suit Gundam: Iron-Blooded Orphans",
-    "y": 2015,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "en",
        "ja"
       ],
       "ut": []
@@ -1044,7 +3219,6 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll",
       "ton": [
-       "en",
        "ja"
       ],
       "ut": []
@@ -1054,7 +3228,6 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "en",
        "ja"
       ],
       "ut": [
@@ -1072,7 +3245,6 @@
       "m": "FLATRATE",
       "pk": "Crunchyroll Amazon Channel",
       "ton": [
-       "en",
        "ja"
       ],
       "ut": [
@@ -1088,198 +3260,10 @@
     ]
    },
    {
-    "id": "ts460688",
-    "typ": "SHOW",
-    "t": "Mobile Suit Gundam GQuuuuuuX",
+    "id": "tm1316566",
+    "typ": "MOVIE",
+    "t": "The Unholy Trinity",
     "y": 2025,
-    "offers": [
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "it",
-       "ja",
-       "pt",
-       "th",
-       "tr"
-      ],
-      "ut": [
-       "ar",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "ja",
-       "ko",
-       "ms",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "it",
-       "ja",
-       "pt",
-       "th",
-       "tr"
-      ],
-      "ut": [
-       "ar",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "ja",
-       "ko",
-       "ms",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "it",
-       "ja",
-       "pt",
-       "th",
-       "tr"
-      ],
-      "ut": [
-       "ar",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "ja",
-       "ko",
-       "ms",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "it",
-       "ja",
-       "pt",
-       "th",
-       "tr"
-      ],
-      "ut": [
-       "ar",
-       "cs",
-       "da",
-       "de",
-       "el",
-       "en",
-       "es",
-       "fi",
-       "fr",
-       "he",
-       "hi",
-       "hu",
-       "id",
-       "it",
-       "ja",
-       "ko",
-       "ms",
-       "nb",
-       "nl",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "th",
-       "tr",
-       "zh"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm880822",
-    "typ": "MOVIE",
-    "t": "Mobile Suit Gundam Hathaway",
-    "y": 2021,
     "offers": [
      {
       "pl": "nf",
@@ -1296,27 +3280,237 @@
       "ut": []
      }
     ]
+   },
+   {
+    "id": "tm89592",
+    "typ": "MOVIE",
+    "t": "Blade: Trinity",
+    "y": 2004,
+    "offers": []
    }
   ],
-  "Mobile Suit Gundam Narrative": [
+  "To Love Ru": [
    {
-    "id": "tm437223",
+    "id": "ts20522",
+    "typ": "SHOW",
+    "t": "To Love-Ru",
+    "y": 2008,
+    "offers": []
+   },
+   {
+    "id": "ts79782",
+    "typ": "SHOW",
+    "t": "To Love Ru: Darkness",
+    "y": 2012,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": [
+       "de"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts481646",
+    "typ": "SHOW",
+    "t": "Learning to Love",
+    "y": 2025,
+    "offers": [
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "nf",
+      "m": "FLATRATE",
+      "pk": "Netflix Standard with Ads",
+      "ton": [],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "tm165657",
     "typ": "MOVIE",
-    "t": "Mobile Suit Gundam Narrative",
-    "y": 2018,
+    "t": "Back to Love - Zeitreise in die Vergangenheit",
+    "y": 2005,
+    "offers": [
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "ADS",
+      "pk": "Amazon Prime Video Free with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "pv",
+      "m": "FLATRATE",
+      "pk": "Amazon Prime Video with Ads",
+      "ton": [
+       "de"
+      ],
+      "ut": []
+     }
+    ]
+   },
+   {
+    "id": "ts472876",
+    "typ": "SHOW",
+    "t": "I Want to Love You Till Your Dying Day",
+    "y": 2026,
+    "offers": [
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ko",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ko",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
+   }
+  ],
+  "Mobile Suit Gundam SEED Destiny": [
+   {
+    "id": "ts24199",
+    "typ": "SHOW",
+    "t": "Mobile Suit Gundam SEED",
+    "y": 2002,
     "offers": [
      {
       "pl": "cr",
       "m": "FLATRATE",
       "pk": "Crunchyroll",
-      "ton": [],
+      "ton": [
+       "ja"
+      ],
       "ut": []
      },
      {
       "pl": "cr",
       "m": "FLATRATE",
       "pk": "Crunchyroll",
-      "ton": [],
+      "ton": [
+       "ja"
+      ],
       "ut": []
      },
      {
@@ -1328,9 +3522,13 @@
        "ja"
       ],
       "ut": [
+       "ar",
+       "de",
        "en",
        "es",
-       "fr"
+       "fr",
+       "hi",
+       "pt"
       ]
      },
      {
@@ -1342,9 +3540,71 @@
        "ja"
       ],
       "ut": [
+       "ar",
+       "de",
        "en",
        "es",
-       "fr"
+       "fr",
+       "hi",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts33072",
+    "typ": "SHOW",
+    "t": "Mobile Suit Gundam SEED Destiny",
+    "y": 2004,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "pt"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "ja"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "pt"
       ]
      }
     ]
@@ -1596,381 +3856,10 @@
     ]
    },
    {
-    "id": "ts24199",
-    "typ": "SHOW",
-    "t": "Mobile Suit Gundam SEED",
-    "y": 2002,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "ja"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "pt"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "pt"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm125985",
+    "id": "tm1359974",
     "typ": "MOVIE",
-    "t": "Mobile Suit Gundam Movie II",
-    "y": 1981,
-    "offers": []
-   }
-  ],
-  "Psycho-Pass: Sinners of the System": [
-   {
-    "id": "ts20388",
-    "typ": "SHOW",
-    "t": "Psycho-Pass",
-    "y": 2012,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ko",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ko",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ko",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "zh"
-      ]
-     },
-     {
-      "pl": "pv",
-      "m": "FLATRATE",
-      "pk": "Amazon Prime Video with Ads",
-      "ton": [
-       "ja"
-      ],
-      "ut": [
-       "ar",
-       "de",
-       "en",
-       "es",
-       "fr",
-       "hi",
-       "hu",
-       "it",
-       "ko",
-       "pl",
-       "pt",
-       "ro",
-       "sv",
-       "zh"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja",
-       "tl"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "tl"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "ja",
-       "tl"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "tl"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm376833",
-    "typ": "MOVIE",
-    "t": "Psycho-Pass: Sinners of the System - Case.1 (Schuld und Sühne)",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm441927",
-    "typ": "MOVIE",
-    "t": "Psycho-Pass: Sinners of the System - Case.3 (Jenseits von Liebe und Hass)",
-    "y": 2019,
-    "offers": [
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "cr",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll",
-      "ton": [
-       "de",
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": []
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     },
-     {
-      "pl": "",
-      "m": "FLATRATE",
-      "pk": "Crunchyroll Amazon Channel",
-      "ton": [
-       "en",
-       "es",
-       "ja",
-       "pt"
-      ],
-      "ut": [
-       "de",
-       "en",
-       "es",
-       "pt"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tm1461977",
-    "typ": "MOVIE",
-    "t": "Blood & Sinners",
-    "y": 2025,
+    "t": "Mobile Suit Gundam SEED FREEDOM",
+    "y": 2024,
     "offers": [
      {
       "pl": "nf",
@@ -1987,26 +3876,181 @@
       "ut": []
      }
     ]
-   },
-   {
-    "id": "ts41306",
-    "typ": "SHOW",
-    "t": "Saints & Sinners",
-    "y": 2016,
-    "offers": []
    }
   ],
-  "Bubble": [
+  "Sword Art Online Progressive": [
    {
-    "id": "tm1137051",
+    "id": "tm1005440",
     "typ": "MOVIE",
-    "t": "Bubble",
+    "t": "Sword Art Online - The Movie: Progressive - Aria of a starless Night",
+    "y": 2021,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tm1143933",
+    "typ": "MOVIE",
+    "t": "Sword Art Online: The Movie - Progressive: Scherzo of Deep Night",
     "y": 2022,
     "offers": [
      {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "ja",
+       "pt"
+      ],
+      "ut": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "pt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts89424",
+    "typ": "SHOW",
+    "t": "Sword Art Online",
+    "y": 2012,
+    "offers": [
+     {
       "pl": "nf",
       "m": "FLATRATE",
       "pk": "Netflix",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
       "ton": [],
       "ut": []
      },
@@ -2016,36 +4060,196 @@
       "pk": "Netflix Standard with Ads",
       "ton": [],
       "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "en",
+       "es",
+       "pt",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "id",
+       "ja",
+       "pt",
+       "ru",
+       "ta",
+       "te",
+       "th"
+      ],
+      "ut": [
+       "ar",
+       "en",
+       "es",
+       "pt",
+       "zh"
+      ]
      }
     ]
    },
    {
-    "id": "ts18773",
-    "typ": "SHOW",
-    "t": "Bubblegum Crisis - Die Cyberpunk Saga",
-    "y": 1987,
-    "offers": []
-   },
-   {
-    "id": "tm31883",
+    "id": "tm266710",
     "typ": "MOVIE",
-    "t": "Bubble Boy - Leben hinter Plastik",
-    "y": 2001,
-    "offers": []
-   },
-   {
-    "id": "ts19623",
-    "typ": "SHOW",
-    "t": "Bubble Guppies",
-    "y": 2011,
-    "offers": []
-   },
-   {
-    "id": "tm209528",
-    "typ": "MOVIE",
-    "t": "Valerian - Die Stadt der tausend Planeten",
+    "t": "Sword Art Online: Ordinal Scale",
     "y": 2017,
-    "offers": []
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "en"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "en"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts79824",
+    "typ": "SHOW",
+    "t": "Sword Art Online Alternative: Gun Gale Online",
+    "y": 2018,
+    "offers": [
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "cr",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": []
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     },
+     {
+      "pl": "",
+      "m": "FLATRATE",
+      "pk": "Crunchyroll Amazon Channel",
+      "ton": [
+       "de",
+       "en",
+       "ja"
+      ],
+      "ut": [
+       "ar",
+       "de",
+       "en",
+       "es",
+       "fr",
+       "id",
+       "it",
+       "ms",
+       "pt",
+       "ru",
+       "th",
+       "vi",
+       "zh"
+      ]
+     }
+    ]
    }
   ]
  }
