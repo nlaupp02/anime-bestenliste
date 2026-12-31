@@ -1,37 +1,7 @@
 {
- "t": 1798714904,
- "serien": 653,
+ "t": 1798754092,
+ "serien": 660,
  "auto": [
-  {
-   "k": "A Tale of the Secret Saint",
-   "alt": "läuft gerade",
-   "neu": "13 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "Aoashi",
-   "alt": "2 Staffeln, Staffel 2 läuft gerade",
-   "neu": "2 Staffeln · 36 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
-   "alt": "3 Staffeln, Staffel 3 läuft gerade",
-   "neu": "3 Staffeln · 36 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "Blue Box",
-   "alt": "2 Staffeln, Staffel 2 läuft gerade",
-   "neu": "2 Staffeln · 12 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "Die Tagebücher der Apothekerin",
-   "alt": "3 Staffeln, Staffel 3 läuft gerade",
-   "neu": "3 Staffeln · 60 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
   {
    "k": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
    "alt": "12 Folgen, läuft gerade",
@@ -48,12 +18,6 @@
    "k": "Overgeared",
    "alt": "12 Folgen, läuft gerade",
    "neu": "12 Folgen",
-   "grund": "Staffel ist zu Ende"
-  },
-  {
-   "k": "PSYREN",
-   "alt": "13 Folgen, läuft gerade",
-   "neu": "10 Folgen",
    "grund": "Staffel ist zu Ende"
   },
   {
@@ -89,75 +53,16 @@
  ],
  "pruefen": [
   {
-   "k": "A Wild Last Boss Appeared!",
-   "text": "2 Staffeln, Staffel 2 läuft gerade",
-   "grund": "Staffel bei AniList beendet (12 Folgen)"
-  },
-  {
-   "k": "Ace of the Diamond",
-   "text": "über 190 Folgen, läuft gerade",
-   "grund": "Staffel bei AniList beendet (12 Folgen)"
-  },
-  {
-   "k": "Aoashi",
-   "text": "2 Staffeln, Staffel 2 läuft gerade",
-   "neu": "2 Staffeln · 36 Folgen",
-   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
-  },
-  {
-   "k": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
-   "text": "3 Staffeln, Staffel 3 läuft gerade",
-   "neu": "3 Staffeln · 36 Folgen",
-   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
-  },
-  {
-   "k": "Black Clover",
-   "text": "über 170 Folgen, läuft wieder",
-   "grund": "Staffel bei AniList beendet (13 Folgen)"
-  },
-  {
-   "k": "Blue Box",
-   "text": "2 Staffeln, Staffel 2 läuft gerade",
-   "neu": "2 Staffeln · 12 Folgen",
-   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
-  },
-  {
-   "k": "Chitose Is in the Ramune Bottle",
-   "text": "18 Folgen, Teil 2 läuft gerade",
-   "grund": "Staffel bei AniList beendet (11 Folgen)"
-  },
-  {
-   "k": "Die Tagebücher der Apothekerin",
-   "text": "3 Staffeln, Staffel 3 läuft gerade",
-   "neu": "3 Staffeln · 60 Folgen",
-   "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
-  },
-  {
    "k": "Ranma ½",
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
   },
   {
-   "k": "Reincarnated as a Sword",
-   "text": "12 Folgen",
-   "grund": "Staffel bei AniList beendet (12 Folgen)"
-  },
-  {
-   "k": "TOUGEN ANKI",
-   "text": "24 Folgen, neuer Teil läuft gerade",
-   "grund": "Staffel bei AniList beendet (12 Folgen)"
-  },
-  {
    "k": "The Ramparts of Ice",
    "text": "2 Staffeln, Staffel 2 läuft gerade",
    "neu": "2 Staffeln · 27 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
-  },
-  {
-   "k": "Tokyo Revengers",
-   "text": "24 Folgen",
-   "grund": "Staffel bei AniList beendet (13 Folgen)"
   }
  ]
 }
