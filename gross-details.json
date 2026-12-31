@@ -1,56 +1,1509 @@
 {
- "jw": {},
+ "jw": {
+  "ts399044": {
+   "t": "Renegade Immortal",
+   "y": 2023,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G0DUMNZQX",
+     "ton": [
+      "zh"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G0DUMNZQX",
+     "ton": [
+      "zh"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts251582": {
+   "t": "All Saints Street",
+   "y": 2020,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G8WUNZ2D7",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G8WUNZ2D7",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts530857": {
+   "t": "Die sieben Ritter des Königreichs der Marronniers",
+   "y": 2026,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3bbd9a28-ec6d-4ade-ae49-0a6754e5ffcd",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "pl",
+      "pt",
+      "th",
+      "tr"
+     ],
+     "ut": [
+      "ar",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sv",
+      "th",
+      "tr",
+      "zh"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3bbd9a28-ec6d-4ade-ae49-0a6754e5ffcd",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "pl",
+      "pt",
+      "th",
+      "tr"
+     ],
+     "ut": [
+      "ar",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sv",
+      "th",
+      "tr",
+      "zh"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3bbd9a28-ec6d-4ade-ae49-0a6754e5ffcd",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "pl",
+      "pt",
+      "th",
+      "tr"
+     ],
+     "ut": [
+      "ar",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sv",
+      "th",
+      "tr",
+      "zh"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3bbd9a28-ec6d-4ade-ae49-0a6754e5ffcd",
+     "ton": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "pl",
+      "pt",
+      "th",
+      "tr"
+     ],
+     "ut": [
+      "ar",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sv",
+      "th",
+      "tr",
+      "zh"
+     ]
+    }
+   ]
+  },
+  "ts385485": {
+   "t": "The Great Cleric",
+   "y": 2023,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G50UZV2EJ",
+     "ton": [
+      "de",
+      "en",
+      "fr",
+      "hi",
+      "ja",
+      "ta",
+      "te"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G50UZV2EJ",
+     "ton": [
+      "de",
+      "en",
+      "fr",
+      "hi",
+      "ja",
+      "ta",
+      "te"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts252037": {
+   "t": "Dragon Raja",
+   "y": 2022,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GJWUQ2DM4",
+     "ton": [
+      "ja",
+      "zh"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GJWUQ2DM4",
+     "ton": [
+      "ja",
+      "zh"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts529488": {
+   "t": "The World's Strongest Witch",
+   "y": 2026,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GE00385842ENUS",
+     "ton": [
+      "en",
+      "ja",
+      "th"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GE00385842ENUS",
+     "ton": [
+      "en",
+      "ja",
+      "th"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts469815": {
+   "t": "A Certain Dark Item",
+   "y": 2026,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GE00389351JAJP",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/GE00389351JAJP",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts30730": {
+   "t": "Tenchi Muyo!",
+   "y": 1992,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G62434EPY",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G62434EPY",
+     "ton": [
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts58333": {
+   "t": "Tenchi Muyo! War on Geminar",
+   "y": 2009,
+   "offers": [
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G50UZ9EMP",
+     "ton": [
+      "en",
+      "ja"
+     ],
+     "ut": []
+    },
+    {
+     "pl": "cr",
+     "m": "FLATRATE",
+     "pk": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/watch/G50UZ9EMP",
+     "ton": [
+      "en",
+      "ja"
+     ],
+     "ut": []
+    }
+   ]
+  },
+  "ts26826": {
+   "t": "Shakugan no Shana",
+   "y": 2005,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.90c814d3-83d5-4e7e-aa2c-68e5234cd305",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.90c814d3-83d5-4e7e-aa2c-68e5234cd305",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.90c814d3-83d5-4e7e-aa2c-68e5234cd305",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.90c814d3-83d5-4e7e-aa2c-68e5234cd305",
+     "ton": [
+      "de",
+      "ja"
+     ],
+     "ut": [
+      "de"
+     ]
+    }
+   ]
+  },
+  "tm152263": {
+   "t": "K: Missing Kings - The Movie",
+   "y": 2014,
+   "offers": [
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b5acba-c08b-cfbf-4170-4cad74d2913f",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b5acba-c08b-cfbf-4170-4cad74d2913f",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b5acba-c08b-cfbf-4170-4cad74d2913f",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    },
+    {
+     "pl": "pv",
+     "m": "FLATRATE",
+     "pk": "Amazon Prime Video with Ads",
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b5acba-c08b-cfbf-4170-4cad74d2913f",
+     "ton": [
+      "de"
+     ],
+     "ut": [
+      "de"
+     ]
+    }
+   ]
+  }
+ },
  "al": {
-  "139386": {
-   "id": 139386,
-   "idMal": 49338,
+  "355": {
+   "id": 355,
+   "idMal": 355,
    "title": {
-    "romaji": "Hakuouki OVA (2021)",
-    "english": "Hakuoki ~Demon of the Fleeting Blossom~ (2021)",
-    "native": "薄桜鬼"
+    "romaji": "Shakugan no Shana",
+    "english": "Shakugan no Shana",
+    "native": "灼眼のシャナ"
    },
-   "format": "OVA",
-   "episodes": 3,
-   "duration": 27,
-   "averageScore": 66,
+   "format": "TV",
+   "episodes": 24,
+   "duration": 24,
+   "averageScore": 70,
    "genres": [
     "Action",
+    "Comedy",
     "Drama",
+    "Fantasy",
+    "Romance",
     "Supernatural"
    ],
    "status": "FINISHED",
    "startDate": {
-    "year": 2021,
-    "month": 11,
-    "day": 13
+    "year": 2005,
+    "month": 10,
+    "day": 6
    },
    "endDate": {
-    "year": 2022,
-    "month": 1
+    "year": 2006,
+    "month": 3
    },
    "coverImage": {
-    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx139386-B4hpiRGaIJLo.jpg",
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx139386-B4hpiRGaIJLo.jpg"
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx355-tB52QB38leMs.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx355-tB52QB38leMs.png"
    },
    "trailer": {
-    "id": "OZMnmQq1FiY",
+    "id": "uFsKKFLc7zk",
     "site": "youtube"
    },
    "synonyms": [
-    "薄桜鬼 OVA (2021)"
+    "Shana of the Burning Eyes",
+    "ชานะ นักรบเนตรอัคคี",
+    "Shakugan của Shana",
+    "Ognistooka Shana"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 2787,
+       "idMal": 2787,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Shakugan no Shana II (Second)",
+        "english": "Shakugan no Shana: Season II"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 33074,
+       "idMal": 3074,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Shakugan no Shana",
+        "english": "Shakugan no Shana"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 1531,
+       "idMal": 1531,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Shakugan no Shana Special: Koi to Onsen no Kougai Gakushuu!",
+        "english": "Shakugan no Shana: Koi to Onsen no Kougai Gakushuu!"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 6330,
+       "idMal": 6330,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Shakugan no Shana: Naze Nani Shana",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 6628,
+       "idMal": 6628,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Dengeki Bunko MOVIE FESTIVAL - Special Opening Animation (2007)",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 1066,
+       "idMal": 1066,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Shakugan no Shana Specials",
+        "english": "Shakugan no Shana Specials"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 1815,
+       "idMal": 1815,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Shakugan no Shana Movie",
+        "english": "Shakugan no Shana: The Movie"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "539": {
+   "id": 539,
+   "idMal": 539,
+   "title": {
+    "romaji": "Tenchi Muyou! Ryououki Dai 1-ki",
+    "english": "Tenchi Muyo! Ryo-Ohki",
+    "native": "天地無用! 魎皇鬼 第1期"
+   },
+   "format": "OVA",
+   "episodes": 6,
+   "duration": 29,
+   "averageScore": 73,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Sci-Fi"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 1992,
+    "month": 9,
+    "day": 25
+   },
+   "endDate": {
+    "year": 1993,
+    "month": 3
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx539-rwTm0bUFunNX.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx539-rwTm0bUFunNX.jpg"
+   },
+   "trailer": {
+    "id": "kgWmTaz9MVc",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Tenchi Muyo OVA 1",
+    "No Need for Tenchi!",
+    "Chi ha bisogno di Tenchi?"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 1146,
+       "idMal": 1146,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Tenchi Muyou! Ryououki Omatsuri Zenya no Yoru!",
+        "english": "Tenchi Muyo! Ryo-Ohki: The Night Before The Carnival!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 538,
+       "idMal": 538,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Shin Tenchi Muyou!",
+        "english": "Tenchi in Tokyo"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 696,
+       "idMal": 696,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Tenchi Muyou!",
+        "english": "Tenchi Muyo! Tenchi Universe"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 2725,
+       "idMal": 2725,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Tenchi Muyou! Bangaihen: Uchuu Keiji Mihoshi Ginga Daibouken",
+        "english": "Tenchi Muyo! Bangaihen: Galaxy Police Mihoshi Space Adventure"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30855,
+       "idMal": 855,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Tenchi Muyo! Ryououki",
+        "english": "No Need for Tenchi!"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 122401,
+       "idMal": 101562,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Shin Tenchi Muyou! Ryououhki",
+        "english": "True Tenchi Muyo!"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 1133,
+       "idMal": 1133,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Tenchi Muyou! GXP",
+        "english": "Tenchi Muyo! GXP"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 177457,
+       "idMal": 40779,
+       "type": "ANIME",
+       "format": "OVA",
+       "title": {
+        "romaji": "Tenchi Muyou! Ryououki: Heianmuyo! Picture Drama",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "5781": {
+   "id": 5781,
+   "idMal": 5781,
+   "title": {
+    "romaji": "Isekai no Seikishi Monogatari",
+    "english": "Tenchi Muyo! War on Geminar",
+    "native": "異世界の聖機師物語"
+   },
+   "format": "OVA",
+   "episodes": 13,
+   "duration": 45,
+   "averageScore": 73,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi",
+    "Fantasy",
+    "Mecha"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2009,
+    "month": 3,
+    "day": 20
+   },
+   "endDate": {
+    "year": 2010,
+    "month": 3
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx5781-35eEKnvpvri8.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5781-35eEKnvpvri8.jpg"
+   },
+   "trailer": null,
+   "synonyms": [
+    "ISM"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 54800,
+       "idMal": 24800,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Isekai no Seikishi Monogatari",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 54834,
+       "idMal": 24834,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Isekai no Seikishi Monogatari",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 696,
+       "idMal": 696,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Tenchi Muyou!",
+        "english": "Tenchi Muyo! Tenchi Universe"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "16904": {
+   "id": 16904,
+   "idMal": 16904,
+   "title": {
+    "romaji": "K: MISSING KINGS",
+    "english": null,
+    "native": "K MISSING KINGS"
+   },
+   "format": "MOVIE",
+   "episodes": 1,
+   "duration": 75,
+   "averageScore": 74,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2014,
+    "month": 7,
+    "day": 5
+   },
+   "endDate": {
+    "year": 2014,
+    "month": 7
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16904-MqA6kzSdRDsK.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16904-MqA6kzSdRDsK.jpg"
+   },
+   "trailer": null,
+   "synonyms": [
+    "K-Project Movie"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 14467,
+       "idMal": 14467,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "K",
+        "english": "K"
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20913,
+       "idMal": 27991,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "K: RETURN OF KINGS",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 94692,
+       "idMal": 88483,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "K: MISSING KINGS",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "114555": {
+   "id": 114555,
+   "idMal": 41611,
+   "title": {
+    "romaji": "Wan Sheng Jie",
+    "english": "All Saints Street",
+    "native": "万圣街"
+   },
+   "format": "ONA",
+   "episodes": 12,
+   "duration": 5,
+   "averageScore": 78,
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Slice of Life",
+    "Supernatural"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2020,
+    "month": 4,
+    "day": 1
+   },
+   "endDate": {
+    "year": 2020,
+    "month": 5
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx114555-2Srjv4lqeGYA.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114555-2Srjv4lqeGYA.png"
+   },
+   "trailer": {
+    "id": "Gkpn2yN5dog",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "1031 Wan Sheng Jie",
+    "1031万圣街",
+    "万聖街",
+    "Bansei-Gai"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 118367,
+       "idMal": 127243,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Wan Sheng Jie",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 122497,
+       "idMal": 42640,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Wan Sheng Jie 2",
+        "english": "All Saints Street 2"
+       }
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 103350,
+       "idMal": 37292,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Fei Ren Zai",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "122511": {
+   "id": 122511,
+   "idMal": 44408,
+   "title": {
+    "romaji": "Long Zu",
+    "english": "Dragon Raja -The Blazing Dawn-",
+    "native": "龙族"
+   },
+   "format": "ONA",
+   "episodes": 17,
+   "duration": 18,
+   "averageScore": 73,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2022,
+    "month": 8,
+    "day": 19
+   },
+   "endDate": {
+    "year": 2022,
+    "month": 11
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx122511-h6FpxJGfKx3I.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx122511-h6FpxJGfKx3I.jpg"
+   },
+   "trailer": {
+    "id": "j3azzxRVU0k",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Dragon Raja",
+    "龍族 -The Blazing Dawn-",
+    "Ryuuzoku: The Blazing Dawn"
    ],
    "relations": {
     "edges": [
      {
       "relationType": "ALTERNATIVE",
       "node": {
-       "id": 6895,
-       "idMal": 6895,
+       "id": 154296,
+       "idMal": null,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Longzu I",
+        "english": "Dragon Raja I"
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 157692,
+       "idMal": 59662,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Long Zu 2",
+        "english": "Dragon Raja II -The Mourner's Eyes-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "137653": {
+   "id": 137653,
+   "idMal": 55809,
+   "title": {
+    "romaji": "Xian Ni",
+    "english": "Renegade Immortal",
+    "native": "仙逆"
+   },
+   "format": "ONA",
+   "episodes": 180,
+   "duration": 23,
+   "averageScore": 83,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "status": "RELEASING",
+   "startDate": {
+    "year": 2023,
+    "month": 9,
+    "day": 25
+   },
+   "endDate": {
+    "year": null,
+    "month": null
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx137653-1wHbCVvABGOr.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137653-1wHbCVvABGOr.png"
+   },
+   "trailer": null,
+   "synonyms": [
+    "Pemberontak Abadi"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 85986,
+       "idMal": 113721,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Xian Ni",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 185121,
+       "idMal": 60279,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Xian Ni Movie: Shenlin Zhi Zhan",
+        "english": "Renegade Immortal: Battle of Gods"
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 217627,
+       "idMal": 64445,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Xian Ni Movie: Shi Xian Zhi Zhan",
+        "english": "Renegade Immortal: Slaying the Blood Progenitor"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "155418": {
+   "id": 155418,
+   "idMal": 53263,
+   "title": {
+    "romaji": "Seija Musou: Salaryman, Isekai de Ikinokoru Tame ni Ayumu Michi",
+    "english": "The Great Cleric",
+    "native": "聖者無双 ～サラリーマン、異世界で生き残るために歩む道～"
+   },
+   "format": "ONA",
+   "episodes": 12,
+   "duration": 24,
+   "averageScore": 70,
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2023,
+    "month": 7,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2023,
+    "month": 9
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx155418-wLWulAHYVrE5.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155418-wLWulAHYVrE5.jpg"
+   },
+   "trailer": {
+    "id": "susqUMviH_E",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "นักบุญไร้เทียมทาน หนทางรอดในต่างโลกของมนุษย์เงินเดือน",
+    "Великий святой",
+    "The Great Cleric: White-Collar Survival in Another World",
+    "Invincible Saint: Salaryman, the Path I Walk to Survive in This Other World",
+    "Padri Agung",
+    "Padri Agung: Jalan yang Dipilih Seorang Pekerja Kantor untuk Bertahan Hidup di Dunia Lain",
+    "O Grande Clérigo"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 110379,
+       "idMal": 112971,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Seija Musou: Salaryman, Isekai de Ikinokoru Tame ni Ayumu Michi",
+        "english": "The Great Cleric"
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 110380,
+       "idMal": 100153,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Seija Musou: Salaryman, Isekai de Ikinokoru Tame ni Ayumu Michi",
+        "english": "The Great Cleric"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "186742": {
+   "id": 186742,
+   "idMal": 61014,
+   "title": {
+    "romaji": "Toaru Anbu no ITEM",
+    "english": "A Certain Dark Item",
+    "native": "とある暗部の少女共棲"
+   },
+   "format": "TV",
+   "episodes": 11,
+   "duration": 23,
+   "averageScore": 71,
+   "genres": [
+    "Action",
+    "Sci-Fi"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2026,
+    "month": 10,
+    "day": 9
+   },
+   "endDate": {
+    "year": 2026,
+    "month": 12
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186742-v7yfbefc8fuO.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186742-v7yfbefc8fuO.png"
+   },
+   "trailer": {
+    "id": "NNHxQJgZdbQ",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "A Certain Dark Side's Item",
+    "ไอเทม ปฏิบัติการลับด้านมืด"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 162615,
+       "idMal": 164597,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Toaru Anbu no ITEM",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 159459,
+       "idMal": 156526,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Toaru Anbu no ITEM",
+        "english": null
+       }
+      }
+     },
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 4654,
+       "idMal": 4654,
        "type": "ANIME",
        "format": "TV",
        "title": {
-        "romaji": "Hakuouki",
-        "english": "Hakuoki ~Demon of the Fleeting Blossom~"
+        "romaji": "Toaru Majutsu no Index",
+        "english": "A Certain Magical Index"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "211778": {
+   "id": 211778,
+   "idMal": 64084,
+   "title": {
+    "romaji": "Sekai Saikyou no Majo, Hajimemashita",
+    "english": "The World's Strongest Witch",
+    "native": "世界最強の魔女、始めました"
+   },
+   "format": "TV",
+   "episodes": 12,
+   "duration": 24,
+   "averageScore": 72,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "status": "FINISHED",
+   "startDate": {
+    "year": 2026,
+    "month": 10,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2026,
+    "month": 12
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx211778-0MXK5HqVFBYH.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg"
+   },
+   "trailer": {
+    "id": "snJZD9vxfHY",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Sekai Saikyou no Majo, Hajimemashita: Watashi dake \"Kouryaku Site\" wo Mireru Sekai de Jiyuu ni Ikimasu",
+    "世界最強の魔女、始めました　～私だけ『攻略サイト』を見れる世界で自由に生きます～",
+    "Sekamajo",
+    "せかまじょ",
+    "แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 187703,
+       "idMal": 180195,
+       "type": "MANGA",
+       "format": "NOVEL",
+       "title": {
+        "romaji": "Sekai Saikyou no Majo, Hajimemashita: Watashi dake \"Kouryaku Site\" wo Mireru Sekai de Jiyuu ni Ikimasu",
+        "english": "The World’s Strongest Witch"
+       }
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 176270,
+       "idMal": 162463,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Sekai Saikyou no Majo, Hajimemashita: Watashi dake \"Kouryaku Site\" wo Mireru Sekai de Jiyuu ni Ikimasu",
+        "english": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  "212799": {
+   "id": 212799,
+   "idMal": 64326,
+   "title": {
+    "romaji": "Marronnier Oukoku no Shichinin no Kishi",
+    "english": "The Seven Knights of the Marronnier Kingdom",
+    "native": "マロニエ王国の七人の騎士"
+   },
+   "format": "TV",
+   "episodes": 20,
+   "duration": 25,
+   "averageScore": 72,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Romance"
+   ],
+   "status": "RELEASING",
+   "startDate": {
+    "year": 2026,
+    "month": 10,
+    "day": 3
+   },
+   "endDate": {
+    "year": null,
+    "month": null
+   },
+   "coverImage": {
+    "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx212799-n7WDdic7IL1z.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212799-n7WDdic7IL1z.png"
+   },
+   "trailer": {
+    "id": "wk26nTxUzPY",
+    "site": "youtube"
+   },
+   "synonyms": [
+    "Siedmiu Rycerzy Królestwa Marronnier",
+    "Os Sete Cavaleiros do Reino Marronnier",
+    "Los siete caballeros del Reino Marronnier",
+    "เจ็ดอัศวินแห่งอาณาจักรมาร์รอนเนียร์"
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 99855,
+       "idMal": 110138,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Marronnier Oukoku no Shichinin no Kishi",
+        "english": "The Seven Knights of the Marronnier Kingdom"
        }
       }
      }
