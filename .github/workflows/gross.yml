@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       rest:
-        description: "Nur Rest: 1 = nur die Titel ohne oder mit niedriger IMDb-Wertung nachschlagen (gross-rest.json)"
+        description: "Nur Rest: 1 = Titel ohne IMDb-Wertung zuerst (gross-rest.json); tief = Titel mit IMDb unter 6,8 (gross-tief.json)"
         required: false
         default: ""
 permissions:
@@ -46,7 +46,7 @@ jobs:
         continue-on-error: true
       - name: Rest – Titel ohne IMDb-Wertung
         if: inputs.rest != ''
-        run: node tools/gross.js rest
+        run: node tools/gross.js ${{ inputs.rest == 'tief' && 'tief' || 'rest' }}
         continue-on-error: true
       - name: Details zu ausgewählten Titeln
         if: inputs.jw != '' || inputs.al != '' || inputs.suche != ''
@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "verfuegbar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in verfuegbar.json tools/jw-ids.json gross.json gross-details.json gross-rest.json; do [ -f "$f" ] && git add "$f"; done
+          for f in verfuegbar.json tools/jw-ids.json gross.json gross-details.json gross-rest.json gross-tief.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Große Prüfung: Daten Stand $(date -u +%F)"
             git pull --rebase
