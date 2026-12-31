@@ -251,7 +251,7 @@ main { padding-block: 18px calc(max(16px, env(safe-area-inset-bottom, 0px)) + 76
 .dub { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
 .dub.de { background: var(--ok-soft); color: var(--ok); }
 .dub.teil { background: var(--warn-soft); color: var(--warn); }
-.dub.sub, .dub.unk { background: var(--chip); color: var(--muted); }
+.dub.sub, .dub.kein, .dub.unk { background: var(--chip); color: var(--muted); }
 .desc { grid-column: 1 / -1; margin: 8px 0 0; max-width: 68ch; }
 .note { grid-column: 1 / -1; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); padding-left: 10px; border-left: 2px solid var(--line); }
 .note b { color: var(--ink); font-weight: 700; }
@@ -2818,7 +2818,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V622</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V623</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -3175,7 +3175,7 @@ const DATA = [
 ["Aoashi","S","Sport|Drama",8.1,8.1,4.9,"de","2 Staffeln · 36 Folgen","Der talentierte, aber ungeschliffene Ashito wird in die Jugendakademie eines Profiklubs geholt. Ein Fußball-Anime, der echte Taktik erklärt.","","ao ashi fussball","","Aoashi"],
 ["Horimiya", "S", "Romance|Slice of Life", 8.1, 8.0, 28, "de", "2 Staffeln · 26 Folgen", "Die beliebte Hori und der stille Miyamura entdecken die geheime Seite des jeweils anderen. Eine schnell erzählte Liebesgeschichte ohne künstliches Drama.", "Staffel 2 zeigt Szenen, die in Staffel 1 fehlten.", "horimiya", "chill|herz", "Horimiya"],
 ["My Teen Romantic Comedy SNAFU","S","Romance|Comedy|Drama",8.1,8,14,"de","3 Staffeln · 38 Folgen","Der zynische Einzelgänger Hachiman muss einem Schulclub beitreten, der anderen Schülern hilft. Klug geschriebenes Drama über Freundschaft und Selbstbetrug.","Staffel 2 und 3 werden deutlich besser. Auf Netflix alle drei Staffeln auf Deutsch.","oregairu","","My Teen Romantic Comedy SNAFU"],
-["Naruto Shippuden","S","Action|Abenteuer",7.8,8.7,233,"teil","500 Folgen","Naruto kehrt nach zwei Jahren Training zurück, um seinen Freund Sasuke zurückzuholen und sein Ninja-Dorf zu schützen.","Erst Naruto schauen. Rund 200 Füllerfolgen kannst du überspringen.","naruto","","Naruto Shippuden"],
+["Naruto Shippuden","S","Action|Abenteuer",7.8,8.7,233,"sub","500 Folgen","Naruto kehrt nach zwei Jahren Training zurück, um seinen Freund Sasuke zurückzuholen und sein Ninja-Dorf zu schützen.","Erst Naruto schauen. Rund 200 Füllerfolgen kannst du überspringen.","naruto","","Naruto Shippuden"],
 ["Hell's Paradise","S","Action|Fantasy|Horror",8.1,8.1,34,"de","2 Staffeln · 25 Folgen","Der zum Tode verurteilte Ninja Gabimaru bekommt eine Chance auf Begnadigung: Er soll auf einer mysteriösen Insel das Elixier des ewigen Lebens finden. Dort warten Monster und andere Verurteilte.","Sehr blutig und brutal.","jigokuraku","","Hell's Paradise"],
 ["Food Wars!","S","Comedy",7.8,8.0,15,"de","4 Staffeln · 62 Folgen","Soma will den Imbiss seines Vaters übernehmen und landet an einer Elite-Kochschule, an der Kochduelle über alles entscheiden.","Die Reaktionen auf das Essen sind sehr freizügig inszeniert. Staffel 3 fehlt auf Crunchyroll.","shokugeki no soma","chill","Food Wars"],
 ["Blue Lock", "S", "Sport|Thriller", 7.7, 8.1, 35, "de", "2 Staffeln · 38 Folgen", "Japan sperrt 300 Stürmer in ein Trainingslager. Nur einer soll als größter Egoist übrig bleiben und die Nationalmannschaft retten. Fußball als Survival-Spiel.", "Staffel 2 ist sichtbar sparsamer animiert.", "bluelock fussball", "", "Blue Lock"],
@@ -3963,7 +3963,8 @@ const EXTRA = [
 const GENRES = ["Action","Abenteuer","Comedy","Drama","Fantasy","Historie","Horror","Isekai","Krimi","Mystery","Romance","Sci-Fi","Slice of Life","Sport","Thriller"];
 // V622: wieder „Nur Untertitel“ (= kein deutscher Ton, aber deutsche Untertitel). „Kein Deutsch“ ist für Titel gedacht, die auch keine deutschen Untertitel haben.
 // Der Satz „Nur mit Untertiteln.“ im Tipp bleibt weg (V620), er stand doppelt da.
-const DUB = { de: "Deutsch", teil: "Teils Deutsch", sub: "Nur Untertitel", unk: "Ton: keine Angabe" };
+// V623: „kein“ = weder deutscher Ton noch deutsche Untertitel (auf der Plattform nachgelesen) → „Kein Deutsch“
+const DUB = { de: "Deutsch", teil: "Teils Deutsch", sub: "Nur Untertitel", kein: "Kein Deutsch", unk: "Ton: keine Angabe" };
 
 // Merken und Gesehen hängen am Titel, nicht an der Position in der Liste
 const slug = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -5707,7 +5708,7 @@ function trFill(key) {
   $("#trBd").style.backgroundImage = c ? `url("${String(c).replace(/"/g, "%22")}")` : "none";
   const y = (REL[key] || "").slice(0, 4);
   $("#trMt").innerHTML = it ? [`<span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>`, y && `<span>${y}</span>`, `<span>${esc(it.len)}</span>`,
-    it.dub === "de" || it.dub === "teil" ? `<span class="${it.dub}">${DUB[it.dub]}</span>` : it.dub === "sub" ? "<span>Untertitel</span>" : ""].filter(Boolean).join("") : "";
+    it.dub === "de" || it.dub === "teil" ? `<span class="${it.dub}">${DUB[it.dub]}</span>` : it.dub === "sub" ? "<span>Untertitel</span>" : it.dub === "kein" ? `<span>${DUB.kein}</span>` : ""].filter(Boolean).join("") : "";
   trActFill(it);
 }
 // V606: Glocke auch im Trailer-Fenster – wie in der Karte nur bei gesehenen Serien, rechts neben dem Haken (ohne eigene Kennung: die gehört der Karte)
@@ -5803,7 +5804,7 @@ function renderDayTip() {
         <span class="dt-tag">${prisc ? "💘 TIPP DES TAGES" : "TIPP DES TAGES"}</span>
         <div class="dt-l"><h3 class="dt-t">${splitT(it.title)}</h3>
           <span class="dt-g">${it.genres.map(esc).join(" · ")}</span>
-          <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : ""}<span>${esc(it.len)}</span></div></div>
+          <div class="dt-m"><span class="rt ${tier(it.mine)}">${fmt(it.mine)}</span>${it.dub === "de" ? '<span class="de">Deutsch</span>' : it.dub === "teil" ? "<span>Teils Deutsch</span>" : it.dub === "sub" ? "<span>Untertitel</span>" : it.dub === "kein" ? `<span>${DUB.kein}</span>` : ""}<span>${esc(it.len)}</span></div></div>
         ${u ? `<span class="dt-cv"><img${coverAttrs(u)} alt="" decoding="sync" draggable="false" data-cv="dt"></span>` : ""}
         <div class="dt-b foot">${pfBtns(it)}${TRAILER[it.key] ? `<button type="button" class="btn trl" data-id="${it.id}" data-act="trailer" aria-label="Trailer ansehen">${V_PLAY}</button>` : ""}${isSeen ? "" : `<button type="button" class="btn save" data-id="${it.id}" data-act="save" aria-pressed="${isSaved}">${ICON.save}<span class="bt">${isSaved ? "Gemerkt" : "Merken"}</span></button>`}</div>
       </div>`;
@@ -6586,7 +6587,7 @@ function cmpLi(it, li) {
   const u = coverOf(it);
   if (!li) {
     li = document.createElement("li"); li.dataset.id = it.id; li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", it.title);
-    const ton = it.dub === "de" || it.dub === "teil" || it.dub === "sub" ? `<span class="${it.dub}">${DUB[it.dub]}</span> · ` : "";
+    const ton = it.dub === "de" || it.dub === "teil" || it.dub === "sub" || it.dub === "kein" ? `<span class="${it.dub}">${DUB[it.dub]}</span> · ` : "";
     li.innerHTML = `<div class="th"></div><div class="tx"><b>${esc(shortT(it.title))}</b><small>${esc(it.genres.slice(0, 3).join(" · "))}</small><small>${ton}${esc(it.len)}</small></div><div class="stamp ${tier(it.mine)}">${fmt(it.mine)}<small>/10</small></div>`;
   }
   const th = li.firstElementChild;
@@ -7180,7 +7181,7 @@ async function shareText(text, copied) {
 // Eine Serie teilen (Knopf auf der Karte): mit dem vollen Link samt Namen – nur dann zeigt WhatsApp das Cover (am iPhone getestet)
 // „⭐ 9,4 · Film · Fantasy · Deutsch“: Ton nur, wenn sicher. Kurz, damit die Zeile auch auf kleinen iPhones in WhatsApp nicht umbricht
 function infoOf(it, serie) {
-  const ton = { de: "Deutsch", teil: "Teils Deutsch", sub: "Untertitel" }[it.dub];
+  const ton = { de: "Deutsch", teil: "Teils Deutsch", sub: "Untertitel", kein: DUB.kein }[it.dub];
   return [`${prisc ? "💘" : "⭐"} ${fmt(it.mine)}`, it.type === "F" ? "Film" : serie ? "Serie" : "", MAIN_G[it.key] || it.genres[0], ton].filter(Boolean).join(" · ");
 }
 function shareOne(id) {
@@ -10286,7 +10287,7 @@ function chatMsgHTML(m, f) {
   if (m.t === "tip") { // V586: Tipp größer – Poster-Karte (Cover groß vor seinem unscharfen Abbild, „Tipp von …“, Wertung; darunter ganzer Titel, Stand, Ton · Folgen)
     const it = items.find(i => i.id === m.id); if (!it) return "";
     const u = coverOf(it), im = (c, k) => `<img${coverAttrs(u)} class="${c}" data-ik="${k}${it.id}" alt="" decoding="sync" draggable="false" data-cv="keep">`;
-    const ton = it.dub === "de" || it.dub === "teil" ? `<span class="de">${DUB[it.dub]}</span> · ` : it.dub === "sub" ? "Untertitel · " : "";
+    const ton = it.dub === "de" || it.dub === "teil" ? `<span class="de">${DUB[it.dub]}</span> · ` : it.dub === "sub" ? "Untertitel · " : it.dub === "kein" ? DUB.kein + " · " : "";
     const card = `<div class="ch-tc" role="button" tabindex="0" data-open="${it.id}"><span class="hero">${u ? im("bg", "b") + im("cv", "c") : `<span class="ph"></span>`}<small>${mine ? "DEIN TIPP" : "TIPP VON " + esc(f.name.toUpperCase())}</small><span class="stamp ${tier(it.mine)}">${fmt(it.mine)}</span></span><span class="tx"><b>${esc(it.title)}</b>${chatTipSt(it, mine, f)}<span class="ft">${ton}${esc(it.len || "")}${txt ? "" : meta}</span></span></div>`;
     return `<div class="ch-b ${r} tcb">${q}${card}${txt ? `<div class="ch-cx">${txt}${meta}</div>` : ""}${rx}</div>`;
   }

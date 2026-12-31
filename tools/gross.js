@@ -163,7 +163,7 @@ else (async () => {
       const any = Object.values(langs).some(s => s.size);
       if (!any) continue; // JustWatch nennt keine Tonsprachen: nichts zu vergleichen
       const de = Object.values(langs).some(s => s.has("de"));
-      const want = de ? ["de", "teil"] : ["sub"];
+      const want = de ? ["de", "teil"] : ["sub", "kein"]; // „kein“ = auch keine deutschen Untertitel
       if (!want.includes(t.ton)) out.ton.push({ k: t.key, app: t.ton, jw: Object.fromEntries(Object.entries(langs).map(([k, s]) => [k, [...s]])) });
     }
     await sleep(700);
