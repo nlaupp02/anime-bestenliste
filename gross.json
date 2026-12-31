@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23",
+ "stand": "2026-12-31",
  "ton": [
   {
    "k": "One Piece",
@@ -129,7 +129,7 @@
     "cr": []
    },
    "imdb": 8.8,
-   "votes": 99295,
+   "votes": 99562,
    "warGone": false,
    "al": {
     "id": 9253,
@@ -140,7 +140,7 @@
     "eps": 24,
     "min": 24,
     "s": 89,
-    "pop": 614668,
+    "pop": 616350,
     "g": [
      "Drama",
      "Psychological",
@@ -174,7 +174,7 @@
     "cr": []
    },
    "imdb": 8.8,
-   "votes": 3726,
+   "votes": 3732,
    "warGone": false,
    "al": {
     "id": 20595,
@@ -185,7 +185,7 @@
     "eps": 10,
     "min": 24,
     "s": 86,
-    "pop": 69464,
+    "pop": 69554,
     "g": [
      "Adventure",
      "Fantasy",
@@ -223,7 +223,7 @@
     "cr": []
    },
    "imdb": 8.3,
-   "votes": 814,
+   "votes": 822,
    "warGone": false,
    "al": {
     "id": 173533,
@@ -234,7 +234,7 @@
     "eps": 14,
     "min": 23,
     "s": 86,
-    "pop": 44004,
+    "pop": 44213,
     "g": [
      "Drama",
      "Mystery",
@@ -249,98 +249,6 @@
     "vor": [
      "Zoku Owarimonogatari"
     ]
-   }
-  },
-  {
-   "jw": "ts29406",
-   "objectType": "SHOW",
-   "title": "Gintama",
-   "original": "銀魂",
-   "year": 2006,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 8.7,
-   "votes": 22917,
-   "warGone": true,
-   "al": {
-    "id": 918,
-    "mal": 918,
-    "t": "Gintama",
-    "romaji": "Gintama",
-    "f": "TV",
-    "eps": 201,
-    "min": 25,
-    "s": 85,
-    "pop": 305130,
-    "g": [
-     "Action",
-     "Comedy",
-     "Drama",
-     "Sci-Fi"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2006,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts26050",
-   "objectType": "SHOW",
-   "title": "Mushi-Shi",
-   "original": "蟲師",
-   "year": 2005,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 8.5,
-   "votes": 16707,
-   "warGone": false,
-   "al": {
-    "id": 457,
-    "mal": 457,
-    "t": "MUSHI-SHI",
-    "romaji": "Mushishi",
-    "f": "TV",
-    "eps": 26,
-    "min": 25,
-    "s": 85,
-    "pop": 199982,
-    "g": [
-     "Adventure",
-     "Fantasy",
-     "Mystery",
-     "Psychological",
-     "Slice of Life",
-     "Supernatural"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2005,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
    }
   },
   {
@@ -368,7 +276,7 @@
     "cr": []
    },
    "imdb": 8.3,
-   "votes": 10071,
+   "votes": 10204,
    "warGone": false,
    "al": {
     "id": 147105,
@@ -379,7 +287,7 @@
     "eps": 13,
     "min": 24,
     "s": 85,
-    "pop": 247157,
+    "pop": 249033,
     "g": [
      "Adventure",
      "Drama",
@@ -413,7 +321,7 @@
     "cr": []
    },
    "imdb": 8,
-   "votes": 130501,
+   "votes": 130784,
    "warGone": false,
    "al": {
     "id": 437,
@@ -424,7 +332,7 @@
     "eps": 1,
     "min": 82,
     "s": 85,
-    "pop": 254178,
+    "pop": 254908,
     "g": [
      "Drama",
      "Horror",
@@ -456,7 +364,7 @@
     "nf": []
    },
    "imdb": 8,
-   "votes": 19389,
+   "votes": 19516,
    "warGone": false,
    "al": {
     "id": 3786,
@@ -467,7 +375,7 @@
     "eps": 1,
     "min": 155,
     "s": 85,
-    "pop": 121138,
+    "pop": 121517,
     "g": [
      "Action",
      "Drama",
@@ -484,6 +392,98 @@
     "vor": [
      "Evangelion: 3.0 You Can (Not) Redo"
     ]
+   }
+  },
+  {
+   "jw": "ts29406",
+   "objectType": "SHOW",
+   "title": "Gintama",
+   "original": "銀魂",
+   "year": 2006,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 8.7,
+   "votes": 23016,
+   "warGone": true,
+   "al": {
+    "id": 918,
+    "mal": 918,
+    "t": "Gintama",
+    "romaji": "Gintama",
+    "f": "TV",
+    "eps": 201,
+    "min": 25,
+    "s": 84,
+    "pop": 305927,
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts26050",
+   "objectType": "SHOW",
+   "title": "Mushi-Shi",
+   "original": "蟲師",
+   "year": 2005,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 8.5,
+   "votes": 16734,
+   "warGone": false,
+   "al": {
+    "id": 457,
+    "mal": 457,
+    "t": "MUSHI-SHI",
+    "romaji": "Mushishi",
+    "f": "TV",
+    "eps": 26,
+    "min": 25,
+    "s": 84,
+    "pop": 200478,
+    "g": [
+     "Adventure",
+     "Fantasy",
+     "Mystery",
+     "Psychological",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2005,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
    }
   },
   {
@@ -508,7 +508,7 @@
     "cr": []
    },
    "imdb": 8.4,
-   "votes": 16584,
+   "votes": 16670,
    "warGone": false,
    "al": {
     "id": 21127,
@@ -519,7 +519,7 @@
     "eps": 23,
     "min": 24,
     "s": 84,
-    "pop": 229318,
+    "pop": 229907,
     "g": [
      "Drama",
      "Psychological",
@@ -553,7 +553,7 @@
     "cr": []
    },
    "imdb": 7.9,
-   "votes": 3219,
+   "votes": 3271,
    "warGone": false,
    "al": {
     "id": 192809,
@@ -564,7 +564,7 @@
     "eps": 1,
     "min": 111,
     "s": 84,
-    "pop": 33752,
+    "pop": 34183,
     "g": [
      "Action",
      "Drama",
@@ -598,7 +598,7 @@
     "cr": []
    },
    "imdb": 8.3,
-   "votes": 4796,
+   "votes": 4821,
    "warGone": true,
    "al": {
     "id": 10165,
@@ -609,7 +609,7 @@
     "eps": 26,
     "min": 23,
     "s": 83,
-    "pop": 247654,
+    "pop": 248214,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -641,7 +641,7 @@
     "cr": []
    },
    "imdb": 8.2,
-   "votes": 15362,
+   "votes": 15421,
    "warGone": false,
    "al": {
     "id": 9756,
@@ -652,7 +652,7 @@
     "eps": 12,
     "min": 24,
     "s": 83,
-    "pop": 338237,
+    "pop": 339248,
     "g": [
      "Action",
      "Drama",
@@ -690,7 +690,7 @@
     "cr": []
    },
    "imdb": 8.2,
-   "votes": 4441,
+   "votes": 4448,
    "warGone": false,
    "al": {
     "id": 113260,
@@ -701,7 +701,7 @@
     "eps": 11,
     "min": 25,
     "s": 83,
-    "pop": 64525,
+    "pop": 64709,
     "g": [
      "Adventure",
      "Drama",
@@ -735,7 +735,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 701,
+   "votes": 705,
    "warGone": false,
    "al": {
     "id": 104460,
@@ -746,7 +746,7 @@
     "eps": 1,
     "min": 120,
     "s": 83,
-    "pop": 40353,
+    "pop": 40435,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -780,7 +780,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 301,
+   "votes": 303,
    "warGone": false,
    "al": {
     "id": 165253,
@@ -791,7 +791,7 @@
     "eps": 1,
     "min": 92,
     "s": 83,
-    "pop": 26835,
+    "pop": 26933,
     "g": [
      "Comedy",
      "Music",
@@ -826,7 +826,7 @@
     "cr": []
    },
    "imdb": 8.4,
-   "votes": 3725,
+   "votes": 3740,
    "warGone": false,
    "al": {
     "id": 101972,
@@ -837,7 +837,7 @@
     "eps": 15,
     "min": 24,
     "s": 82,
-    "pop": 71319,
+    "pop": 71459,
     "g": [
      "Action",
      "Adventure",
@@ -878,7 +878,7 @@
     "cr": []
    },
    "imdb": 8.2,
-   "votes": 7533,
+   "votes": 7555,
    "warGone": false,
    "al": {
     "id": 108430,
@@ -889,7 +889,7 @@
     "eps": 11,
     "min": 23,
     "s": 82,
-    "pop": 216196,
+    "pop": 216695,
     "g": [
      "Drama",
      "Music",
@@ -924,7 +924,7 @@
     "cr": []
    },
    "imdb": 8.2,
-   "votes": 5498,
+   "votes": 5504,
    "warGone": false,
    "al": {
     "id": 20722,
@@ -935,7 +935,7 @@
     "eps": 12,
     "min": 22,
     "s": 82,
-    "pop": 156624,
+    "pop": 156934,
     "g": [
      "Slice of Life"
     ],
@@ -968,7 +968,7 @@
     "cr": []
    },
    "imdb": 8,
-   "votes": 8529,
+   "votes": 8552,
    "warGone": false,
    "al": {
     "id": 5081,
@@ -979,7 +979,7 @@
     "eps": 15,
     "min": 24,
     "s": 82,
-    "pop": 352255,
+    "pop": 353216,
     "g": [
      "Comedy",
      "Drama",
@@ -1022,7 +1022,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 631,
+   "votes": 638,
    "warGone": false,
    "al": {
     "id": 181839,
@@ -1033,7 +1033,7 @@
     "eps": 1,
     "min": 105,
     "s": 82,
-    "pop": 28643,
+    "pop": 28817,
     "g": [
      "Action",
      "Drama",
@@ -1067,7 +1067,7 @@
     "nf": []
    },
    "imdb": 7.9,
-   "votes": 29947,
+   "votes": 30093,
    "warGone": false,
    "al": {
     "id": 3784,
@@ -1078,7 +1078,7 @@
     "eps": 1,
     "min": 112,
     "s": 81,
-    "pop": 137905,
+    "pop": 138323,
     "g": [
      "Action",
      "Drama",
@@ -1095,99 +1095,6 @@
     "vor": [
      "Evangelion: 1.0 You Are (Not) Alone"
     ]
-   }
-  },
-  {
-   "jw": "ts27586",
-   "objectType": "SHOW",
-   "title": "Magi: The Labyrinth of Magic",
-   "original": "マギ",
-   "year": 2012,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.8,
-   "votes": 4889,
-   "warGone": true,
-   "al": {
-    "id": 18115,
-    "mal": 18115,
-    "t": "Magi: The Kingdom of Magic",
-    "romaji": "Magi: The kingdom of magic",
-    "f": "TV",
-    "eps": 25,
-    "min": 24,
-    "s": 81,
-    "pop": 172609,
-    "g": [
-     "Action",
-     "Adventure",
-     "Fantasy"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2013,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "Magi: The Labyrinth of Magic"
-    ]
-   }
-  },
-  {
-   "jw": "ts296477",
-   "objectType": "SHOW",
-   "title": "Sasaki and Miyano",
-   "original": "佐々木と宮野",
-   "year": 2022,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "en",
-     "es",
-     "ja",
-     "pt"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.8,
-   "votes": 3397,
-   "warGone": false,
-   "al": {
-    "id": 126288,
-    "mal": 44055,
-    "t": "Sasaki and Miyano",
-    "romaji": "Sasaki to Miyano",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 81,
-    "pop": 84398,
-    "g": [
-     "Comedy",
-     "Romance",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2022,
-    "adult": false,
-    "bl": true,
-    "gl": false,
-    "vor": []
    }
   },
   {
@@ -1208,7 +1115,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 14311,
+   "votes": 14332,
    "warGone": false,
    "al": {
     "id": 112135,
@@ -1219,7 +1126,7 @@
     "eps": 1,
     "min": 168,
     "s": 81,
-    "pop": 6616,
+    "pop": 6638,
     "g": [
      "Drama",
      "Slice of Life"
@@ -1252,7 +1159,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 2131,
+   "votes": 2134,
    "warGone": true,
    "al": {
     "id": 21425,
@@ -1263,7 +1170,7 @@
     "eps": 1,
     "min": 101,
     "s": 81,
-    "pop": 53727,
+    "pop": 53830,
     "g": [
      "Action",
      "Comedy",
@@ -1313,7 +1220,7 @@
     "eps": 1,
     "min": 48,
     "s": 81,
-    "pop": 13788,
+    "pop": 13846,
     "g": [
      "Action",
      "Sports"
@@ -1349,7 +1256,7 @@
     "cr": []
    },
    "imdb": 8.1,
-   "votes": 2570,
+   "votes": 2574,
    "warGone": false,
    "al": {
     "id": 109298,
@@ -1360,7 +1267,7 @@
     "eps": 12,
     "min": 25,
     "s": 80,
-    "pop": 118185,
+    "pop": 118348,
     "g": [
      "Adventure",
      "Comedy",
@@ -1393,7 +1300,7 @@
     "cr": []
    },
    "imdb": 8.1,
-   "votes": 1984,
+   "votes": 1985,
    "warGone": true,
    "al": {
     "id": 10800,
@@ -1404,7 +1311,7 @@
     "eps": 25,
     "min": 22,
     "s": 80,
-    "pop": 125982,
+    "pop": 126205,
     "g": [
      "Drama",
      "Romance",
@@ -1418,6 +1325,52 @@
     "bl": false,
     "gl": false,
     "vor": []
+   }
+  },
+  {
+   "jw": "ts39022",
+   "objectType": "SHOW",
+   "title": "Thunderbolt Fantasy",
+   "original": "Thunderbolt Fantasy -東離劍遊紀",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 8,
+   "votes": 259,
+   "warGone": false,
+   "al": {
+    "id": 98143,
+    "mal": null,
+    "t": "Thunderbolt Fantasy: Sword Travels in the East",
+    "romaji": "Thunderbolt Fantasy: Touriken Yuuki",
+    "f": "TV",
+    "eps": 13,
+    "min": 23,
+    "s": 80,
+    "pop": 5824,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Thunderbolt Fantasy - Bewitching Melody of the West"
+    ]
    }
   },
   {
@@ -1442,7 +1395,7 @@
     "cr": []
    },
    "imdb": 8,
-   "votes": 1381,
+   "votes": 1409,
    "warGone": false,
    "al": {
     "id": 180228,
@@ -1453,7 +1406,7 @@
     "eps": 13,
     "min": 24,
     "s": 80,
-    "pop": 35838,
+    "pop": 36130,
     "g": [
      "Comedy",
      "Romance",
@@ -1462,6 +1415,99 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2026,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts27586",
+   "objectType": "SHOW",
+   "title": "Magi: The Labyrinth of Magic",
+   "original": "マギ",
+   "year": 2012,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.8,
+   "votes": 4889,
+   "warGone": true,
+   "al": {
+    "id": 18115,
+    "mal": 18115,
+    "t": "Magi: The Kingdom of Magic",
+    "romaji": "Magi: The kingdom of magic",
+    "f": "TV",
+    "eps": 25,
+    "min": 24,
+    "s": 80,
+    "pop": 172941,
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Magi: The Labyrinth of Magic"
+    ]
+   }
+  },
+  {
+   "jw": "ts296477",
+   "objectType": "SHOW",
+   "title": "Sasaki and Miyano",
+   "original": "佐々木と宮野",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.8,
+   "votes": 3410,
+   "warGone": false,
+   "al": {
+    "id": 126288,
+    "mal": 44055,
+    "t": "Sasaki and Miyano",
+    "romaji": "Sasaki to Miyano",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 80,
+    "pop": 84699,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
     "adult": false,
     "bl": true,
     "gl": false,
@@ -1487,7 +1533,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 3545,
+   "votes": 3554,
    "warGone": false,
    "al": {
     "id": 111734,
@@ -1498,7 +1544,7 @@
     "eps": 1,
     "min": 60,
     "s": 80,
-    "pop": 97233,
+    "pop": 97420,
     "g": [
      "Drama",
      "Music",
@@ -1534,7 +1580,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 625,
+   "votes": 630,
    "warGone": false,
    "al": {
     "id": 162987,
@@ -1545,7 +1591,7 @@
     "eps": 1,
     "min": 70,
     "s": 80,
-    "pop": 21326,
+    "pop": 21449,
     "g": [
      "Drama",
      "Music",
@@ -1593,7 +1639,7 @@
     "eps": 1,
     "min": 54,
     "s": 80,
-    "pop": 16573,
+    "pop": 16631,
     "g": [
      "Action",
      "Sports"
@@ -1625,7 +1671,7 @@
     "nf": []
    },
    "imdb": 7.5,
-   "votes": 6432,
+   "votes": 6455,
    "warGone": false,
    "al": {
     "id": 122575,
@@ -1636,7 +1682,7 @@
     "eps": 1,
     "min": 96,
     "s": 80,
-    "pop": 8127,
+    "pop": 8166,
     "g": [
      "Adventure",
      "Comedy",
@@ -1671,7 +1717,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 455,
+   "votes": 456,
    "warGone": false,
    "al": {
     "id": 151807,
@@ -1682,7 +1728,7 @@
     "eps": 12,
     "min": 24,
     "s": 80,
-    "pop": 473037,
+    "pop": 475329,
     "g": [
      "Action",
      "Adventure",
@@ -1695,52 +1741,6 @@
     "bl": false,
     "gl": false,
     "vor": []
-   }
-  },
-  {
-   "jw": "ts39022",
-   "objectType": "SHOW",
-   "title": "Thunderbolt Fantasy",
-   "original": "Thunderbolt Fantasy -東離劍遊紀",
-   "year": 2016,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 8,
-   "votes": 259,
-   "warGone": false,
-   "al": {
-    "id": 98143,
-    "mal": null,
-    "t": "Thunderbolt Fantasy: Sword Travels in the East",
-    "romaji": "Thunderbolt Fantasy: Touriken Yuuki",
-    "f": "TV",
-    "eps": 13,
-    "min": 23,
-    "s": 79,
-    "pop": 5814,
-    "g": [
-     "Action",
-     "Drama",
-     "Fantasy"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2016,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "Thunderbolt Fantasy - Bewitching Melody of the West"
-    ]
    }
   },
   {
@@ -1761,7 +1761,7 @@
     "cr": []
    },
    "imdb": 8,
-   "votes": 22358,
+   "votes": 22381,
    "warGone": false,
    "al": {
     "id": 227,
@@ -1772,7 +1772,7 @@
     "eps": 6,
     "min": 25,
     "s": 79,
-    "pop": 212956,
+    "pop": 213453,
     "g": [
      "Action",
      "Comedy",
@@ -1807,7 +1807,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 20250,
+   "votes": 20283,
    "warGone": true,
    "al": {
     "id": 18679,
@@ -1818,7 +1818,7 @@
     "eps": 24,
     "min": 24,
     "s": 79,
-    "pop": 425338,
+    "pop": 426242,
     "g": [
      "Action",
      "Comedy",
@@ -1863,7 +1863,7 @@
     "eps": 13,
     "min": 25,
     "s": 79,
-    "pop": 9557,
+    "pop": 9578,
     "g": [
      "Action",
      "Mecha",
@@ -1896,7 +1896,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 1733,
+   "votes": 1735,
    "warGone": false,
    "al": {
     "id": 146409,
@@ -1907,7 +1907,7 @@
     "eps": 26,
     "min": 20,
     "s": 79,
-    "pop": 3483,
+    "pop": 3510,
     "g": [
      "Action",
      "Adventure",
@@ -1916,50 +1916,6 @@
     "land": "CN",
     "st": "FINISHED",
     "jahr": 2022,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts67953",
-   "objectType": "SHOW",
-   "title": "Kodomo no omocha",
-   "original": "こどものおもちゃ",
-   "year": 1996,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.4,
-   "votes": 661,
-   "warGone": false,
-   "al": {
-    "id": 1486,
-    "mal": 1486,
-    "t": "Kodocha",
-    "romaji": "Kodomo no Omocha",
-    "f": "TV",
-    "eps": 102,
-    "min": 22,
-    "s": 79,
-    "pop": 21314,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 1996,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -1989,7 +1945,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 1562,
+   "votes": 1578,
    "warGone": false,
    "al": {
     "id": 145728,
@@ -2000,7 +1956,7 @@
     "eps": 25,
     "min": 24,
     "s": 79,
-    "pop": 103910,
+    "pop": 104480,
     "g": [
      "Adventure",
      "Fantasy",
@@ -2034,7 +1990,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 191,
+   "votes": 192,
    "warGone": false,
    "al": {
     "id": 21001,
@@ -2045,7 +2001,7 @@
     "eps": 50,
     "min": 24,
     "s": 79,
-    "pop": 9023,
+    "pop": 9047,
     "g": [
      "Action",
      "Fantasy",
@@ -2086,7 +2042,7 @@
     "cr": []
    },
    "imdb": 8.2,
-   "votes": 13410,
+   "votes": 13432,
    "warGone": false,
    "al": {
     "id": 21709,
@@ -2097,7 +2053,7 @@
     "eps": 12,
     "min": 24,
     "s": 78,
-    "pop": 236567,
+    "pop": 237005,
     "g": [
      "Comedy",
      "Drama",
@@ -2128,7 +2084,7 @@
     "nf": []
    },
    "imdb": 8.1,
-   "votes": 807,
+   "votes": 810,
    "warGone": false,
    "al": {
     "id": 186043,
@@ -2139,7 +2095,7 @@
     "eps": 12,
     "min": 13,
     "s": 78,
-    "pop": 5319,
+    "pop": 5341,
     "g": [
      "Fantasy",
      "Slice of Life"
@@ -2172,7 +2128,7 @@
     "cr": []
    },
    "imdb": 8,
-   "votes": 2059,
+   "votes": 2064,
    "warGone": true,
    "al": {
     "id": 85,
@@ -2183,7 +2139,7 @@
     "eps": 50,
     "min": 24,
     "s": 78,
-    "pop": 29021,
+    "pop": 29097,
     "g": [
      "Drama",
      "Mecha",
@@ -2221,7 +2177,7 @@
     "cr": []
    },
    "imdb": 7.9,
-   "votes": 6196,
+   "votes": 6223,
    "warGone": true,
    "al": {
     "id": 5680,
@@ -2232,7 +2188,7 @@
     "eps": 13,
     "min": 24,
     "s": 78,
-    "pop": 288469,
+    "pop": 289401,
     "g": [
      "Comedy",
      "Music",
@@ -2245,6 +2201,53 @@
     "bl": false,
     "gl": false,
     "vor": []
+   }
+  },
+  {
+   "jw": "tm201259",
+   "objectType": "MOVIE",
+   "title": "Attack on Titan - Movie Teil 2: Flügel der Freiheit",
+   "original": "劇場版「進撃の巨人」後編～自由の翼～",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.9,
+   "votes": 4592,
+   "warGone": false,
+   "al": {
+    "id": 20692,
+    "mal": 23777,
+    "t": "Attack on Titan Part II: Wings of Freedom",
+    "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 120,
+    "s": 78,
+    "pop": 33016,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Attack on Titan Part I: Crimson Bow and Arrow"
+    ]
    }
   },
   {
@@ -2267,7 +2270,7 @@
     ]
    },
    "imdb": 7.8,
-   "votes": 2927,
+   "votes": 2945,
    "warGone": false,
    "al": {
     "id": 101573,
@@ -2278,7 +2281,7 @@
     "eps": 13,
     "min": 24,
     "s": 78,
-    "pop": 141772,
+    "pop": 142095,
     "g": [
      "Drama",
      "Romance",
@@ -2311,7 +2314,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 511,
+   "votes": 512,
    "warGone": true,
    "al": {
     "id": 9863,
@@ -2322,7 +2325,7 @@
     "eps": 77,
     "min": 24,
     "s": 78,
-    "pop": 48016,
+    "pop": 48076,
     "g": [
      "Comedy",
      "Drama",
@@ -2366,7 +2369,7 @@
     "eps": 1,
     "min": 70,
     "s": 78,
-    "pop": 7174,
+    "pop": 7203,
     "g": [
      "Music"
     ],
@@ -2379,6 +2382,50 @@
     "vor": [
      "BanG Dream! 3rd Season"
     ]
+   }
+  },
+  {
+   "jw": "ts67953",
+   "objectType": "SHOW",
+   "title": "Kodomo no omocha",
+   "original": "こどものおもちゃ",
+   "year": 1996,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.4,
+   "votes": 662,
+   "warGone": false,
+   "al": {
+    "id": 1486,
+    "mal": 1486,
+    "t": "Kodocha",
+    "romaji": "Kodomo no Omocha",
+    "f": "TV",
+    "eps": 102,
+    "min": 22,
+    "s": 78,
+    "pop": 21380,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1996,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
    }
   },
   {
@@ -2406,7 +2453,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 2099,
+   "votes": 2106,
    "warGone": false,
    "al": {
     "id": 139274,
@@ -2417,7 +2464,7 @@
     "eps": 12,
     "min": 24,
     "s": 78,
-    "pop": 75677,
+    "pop": 75871,
     "g": [
      "Action",
      "Drama",
@@ -2451,7 +2498,7 @@
     "nf": []
    },
    "imdb": 7.4,
-   "votes": 11617,
+   "votes": 11649,
    "warGone": false,
    "al": {
     "id": 20515,
@@ -2462,7 +2509,7 @@
     "eps": 1,
     "min": 95,
     "s": 78,
-    "pop": 14388,
+    "pop": 14429,
     "g": [
      "Adventure",
      "Comedy",
@@ -2507,7 +2554,7 @@
     "eps": 12,
     "min": 24,
     "s": 78,
-    "pop": 30490,
+    "pop": 30539,
     "g": [
      "Music",
      "Slice of Life"
@@ -2544,7 +2591,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 2801,
+   "votes": 2812,
    "warGone": false,
    "al": {
     "id": 124140,
@@ -2555,7 +2602,7 @@
     "eps": 1,
     "min": 97,
     "s": 78,
-    "pop": 103597,
+    "pop": 103858,
     "g": [
      "Action",
      "Adventure",
@@ -2569,53 +2616,6 @@
     "bl": false,
     "gl": false,
     "vor": []
-   }
-  },
-  {
-   "jw": "tm201259",
-   "objectType": "MOVIE",
-   "title": "Attack on Titan - Movie Teil 2: Flügel der Freiheit",
-   "original": "劇場版「進撃の巨人」後編～自由の翼～",
-   "year": 2015,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "de",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.9,
-   "votes": 4580,
-   "warGone": false,
-   "al": {
-    "id": 20692,
-    "mal": 23777,
-    "t": "Attack on Titan Part II: Wings of Freedom",
-    "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
-    "f": "MOVIE",
-    "eps": 1,
-    "min": 120,
-    "s": 77,
-    "pop": 32915,
-    "g": [
-     "Action",
-     "Drama",
-     "Fantasy"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2015,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "Attack on Titan Part I: Crimson Bow and Arrow"
-    ]
    }
   },
   {
@@ -2636,7 +2636,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 1931,
+   "votes": 1933,
    "warGone": true,
    "al": {
     "id": 4722,
@@ -2647,7 +2647,7 @@
     "eps": 25,
     "min": 24,
     "s": 77,
-    "pop": 46189,
+    "pop": 46280,
     "g": [
      "Comedy",
      "Drama",
@@ -2678,7 +2678,7 @@
     "nf": []
    },
    "imdb": 7.5,
-   "votes": 3699,
+   "votes": 3701,
    "warGone": false,
    "al": {
     "id": 162147,
@@ -2689,7 +2689,7 @@
     "eps": 4,
     "min": 18,
     "s": 77,
-    "pop": 10785,
+    "pop": 10821,
     "g": [
      "Fantasy",
      "Slice of Life"
@@ -2722,7 +2722,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 753,
+   "votes": 755,
    "warGone": false,
    "al": {
     "id": 21158,
@@ -2733,7 +2733,7 @@
     "eps": 1,
     "min": 110,
     "s": 77,
-    "pop": 27999,
+    "pop": 28035,
     "g": [
      "Comedy",
      "Drama",
@@ -2769,7 +2769,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 4474,
+   "votes": 4488,
    "warGone": false,
    "al": {
     "id": 112788,
@@ -2780,7 +2780,7 @@
     "eps": 1,
     "min": 59,
     "s": 77,
-    "pop": 83435,
+    "pop": 83668,
     "g": [
      "Drama",
      "Romance",
@@ -2791,6 +2791,52 @@
     "jahr": 2020,
     "adult": false,
     "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts563054",
+   "objectType": "SHOW",
+   "title": "Spirit Circle",
+   "original": "Spirit Circle",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 9,
+   "votes": 29,
+   "warGone": false,
+   "al": {
+    "id": 219548,
+    "mal": 65323,
+    "t": "Spirit Circle",
+    "romaji": "Spirit Circle",
+    "f": "TV",
+    "eps": 18,
+    "min": null,
+    "s": 76,
+    "pop": 13203,
+    "g": [
+     "Action",
+     "Comedy",
+     "Romance",
+     "Sci-Fi",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "RELEASING",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
     "gl": false,
     "vor": []
    }
@@ -2813,7 +2859,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 716,
+   "votes": 721,
    "warGone": false,
    "al": {
     "id": 108978,
@@ -2824,7 +2870,7 @@
     "eps": 10,
     "min": 20,
     "s": 76,
-    "pop": 8521,
+    "pop": 8548,
     "g": [
      "Action",
      "Adventure",
@@ -2837,51 +2883,6 @@
     "jahr": 2020,
     "adult": false,
     "bl": true,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts86176",
-   "objectType": "SHOW",
-   "title": "My Roommate is a Cat",
-   "original": "同居人はひざ、時々、頭のうえ。",
-   "year": 2019,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "en",
-     "ja",
-     "ru"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.7,
-   "votes": 1166,
-   "warGone": false,
-   "al": {
-    "id": 103874,
-    "mal": 38145,
-    "t": "My Roommate is a Cat",
-    "romaji": "Doukyonin wa Hiza, Tokidoki, Atama no Ue.",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 76,
-    "pop": 59513,
-    "g": [
-     "Comedy",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2019,
-    "adult": false,
-    "bl": false,
     "gl": false,
     "vor": []
    }
@@ -2905,7 +2906,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 4724,
+   "votes": 4736,
    "warGone": false,
    "al": {
     "id": 20691,
@@ -2916,7 +2917,7 @@
     "eps": 1,
     "min": 118,
     "s": 76,
-    "pop": 31398,
+    "pop": 31498,
     "g": [
      "Action",
      "Drama",
@@ -2950,7 +2951,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 5165,
+   "votes": 5169,
    "warGone": true,
    "al": {
     "id": 1482,
@@ -2961,7 +2962,7 @@
     "eps": 103,
     "min": 23,
     "s": 76,
-    "pop": 120435,
+    "pop": 120678,
     "g": [
      "Action",
      "Adventure",
@@ -2995,7 +2996,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 2926,
+   "votes": 2928,
    "warGone": false,
    "al": {
     "id": 153629,
@@ -3006,7 +3007,7 @@
     "eps": 12,
     "min": 24,
     "s": 76,
-    "pop": 93655,
+    "pop": 93938,
     "g": [
      "Fantasy",
      "Romance"
@@ -3039,7 +3040,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 6935,
+   "votes": 6973,
    "warGone": false,
    "al": {
     "id": 14741,
@@ -3050,7 +3051,7 @@
     "eps": 12,
     "min": 24,
     "s": 76,
-    "pop": 364759,
+    "pop": 365806,
     "g": [
      "Comedy",
      "Drama",
@@ -3084,7 +3085,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 2725,
+   "votes": 2735,
    "warGone": false,
    "al": {
     "id": 87,
@@ -3095,7 +3096,7 @@
     "eps": 1,
     "min": 119,
     "s": 76,
-    "pop": 19131,
+    "pop": 19188,
     "g": [
      "Drama",
      "Mecha",
@@ -3134,7 +3135,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 1331,
+   "votes": 1338,
    "warGone": false,
    "al": {
     "id": 104990,
@@ -3145,7 +3146,7 @@
     "eps": 1,
     "min": 67,
     "s": 76,
-    "pop": 32530,
+    "pop": 32602,
     "g": [
      "Action",
      "Psychological",
@@ -3186,7 +3187,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 6683,
+   "votes": 6709,
    "warGone": false,
    "al": {
     "id": 21647,
@@ -3197,7 +3198,7 @@
     "eps": 13,
     "min": 24,
     "s": 75,
-    "pop": 242321,
+    "pop": 242883,
     "g": [
      "Drama",
      "Romance",
@@ -3231,7 +3232,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 1018,
+   "votes": 1017,
    "warGone": false,
    "al": {
     "id": 97881,
@@ -3242,7 +3243,7 @@
     "eps": 22,
     "min": 25,
     "s": 75,
-    "pop": 33840,
+    "pop": 33883,
     "g": [
      "Adventure",
      "Comedy",
@@ -3280,7 +3281,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 575,
+   "votes": 577,
    "warGone": true,
    "al": {
     "id": 28,
@@ -3291,13 +3292,58 @@
     "eps": 69,
     "min": 24,
     "s": 75,
-    "pop": 20623,
+    "pop": 20665,
     "g": [
      "Comedy"
     ],
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts86176",
+   "objectType": "SHOW",
+   "title": "My Roommate is a Cat",
+   "original": "同居人はひざ、時々、頭のうえ。",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja",
+     "ru"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.7,
+   "votes": 1173,
+   "warGone": false,
+   "al": {
+    "id": 103874,
+    "mal": 38145,
+    "t": "My Roommate is a Cat",
+    "romaji": "Doukyonin wa Hiza, Tokidoki, Atama no Ue.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 75,
+    "pop": 59615,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -3322,7 +3368,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 913,
+   "votes": 914,
    "warGone": false,
    "al": {
     "id": 516,
@@ -3333,7 +3379,7 @@
     "eps": 358,
     "min": 23,
     "s": 75,
-    "pop": 18080,
+    "pop": 18118,
     "g": [
      "Comedy",
      "Sci-Fi"
@@ -3366,7 +3412,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 591,
+   "votes": 593,
    "warGone": false,
    "al": {
     "id": 162890,
@@ -3377,7 +3423,7 @@
     "eps": 12,
     "min": 24,
     "s": 75,
-    "pop": 15534,
+    "pop": 15576,
     "g": [
      "Comedy"
     ],
@@ -3407,8 +3453,8 @@
    "ut": {
     "cr": []
    },
-   "imdb": 7.5,
-   "votes": 889,
+   "imdb": 7.4,
+   "votes": 908,
    "warGone": false,
    "al": {
     "id": 187260,
@@ -3419,7 +3465,7 @@
     "eps": 13,
     "min": 24,
     "s": 75,
-    "pop": 61928,
+    "pop": 62317,
     "g": [
      "Drama",
      "Fantasy",
@@ -3431,50 +3477,6 @@
     "adult": false,
     "bl": false,
     "gl": true,
-    "vor": []
-   }
-  },
-  {
-   "jw": "tm313945",
-   "objectType": "MOVIE",
-   "title": "World's Greatest First Love - The Case of Takafumi Yokozawa",
-   "original": "劇場版 世界一初恋 -横澤隆史の場合-",
-   "year": 2014,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.5,
-   "votes": 684,
-   "warGone": false,
-   "al": {
-    "id": 20371,
-    "mal": 20371,
-    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love: The Case of Takafumi Yokozawa",
-    "romaji": "Sekaiichi Hatsukoi Movie: Yokozawa Takafumi no Baai",
-    "f": "MOVIE",
-    "eps": 1,
-    "min": 50,
-    "s": 75,
-    "pop": 11240,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2014,
-    "adult": false,
-    "bl": true,
-    "gl": false,
     "vor": []
    }
   },
@@ -3496,7 +3498,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 274,
+   "votes": 276,
    "warGone": false,
    "al": {
     "id": 183127,
@@ -3507,7 +3509,7 @@
     "eps": 5,
     "min": 24,
     "s": 75,
-    "pop": 10199,
+    "pop": 10254,
     "g": [
      "Comedy",
      "Music"
@@ -3540,7 +3542,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 524,
+   "votes": 526,
    "warGone": false,
    "al": {
     "id": 21714,
@@ -3551,7 +3553,7 @@
     "eps": 13,
     "min": 24,
     "s": 75,
-    "pop": 69459,
+    "pop": 69571,
     "g": [
      "Action",
      "Adventure",
@@ -3588,7 +3590,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 562,
+   "votes": 563,
    "warGone": false,
    "al": {
     "id": 169698,
@@ -3599,7 +3601,7 @@
     "eps": 12,
     "min": 24,
     "s": 75,
-    "pop": 16955,
+    "pop": 17004,
     "g": [
      "Drama",
      "Romance",
@@ -3611,6 +3613,51 @@
     "adult": false,
     "bl": true,
     "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts496174",
+   "objectType": "SHOW",
+   "title": "BanG Dream! YUME∞MITA",
+   "original": "バンドリ！ ゆめ∞みた",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.1,
+   "votes": 96,
+   "warGone": false,
+   "al": {
+    "id": 198376,
+    "mal": 62430,
+    "t": "BanG Dream! YUME∞MITA",
+    "romaji": "BanG Dream! Yume∞Mita",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 75,
+    "pop": 9075,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": true,
     "vor": []
    }
   },
@@ -3632,7 +3679,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 115,
+   "votes": 116,
    "warGone": false,
    "al": {
     "id": 178774,
@@ -3643,7 +3690,7 @@
     "eps": 1,
     "min": 82,
     "s": 75,
-    "pop": 3573,
+    "pop": 3591,
     "g": [
      "Action",
      "Drama",
@@ -3692,7 +3739,7 @@
     "eps": 1,
     "min": 105,
     "s": 75,
-    "pop": 8401,
+    "pop": 8409,
     "g": [
      "Action",
      "Drama",
@@ -3728,7 +3775,7 @@
     "cr": []
    },
    "imdb": 7,
-   "votes": 330,
+   "votes": 332,
    "warGone": false,
    "al": {
     "id": 177120,
@@ -3739,58 +3786,13 @@
     "eps": 12,
     "min": 24,
     "s": 75,
-    "pop": 31224,
+    "pop": 31338,
     "g": [
      "Comedy"
     ],
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2025,
-    "adult": false,
-    "bl": false,
-    "gl": true,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts496174",
-   "objectType": "SHOW",
-   "title": "BanG Dream! YUME∞MITA",
-   "original": "バンドリ！ ゆめ∞みた",
-   "year": 2026,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7,
-   "votes": 94,
-   "warGone": false,
-   "al": {
-    "id": 198376,
-    "mal": 62430,
-    "t": "BanG Dream! YUME∞MITA",
-    "romaji": "BanG Dream! Yume∞Mita",
-    "f": "TV",
-    "eps": 13,
-    "min": 24,
-    "s": 75,
-    "pop": 9000,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Music",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2026,
     "adult": false,
     "bl": false,
     "gl": true,
@@ -3816,7 +3818,7 @@
     "cr": []
    },
    "imdb": 8.8,
-   "votes": 7352,
+   "votes": 7388,
    "warGone": false,
    "al": {
     "id": 12031,
@@ -3827,7 +3829,7 @@
     "eps": 38,
     "min": 25,
     "s": 74,
-    "pop": 62873,
+    "pop": 63142,
     "g": [
      "Action",
      "Drama"
@@ -3920,7 +3922,7 @@
     ]
    },
    "imdb": 8.7,
-   "votes": 358559,
+   "votes": 359211,
    "warGone": false,
    "al": {
     "id": 153964,
@@ -3931,7 +3933,7 @@
     "eps": 1,
     "min": 4,
     "s": 74,
-    "pop": 2541,
+    "pop": 2545,
     "g": [],
     "land": "JP",
     "st": "FINISHED",
@@ -3973,7 +3975,7 @@
     "eps": 12,
     "min": 24,
     "s": 74,
-    "pop": 7781,
+    "pop": 7785,
     "g": [
      "Music",
      "Slice of Life"
@@ -4019,7 +4021,7 @@
     "eps": 31,
     "min": 24,
     "s": 74,
-    "pop": 9321,
+    "pop": 9342,
     "g": [
      "Action",
      "Adventure",
@@ -4050,7 +4052,7 @@
     "nf": []
    },
    "imdb": 8.2,
-   "votes": 2105,
+   "votes": 2108,
    "warGone": false,
    "al": {
     "id": 99230,
@@ -4061,7 +4063,7 @@
     "eps": 13,
     "min": 11,
     "s": 74,
-    "pop": 7156,
+    "pop": 7169,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -4094,7 +4096,7 @@
     "cr": []
    },
    "imdb": 7.9,
-   "votes": 9063,
+   "votes": 9076,
    "warGone": false,
    "al": {
     "id": 202,
@@ -4105,7 +4107,7 @@
     "eps": 26,
     "min": 23,
     "s": 74,
-    "pop": 62887,
+    "pop": 63016,
     "g": [
      "Action",
      "Adventure",
@@ -4142,7 +4144,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 4177,
+   "votes": 4178,
    "warGone": false,
    "al": {
     "id": 97,
@@ -4153,7 +4155,7 @@
     "eps": 26,
     "min": 24,
     "s": 74,
-    "pop": 36941,
+    "pop": 37041,
     "g": [
      "Action",
      "Adventure",
@@ -4189,7 +4191,7 @@
     ]
    },
    "imdb": 7.6,
-   "votes": 710,
+   "votes": 712,
    "warGone": false,
    "al": {
     "id": 102093,
@@ -4200,7 +4202,7 @@
     "eps": 1,
     "min": 87,
     "s": 74,
-    "pop": 9370,
+    "pop": 9410,
     "g": [
      "Sports"
     ],
@@ -4209,6 +4211,50 @@
     "jahr": 2016,
     "adult": false,
     "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm313945",
+   "objectType": "MOVIE",
+   "title": "World's Greatest First Love - The Case of Takafumi Yokozawa",
+   "original": "劇場版 世界一初恋 -横澤隆史の場合-",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.5,
+   "votes": 686,
+   "warGone": false,
+   "al": {
+    "id": 20371,
+    "mal": 20371,
+    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love: The Case of Takafumi Yokozawa",
+    "romaji": "Sekaiichi Hatsukoi Movie: Yokozawa Takafumi no Baai",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 50,
+    "s": 74,
+    "pop": 11267,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": true,
     "gl": false,
     "vor": []
    }
@@ -4233,7 +4279,7 @@
     "cr": []
    },
    "imdb": 7.3,
-   "votes": 4411,
+   "votes": 4422,
    "warGone": false,
    "al": {
     "id": 21428,
@@ -4244,7 +4290,7 @@
     "eps": 12,
     "min": 24,
     "s": 74,
-    "pop": 189025,
+    "pop": 189496,
     "g": [
      "Action",
      "Adventure",
@@ -4279,7 +4325,7 @@
     "cr": []
    },
    "imdb": 7.3,
-   "votes": 2621,
+   "votes": 2623,
    "warGone": false,
    "al": {
     "id": 450,
@@ -4290,7 +4336,7 @@
     "eps": 1,
     "min": 99,
     "s": 74,
-    "pop": 18637,
+    "pop": 18678,
     "g": [
      "Action",
      "Adventure",
@@ -4301,103 +4347,6 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2002,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "tm282699",
-   "objectType": "MOVIE",
-   "title": "Kabaneri of the Iron Fortress: Gebündeltes Licht",
-   "original": "甲鉄城のカバネリ 総集編｛前編｝集う光",
-   "year": 2016,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "de",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.3,
-   "votes": 59,
-   "warGone": false,
-   "al": {
-    "id": 98662,
-    "mal": 33519,
-    "t": "Kabaneri of the Iron Fortress: Light That Gathers",
-    "romaji": "Koutetsujou no Kabaneri Soushuuhen Zenpen: Tsudou Hikari",
-    "f": "MOVIE",
-    "eps": 1,
-    "min": 107,
-    "s": 74,
-    "pop": 15295,
-    "g": [
-     "Action",
-     "Drama",
-     "Fantasy",
-     "Horror",
-     "Supernatural"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2016,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts520240",
-   "objectType": "SHOW",
-   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-   "original": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-   "year": 2026,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "en",
-     "hi",
-     "ja",
-     "ta",
-     "te",
-     "th"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.2,
-   "votes": 486,
-   "warGone": false,
-   "al": {
-    "id": 207329,
-    "mal": 63431,
-    "t": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-    "romaji": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 74,
-    "pop": 65408,
-    "g": [
-     "Adventure",
-     "Comedy",
-     "Fantasy",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2026,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -4424,7 +4373,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 2947,
+   "votes": 2960,
    "warGone": false,
    "al": {
     "id": 98291,
@@ -4435,7 +4384,7 @@
     "eps": 12,
     "min": 13,
     "s": 74,
-    "pop": 201552,
+    "pop": 202013,
     "g": [
      "Comedy",
      "Drama",
@@ -4470,7 +4419,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 3088,
+   "votes": 3094,
    "warGone": false,
    "al": {
     "id": 114888,
@@ -4481,7 +4430,7 @@
     "eps": 11,
     "min": 23,
     "s": 74,
-    "pop": 166547,
+    "pop": 166833,
     "g": [
      "Action",
      "Comedy",
@@ -4515,7 +4464,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 775,
+   "votes": 776,
    "warGone": false,
    "al": {
     "id": 122434,
@@ -4526,7 +4475,7 @@
     "eps": 11,
     "min": 23,
     "s": 74,
-    "pop": 63239,
+    "pop": 63353,
     "g": [
      "Action",
      "Adventure",
@@ -4539,52 +4488,6 @@
     "bl": false,
     "gl": false,
     "vor": []
-   }
-  },
-  {
-   "jw": "ts29956",
-   "objectType": "SHOW",
-   "title": "The World God Only Knows",
-   "original": "神のみぞ知るセカイ",
-   "year": 2010,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.1,
-   "votes": 1499,
-   "warGone": true,
-   "al": {
-    "id": 8525,
-    "mal": 8525,
-    "t": "The World God Only Knows",
-    "romaji": "Kami nomi zo Shiru Sekai",
-    "f": "TV",
-    "eps": 12,
-    "min": 23,
-    "s": 74,
-    "pop": 138355,
-    "g": [
-     "Comedy",
-     "Romance",
-     "Supernatural"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2010,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "The World God Only Knows: Flag 0"
-    ]
    }
   },
   {
@@ -4606,7 +4509,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 2716,
+   "votes": 2721,
    "warGone": false,
    "al": {
     "id": 101478,
@@ -4617,7 +4520,7 @@
     "eps": 1,
     "min": 94,
     "s": 74,
-    "pop": 8923,
+    "pop": 8943,
     "g": [
      "Drama",
      "Slice of Life",
@@ -4650,7 +4553,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 380,
+   "votes": 384,
    "warGone": false,
    "al": {
     "id": 132545,
@@ -4661,7 +4564,7 @@
     "eps": 1,
     "min": 78,
     "s": 74,
-    "pop": 13048,
+    "pop": 13090,
     "g": [
      "Comedy",
      "Drama",
@@ -4676,6 +4579,102 @@
     "vor": [
      "DAKAICHI -I'm being harassed by the sexiest man of the year-"
     ]
+   }
+  },
+  {
+   "jw": "tm143302",
+   "objectType": "MOVIE",
+   "title": "Star Blazers 2199 - Space Battleship Yamato - Odyssey of the Celestial Arc",
+   "original": "宇宙戦艦ヤマト2199 星巡る方舟",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "de"
+    ]
+   },
+   "ut": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.1,
+   "votes": 257,
+   "warGone": false,
+   "al": {
+    "id": 20690,
+    "mal": 23249,
+    "t": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
+    "romaji": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 111,
+    "s": 74,
+    "pop": 4628,
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts520240",
+   "objectType": "SHOW",
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "original": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "hi",
+     "ja",
+     "ta",
+     "te",
+     "th"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7,
+   "votes": 728,
+   "warGone": false,
+   "al": {
+    "id": 207329,
+    "mal": 63431,
+    "t": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+    "romaji": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 74,
+    "pop": 68630,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
    }
   },
   {
@@ -4696,7 +4695,7 @@
     "cr": []
    },
    "imdb": 7,
-   "votes": 698,
+   "votes": 702,
    "warGone": false,
    "al": {
     "id": 183385,
@@ -4707,7 +4706,7 @@
     "eps": 13,
     "min": 24,
     "s": 74,
-    "pop": 46005,
+    "pop": 46241,
     "g": [
      "Drama",
      "Horror",
@@ -4742,7 +4741,7 @@
     "cr": []
    },
    "imdb": 7.9,
-   "votes": 1612,
+   "votes": 1614,
    "warGone": false,
    "al": {
     "id": 114099,
@@ -4753,7 +4752,7 @@
     "eps": 100,
     "min": 24,
     "s": 73,
-    "pop": 24618,
+    "pop": 24655,
     "g": [
      "Action",
      "Adventure",
@@ -4797,7 +4796,7 @@
     "eps": 50,
     "min": 24,
     "s": 73,
-    "pop": 22611,
+    "pop": 22649,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -4834,7 +4833,7 @@
     "cr": []
    },
    "imdb": 7.8,
-   "votes": 751,
+   "votes": 753,
    "warGone": false,
    "al": {
     "id": 163024,
@@ -4845,7 +4844,7 @@
     "eps": 39,
     "min": 22,
     "s": 73,
-    "pop": 5386,
+    "pop": 5407,
     "g": [
      "Action",
      "Sports"
@@ -4888,7 +4887,7 @@
     "eps": 104,
     "min": 3,
     "s": 73,
-    "pop": 13305,
+    "pop": 13327,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -4900,51 +4899,6 @@
     "bl": false,
     "gl": false,
     "vor": []
-   }
-  },
-  {
-   "jw": "ts34625",
-   "objectType": "SHOW",
-   "title": "Sekaiichi Hatsukoi: The World’s Greatest First Love",
-   "original": "世界一初恋",
-   "year": 2011,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.6,
-   "votes": 1983,
-   "warGone": false,
-   "al": {
-    "id": 11123,
-    "mal": 11123,
-    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love Season 2",
-    "romaji": "Sekaiichi Hatsukoi 2",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 73,
-    "pop": 22491,
-    "g": [
-     "Comedy",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2011,
-    "adult": false,
-    "bl": true,
-    "gl": false,
-    "vor": [
-     "Sekai Ichi Hatsukoi - The World's Greatest First Love"
-    ]
    }
   },
   {
@@ -4965,7 +4919,7 @@
     "cr": []
    },
    "imdb": 7.5,
-   "votes": 841,
+   "votes": 843,
    "warGone": false,
    "al": {
     "id": 10495,
@@ -4976,7 +4930,7 @@
     "eps": 12,
     "min": 23,
     "s": 73,
-    "pop": 90433,
+    "pop": 90564,
     "g": [
      "Comedy",
      "Slice of Life"
@@ -5013,7 +4967,7 @@
     "cr": []
    },
    "imdb": 7.3,
-   "votes": 3399,
+   "votes": 3410,
    "warGone": false,
    "al": {
     "id": 145665,
@@ -5024,7 +4978,7 @@
     "eps": 12,
     "min": 24,
     "s": 73,
-    "pop": 124520,
+    "pop": 124812,
     "g": [
      "Action",
      "Drama",
@@ -5036,6 +4990,53 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm282699",
+   "objectType": "MOVIE",
+   "title": "Kabaneri of the Iron Fortress: Gebündeltes Licht",
+   "original": "甲鉄城のカバネリ 総集編｛前編｝集う光",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.3,
+   "votes": 60,
+   "warGone": false,
+   "al": {
+    "id": 98662,
+    "mal": 33519,
+    "t": "Kabaneri of the Iron Fortress: Light That Gathers",
+    "romaji": "Koutetsujou no Kabaneri Soushuuhen Zenpen: Tsudou Hikari",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 107,
+    "s": 73,
+    "pop": 15334,
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Horror",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -5069,7 +5070,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 1837,
+   "votes": 1845,
    "warGone": false,
    "al": {
     "id": 158704,
@@ -5080,7 +5081,7 @@
     "eps": 12,
     "min": 24,
     "s": 73,
-    "pop": 71114,
+    "pop": 71429,
     "g": [
      "Comedy",
      "Fantasy",
@@ -5114,7 +5115,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 2251,
+   "votes": 2254,
    "warGone": false,
    "al": {
     "id": 449,
@@ -5125,7 +5126,7 @@
     "eps": 1,
     "min": 88,
     "s": 73,
-    "pop": 16935,
+    "pop": 16973,
     "g": [
      "Adventure",
      "Comedy",
@@ -5161,7 +5162,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 3145,
+   "votes": 3149,
    "warGone": false,
    "al": {
     "id": 452,
@@ -5172,7 +5173,7 @@
     "eps": 1,
     "min": 100,
     "s": 73,
-    "pop": 19337,
+    "pop": 19378,
     "g": [
      "Action",
      "Adventure",
@@ -5212,7 +5213,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 4660,
+   "votes": 4676,
    "warGone": false,
    "al": {
     "id": 114121,
@@ -5223,7 +5224,7 @@
     "eps": 15,
     "min": 18,
     "s": 73,
-    "pop": 148152,
+    "pop": 148702,
     "g": [
      "Action",
      "Adventure",
@@ -5265,7 +5266,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 2513,
+   "votes": 2518,
    "warGone": false,
    "al": {
     "id": 3972,
@@ -5276,7 +5277,7 @@
     "eps": 154,
     "min": 24,
     "s": 73,
-    "pop": 32713,
+    "pop": 32766,
     "g": [
      "Action",
      "Sci-Fi"
@@ -5312,7 +5313,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 784,
+   "votes": 793,
    "warGone": false,
    "al": {
     "id": 166700,
@@ -5323,7 +5324,7 @@
     "eps": 12,
     "min": 24,
     "s": 73,
-    "pop": 22994,
+    "pop": 23109,
     "g": [
      "Drama",
      "Romance"
@@ -5335,6 +5336,52 @@
     "bl": true,
     "gl": false,
     "vor": []
+   }
+  },
+  {
+   "jw": "ts29956",
+   "objectType": "SHOW",
+   "title": "The World God Only Knows",
+   "original": "神のみぞ知るセカイ",
+   "year": 2010,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.1,
+   "votes": 1502,
+   "warGone": true,
+   "al": {
+    "id": 8525,
+    "mal": 8525,
+    "t": "The World God Only Knows",
+    "romaji": "Kami nomi zo Shiru Sekai",
+    "f": "TV",
+    "eps": 12,
+    "min": 23,
+    "s": 73,
+    "pop": 138621,
+    "g": [
+     "Comedy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2010,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "The World God Only Knows: Flag 0"
+    ]
    }
   },
   {
@@ -5356,7 +5403,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 1967,
+   "votes": 1968,
    "warGone": false,
    "al": {
     "id": 2594,
@@ -5367,7 +5414,7 @@
     "eps": 1,
     "min": 100,
     "s": 73,
-    "pop": 15843,
+    "pop": 15858,
     "g": [
      "Adventure",
      "Comedy",
@@ -5377,52 +5424,6 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2007,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "tm143302",
-   "objectType": "MOVIE",
-   "title": "Star Blazers 2199 - Space Battleship Yamato - Odyssey of the Celestial Arc",
-   "original": "宇宙戦艦ヤマト2199 星巡る方舟",
-   "year": 2014,
-   "p": [
-    "pv"
-   ],
-   "ton": {
-    "pv": [
-     "de"
-    ]
-   },
-   "ut": {
-    "pv": [
-     "de"
-    ]
-   },
-   "imdb": 7.1,
-   "votes": 257,
-   "warGone": false,
-   "al": {
-    "id": 20690,
-    "mal": 23249,
-    "t": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
-    "romaji": "Uchuu Senkan Yamato 2199 Hoshi-Meguru Hakobune",
-    "f": "MOVIE",
-    "eps": 1,
-    "min": 111,
-    "s": 73,
-    "pop": 4623,
-    "g": [
-     "Action",
-     "Drama",
-     "Sci-Fi"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2014,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -5458,7 +5459,7 @@
     "eps": 49,
     "min": 24,
     "s": 73,
-    "pop": 6028,
+    "pop": 6043,
     "g": [
      "Action",
      "Adventure",
@@ -5505,7 +5506,7 @@
     "eps": 13,
     "min": 24,
     "s": 73,
-    "pop": 11382,
+    "pop": 11468,
     "g": [
      "Adventure",
      "Slice of Life",
@@ -5521,48 +5522,48 @@
    }
   },
   {
-   "jw": "ts17008",
+   "jw": "ts34625",
    "objectType": "SHOW",
-   "title": "Captain Tsubasa - Super Kickers 2006",
-   "original": "キャプテン翼",
-   "year": 2001,
+   "title": "Sekaiichi Hatsukoi: The World’s Greatest First Love",
+   "original": "世界一初恋",
+   "year": 2011,
    "p": [
-    "pv"
+    "cr"
    ],
    "ton": {
-    "pv": [
-     "de"
+    "cr": [
+     "ja"
     ]
    },
    "ut": {
-    "pv": [
-     "de"
-    ]
+    "cr": []
    },
-   "imdb": 7.7,
-   "votes": 1957,
+   "imdb": 7.6,
+   "votes": 1985,
    "warGone": false,
    "al": {
-    "id": 1614,
-    "mal": 1614,
-    "t": "Captain Tsubasa (2001)",
-    "romaji": "Captain Tsubasa (2001)",
+    "id": 11123,
+    "mal": 11123,
+    "t": "Sekai Ichi Hatsukoi - The World's Greatest First Love Season 2",
+    "romaji": "Sekaiichi Hatsukoi 2",
     "f": "TV",
-    "eps": 52,
+    "eps": 12,
     "min": 24,
     "s": 72,
-    "pop": 11599,
+    "pop": 22528,
     "g": [
-     "Action",
-     "Sports"
+     "Comedy",
+     "Romance"
     ],
     "land": "JP",
     "st": "FINISHED",
-    "jahr": 2001,
+    "jahr": 2011,
     "adult": false,
-    "bl": false,
+    "bl": true,
     "gl": false,
-    "vor": []
+    "vor": [
+     "Sekai Ichi Hatsukoi - The World's Greatest First Love"
+    ]
    }
   },
   {
@@ -5587,7 +5588,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 17692,
+   "votes": 17741,
    "warGone": false,
    "al": {
     "id": 9919,
@@ -5598,7 +5599,7 @@
     "eps": 25,
     "min": 24,
     "s": 72,
-    "pop": 472128,
+    "pop": 473030,
     "g": [
      "Action",
      "Fantasy",
@@ -5632,7 +5633,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 2363,
+   "votes": 2371,
    "warGone": false,
    "al": {
     "id": 152681,
@@ -5643,7 +5644,7 @@
     "eps": 12,
     "min": 24,
     "s": 72,
-    "pop": 85857,
+    "pop": 86191,
     "g": [
      "Romance",
      "Slice of Life"
@@ -5686,7 +5687,7 @@
     "eps": 25,
     "min": 20,
     "s": 72,
-    "pop": 22892,
+    "pop": 22941,
     "g": [
      "Adventure",
      "Fantasy",
@@ -5723,7 +5724,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 1357,
+   "votes": 1364,
    "warGone": false,
    "al": {
     "id": 132010,
@@ -5734,7 +5735,7 @@
     "eps": 12,
     "min": 24,
     "s": 72,
-    "pop": 89177,
+    "pop": 89490,
     "g": [
      "Action",
      "Comedy",
@@ -5768,7 +5769,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 1181,
+   "votes": 1186,
    "warGone": false,
    "al": {
     "id": 20697,
@@ -5779,7 +5780,7 @@
     "eps": 1,
     "min": 32,
     "s": 72,
-    "pop": 19017,
+    "pop": 19057,
     "g": [
      "Drama",
      "Mystery",
@@ -5812,7 +5813,7 @@
     "cr": []
    },
    "imdb": 7,
-   "votes": 1078,
+   "votes": 1083,
    "warGone": false,
    "al": {
     "id": 98977,
@@ -5823,7 +5824,7 @@
     "eps": 6,
     "min": 24,
     "s": 72,
-    "pop": 68870,
+    "pop": 68984,
     "g": [
      "Drama",
      "Romance",
@@ -5839,46 +5840,44 @@
    }
   },
   {
-   "jw": "ts28998",
+   "jw": "ts17008",
    "objectType": "SHOW",
-   "title": "Gundam Wing",
-   "original": "新機動戦記ガンダムW",
-   "year": 1995,
+   "title": "Captain Tsubasa - Super Kickers 2006",
+   "original": "キャプテン翼",
+   "year": 2001,
    "p": [
-    "cr"
+    "pv"
    ],
    "ton": {
-    "cr": [
-     "en",
-     "ja"
+    "pv": [
+     "de"
     ]
    },
    "ut": {
-    "cr": []
+    "pv": [
+     "de"
+    ]
    },
-   "imdb": 8,
-   "votes": 5474,
+   "imdb": 7.7,
+   "votes": 1959,
    "warGone": false,
    "al": {
-    "id": 90,
-    "mal": 90,
-    "t": "Mobile Suit Gundam Wing",
-    "romaji": "Shin Kidou Senki Gundam Wing",
+    "id": 1614,
+    "mal": 1614,
+    "t": "Captain Tsubasa (2001)",
+    "romaji": "Captain Tsubasa (2001)",
     "f": "TV",
-    "eps": 49,
+    "eps": 52,
     "min": 24,
     "s": 71,
-    "pop": 32772,
+    "pop": 11618,
     "g": [
      "Action",
-     "Adventure",
-     "Drama",
-     "Mecha",
-     "Sci-Fi"
+     "Sports"
     ],
     "land": "JP",
     "st": "FINISHED",
-    "jahr": 1995,
+    "jahr": 2001,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -5903,7 +5902,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 20793,
+   "votes": 20808,
    "warGone": true,
    "al": {
     "id": 1292,
@@ -5914,7 +5913,7 @@
     "eps": 5,
     "min": 27,
     "s": 71,
-    "pop": 90387,
+    "pop": 90634,
     "g": [
      "Action",
      "Adventure"
@@ -5957,7 +5956,7 @@
     "eps": 49,
     "min": 24,
     "s": 71,
-    "pop": 7428,
+    "pop": 7452,
     "g": [
      "Action",
      "Comedy",
@@ -5995,7 +5994,7 @@
     ]
    },
    "imdb": 7.3,
-   "votes": 13972,
+   "votes": 14001,
    "warGone": false,
    "al": {
     "id": 101165,
@@ -6006,7 +6005,7 @@
     "eps": 12,
     "min": 24,
     "s": 71,
-    "pop": 312736,
+    "pop": 313531,
     "g": [
      "Action",
      "Adventure",
@@ -6050,7 +6049,7 @@
     "eps": 24,
     "min": 15,
     "s": 71,
-    "pop": 17066,
+    "pop": 17103,
     "g": [
      "Comedy",
      "Fantasy",
@@ -6083,7 +6082,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 1354,
+   "votes": 1355,
    "warGone": false,
    "al": {
     "id": 369,
@@ -6094,7 +6093,7 @@
     "eps": 12,
     "min": 24,
     "s": 71,
-    "pop": 45218,
+    "pop": 45323,
     "g": [
      "Drama",
      "Horror",
@@ -6130,7 +6129,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 1491,
+   "votes": 1492,
    "warGone": false,
    "al": {
     "id": 177,
@@ -6141,7 +6140,7 @@
     "eps": 26,
     "min": 25,
     "s": 71,
-    "pop": 38740,
+    "pop": 38813,
     "g": [
      "Adventure",
      "Fantasy",
@@ -6185,7 +6184,7 @@
     "eps": 25,
     "min": 24,
     "s": 71,
-    "pop": 10043,
+    "pop": 10056,
     "g": [
      "Comedy",
      "Drama",
@@ -6218,7 +6217,7 @@
     "nf": []
    },
    "imdb": 7.1,
-   "votes": 4351,
+   "votes": 4361,
    "warGone": false,
    "al": {
     "id": 109946,
@@ -6229,7 +6228,7 @@
     "eps": 13,
     "min": 25,
     "s": 71,
-    "pop": 41797,
+    "pop": 41932,
     "g": [
      "Action",
      "Drama",
@@ -6242,6 +6241,51 @@
     "adult": false,
     "bl": false,
     "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts375504",
+   "objectType": "SHOW",
+   "title": "The Many Sides of Voice Actor Radio",
+   "original": "声優ラジオのウラオモテ",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "hi",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7,
+   "votes": 383,
+   "warGone": false,
+   "al": {
+    "id": 159039,
+    "mal": 53912,
+    "t": "The Many Sides of Voice Actor Radio",
+    "romaji": "Seiyuu Radio no Uraomote",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 29610,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": true,
     "vor": []
    }
   },
@@ -6272,7 +6316,7 @@
     "eps": 1,
     "min": 60,
     "s": 70,
-    "pop": 4316,
+    "pop": 4337,
     "g": [
      "Comedy",
      "Romance",
@@ -6284,6 +6328,97 @@
     "jahr": 2024,
     "adult": false,
     "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts28998",
+   "objectType": "SHOW",
+   "title": "Gundam Wing",
+   "original": "新機動戦記ガンダムW",
+   "year": 1995,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 8,
+   "votes": 5479,
+   "warGone": false,
+   "al": {
+    "id": 90,
+    "mal": 90,
+    "t": "Mobile Suit Gundam Wing",
+    "romaji": "Shin Kidou Senki Gundam Wing",
+    "f": "TV",
+    "eps": 49,
+    "min": 24,
+    "s": 70,
+    "pop": 32858,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1995,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts236022",
+   "objectType": "SHOW",
+   "title": "Fairies Albums",
+   "original": "百妖谱",
+   "year": 2020,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.7,
+   "votes": 81,
+   "warGone": false,
+   "al": {
+    "id": 114136,
+    "mal": 41224,
+    "t": "Fairies Albums",
+    "romaji": "Bai Yao Pu",
+    "f": "ONA",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 6823,
+    "g": [
+     "Fantasy",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2020,
+    "adult": false,
+    "bl": false,
     "gl": false,
     "vor": []
    }
@@ -6306,7 +6441,7 @@
     "cr": []
    },
    "imdb": 7.3,
-   "votes": 2218,
+   "votes": 2229,
    "warGone": false,
    "al": {
     "id": 101381,
@@ -6317,7 +6452,7 @@
     "eps": 13,
     "min": 25,
     "s": 70,
-    "pop": 45556,
+    "pop": 45650,
     "g": [
      "Comedy",
      "Drama",
@@ -6350,7 +6485,7 @@
     "cr": []
    },
    "imdb": 7.2,
-   "votes": 4516,
+   "votes": 4528,
    "warGone": true,
    "al": {
     "id": 105190,
@@ -6361,7 +6496,7 @@
     "eps": 11,
     "min": 24,
     "s": 70,
-    "pop": 178257,
+    "pop": 178575,
     "g": [
      "Action",
      "Mystery",
@@ -6396,7 +6531,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 2765,
+   "votes": 2766,
    "warGone": true,
    "al": {
     "id": 20632,
@@ -6407,7 +6542,7 @@
     "eps": 12,
     "min": 24,
     "s": 70,
-    "pop": 105725,
+    "pop": 105858,
     "g": [
      "Action",
      "Mecha",
@@ -6452,7 +6587,7 @@
     "eps": 12,
     "min": 18,
     "s": 70,
-    "pop": 71819,
+    "pop": 71945,
     "g": [
      "Comedy",
      "Fantasy",
@@ -6486,7 +6621,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 694,
+   "votes": 696,
    "warGone": false,
    "al": {
     "id": 411,
@@ -6497,7 +6632,7 @@
     "eps": 26,
     "min": 24,
     "s": 70,
-    "pop": 16529,
+    "pop": 16580,
     "g": [
      "Action",
      "Adventure",
@@ -6532,7 +6667,7 @@
     "cr": []
    },
    "imdb": 7.1,
-   "votes": 10297,
+   "votes": 10305,
    "warGone": false,
    "al": {
     "id": 4970,
@@ -6543,7 +6678,7 @@
     "eps": 1,
     "min": 100,
     "s": 70,
-    "pop": 23054,
+    "pop": 23126,
     "g": [
      "Action"
     ],
@@ -6557,99 +6692,6 @@
      "Afro Samurai",
      "Afro Samurai the Movie"
     ]
-   }
-  },
-  {
-   "jw": "ts88978",
-   "objectType": "SHOW",
-   "title": "Mix - Meisei Story",
-   "original": "MIX",
-   "year": 2019,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7,
-   "votes": 131,
-   "warGone": false,
-   "al": {
-    "id": 103555,
-    "mal": 38098,
-    "t": "MIX",
-    "romaji": "MIX: MEISEI STORY",
-    "f": "TV",
-    "eps": 24,
-    "min": 24,
-    "s": 70,
-    "pop": 9376,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Romance",
-     "Slice of Life",
-     "Sports"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2019,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "Touch: CROSS ROAD - Kaze no Yukue"
-    ]
-   }
-  },
-  {
-   "jw": "ts466294",
-   "objectType": "SHOW",
-   "title": "The Water Magician",
-   "original": "水属性の魔法使い",
-   "year": 2025,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "en",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7,
-   "votes": 2628,
-   "warGone": false,
-   "al": {
-    "id": 186052,
-    "mal": 60732,
-    "t": "The Water Magician",
-    "romaji": "Mizu Zokusei no Mahou Tsukai",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 70,
-    "pop": 102292,
-    "g": [
-     "Action",
-     "Adventure",
-     "Fantasy"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2025,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
    }
   },
   {
@@ -6673,7 +6715,7 @@
     "cr": []
    },
    "imdb": 7,
-   "votes": 3086,
+   "votes": 3100,
    "warGone": false,
    "al": {
     "id": 144553,
@@ -6684,7 +6726,7 @@
     "eps": 13,
     "min": 24,
     "s": 70,
-    "pop": 105190,
+    "pop": 105690,
     "g": [
      "Action",
      "Adventure",
@@ -6698,51 +6740,6 @@
     "adult": false,
     "bl": false,
     "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts375504",
-   "objectType": "SHOW",
-   "title": "The Many Sides of Voice Actor Radio",
-   "original": "声優ラジオのウラオモテ",
-   "year": 2024,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "hi",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7,
-   "votes": 382,
-   "warGone": false,
-   "al": {
-    "id": 159039,
-    "mal": 53912,
-    "t": "The Many Sides of Voice Actor Radio",
-    "romaji": "Seiyuu Radio no Uraomote",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 70,
-    "pop": 29457,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2024,
-    "adult": false,
-    "bl": false,
-    "gl": true,
     "vor": []
    }
   },
@@ -6764,7 +6761,7 @@
     "cr": []
    },
    "imdb": 7,
-   "votes": 2001,
+   "votes": 2010,
    "warGone": true,
    "al": {
     "id": 104464,
@@ -6775,7 +6772,7 @@
     "eps": 12,
     "min": 24,
     "s": 70,
-    "pop": 143857,
+    "pop": 144192,
     "g": [
      "Comedy",
      "Drama",
@@ -6821,7 +6818,7 @@
     "eps": 13,
     "min": 24,
     "s": 70,
-    "pop": 18922,
+    "pop": 18948,
     "g": [
      "Music",
      "Slice of Life"
@@ -6829,50 +6826,6 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2021,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts236022",
-   "objectType": "SHOW",
-   "title": "Fairies Albums",
-   "original": "百妖谱",
-   "year": 2020,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "zh"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.7,
-   "votes": 81,
-   "warGone": false,
-   "al": {
-    "id": 114136,
-    "mal": 41224,
-    "t": "Fairies Albums",
-    "romaji": "Bai Yao Pu",
-    "f": "ONA",
-    "eps": 12,
-    "min": 24,
-    "s": 69,
-    "pop": 6805,
-    "g": [
-     "Fantasy",
-     "Mystery",
-     "Supernatural"
-    ],
-    "land": "CN",
-    "st": "FINISHED",
-    "jahr": 2020,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -6897,7 +6850,7 @@
     "cr": []
    },
    "imdb": 7.6,
-   "votes": 101,
+   "votes": 103,
    "warGone": false,
    "al": {
     "id": 126368,
@@ -6908,7 +6861,7 @@
     "eps": 12,
     "min": 20,
     "s": 69,
-    "pop": 3520,
+    "pop": 3527,
     "g": [
      "Action",
      "Drama",
@@ -6921,189 +6874,6 @@
     "bl": false,
     "gl": false,
     "vor": []
-   }
-  },
-  {
-   "jw": "ts380326",
-   "objectType": "SHOW",
-   "title": "Left-Hand Layup!",
-   "original": "左手上篮",
-   "year": 2023,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "zh"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.4,
-   "votes": 121,
-   "warGone": false,
-   "al": {
-    "id": 131485,
-    "mal": 51288,
-    "t": "Left-Hand Layup!",
-    "romaji": "Zuoshou Shanglan",
-    "f": "ONA",
-    "eps": 8,
-    "min": 21,
-    "s": 69,
-    "pop": 5914,
-    "g": [
-     "Sports"
-    ],
-    "land": "CN",
-    "st": "FINISHED",
-    "jahr": 2023,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts59417",
-   "objectType": "SHOW",
-   "title": "Desert Punk",
-   "original": "砂ぼうず",
-   "year": 2004,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "en",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.2,
-   "votes": 1661,
-   "warGone": false,
-   "al": {
-    "id": 25,
-    "mal": 25,
-    "t": "Desert Punk",
-    "romaji": "Sunabouzu",
-    "f": "TV",
-    "eps": 24,
-    "min": 24,
-    "s": 69,
-    "pop": 30828,
-    "g": [
-     "Action",
-     "Adventure",
-     "Comedy",
-     "Ecchi",
-     "Sci-Fi"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2004,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts80094",
-   "objectType": "SHOW",
-   "title": "Detektei Layton: Katrielles rätselhafte Fälle",
-   "original": "レイトン ミステリー探偵社 ～カトリーのナゾトキファイル～",
-   "year": 2018,
-   "p": [
-    "pv"
-   ],
-   "ton": {
-    "pv": [
-     "de"
-    ]
-   },
-   "ut": {
-    "pv": [
-     "de"
-    ]
-   },
-   "imdb": 7.2,
-   "votes": 57,
-   "warGone": false,
-   "al": {
-    "id": 100785,
-    "mal": 37023,
-    "t": "Layton Mystery Tanteisha: Katri no Nazotoki File",
-    "romaji": "Layton Mystery Tanteisha: Katri no Nazotoki File",
-    "f": "TV",
-    "eps": 50,
-    "min": 23,
-    "s": 69,
-    "pop": 7403,
-    "g": [
-     "Adventure",
-     "Mystery"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2018,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts4594",
-   "objectType": "SHOW",
-   "title": "Fate/Stay Night",
-   "original": "Fate/stay night",
-   "year": 2006,
-   "p": [
-    "pv"
-   ],
-   "ton": {
-    "pv": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "pv": [
-     "de"
-    ]
-   },
-   "imdb": 7.2,
-   "votes": 7947,
-   "warGone": false,
-   "al": {
-    "id": 356,
-    "mal": 356,
-    "t": "Fate/stay night",
-    "romaji": "Fate/stay night",
-    "f": "TV",
-    "eps": 24,
-    "min": 24,
-    "s": 69,
-    "pop": 194216,
-    "g": [
-     "Action",
-     "Fantasy",
-     "Romance",
-     "Supernatural"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2006,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": [
-     "Fate/Zero Season 2"
-    ]
    }
   },
   {
@@ -7126,7 +6896,7 @@
     ]
    },
    "imdb": 7.8,
-   "votes": 42714,
+   "votes": 42772,
    "warGone": false,
    "al": {
     "id": 226,
@@ -7137,7 +6907,7 @@
     "eps": 13,
     "min": 25,
     "s": 68,
-    "pop": 284621,
+    "pop": 285322,
     "g": [
      "Action",
      "Drama",
@@ -7175,7 +6945,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 983,
+   "votes": 986,
    "warGone": false,
    "al": {
     "id": 1374,
@@ -7186,7 +6956,7 @@
     "eps": 26,
     "min": 23,
     "s": 68,
-    "pop": 4940,
+    "pop": 4956,
     "g": [
      "Adventure",
      "Sci-Fi"
@@ -7229,7 +6999,7 @@
     "eps": 13,
     "min": 24,
     "s": 68,
-    "pop": 7894,
+    "pop": 7908,
     "g": [
      "Action",
      "Adventure",
@@ -7243,6 +7013,144 @@
     "bl": false,
     "gl": false,
     "vor": []
+   }
+  },
+  {
+   "jw": "ts380326",
+   "objectType": "SHOW",
+   "title": "Left-Hand Layup!",
+   "original": "左手上篮",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "zh"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.3,
+   "votes": 122,
+   "warGone": false,
+   "al": {
+    "id": 131485,
+    "mal": 51288,
+    "t": "Left-Hand Layup!",
+    "romaji": "Zuoshou Shanglan",
+    "f": "ONA",
+    "eps": 8,
+    "min": 21,
+    "s": 68,
+    "pop": 5937,
+    "g": [
+     "Sports"
+    ],
+    "land": "CN",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts59417",
+   "objectType": "SHOW",
+   "title": "Desert Punk",
+   "original": "砂ぼうず",
+   "year": 2004,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.2,
+   "votes": 1664,
+   "warGone": false,
+   "al": {
+    "id": 25,
+    "mal": 25,
+    "t": "Desert Punk",
+    "romaji": "Sunabouzu",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 68,
+    "pop": 30899,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Ecchi",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2004,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts4594",
+   "objectType": "SHOW",
+   "title": "Fate/Stay Night",
+   "original": "Fate/stay night",
+   "year": 2006,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 7.2,
+   "votes": 7970,
+   "warGone": false,
+   "al": {
+    "id": 356,
+    "mal": 356,
+    "t": "Fate/stay night",
+    "romaji": "Fate/stay night",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 68,
+    "pop": 194613,
+    "g": [
+     "Action",
+     "Fantasy",
+     "Romance",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2006,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Fate/Zero Season 2"
+    ]
    }
   },
   {
@@ -7274,7 +7182,7 @@
     "eps": 20,
     "min": 14,
     "s": 67,
-    "pop": 23434,
+    "pop": 23471,
     "g": [
      "Action",
      "Supernatural"
@@ -7282,6 +7190,93 @@
     "land": "CN",
     "st": "FINISHED",
     "jahr": 2016,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts41612",
+   "objectType": "SHOW",
+   "title": "Locodol",
+   "original": "普通の女子校生が【ろこどる】やってみた。",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.8,
+   "votes": 107,
+   "warGone": false,
+   "al": {
+    "id": 20611,
+    "mal": 22189,
+    "t": "Locodol",
+    "romaji": "Futsuu no Joshikousei ga [Locodol] Yatte Mita.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 66,
+    "pop": 13397,
+    "g": [
+     "Comedy",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts20206",
+   "objectType": "SHOW",
+   "title": "Love Stage!!",
+   "original": "LOVE STAGE!!",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.2,
+   "votes": 1688,
+   "warGone": false,
+   "al": {
+    "id": 20520,
+    "mal": 21105,
+    "t": "LOVE STAGE!!",
+    "romaji": "LOVE STAGE!!",
+    "f": "TV",
+    "eps": 10,
+    "min": 23,
+    "s": 66,
+    "pop": 54618,
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
     "adult": false,
     "bl": true,
     "gl": false,
@@ -7318,8 +7313,8 @@
     "f": "MOVIE",
     "eps": 1,
     "min": 107,
-    "s": 67,
-    "pop": 62436,
+    "s": 66,
+    "pop": 62593,
     "g": [
      "Action",
      "Adventure",
@@ -7335,138 +7330,6 @@
     "vor": [
      "Dragon Ball Z: Battle of Gods"
     ]
-   }
-  },
-  {
-   "jw": "ts41612",
-   "objectType": "SHOW",
-   "title": "Locodol",
-   "original": "普通の女子校生が【ろこどる】やってみた。",
-   "year": 2014,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.8,
-   "votes": 107,
-   "warGone": false,
-   "al": {
-    "id": 20611,
-    "mal": 22189,
-    "t": "Locodol",
-    "romaji": "Futsuu no Joshikousei ga [Locodol] Yatte Mita.",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 66,
-    "pop": 13382,
-    "g": [
-     "Comedy",
-     "Slice of Life"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2014,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts27189",
-   "objectType": "SHOW",
-   "title": "Junjo Romantica",
-   "original": "純情ロマンチカ",
-   "year": 2008,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "de",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.6,
-   "votes": 2318,
-   "warGone": false,
-   "al": {
-    "id": 3092,
-    "mal": 3092,
-    "t": "Junjo Romantica",
-    "romaji": "Junjou Romantica",
-    "f": "TV",
-    "eps": 12,
-    "min": 24,
-    "s": 66,
-    "pop": 39413,
-    "g": [
-     "Comedy",
-     "Drama",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2008,
-    "adult": false,
-    "bl": true,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts20206",
-   "objectType": "SHOW",
-   "title": "Love Stage!!",
-   "original": "LOVE STAGE!!",
-   "year": 2014,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "de",
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.2,
-   "votes": 1688,
-   "warGone": false,
-   "al": {
-    "id": 20520,
-    "mal": 21105,
-    "t": "LOVE STAGE!!",
-    "romaji": "LOVE STAGE!!",
-    "f": "TV",
-    "eps": 10,
-    "min": 23,
-    "s": 66,
-    "pop": 54518,
-    "g": [
-     "Comedy",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2014,
-    "adult": false,
-    "bl": true,
-    "gl": false,
-    "vor": []
    }
   },
   {
@@ -7488,7 +7351,7 @@
     "cr": []
    },
    "imdb": 7.7,
-   "votes": 1338,
+   "votes": 1342,
    "warGone": true,
    "al": {
     "id": 380,
@@ -7499,7 +7362,7 @@
     "eps": 3,
     "min": 28,
     "s": 65,
-    "pop": 4021,
+    "pop": 4032,
     "g": [
      "Adventure",
      "Drama",
@@ -7515,6 +7378,94 @@
     "vor": [
      "Fushigi Yugi: The Mysterious Play"
     ]
+   }
+  },
+  {
+   "jw": "ts27189",
+   "objectType": "SHOW",
+   "title": "Junjo Romantica",
+   "original": "純情ロマンチカ",
+   "year": 2008,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.6,
+   "votes": 2321,
+   "warGone": false,
+   "al": {
+    "id": 3092,
+    "mal": 3092,
+    "t": "Junjo Romantica",
+    "romaji": "Junjou Romantica",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 65,
+    "pop": 39480,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2008,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts41360",
+   "objectType": "SHOW",
+   "title": "Genesis Climber Mospeada",
+   "original": "機甲創世記モスピーダ",
+   "year": 1983,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.4,
+   "votes": 328,
+   "warGone": false,
+   "al": {
+    "id": 3670,
+    "mal": 3670,
+    "t": "Genesis Climber Mospeada",
+    "romaji": "Kikou Souseiki Mospeada",
+    "f": "TV",
+    "eps": 25,
+    "min": 23,
+    "s": 65,
+    "pop": 3459,
+    "g": [
+     "Action",
+     "Mecha"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1983,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
    }
   },
   {
@@ -7537,7 +7488,7 @@
     "cr": []
    },
    "imdb": 7.5,
-   "votes": 37,
+   "votes": 38,
    "warGone": false,
    "al": {
     "id": 115833,
@@ -7547,8 +7498,8 @@
     "f": "ONA",
     "eps": 16,
     "min": 18,
-    "s": 65,
-    "pop": 1401,
+    "s": 64,
+    "pop": 1406,
     "g": [
      "Action",
      "Mecha",
@@ -7582,7 +7533,7 @@
     "cr": []
    },
    "imdb": 7.4,
-   "votes": 1327,
+   "votes": 1330,
    "warGone": false,
    "al": {
     "id": 3053,
@@ -7592,8 +7543,8 @@
     "f": "TV",
     "eps": 26,
     "min": 23,
-    "s": 65,
-    "pop": 2306,
+    "s": 64,
+    "pop": 2311,
     "g": [
      "Comedy",
      "Drama",
@@ -7602,49 +7553,6 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 1986,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts41360",
-   "objectType": "SHOW",
-   "title": "Genesis Climber Mospeada",
-   "original": "機甲創世記モスピーダ",
-   "year": 1983,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.4,
-   "votes": 327,
-   "warGone": false,
-   "al": {
-    "id": 3670,
-    "mal": 3670,
-    "t": "Genesis Climber Mospeada",
-    "romaji": "Kikou Souseiki Mospeada",
-    "f": "TV",
-    "eps": 25,
-    "min": 23,
-    "s": 65,
-    "pop": 3449,
-    "g": [
-     "Action",
-     "Mecha"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 1983,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -7680,99 +7588,12 @@
     "eps": 6,
     "min": 10,
     "s": 64,
-    "pop": 2253,
+    "pop": 2259,
     "g": [
      "Action",
      "Comedy"
     ],
     "land": "CN",
-    "st": "FINISHED",
-    "jahr": 2022,
-    "adult": false,
-    "bl": false,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts52957",
-   "objectType": "SHOW",
-   "title": "Gakuen Handsome",
-   "original": "学園ハンサム",
-   "year": 2016,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.7,
-   "votes": 42,
-   "warGone": false,
-   "al": {
-    "id": 21837,
-    "mal": 33392,
-    "t": "Gakuen Handsome",
-    "romaji": "Gakuen Handsome",
-    "f": "TV_SHORT",
-    "eps": 12,
-    "min": 3,
-    "s": 63,
-    "pop": 15652,
-    "g": [
-     "Comedy",
-     "Romance"
-    ],
-    "land": "JP",
-    "st": "FINISHED",
-    "jahr": 2016,
-    "adult": false,
-    "bl": true,
-    "gl": false,
-    "vor": []
-   }
-  },
-  {
-   "jw": "ts253340",
-   "objectType": "SHOW",
-   "title": "Shenmue",
-   "original": "Shenmue the Animation",
-   "year": 2022,
-   "p": [
-    "cr"
-   ],
-   "ton": {
-    "cr": [
-     "ja"
-    ]
-   },
-   "ut": {
-    "cr": []
-   },
-   "imdb": 7.3,
-   "votes": 637,
-   "warGone": false,
-   "al": {
-    "id": 123752,
-    "mal": 42808,
-    "t": "Shenmue the Animation",
-    "romaji": "Shenmue the Animation",
-    "f": "TV",
-    "eps": 13,
-    "min": 24,
-    "s": 63,
-    "pop": 7728,
-    "g": [
-     "Action",
-     "Adventure",
-     "Drama"
-    ],
-    "land": "JP",
     "st": "FINISHED",
     "jahr": 2022,
     "adult": false,
@@ -7810,8 +7631,8 @@
     "f": "TV",
     "eps": 64,
     "min": 25,
-    "s": 63,
-    "pop": 3571,
+    "s": 64,
+    "pop": 3580,
     "g": [
      "Action",
      "Sci-Fi"
@@ -7819,6 +7640,93 @@
     "land": "JP",
     "st": "FINISHED",
     "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts52957",
+   "objectType": "SHOW",
+   "title": "Gakuen Handsome",
+   "original": "学園ハンサム",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.7,
+   "votes": 42,
+   "warGone": false,
+   "al": {
+    "id": 21837,
+    "mal": 33392,
+    "t": "Gakuen Handsome",
+    "romaji": "Gakuen Handsome",
+    "f": "TV_SHORT",
+    "eps": 12,
+    "min": 3,
+    "s": 63,
+    "pop": 15704,
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts253340",
+   "objectType": "SHOW",
+   "title": "Shenmue",
+   "original": "Shenmue the Animation",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 7.3,
+   "votes": 639,
+   "warGone": false,
+   "al": {
+    "id": 123752,
+    "mal": 42808,
+    "t": "Shenmue the Animation",
+    "romaji": "Shenmue the Animation",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 63,
+    "pop": 7745,
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
     "adult": false,
     "bl": false,
     "gl": false,
@@ -7854,7 +7762,7 @@
     "eps": 23,
     "min": 23,
     "s": 61,
-    "pop": 2695,
+    "pop": 2706,
     "g": [
      "Action",
      "Drama",
@@ -7899,7 +7807,7 @@
     "eps": 3,
     "min": 14,
     "s": 46,
-    "pop": 8322,
+    "pop": 8341,
     "g": [
      "Comedy",
      "Ecchi",
@@ -7943,8 +7851,8 @@
     "f": "TV_SHORT",
     "eps": 11,
     "min": 4,
-    "s": 43,
-    "pop": 3512,
+    "s": 42,
+    "pop": 3511,
     "g": [
      "Drama",
      "Music"
@@ -8032,7 +7940,7 @@
     "eps": 12,
     "min": 3,
     "s": null,
-    "pop": 58,
+    "pop": 60,
     "g": [
      "Slice of Life"
     ],
@@ -8047,15 +7955,14 @@
   }
  ],
  "fehler": "",
- "offen": 374,
+ "offen": 353,
  "ohneAniList": [
   {
    "title": "Avatar - Der Herr der Elemente",
    "original": "Avatar: The Last Airbender",
    "year": 2005,
    "p": [
-    "nf",
-    "pv"
+    "nf"
    ],
    "imdb": 9.3
   },
@@ -8331,6 +8238,16 @@
    "imdb": 8.3
   },
   {
+   "title": "SpongeBob Schwammkopf",
+   "original": "SpongeBob SquarePants",
+   "year": 1999,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 8.3
+  },
+  {
    "title": "Castlevania",
    "original": "Castlevania",
    "year": 2017,
@@ -8370,15 +8287,6 @@
    "title": "Fallout",
    "original": "Fallout",
    "year": 2024,
-   "p": [
-    "pv"
-   ],
-   "imdb": 8.3
-  },
-  {
-   "title": "Galactic Defense Force",
-   "original": "Galactic Defense Force",
-   "year": 2026,
    "p": [
     "pv"
    ],
@@ -8439,16 +8347,6 @@
    "imdb": 8.3
   },
   {
-   "title": "SpongeBob Schwammkopf",
-   "original": "SpongeBob SquarePants",
-   "year": 1999,
-   "p": [
-    "nf",
-    "pv"
-   ],
-   "imdb": 8.2
-  },
-  {
    "title": "Es war einmal ... das Leben",
    "original": "Il était une fois... la vie",
    "year": 1987,
@@ -8458,18 +8356,18 @@
    "imdb": 8.2
   },
   {
-   "title": "Mission Scooby-Doo",
-   "original": "Scooby-Doo! Mystery Incorporated",
-   "year": 2010,
+   "title": "DreamWorks Dragons: Auf zu neuen Ufern",
+   "original": "Dragons: Race to the Edge",
+   "year": 2015,
    "p": [
     "nf"
    ],
    "imdb": 8.2
   },
   {
-   "title": "DreamWorks Dragons: Auf zu neuen Ufern",
-   "original": "Dragons: Race to the Edge",
-   "year": 2015,
+   "title": "Mission Scooby-Doo",
+   "original": "Scooby-Doo! Mystery Incorporated",
+   "year": 2010,
    "p": [
     "nf"
    ],
@@ -8548,6 +8446,15 @@
    "imdb": 8.2
   },
   {
+   "title": "Huntik",
+   "original": "Huntik: Secrets & Seekers",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.2
+  },
+  {
    "title": "Dino Dex",
    "original": "Dino Dex",
    "year": 2024,
@@ -8620,6 +8527,15 @@
    "imdb": 8.1
   },
   {
+   "title": "Galactic Defense Force",
+   "original": "Galactic Defense Force",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 8.1
+  },
+  {
    "title": "She-Ra und die Rebellen-Prinzessinnen",
    "original": "She-Ra and the Princesses of Power",
    "year": 2018,
@@ -8668,15 +8584,6 @@
    "title": "Big Tree City",
    "original": "Big Tree City",
    "year": 2022,
-   "p": [
-    "nf"
-   ],
-   "imdb": 8
-  },
-  {
-   "title": "Lucas, die Spinne",
-   "original": "Lucas the Spider",
-   "year": 2017,
    "p": [
     "nf"
    ],
@@ -8746,6 +8653,15 @@
    "imdb": 7.9
   },
   {
+   "title": "Asterix & Obelix: Der Kampf der Häuptlinge",
+   "original": "Astérix & Obélix : Le Combat des chefs",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
    "title": "Ninjago: Wettkampf der Elemente",
    "original": "Ninjago: Masters of Spinjitzu",
    "year": 2011,
@@ -8773,15 +8689,6 @@
    "imdb": 7.9
   },
   {
-   "title": "Asterix & Obelix: Der Kampf der Häuptlinge",
-   "original": "Astérix & Obélix : Le Combat des chefs",
-   "year": 2025,
-   "p": [
-    "nf"
-   ],
-   "imdb": 7.9
-  },
-  {
    "title": "My Daemon",
    "original": "ดีมอนของผม",
    "year": 2023,
@@ -8803,6 +8710,15 @@
    "title": "Carmen Sandiego",
    "original": "Carmen Sandiego",
    "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.9
+  },
+  {
+   "title": "Lucas, die Spinne",
+   "original": "Lucas the Spider",
+   "year": 2017,
    "p": [
     "nf"
    ],
@@ -8861,15 +8777,6 @@
     "pv"
    ],
    "imdb": 7.9
-  },
-  {
-   "title": "Dreamland",
-   "original": "Dreamland",
-   "year": 2026,
-   "p": [
-    "cr"
-   ],
-   "imdb": 7.8
   },
   {
    "title": "Haunted Hotel",
@@ -9035,6 +8942,15 @@
    "imdb": 7.8
   },
   {
+   "title": "Dreamland",
+   "original": "Dreamland",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "imdb": 7.7
+  },
+  {
    "title": "Inside Job",
    "original": "Inside Job",
    "year": 2021,
@@ -9164,15 +9080,6 @@
    "title": "Lady Lockenlicht",
    "original": "Lady Lovely Locks and the Pixietails",
    "year": 1987,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.7
-  },
-  {
-   "title": "Troy der Zug",
-   "original": "Troy the Train of Car City",
-   "year": 2016,
    "p": [
     "pv"
    ],
@@ -9414,7 +9321,7 @@
    "imdb": 7.5
   },
   {
-   "title": "Miraculous - Le storie di Ladybug e Chat Noir",
+   "title": "Miraculous – Geschichten von Ladybug und Cat Noir",
    "original": "Miraculous: Les aventures de Ladybug et Chat Noir",
    "year": 2015,
    "p": [
@@ -9495,8 +9402,8 @@
    "imdb": 7.5
   },
   {
-   "title": "Ray Gunn",
-   "original": "Ray Gunn",
+   "title": "Doozie's Doghouse",
+   "original": "Doozie's Doghouse",
    "year": 2026,
    "p": [
     "nf"
@@ -9552,15 +9459,6 @@
    "title": "Geschichten aus der Gruft",
    "original": "Tales from the Cryptkeeper",
    "year": 1993,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.5
-  },
-  {
-   "title": "Die Pinguine aus Madagascar",
-   "original": "The Penguins of Madagascar",
-   "year": 2008,
    "p": [
     "pv"
    ],
@@ -9757,8 +9655,8 @@
    "imdb": 7.4
   },
   {
-   "title": "Doozie's Doghouse",
-   "original": "Doozie's Doghouse",
+   "title": "Ray Gunn",
+   "original": "Ray Gunn",
    "year": 2026,
    "p": [
     "nf"
@@ -9793,18 +9691,18 @@
    "imdb": 7.4
   },
   {
-   "title": "The Monster at the End of This Story",
-   "original": "The Monster at the End of This Story",
-   "year": 2020,
+   "title": "Sitara - Lass Mädchen ihren Traum erfüllen",
+   "original": "Sitara",
+   "year": 2019,
    "p": [
     "nf"
    ],
    "imdb": 7.4
   },
   {
-   "title": "Sitara - Lass Mädchen ihren Traum erfüllen",
-   "original": "Sitara",
-   "year": 2019,
+   "title": "The Monster at the End of This Story",
+   "original": "The Monster at the End of This Story",
+   "year": 2020,
    "p": [
     "nf"
    ],
@@ -9874,6 +9772,15 @@
    "imdb": 7.4
   },
   {
+   "title": "Der kleine Drache Kokosnuss",
+   "original": "Der kleine Drache Kokosnuss",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.4
+  },
+  {
    "title": "Killer Drones - Death of the King",
    "original": "Murder Drones",
    "year": 2021,
@@ -9886,15 +9793,6 @@
    "title": "Barbie Vlogs",
    "original": "Barbie Vlogs",
    "year": 2015,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.4
-  },
-  {
-   "title": "Die Stinky & Dirty Show",
-   "original": "The Stinky & Dirty Show",
-   "year": 2016,
    "p": [
     "pv"
    ],
@@ -9922,15 +9820,6 @@
    "title": "Superbuch",
    "original": "Superbook",
    "year": 2011,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.4
-  },
-  {
-   "title": "Ted der Zug",
-   "original": "Learn with Ted the Train",
-   "year": 2016,
    "p": [
     "pv"
    ],
@@ -9991,6 +9880,15 @@
    "imdb": 7.3
   },
   {
+   "title": "Lebe dein bestes Leben",
+   "original": "Living the Dream",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.3
+  },
+  {
    "title": "Heidi",
    "original": "Heidi",
    "year": 2015,
@@ -10014,15 +9912,6 @@
    "title": "Eine dunkle & grimmige Geschichte",
    "original": "A Tale Dark & Grimm",
    "year": 2021,
-   "p": [
-    "nf"
-   ],
-   "imdb": 7.3
-  },
-  {
-   "title": "Unten am Fluss",
-   "original": "Watership Down",
-   "year": 2018,
    "p": [
     "nf"
    ],
@@ -10113,6 +10002,15 @@
    "title": "Zeichentrickserie Leo der Lastwagen",
    "original": "Leo the Truck",
    "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 7.3
+  },
+  {
+   "title": "Die Stinky & Dirty Show",
+   "original": "The Stinky & Dirty Show",
+   "year": 2016,
    "p": [
     "pv"
    ],
@@ -10236,6 +10134,15 @@
    "imdb": 7.2
   },
   {
+   "title": "Unten am Fluss",
+   "original": "Watership Down",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
    "title": "Carol & The End of the World",
    "original": "Carol & The End of the World",
    "year": 2023,
@@ -10266,15 +10173,6 @@
    "title": "Brown and Friends",
    "original": "Brown and Friends",
    "year": 2022,
-   "p": [
-    "nf"
-   ],
-   "imdb": 7.2
-  },
-  {
-   "title": "Sing: Holiday Dance-Off",
-   "original": "Sing: Holiday Dance-Off",
-   "year": 2026,
    "p": [
     "nf"
    ],
@@ -10362,6 +10260,15 @@
    "imdb": 7.2
   },
   {
+   "title": "Iti mapukpukaw",
+   "original": "Iti Mapukpukaw",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.2
+  },
+  {
    "title": "Batman: Caped Crusader",
    "original": "Batman: Caped Crusader",
    "year": 2024,
@@ -10371,18 +10278,18 @@
    "imdb": 7.2
   },
   {
-   "title": "Cosmo und Wanda - Wenn Elfen helfen",
-   "original": "The Fairly OddParents",
-   "year": 2001,
+   "title": "Jim Henson's Dog City",
+   "original": "Dog City",
+   "year": 1992,
    "p": [
     "pv"
    ],
    "imdb": 7.2
   },
   {
-   "title": "Jim Henson's Dog City",
-   "original": "Dog City",
-   "year": 1992,
+   "title": "Cosmo und Wanda - Wenn Elfen helfen",
+   "original": "The Fairly OddParents",
+   "year": 2001,
    "p": [
     "pv"
    ],
@@ -10419,15 +10326,6 @@
    "title": "Lucky Luke",
    "original": "Lucky Luke",
    "year": 1984,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.2
-  },
-  {
-   "title": "Der kleine Drache Kokosnuss",
-   "original": "Der kleine Drache Kokosnuss",
-   "year": 2015,
    "p": [
     "pv"
    ],
@@ -10506,8 +10404,8 @@
    "imdb": 7.2
   },
   {
-   "title": "Peace Maker Kurogane - Belief & Friend",
-   "original": "PEACE MAKER 鐵 前篇 想道~オモウミチ~",
+   "title": "Kase-san and Morning Glories",
+   "original": "あさがおと加瀬さん。",
    "year": 2018,
    "p": [
     "cr"
@@ -10515,8 +10413,8 @@
    "imdb": 7.1
   },
   {
-   "title": "Kase-san and Morning Glories",
-   "original": "あさがおと加瀬さん。",
+   "title": "Peace Maker Kurogane - Belief & Friend",
+   "original": "PEACE MAKER 鐵 前篇 想道~オモウミチ~",
    "year": 2018,
    "p": [
     "cr"
@@ -10606,15 +10504,6 @@
    "imdb": 7.1
   },
   {
-   "title": "Hotel Transsilvanien",
-   "original": "Hotel Transylvania",
-   "year": 2012,
-   "p": [
-    "nf"
-   ],
-   "imdb": 7.1
-  },
-  {
    "title": "In Waves",
    "original": "In Waves",
    "year": 2026,
@@ -10627,6 +10516,24 @@
    "title": "Sing",
    "original": "Sing",
    "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Sing: Holiday Dance-Off",
+   "original": "Sing: Holiday Dance-Off",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7.1
+  },
+  {
+   "title": "Hotel Transsilvanien",
+   "original": "Hotel Transylvania",
+   "year": 2012,
    "p": [
     "nf"
    ],
@@ -10669,15 +10576,6 @@
    "imdb": 7.1
   },
   {
-   "title": "Iti mapukpukaw",
-   "original": "Iti Mapukpukaw",
-   "year": 2023,
-   "p": [
-    "nf"
-   ],
-   "imdb": 7.1
-  },
-  {
    "title": "Totally Spies!",
    "original": "Totally Spies !",
    "year": 2002,
@@ -10699,15 +10597,6 @@
    "title": "Costume Quest",
    "original": "Costume Quest",
    "year": 2019,
-   "p": [
-    "pv"
-   ],
-   "imdb": 7.1
-  },
-  {
-   "title": "Toms Lackierwerkstatt",
-   "original": "Tom's Paint Shop in Car City",
-   "year": 2017,
    "p": [
     "pv"
    ],
@@ -10773,6 +10662,150 @@
    "year": 2010,
    "p": [
     "cr"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Captain Laserhawk: A Blood Dragon Remix",
+   "original": "Captain Laserhawk: A Blood Dragon Remix",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Pacific Rim: The Black",
+   "original": "Pacific Rim: The Black",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Gabby's Dollhouse",
+   "original": "Gabby's Dollhouse",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Spirit Rangers",
+   "original": "Spirit Rangers",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Larva Family",
+   "original": "Larva Family",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Trese: Hüterin der Stadt",
+   "original": "Trese",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Die Oktonauten auf dem Festland",
+   "original": "Octonauts: Above & Beyond",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Die Legenden - Meister der Mythen",
+   "original": "Las Leyendas: Creaturas Ocultas",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Angelas Weihnachten",
+   "original": "Angela's Christmas",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Chips und Toffel: Chips macht Urlaub",
+   "original": "Chip and Potato: Chip's Holiday",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Leo",
+   "original": "Leo",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Das Seeungeheuer",
+   "original": "The Sea Beast",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Furry Friends Forever: Elmo bekommt ein Haustier",
+   "original": "Furry Friends Forever: Elmo Gets a Puppy",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Emily Erdbeers Sommerferien",
+   "original": "Strawberry Shortcake's Summer Vacation",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Die Oktonauten und das Great Barrier Reef",
+   "original": "Octonauts and the Great Barrier Reef",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 7
+  },
+  {
+   "title": "Tut Tut Chrissy Flitzer: Chrissy ist am Steuer",
+   "original": "Go! Go! Cory Carson: Chrissy Takes the Wheel",
+   "year": 2021,
+   "p": [
+    "nf"
    ],
    "imdb": 7
   }

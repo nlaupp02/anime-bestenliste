@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-23",
- "geprueft": 813,
- "zugeordnet": 768,
+ "stand": "2026-12-31",
+ "geprueft": 812,
+ "zugeordnet": 767,
  "weg": [
   {
    "k": "Fairy Tail",
@@ -32,13 +32,33 @@
    "k": "Mr. Osomatsu: The Movie",
    "p": "cr",
    "grund": "bei JustWatch kein Crunchyroll-Angebot im Abo mehr (nur über den Namen zugeordnet)"
+  },
+  {
+   "k": "The Eminence in Shadow",
+   "p": "pv",
+   "grund": "bei JustWatch kein Prime Video-Angebot im Abo mehr"
+  },
+  {
+   "k": "Urusei Yatsura",
+   "p": "pv",
+   "grund": "bei JustWatch kein Prime Video-Angebot im Abo mehr"
+  },
+  {
+   "k": "Reincarnated as a Sword",
+   "p": "nf",
+   "grund": "bei JustWatch kein Netflix-Angebot im Abo mehr"
+  },
+  {
+   "k": "Kanon",
+   "p": "pv",
+   "grund": "bei JustWatch kein Prime Video-Angebot im Abo mehr"
   }
  ],
  "link": [
   {
    "k": "Demon Slayer: Kimetsu no Yaiba",
    "p": "pv",
-   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.2e4645b8-af42-463c-8664-11ae9f7c9b6c"
+   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.2d74c54b-3783-4b02-9102-6252085f2ade"
   },
   {
    "k": "Oshi no Ko – Mein Star",
@@ -48,7 +68,12 @@
   {
    "k": "Karakuri Circus",
    "p": "pv",
-   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.7a703deb-b9b7-463f-ac9e-d1e3bed0bdec"
+   "grund": "Prime Video hat den Titel, aber unter einem anderen Link: https://watch.amazon.de/detail?gti=amzn1.dv.gti.55c626e8-632b-427a-a180-14ef3c2a8125"
+  },
+  {
+   "k": "Violet Evergarden",
+   "p": "nf",
+   "grund": "Netflix hat den Titel, aber unter einem anderen Link: https://www.netflix.com/title/81010662"
   }
  ],
  "ohne": [
