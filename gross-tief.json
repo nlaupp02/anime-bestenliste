@@ -1,0 +1,4858 @@
+{
+ "stand": "2026-12-31",
+ "ton": [],
+ "kandidaten": [
+  {
+   "jw": "tm1523834",
+   "objectType": "MOVIE",
+   "title": "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe",
+   "original": "Kidô Senshi Gandamu Senkô no Hasauei Kirukê no Majo",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.6,
+   "votes": 998,
+   "warGone": false,
+   "al": {
+    "id": 113971,
+    "mal": 38716,
+    "t": "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe",
+    "romaji": "Kidou Senshi Gundam: Senkou no Hathaway - Circe no Majo",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 108,
+    "s": 79,
+    "pop": 10424,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Mobile Suit Gundam Hathaway"
+    ]
+   }
+  },
+  {
+   "jw": "tm880822",
+   "objectType": "MOVIE",
+   "title": "Mobile Suit Gundam Hathaway",
+   "original": "機動戦士ガンダム 閃光のハサウェイ",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.6,
+   "votes": 2959,
+   "warGone": false,
+   "al": {
+    "id": 105595,
+    "mal": 37765,
+    "t": "Mobile Suit Gundam Hathaway",
+    "romaji": "Kidou Senshi Gundam: Senkou no Hathaway",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 95,
+    "s": 78,
+    "pop": 21779,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Mobile Suit Gundam Narrative"
+    ]
+   }
+  },
+  {
+   "jw": "ts270867",
+   "objectType": "SHOW",
+   "title": "Fate/Grand Carnival",
+   "original": "Fate/Grand Carnival",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": []
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.6,
+   "votes": 164,
+   "warGone": false,
+   "al": {
+    "id": 127149,
+    "mal": 44248,
+    "t": "Fate/Grand Carnival",
+    "romaji": "Fate/Grand Carnival",
+    "f": "OVA",
+    "eps": 4,
+    "min": 15,
+    "s": 75,
+    "pop": 22597,
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1137051",
+   "objectType": "MOVIE",
+   "title": "Bubble",
+   "original": "バブル",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.4,
+   "votes": 10302,
+   "warGone": false,
+   "al": {
+    "id": 107625,
+    "mal": 39175,
+    "t": "Words Bubble Up Like Soda Pop",
+    "romaji": "Cider no You ni Kotoba ga Wakiagaru",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 87,
+    "s": 73,
+    "pop": 105161,
+    "g": [
+     "Romance",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1280414",
+   "objectType": "MOVIE",
+   "title": "Evangelion: Death (True)²",
+   "original": "EVANGELION:DEATH(TRUE)²",
+   "year": 1998,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.4,
+   "votes": 1084,
+   "warGone": false,
+   "al": {
+    "id": 31,
+    "mal": 31,
+    "t": "Neon Genesis Evangelion: Death & Rebirth",
+    "romaji": "Shin Seiki Evangelion Movie: Shi to Shinsei",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 104,
+    "s": 73,
+    "pop": 63644,
+    "g": [
+     "Drama",
+     "Mecha",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 1997,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm162897",
+   "objectType": "MOVIE",
+   "title": "The Garden of Sinners: Recalled Out Summer - Extra Chorus",
+   "original": "劇場版 空の境界 未来福音 extra chorus",
+   "year": 2013,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.7,
+   "votes": 368,
+   "warGone": false,
+   "al": {
+    "id": 20697,
+    "mal": 22763,
+    "t": "the Garden of sinners: recalled out summer –extra chorus–",
+    "romaji": "Kara no Kyoukai: Mirai Fukuin - extra chorus",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 32,
+    "s": 72,
+    "pop": 19057,
+    "g": [
+     "Drama",
+     "Mystery",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1359974",
+   "objectType": "MOVIE",
+   "title": "Mobile Suit Gundam SEED FREEDOM",
+   "original": "Kidô Senshi Gandamu Shîdo Furîdamu",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.5,
+   "votes": 1218,
+   "warGone": false,
+   "al": {
+    "id": 134761,
+    "mal": 49073,
+    "t": "Mobile Suit Gundam SEED FREEDOM",
+    "romaji": "Kidou Senshi Gundam SEED FREEDOM",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 135,
+    "s": 72,
+    "pop": 7923,
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Romance",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Mobile Suit Gundam SEED FREEDOM ZERO"
+    ]
+   }
+  },
+  {
+   "jw": "ts412096",
+   "objectType": "SHOW",
+   "title": "Senpai is an Otokonoko",
+   "original": "先輩はおとこのこ",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.4,
+   "votes": 386,
+   "warGone": false,
+   "al": {
+    "id": 163133,
+    "mal": 54855,
+    "t": "Senpai is an Otokonoko",
+    "romaji": "Senpai wa Otokonoko",
+    "f": "TV",
+    "eps": 12,
+    "min": 23,
+    "s": 72,
+    "pop": 38165,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2024,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm427528",
+   "objectType": "MOVIE",
+   "title": "City Hunter - Shinjuku Private Eyes",
+   "original": "劇場版シティーハンター ＜新宿プライベート・アイズ＞",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "fr",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.4,
+   "votes": 958,
+   "warGone": false,
+   "al": {
+    "id": 101345,
+    "mal": 37516,
+    "t": "City Hunter: Shinjuku Private Eyes",
+    "romaji": "City Hunter: Shinjuku Private Eyes",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 100,
+    "s": 72,
+    "pop": 4982,
+    "g": [
+     "Action",
+     "Comedy",
+     "Mystery"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm102863",
+   "objectType": "MOVIE",
+   "title": "Fafner: Heaven and Earth",
+   "original": "蒼穹のファフナー HEAVEN AND EARTH",
+   "year": 2010,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.4,
+   "votes": 117,
+   "warGone": false,
+   "al": {
+    "id": 8098,
+    "mal": 8098,
+    "t": "Fafner: Heaven and Earth",
+    "romaji": "Soukyuu no Fafner: Dead Aggressor - Heaven and Earth",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 93,
+    "s": 72,
+    "pop": 4923,
+    "g": [
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2010,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": [
+     "Fafner"
+    ]
+   }
+  },
+  {
+   "jw": "ts376960",
+   "objectType": "SHOW",
+   "title": "High Card",
+   "original": "High Card",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.7,
+   "votes": 713,
+   "warGone": false,
+   "al": {
+    "id": 135778,
+    "mal": 49154,
+    "t": "HIGH CARD",
+    "romaji": "HIGH CARD",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 53061,
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80084",
+   "objectType": "SHOW",
+   "title": "Drachenflieger",
+   "original": "ひそねとまそたん",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.7,
+   "votes": 735,
+   "warGone": false,
+   "al": {
+    "id": 100673,
+    "mal": 36884,
+    "t": "Dragon Pilot: Hisone & Masotan",
+    "romaji": "Hisone to Maso-tan",
+    "f": "TV",
+    "eps": 12,
+    "min": 25,
+    "s": 71,
+    "pop": 29656,
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm449709",
+   "objectType": "MOVIE",
+   "title": "Trinity Seven: Heavens Library & Crimson Lord",
+   "original": "劇場版 トリニティセブン -天空図書館と真紅の魔王-",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.6,
+   "votes": 470,
+   "warGone": false,
+   "al": {
+    "id": 103631,
+    "mal": 37986,
+    "t": "Trinity Seven: Heavens Library & Crimson Lord",
+    "romaji": "Trinity Seven Movie - Tenkuu Toshokan to Shinku no Maou",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 60,
+    "s": 71,
+    "pop": 39022,
+    "g": [
+     "Action",
+     "Comedy",
+     "Ecchi",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "Trinity Seven: Eternal Library & Alchemic Girl"
+    ]
+   }
+  },
+  {
+   "jw": "ts317329",
+   "objectType": "SHOW",
+   "title": "KAKEGURUI TWIN",
+   "original": "賭ケグルイ双",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.6,
+   "votes": 1681,
+   "warGone": false,
+   "al": {
+    "id": 141351,
+    "mal": 50339,
+    "t": "Kakegurui Twin",
+    "romaji": "Kakegurui Twin",
+    "f": "ONA",
+    "eps": 6,
+    "min": 27,
+    "s": 71,
+    "pop": 51899,
+    "g": [
+     "Drama",
+     "Mystery",
+     "Psychological"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts52836",
+   "objectType": "SHOW",
+   "title": "Nanbaka",
+   "original": "ナンバカ",
+   "year": 2016,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.5,
+   "votes": 704,
+   "warGone": false,
+   "al": {
+    "id": 21051,
+    "mal": 30016,
+    "t": "NANBAKA",
+    "romaji": "Nanbaka",
+    "f": "TV",
+    "eps": 13,
+    "min": 23,
+    "s": 71,
+    "pop": 90202,
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2016,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts314720",
+   "objectType": "SHOW",
+   "title": "Sorairo Utility",
+   "original": "空色ユーティリティ",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 6.5,
+   "votes": 86,
+   "warGone": false,
+   "al": {
+    "id": 174596,
+    "mal": 58066,
+    "t": "Sorairo Utility (TV)",
+    "romaji": "Sora-iro Utility (TV)",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 12482,
+    "g": [
+     "Slice of Life",
+     "Sports"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2025,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm182660",
+   "objectType": "MOVIE",
+   "title": "A Certain Magical Index: The Movie －The Miracle of Endymion",
+   "original": "劇場版 とある魔術の禁書目録 -エンデュミオンの奇蹟-",
+   "year": 2013,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.4,
+   "votes": 778,
+   "warGone": false,
+   "al": {
+    "id": 11743,
+    "mal": 11743,
+    "t": "A Certain Magical Index: The Miracle of Endymion",
+    "romaji": "Toaru Majutsu no Index: Endymion no Kiseki",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 90,
+    "s": 71,
+    "pop": 36723,
+    "g": [
+     "Action",
+     "Music",
+     "Sci-Fi"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2013,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts235826",
+   "objectType": "SHOW",
+   "title": "Idoly Pride",
+   "original": "IDOLY PRIDE",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.3,
+   "votes": 171,
+   "warGone": false,
+   "al": {
+    "id": 113814,
+    "mal": 40842,
+    "t": "Idoly Pride",
+    "romaji": "IDOLY PRIDE",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 71,
+    "pop": 25705,
+    "g": [
+     "Drama",
+     "Music",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts80101",
+   "objectType": "SHOW",
+   "title": "Kiratto Pri-chan",
+   "original": "キラッとプリ☆チャン",
+   "year": 2018,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 5.6,
+   "votes": 17,
+   "warGone": false,
+   "al": {
+    "id": 101097,
+    "mal": 37178,
+    "t": "Kiratto Pri☆chan",
+    "romaji": "Kiratto Pri☆Chan",
+    "f": "TV",
+    "eps": 51,
+    "min": 24,
+    "s": 71,
+    "pop": 3613,
+    "g": [
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2018,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts20199",
+   "objectType": "SHOW",
+   "title": "Laughing Under the Clouds",
+   "original": "曇天に笑う",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.7,
+   "votes": 388,
+   "warGone": false,
+   "al": {
+    "id": 20817,
+    "mal": 21743,
+    "t": "Laughing Under the Clouds",
+    "romaji": "Donten ni Warau",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 30101,
+    "g": [
+     "Action"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2014,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts289312",
+   "objectType": "SHOW",
+   "title": "Life With an Ordinary Guy Who Reincarnated Into a Total Fantasy Knockout",
+   "original": "異世界美少女受肉おじさんと",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.6,
+   "votes": 982,
+   "warGone": false,
+   "al": {
+    "id": 134252,
+    "mal": 48997,
+    "t": "Life With an Ordinary Guy Who Reincarnated Into a Total Fantasy Knockout",
+    "romaji": "Fantasy Bishoujo Juniku Oji-san to",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 68118,
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2022,
+    "adult": false,
+    "bl": true,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm376833",
+   "objectType": "MOVIE",
+   "title": "Psycho-Pass: Sinners of the System - Case.1 (Schuld und Sühne)",
+   "original": "PSYCHO-PASS サイコパス Sinners of the System Case.1「罪と罰」",
+   "year": 2019,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "de",
+     "en",
+     "es",
+     "ja",
+     "pt"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.6,
+   "votes": 1453,
+   "warGone": false,
+   "al": {
+    "id": 102649,
+    "mal": 37440,
+    "t": "PSYCHO-PASS: Sinners of the System 1 - Crime and Punishment",
+    "romaji": "PSYCHO-PASS Sinners of the System Case 1: Tsumi to Batsu",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 60,
+    "s": 70,
+    "pop": 36600,
+    "g": [
+     "Action",
+     "Psychological",
+     "Sci-Fi",
+     "Thriller"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2019,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "PSYCHO-PASS: Sinners of the System 2 - First Guardian"
+    ]
+   }
+  },
+  {
+   "jw": "ts369770",
+   "objectType": "SHOW",
+   "title": "The Most Heretical Last Boss Queen - From Villainess to Savior",
+   "original": "悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "ton": {
+    "pv": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "pv": [
+     "de"
+    ]
+   },
+   "imdb": 6.6,
+   "votes": 907,
+   "warGone": false,
+   "al": {
+    "id": 156040,
+    "mal": 53438,
+    "t": "The Most Heretical Last Boss Queen: From Villainess to Savior",
+    "romaji": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu.",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 52229,
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Romance"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts473647",
+   "objectType": "SHOW",
+   "title": "Heroine? Saint? No, I'm an All-Works Maid (And Proud of It)!",
+   "original": "ヒロイン？聖女？いいえ、オールワークスメイドです（誇）！",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja",
+     "th"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.5,
+   "votes": 275,
+   "warGone": false,
+   "al": {
+    "id": 192800,
+    "mal": 61686,
+    "t": "Heroine? Saint? No, I’m an All-Works Maid (And Proud of It)!",
+    "romaji": "Heroine? Seijo? Iie, All Works Maid desu (Ko)!",
+    "f": "ONA",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 25567,
+    "g": [
+     "Comedy",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts377237",
+   "objectType": "SHOW",
+   "title": "Stardust Telepath",
+   "original": "星屑テレパス",
+   "year": 2023,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.4,
+   "votes": 207,
+   "warGone": false,
+   "al": {
+    "id": 155419,
+    "mal": 53262,
+    "t": "Stardust Telepath",
+    "romaji": "Hoshikuzu Telepath",
+    "f": "TV",
+    "eps": 12,
+    "min": 24,
+    "s": 70,
+    "pop": 26741,
+    "g": [
+     "Comedy",
+     "Drama",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2023,
+    "adult": false,
+    "bl": false,
+    "gl": true,
+    "vor": []
+   }
+  },
+  {
+   "jw": "tm1065041",
+   "objectType": "MOVIE",
+   "title": "The Seven Deadly Sins: Cursed by Light",
+   "original": "劇場版 七つの大罪 光に呪われし者たち",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "ton": {
+    "nf": []
+   },
+   "ut": {
+    "nf": []
+   },
+   "imdb": 6.4,
+   "votes": 2064,
+   "warGone": false,
+   "al": {
+    "id": 128740,
+    "mal": 46420,
+    "t": "The Seven Deadly Sins: Cursed by Light",
+    "romaji": "Nanatsu no Taizai: Hikari ni Norowareshi Mono-tachi",
+    "f": "MOVIE",
+    "eps": 1,
+    "min": 80,
+    "s": 70,
+    "pop": 40597,
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Ecchi",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2021,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": [
+     "The Seven Deadly Sins: Dragon's Judgement"
+    ]
+   }
+  },
+  {
+   "jw": "ts36690",
+   "objectType": "SHOW",
+   "title": "iDOLM@STER - Cinderella Girls",
+   "original": "アイドルマスター シンデレラガールズ",
+   "year": 2015,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "ja"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 6.2,
+   "votes": 190,
+   "warGone": false,
+   "al": {
+    "id": 20693,
+    "mal": 23587,
+    "t": "THE IDOLM@STER CINDERELLA GIRLS",
+    "romaji": "THE IDOLM@STER Cinderella Girls",
+    "f": "TV",
+    "eps": 13,
+    "min": 24,
+    "s": 70,
+    "pop": 25514,
+    "g": [
+     "Comedy",
+     "Music",
+     "Slice of Life"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2015,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  },
+  {
+   "jw": "ts491767",
+   "objectType": "SHOW",
+   "title": "The Classroom of a Black Cat and a Witch",
+   "original": "黒猫と魔女の教室",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "ton": {
+    "cr": [
+     "en",
+     "ja",
+     "th"
+    ]
+   },
+   "ut": {
+    "cr": []
+   },
+   "imdb": 5.9,
+   "votes": 268,
+   "warGone": false,
+   "al": {
+    "id": 196974,
+    "mal": 62171,
+    "t": "The Classroom of the Black Cat and a Witch",
+    "romaji": "Kuroneko to Majo no Kyoushitsu",
+    "f": "TV",
+    "eps": 24,
+    "min": 24,
+    "s": 70,
+    "pop": 28921,
+    "g": [
+     "Action",
+     "Comedy",
+     "Fantasy"
+    ],
+    "land": "JP",
+    "st": "FINISHED",
+    "jahr": 2026,
+    "adult": false,
+    "bl": false,
+    "gl": false,
+    "vor": []
+   }
+  }
+ ],
+ "fehler": "",
+ "offen": 200,
+ "ohneAniList": [
+  {
+   "title": "LEGO One Piece",
+   "original": "LEGO ONE PIECE",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Kleider-Geschichten",
+   "original": "Worn Stories",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Yakari",
+   "original": "Yakari",
+   "year": 2005,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Alle lieben Arlo",
+   "original": "I Heart Arlo",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Barbie - Traumvilla-Abenteuer",
+   "original": "Barbie: Dreamhouse Adventures",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Q-Force",
+   "original": "Q-Force",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Dinotrux",
+   "original": "Dinotrux",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Kulipari – Die Frosch-Armee",
+   "original": "Kulipari: An Army of Frogs",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Steps: Die Stiefschwestern",
+   "original": "Steps",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "The AI Doc: Or How I Became an Apocaloptimist",
+   "original": "The AI Doc: Or How I Became an Apocaloptimist",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Gebrandmarkt: Die wahre Geschichte des Rassismus in Amerika",
+   "original": "Stamped from the Beginning",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Thomas & seine Freunde: Wirklich Nützliche Loks",
+   "original": "Thomas & Friends: Really Helpful Engines",
+   "year": 2026,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Vivo - Voller Leben",
+   "original": "Vivo",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Teo, cazador intergaláctico",
+   "original": "Teo, cazador intergaláctico",
+   "year": 2004,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "The Tale of Sang Kancil",
+   "original": "Dongeng Sang Kancil",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Pokémon: Die Arceus-Chroniken (Film Version)",
+   "original": "Poketto monsuta-shin to yoba reshi aruseusu",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "A StoryBots Space Adventure",
+   "original": "A StoryBots Space Adventure",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Originalos",
+   "original": "Originalos?",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Die Koala Brüder",
+   "original": "The Koala Brothers",
+   "year": 2003,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Asterix & Das Geheimnis des Zaubertranks",
+   "original": "Astérix : Le Secret de la potion magique",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Pocahontas",
+   "original": "Pocahontas",
+   "year": 1995,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Sophie und der große freundliche Riese",
+   "original": "The BFG",
+   "year": 1990,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Away - Vom Finden des Glücks",
+   "original": "Projām",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Miss Moxy",
+   "original": "Miss Moxy",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Prinzessin Aline und die Groblins",
+   "original": "The Princess and the Goblin",
+   "year": 1991,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Barbie und der geheimnisvolle Pegasus",
+   "original": "Barbie and the Magic of Pegasus",
+   "year": 2005,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Barbie - Modezauber in Paris",
+   "original": "Barbie: A Fashion Fairytale",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.7
+  },
+  {
+   "title": "Karna The Guardian",
+   "original": "Karna the Guardian",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Blue Lock - Der Film: Episode Nagi",
+   "original": "Gekijô-ban: Burû rokku - Episode Nagi",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Dr. Seuss's Horton!",
+   "original": "Dr. Seuss's Horton!",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Super Giant Robot Brothers",
+   "original": "Super Giant Robot Brothers",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "L'École des licornes",
+   "original": "Unicorn Academy",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Booba",
+   "original": "Буба",
+   "year": 2014,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Die Welt der Winx",
+   "original": "World of Winx",
+   "year": 2016,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "LEGO Friends - Freundinnen auf Mission",
+   "original": "LEGO Friends: Girls on a Mission",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Cosmo & Wanda: Ein neuer Wunsch",
+   "original": "The Fairly OddParents: A New Wish",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Bogdan Boner: Exorzist",
+   "original": "Bogdan Boner: Egzorcysta",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Außerirdische Welten",
+   "original": "Alien Worlds",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "LEGO Elves: Geheimnisse von Elvendale",
+   "original": "LEGO Elves: Secrets of Elvendale",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Der Polarexpress",
+   "original": "The Polar Express",
+   "year": 2004,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "G.O.A.T. - Bock auf grosse Sprünge",
+   "original": "GOAT",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Hotel Transsilvanien 2",
+   "original": "Hotel Transylvania 2",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Der gestiefelte Kater",
+   "original": "Puss in Boots",
+   "year": 2011,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Sing: Thriller",
+   "original": "Sing: Thriller",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Trolljäger - Das Erwachen der Titanen",
+   "original": "Trollhunters: Rise of the Titans",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Camp Confidential: Die geheimen Nazis der USA",
+   "original": "Camp Confidential: America's Secret Nazis",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Flüstern des Meeres - Ocean Waves",
+   "original": "海がきこえる",
+   "year": 1993,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Die Elefantin des Magiers",
+   "original": "The Magician's Elephant",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Räuber Und Gendarm",
+   "original": "Cops and Robbers",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Los Intocables contra Al Catone",
+   "original": "Los  intocables contra Al Catone",
+   "year": 1998,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Das Mädchen und ihr Roboter",
+   "original": "Next Gen",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Die Oktonauten und der Feuerring",
+   "original": "Octonauts and the Ring of Fire",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Tut Tut Cory Flitzer: Halloween",
+   "original": "A Go! Go! Cory Carson Halloween",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Huellas Del Samurai, Las",
+   "original": "Las huellas del samurai",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Die glücklichste Familie in Amerika",
+   "original": "#1 Happy Family USA",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Der kleine König",
+   "original": "Der kleine König",
+   "year": 1998,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Lassie",
+   "original": "The New Adventures of Lassie",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "From Beyond - Aliens des Grauens",
+   "original": "From Beyond",
+   "year": 1986,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Tim und Struppi im Sonnentempel",
+   "original": "Tintin et le Temple du Soleil",
+   "year": 1969,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Käpt’n Blaubär – Der Film",
+   "original": "Käpt’n Blaubär – Der Film",
+   "year": 1999,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Terra Willy",
+   "original": "Terra Willy, planète inconnue",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Paris 2054 - Renaissance",
+   "original": "Renaissance",
+   "year": 2006,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Schneewittchen - Nur eine kann die Schönste sein",
+   "original": "Snow White and the 7 Dwarfs",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Kiriku - und die Männer und Frauen",
+   "original": "Kirikou et les Hommes et les Femmes",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.6
+  },
+  {
+   "title": "Wandafuru Purikyua!",
+   "original": "Wandafuru Purikyua!",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Mating Season",
+   "original": "Mating Season",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Kulipari: Traumwandler",
+   "original": "Kulipari: Dream Walker",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Spirit: wild und frei",
+   "original": "Spirit: Riding Free",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Der letzte Wolf von Lyssia",
+   "original": "Wolf King",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Skull Island",
+   "original": "Skull Island",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Antwortenrunde mit den Storybots",
+   "original": "Storybots: Answer Time",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Tokyo Override",
+   "original": "Tokyo Override",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Alien TV",
+   "original": "Alien TV",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "YooHoo - Retter in der Not",
+   "original": "YooHoo to the Rescue",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Ice Age 4 - Voll verschoben",
+   "original": "Ice Age: Continental Drift",
+   "year": 2012,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "In Your Dreams - Im Traum ist alles möglich",
+   "original": "In Your Dreams",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Der Drache meines Vaters",
+   "original": "My Father's Dragon",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Minions & mehr 1",
+   "original": "Minions & More Volume 1",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Die Schwanenprinzessin",
+   "original": "The Swan Princess",
+   "year": 1994,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Zurück ins Outback",
+   "original": "Back to the Outback",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Bombay Rose",
+   "original": "Bombay Rose",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Los fantásticos viajes de los gnomos",
+   "original": "Los fantásticos viajes de los gnomos",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Die Oktonauten und die Sac-Actun-Höhle",
+   "original": "Octonauts and the Caves of Sac Actun",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Sound & Fury",
+   "original": "Sturgill Simpson Presents Sound & Fury",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "L.O.L Surprise! Wintermodenschau",
+   "original": "L.O.L. Surprise! Winter Fashion Show",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Der Kater mit Hut",
+   "original": "The Cat in the Hat Knows a Lot About That!",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Der gestiefelte Kater: Abenteuer in San Lorenzo",
+   "original": "The Adventures of Puss in Boots",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Das zweitbeste Krankenhaus der Galaxie",
+   "original": "The Second Best Hospital in the Galaxy",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Thomas die kleine Lokomotive & seine Freunde",
+   "original": "Thomas & Friends",
+   "year": 1984,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Bobby und Bill",
+   "original": "Boule & Bill",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Franklin - Eine Schildkröte erobert die Welt",
+   "original": "Franklin",
+   "year": 1997,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Rekkit Riesenhase",
+   "original": "Rekkit",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Wendy",
+   "original": "Wendy",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Zack & Quack",
+   "original": "Zack & Quack",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Halo Legends",
+   "original": "Halo Legends",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Skazka",
+   "original": "Сказка",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Die Pilgerreise",
+   "original": "The Pilgrim's Progress",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Astrid Lindgrens Weihnachten",
+   "original": "Jul med Astrid Lindgren",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Totally Spies - Der Film",
+   "original": "Totally Spies ! Le film",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Thomas & seine Freunde - Sodors Legende vom verlorenen Schatz",
+   "original": "Thomas & Friends: Sodor's Legend of the Lost Treasure: The Movie",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Kalle Stropp und sein Freund Boll",
+   "original": "Kalle Stropp och Grodan Boll på svindlande äventyr",
+   "year": 1991,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Thomas & seine Freunde - Das Geheimnis um den blauen Berg",
+   "original": "Thomas & Friends: Blue Mountain Mystery",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Weihnachts Cartoons: 14 Weihnachts Cartoon Klassiker - 2 Studen Geliebte Cartoons aus Amerika",
+   "original": "Christmas Cartoons: 14 Christmas Cartoon Classics - 2 Hours of Holiday Favorites",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.5
+  },
+  {
+   "title": "Saber Rider und die Star Sheriffs",
+   "original": "Saber Rider and the Star Sheriffs",
+   "year": 1987,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "FreakAngels",
+   "original": "FreakAngels",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Detektiv Conan - Lovestory im Polizeihauptquartier - Am Abend vor der Hochzeit",
+   "original": "名探偵コナン 本庁の刑事恋物語～結婚前夜～",
+   "year": 2022,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Die Schlümpfe",
+   "original": "Les Schtroumpfs",
+   "year": 2021,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Karate Schaf",
+   "original": "Karate Sheep",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "LEGO DreamZzz",
+   "original": "LEGO DREAMZzz",
+   "year": 2023,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Der kleine Bheem: Besonders stark zum Drachenfestival",
+   "original": "Mighty Little Bheem: Kite Festival",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Lama Lama",
+   "original": "Llama Llama",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "The Boss Baby: wieder im Geschäft",
+   "original": "The Boss Baby: Back in Business",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Mighty Little Bheem",
+   "original": "Mighty Little Bheem",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Dragon Age: Absolution",
+   "original": "Dragon Age: Absolution",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Samurai Rabbit: Die Usagi-Chroniken",
+   "original": "Samurai Rabbit: The Usagi Chronicles",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Miese Dinos",
+   "original": "Bad Dinosaurs",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Trotro",
+   "original": "Trotro",
+   "year": 2004,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Der Grinch",
+   "original": "The Grinch",
+   "year": 2018,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Morgen, Findus, wird's was geben",
+   "original": "Pettson & Findus - Tomtemaskinen",
+   "year": 2005,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Barbie in Der Nussknacker",
+   "original": "Barbie in the Nutcracker",
+   "year": 2001,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Für immer Shrek",
+   "original": "Shrek Forever After",
+   "year": 2010,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Monsters vs Aliens",
+   "original": "Monsters vs Aliens",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Minions & mehr 2",
+   "original": "Minions & More Volume 2",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Drifting Home",
+   "original": "Ame o tsugeru hyôryû danchi",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Pokémon - Der Film: Geheimnisse des Dschungels",
+   "original": "Gekijouban Poketto monsutâ: koko",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Altered Carbon: Resleeved",
+   "original": "オルタード・カーボン：リスリーブド",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Familie Willoughby",
+   "original": "The Willoughbys",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Si Juki the Movie: Hantu Pulau Monyet",
+   "original": "Si Juki the Movie: Harta Pulau Monyet",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Arlo, der Alligatorjunge",
+   "original": "Arlo the Alligator Boy",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Wendell & Wild",
+   "original": "Wendell & Wild",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Bebefinn Sing-Along Movie: Into the Pinkfong World",
+   "original": "베베핀 극장판: 사라진 베베핀과 핑크퐁 대모험",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Pocoyo & Halloween",
+   "original": "Pocoyo",
+   "year": 2005,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Rhinos Superteam",
+   "original": "Flying Rhino Junior High",
+   "year": 1998,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Braceface – Alles klar, Sharon Spitz?",
+   "original": "Braceface",
+   "year": 2001,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Summ, summ, super!",
+   "original": "The Hive",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Zoonicorn",
+   "original": "Zoonicorn",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Ein Platz im Leben",
+   "original": "Middle of Nowhere",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Merry Little Batman",
+   "original": "Merry Little Batman",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Die Bremer Stadtmusikanten",
+   "original": "Los 4 músicos de Bremen",
+   "year": 1989,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Poupelle und die andere Seite des Himmels",
+   "original": "映画 えんとつ町のプペル",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Maxxie LaWow: Drag Super-shero",
+   "original": "Maxxie LaWow: Drag Super-shero",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Thomas & seine Freunde: König der Schienen",
+   "original": "Thomas & Friends: King of the Railway",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Christopher, der Tannenbaum",
+   "original": "Christopher the Christmas Tree",
+   "year": 1993,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.4
+  },
+  {
+   "title": "Robotech: The Shadow Chronicles",
+   "original": "Robotech: The Shadow Chronicles",
+   "year": 2006,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Detektiv Conan: The Special - Das scharlachrote Alibi",
+   "original": "Meitantei Conan: Hiiro no fuzai shômei",
+   "year": 2021,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Die Gangster Gang: Aller Anfang ist böse",
+   "original": "The Bad Guys: The Series",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Dr. Seuss: Rotfisch, Blaufisch",
+   "original": "Dr. Seuss's Red Fish, Blue Fish",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Oddballs: Die seltsamen Abenteuer von James & Max",
+   "original": "Oddballs",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Kayko und Kokosh",
+   "original": "Kajko i Kokosz",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Not Quite Narwhal",
+   "original": "Not Quite Narwhal",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Tierärztin Vida",
+   "original": "Vida the Vet",
+   "year": 2023,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Der Zauberschulbus ist wieder unterwegs",
+   "original": "The Magic School Bus Rides Again",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Barbie: Es braucht zwei",
+   "original": "Barbie: It Takes Two",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Stretch Armstrong und die Flex Fighters",
+   "original": "Stretch Armstrong & the Flex Fighters",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Hotel Transsilvanien 3 - Ein Monster Urlaub",
+   "original": "Hotel Transylvania 3: Summer Vacation",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Hühnerhase und der Hamster der Finsternis",
+   "original": "Hopper et le hamster des ténèbres",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Die Leinwand",
+   "original": "Canvas",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Dibu Martínez: Der Junge, der die Zeit anhält",
+   "original": "Dibu Martínez: El pibe que ataja el tiempo",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Die bunte Seite des Monds",
+   "original": "Over the Moon",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Orion und das Dunkel",
+   "original": "Orion and the Dark",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Chicken Run: Operation Nugget",
+   "original": "Chicken Run: Dawn of the Nugget",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Die Gnomes feiern Weihnachten",
+   "original": "Las aventuras de los gnomos en la nieve",
+   "year": 1999,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Kurt Turns Evil",
+   "original": "Kurt blir grusom",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Kevin",
+   "original": "Kevin",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Monster Buster Club",
+   "original": "Monster Buster Club",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Regal Academy",
+   "original": "Regal Academy",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Miss Spider",
+   "original": "Miss Spider's Sunny Patch Friends",
+   "year": 2004,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Rio 2 - Dschungelfieber",
+   "original": "Rio 2",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "The Merchants of Joy",
+   "original": "The Merchants of Joy",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Hotel Onegin",
+   "original": "Отель «Онегин»",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "LEGO Monkey Kid: Die Rache der Spider Queen",
+   "original": "Lego Monkie Kid: Revenge of the Spider Queen",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.3
+  },
+  {
+   "title": "Meine Wiedergeburt als Schleim in einer anderen Welt, Der Film: Tränen des azurblauen Meers",
+   "original": "Gekijou-ban tensei shitara slime datta ken: Soukai no namida-hen",
+   "year": 2026,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Peppa Wutz",
+   "original": "Peppa Pig",
+   "year": 2004,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Bibi Blocksberg",
+   "original": "Bibi Blocksberg",
+   "year": 1997,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Charlies Formen und Farben",
+   "original": "Charlie's Colorforms City",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Johnny Test",
+   "original": "Johnny Test",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Dog Days Out",
+   "original": "홈앤버튼",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Adam by Eve: A live in Animation",
+   "original": "Adam by Eve: A Live in Animation",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "The Seven Deadly Sins: Grudge of Edinburgh - Teil 2",
+   "original": "七つの大罪 怨嗟のエジンバラ 後編",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Der Aufstieg Der Teenage Mutant Ninja Turtles - Der Film",
+   "original": "Rise of the Teenage Mutant Ninja Turtles",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Der Zauberschulbus ist wieder unterwegs: Kinder im Weltall",
+   "original": "The Magic School Bus Rides Again: Kids in Space",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Scrooge: Ein Weihnachtsmusical",
+   "original": "Scrooge: A Christmas Carol",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Geheimes Magieaufsichtsamt",
+   "original": "Ганзель, Гретель и Агентство Магии",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Willy Fog 20.000 leguas de viaje submarino el largometraje",
+   "original": "Willy Fog: 20 000 leguas de viaje submarino",
+   "year": 1995,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "The Winx Club - The Winx Club",
+   "original": "Winx Club",
+   "year": 2004,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Max & Ruby",
+   "original": "Max & Ruby",
+   "year": 2002,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Die Drillinge",
+   "original": "Les tres bessones",
+   "year": 1995,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Dog Man: Wau gegen Miau",
+   "original": "Dog Man",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "LEGO Jurassic Park: The Unofficial Retelling",
+   "original": "LEGO Jurassic Park: The Unofficial Retelling",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Black Box",
+   "original": "Black Box",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Die unglaubliche Geschichte von der Riesenbirne",
+   "original": "Den utrolige historie om den kæmpestore pære",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "The Suicide Shop 3D",
+   "original": "Le Magasin des suicides",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Lucia",
+   "original": "Lucia",
+   "year": 2004,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Nicolas, der kleine Weihnachtsmann",
+   "original": "L'Apprenti père Noël et le Flocon magique",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.2
+  },
+  {
+   "title": "Great Pretender - Razbliuto",
+   "original": "GREAT PRETENDER razbliuto",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "La Pat' Patrouille",
+   "original": "PAW Patrol",
+   "year": 2013,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Luna Petunia: Return to Amazia",
+   "original": "Luna Petunia: Return to Amazia",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Ist das Kuchen?",
+   "original": "Is It Cake?",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Kung Fu Panda: Der Drachenritter",
+   "original": "Kung Fu Panda: The Dragon Knight",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Monster High",
+   "original": "Monster High",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Die Supermonster",
+   "original": "Super Monsters",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Wortparty präsentiert: Mathe!",
+   "original": "Word Party Presents: Math!",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Barbie Mysteries",
+   "original": "Barbie Mysteries",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Paw Patrol: Der Kinofilm",
+   "original": "PAW Patrol: The Movie",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Bee Movie - Das Honigkomplott",
+   "original": "Bee Movie",
+   "year": 2007,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Bigfoot Junior",
+   "original": "The Son of Bigfoot",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Shrek der Dritte",
+   "original": "Shrek the Third",
+   "year": 2007,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "The Witcher: Sirens of the Deep",
+   "original": "The Witcher: Sirens of the Deep",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Sesame Street: Der Nussknacker",
+   "original": "Sesame Street: The Nutcracker",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Trolls: Feiern mit den Trolls",
+   "original": "Trolls Holiday",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Hot Wheels: Battle Force 5",
+   "original": "Hot Wheels Battle Force 5",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Die Wayside Schule",
+   "original": "Wayside",
+   "year": 2007,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Team Galaxy",
+   "original": "Team Galaxy",
+   "year": 2006,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Go Buster",
+   "original": "Go Buster!",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Niko - Ein Rentier hebt ab",
+   "original": "Niko: Lentäjän poika",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Zuhause ist es am schönsten",
+   "original": "A casa tutti bene",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Dolphin Boy 2 - Volle Flosse voraus!",
+   "original": "Dolphin Boy 2",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "LUPIN III. vs. EIN SUPERTRIO – CAT'S EYE",
+   "original": "ルパン三世VSキャッツ・アイ",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "The District - Welcome to my Hood",
+   "original": "Nyócker!",
+   "year": 2004,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Thomas & seine Freunde - Auf großer Reise",
+   "original": "Thomas & Friends: Journey Beyond Sodor",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Goldlöckchen und die drei Bären - Die schönsten Märchen der Welt",
+   "original": "Goldilocks and the Three Bears",
+   "year": 1991,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6.1
+  },
+  {
+   "title": "Aidoru Masutâ Shainî Karâzu",
+   "original": "Aidoru Masutâ Shainî Karâzu",
+   "year": 2024,
+   "p": [
+    "cr"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Feuerwehrmann Sam",
+   "original": "Sam Tân",
+   "year": 1987,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "The Freak Brothers",
+   "original": "The Freak Brothers",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Strip Law - Die Gesetze von Las Vegas",
+   "original": "Strip Law",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Talking Tom and Friends",
+   "original": "Talking Tom and Friends",
+   "year": 2014,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Trolls – Die Party geht weiter!",
+   "original": "Trolls: The Beat Goes On!",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Dead End: Paranormal Park",
+   "original": "Dead End: Paranormal Park",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Rainbow High",
+   "original": "Rainbow High",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Neo Yokio",
+   "original": "Neo Yokio",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Planet 51",
+   "original": "Planet 51",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Willkommen bei den Louds - Der Film",
+   "original": "The Loud House Movie",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Willy Fog: Viaje al centro de la tierra el largometraje",
+   "original": "Willy Fog: viaje al centro de la Tierra",
+   "year": 1995,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "La gran aventura de los gnomos",
+   "original": "La gran aventura de los gnomos",
+   "year": 1987,
+   "p": [
+    "nf"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Bat-Fam - Die Superheldenfamilie",
+   "original": "BAT-FAM",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Robin Hood - Schlitzohr von Sherwood",
+   "original": "Robin des Bois : Malice à Sherwood",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Phungus & Mowld",
+   "original": "Phungus & Mowld",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Om Nom Geschichten",
+   "original": "Om Nom Stories",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Gormiti",
+   "original": "Gormiti: The Lords of Nature Return",
+   "year": 2009,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Barbie: Dreamtopia",
+   "original": "Barbie Dreamtopia",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Mission: Mäusejagd – Chaos unterm Weihnachtsbaum",
+   "original": "Hvis ingen går i fella",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Hotel Transsilvanien 4 - Eine Monster Verwandlung",
+   "original": "Hotel Transylvania: Transformania",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Automata",
+   "original": "Autómata",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Mila und Ruslan – Mutiger als erlaubt",
+   "original": "Викрадена принцеса: Руслан і Людмила",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Tad Stones - Der verlorene Jäger des Schatzes!",
+   "original": "Las aventuras de Tadeo Jones",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Bloodline",
+   "original": "Bloodline",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Luis und die Aliens",
+   "original": "Luis und die Aliens",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Die Heinzels - Rückkehr der Heinzelmännchen",
+   "original": "Die Heinzels - Rückkehr der Heinzelmännchen",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Die tollkühnen Abenteuer des Marco Polo junior",
+   "original": "Marco Polo Junior Versus the Red Dragon",
+   "year": 1972,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Mascha und der Bär - Wunder Park",
+   "original": "Маша и Медведь в кино: Парк чудес",
+   "year": 2026,
+   "p": [
+    "pv"
+   ],
+   "imdb": 6
+  },
+  {
+   "title": "Deddo gâruzu",
+   "original": "Dead Girls",
+   "year": 2007,
+   "p": [
+    "cr"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Stranger Things: Tales from '85",
+   "original": "Stranger Things: Tales from '85",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Fast & Furious Spy Racers",
+   "original": "Fast & Furious Spy Racers",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "My Little Pony: Make Your Mark",
+   "original": "My Little Pony: Make Your Mark",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Wir sind die Croods!",
+   "original": "Dawn of the Croods",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Karmas Welt",
+   "original": "Karma's World",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "He-Man and the Masters of the Universe",
+   "original": "He-Man and the Masters of the Universe",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Sharkdog",
+   "original": "Sharkdog",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Willkommen im Wunderpark",
+   "original": "Wonder Park",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Spongebob Schwammkopf: Eine schwammtastische Rettung",
+   "original": "The SpongeBob Movie: Sponge on the Run",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Emily Erdbeers Frühlings-Spektakel",
+   "original": "Strawberry Shortcake's Spring Spectacular",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Mighty Express: Das große Rennen",
+   "original": "Mighty Express: Mighty Trains Race",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Die Supermonster - Vidas erstes Halloween",
+   "original": "Super Monsters: Vida's First Halloween",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Sharkdog und ein fantastisches Halloween",
+   "original": "Sharkdog’s Fintastic Halloween",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Emily Erdbeer",
+   "original": "Strawberry Shortcake",
+   "year": 2003,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Die Mr. Peabody & Sherman Show",
+   "original": "The Mr. Peabody & Sherman Show",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Polly Pocket",
+   "original": "Polly Pocket",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "A Liar's Autobiography: The Untrue Story of Monty Python's Graham Chapman",
+   "original": "A Liar's Autobiography: The Untrue Story of Monty Python's Graham Chapman",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Das Gespenst von Canterville",
+   "original": "The Canterville Ghost",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Alipato: The Very Brief Life of an Ember",
+   "original": "Ang Napakaigsing Buhay ng Alipato",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Die Biene Maja - Der Kinofilm",
+   "original": "Maya the Bee Movie",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Ted Sieger's Molly Monster - Der Kinofilm",
+   "original": "Ted Sieger's Molly Monster - Der Kinofilm",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Royal Enchantimals: Eine königliche Rettung",
+   "original": "Royal Enchantimals: A Royal Rescue",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Herr Prop und die verzauberte Kuh",
+   "original": "Prop og Berta",
+   "year": 2001,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Der gestiefelte Kater",
+   "original": "Puss in Boots",
+   "year": 1993,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.9
+  },
+  {
+   "title": "Battle Athletes Victory Restart",
+   "original": "バトルアスリーテス 大運動会 OVA",
+   "year": 1997,
+   "p": [
+    "cr"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Asaf",
+   "original": "Asaf",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Teen Titans Go!",
+   "original": "Teen Titans Go!",
+   "year": 2013,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Oggy Oggy",
+   "original": "Oggy Oggy",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Garfield",
+   "original": "The Garfield Show",
+   "year": 2009,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Boss Baby: Zurück zu den Windeln",
+   "original": "The Boss Baby: Back in the Crib",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Chips und Toffel",
+   "original": "Chip and Potato",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Hot Wheels Let's Race",
+   "original": "Hot Wheels Let's Race",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Ein tierischer Zirkus",
+   "original": "Animal Crackers",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Mantra Warrior: The Legend of The Eight Moons",
+   "original": "นักรบมนตรา: ตำนานแปดดวงจันทร์",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Black is Beltza",
+   "original": "Black Is Beltza",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "The Monkey King",
+   "original": "The Monkey King",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Weihnachten mit den StoryBots",
+   "original": "A StoryBots Christmas",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Hot Wheels, a tutto gas! Attacco del T-Rex",
+   "original": "Hot Wheels Let's Race: Attack of the T-Rex",
+   "year": 2026,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Sherwood",
+   "original": "Sherwood",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "44 Cats",
+   "original": "44 Gatti",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Madagascar – Die kleine Wildnis",
+   "original": "Madagascar: A Little Wild",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "ARPO",
+   "original": "Arpo: The Robot for All Kids",
+   "year": 2012,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Alles voller Monster",
+   "original": "Stitch Head",
+   "year": 2025,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Bigfoot Junior 2",
+   "original": "Bigfoot Family",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Free Birds - Esst uns an einem anderen Tag",
+   "original": "Free Birds",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Gans im Glück",
+   "original": "Duck Duck Goose",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Trouble - Chaos auf vier Pfoten",
+   "original": "Trouble",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Thomas & seine Freunde - Das grosse Rennen",
+   "original": "Thomas & Friends: The Great Race",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Die Stoffis - Im Königreich der Sonne",
+   "original": "La tropa de trapo en el país donde siempre brilla el sol",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Winx Club - Das Geheimnis des verlorenen Königreichs",
+   "original": "Winx Club - Il segreto del regno perduto",
+   "year": 2007,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.8
+  },
+  {
+   "title": "Die Biene Maja",
+   "original": "Die Biene Maja",
+   "year": 2013,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Hier kommen die Batwheels",
+   "original": "Batwheels",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Chicago Party Aunt",
+   "original": "Chicago Party Aunt",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Transformers: BotBots",
+   "original": "Transformers: BotBots",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Farzar",
+   "original": "Farzar",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Ice Age - Kollision voraus!",
+   "original": "Ice Age: Collision Course",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Lung, der Silberdrache",
+   "original": "Dragon Rider",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Panji Tengkorak",
+   "original": "Panji Tengkorak",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Thelma, das Einhorn",
+   "original": "Thelma the Unicorn",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Baki Hanma VS Kengan Ashura",
+   "original": "Hanma Baki tai Kengan Ashura",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Masameer Junior",
+   "original": "مسامير جونيور",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Barbie: Bühne frei für große Träume",
+   "original": "Barbie: Big City, Big Dreams",
+   "year": 2021,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Das Seehund-Team",
+   "original": "Seal Team",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Mü-Mo rettet Weihnachten",
+   "original": "A Trash Truck Christmas",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Barbie - Die Magie der Delfine",
+   "original": "Barbie: Dolphin Magic",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "LEGO Friends: Das Weihnachtsspecial",
+   "original": "LEGO Friends: Holiday Special",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Blaze und die Monster-Maschinen",
+   "original": "Blaze and the Monster Machines",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Sausage Party: Foodtopia",
+   "original": "Sausage Party: Foodtopia",
+   "year": 2023,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Bob der Baumeister",
+   "original": "Bob the Builder",
+   "year": 1999,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Poppixie",
+   "original": "PopPixie",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Die Häschenschule – Jagd nach dem Goldenen Ei",
+   "original": "Die Häschenschule – Jagd nach dem Goldenen Ei",
+   "year": 2017,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Cooper - Eine wundervolle Freundschaft",
+   "original": "Angel Dog",
+   "year": 2011,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Mama Muh und die grosse weite Welt",
+   "original": "Mamma Mu hittar hem",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Operation Nussknacker",
+   "original": "The Nut Job",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.7
+  },
+  {
+   "title": "Tomb Raider: The Legend of Lara Croft",
+   "original": "Tomb Raider: The Legend of Lara Croft",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Gupi",
+   "original": "Gupi",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Masters of the Universe: Revelation",
+   "original": "Masters of the Universe: Revelation",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Angry Birds: Verrückter Sommer",
+   "original": "Angry Birds: Summer Madness",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Barbie - Ein verborgener Zauber",
+   "original": "Barbie: A Touch of Magic",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Salut Ninja",
+   "original": "Hello Ninja",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Bebefinn",
+   "original": "Bebefinn",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Kong - König der Affen",
+   "original": "Kong: King of the Apes",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Robozuna",
+   "original": "Robozuna",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Die Gangster Gang: Geisterhafte Gaunereien",
+   "original": "The Bad Guys: Haunted Heist",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Riverdance: Ein animiertes Abenteuer",
+   "original": "Riverdance: The Animated Adventure",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "The Seven Deadly Sins: Grudge of Edinburgh - Teil 1",
+   "original": "七つの大罪 怨嗟のエジンバラ 前編",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Ride or Die",
+   "original": "彼女",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "America - Der Film",
+   "original": "America: The Motion Picture",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Die Casagrandes - Der Film",
+   "original": "The Casagrandes Movie",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Borley Rectory",
+   "original": "Borley Rectory",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Barbie Prinzessinnen-Abenteuer",
+   "original": "Barbie: Princess Adventure",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Barbie: Dream Besties",
+   "original": "Barbie Dream Besties",
+   "year": 2024,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Prinz Charming",
+   "original": "Charming",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Werner – Das muss kesseln!!!",
+   "original": "Werner – Das muss kesseln!!!",
+   "year": 1996,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Aladin",
+   "original": "Aladdin",
+   "year": 1992,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Khumba - Das Zebra ohne Streifen am Popo",
+   "original": "Khumba",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Lotte",
+   "original": "Lotte",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "The Smortlybacks",
+   "original": "The Smortlybacks",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Salaryman Kintaro",
+   "original": "サラリーマン金太郎",
+   "year": 1999,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Edison & Leo",
+   "original": "Edison & Leo",
+   "year": 2008,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.6
+  },
+  {
+   "title": "Blippi - Blippis Bildungs-Abenteuer für Kinder",
+   "original": "Blippi",
+   "year": 2014,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Larva: Auf dem Mars",
+   "original": "Larva in Mars",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Kleine Prinzessin",
+   "original": "Little Princess",
+   "year": 2007,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Lego City Mini-Movies",
+   "original": "LEGO City",
+   "year": 2011,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Geheime Welt Idhún",
+   "original": "Memorias de Idhún",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Wortparty",
+   "original": "Word Party",
+   "year": 2016,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Super Drags",
+   "original": "Super Drags",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Ein Minecraft Film",
+   "original": "A Minecraft Movie",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Die Flummel",
+   "original": "Extinct",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Bright: Samurai Soul",
+   "original": "ブライト: サムライソウル",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Spellbound",
+   "original": "Spellbound",
+   "year": 2024,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Dschungel Beat - Der Film",
+   "original": "Jungle Beat: The Movie",
+   "year": 2020,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Barbie - Skipper und das große Babysitting Abenteuer",
+   "original": "Barbie: Skipper and the Big Babysitting Adventure",
+   "year": 2023,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Sahara",
+   "original": "Sahara",
+   "year": 2017,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Barbie und Teresa – So schmeckt Freundschaft",
+   "original": "Barbie & Teresa: Recipe for Friendship",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Pettersson und Findus - Das schönste Weihnachten überhaupt",
+   "original": "Pettersson und Findus - Das schönste Weihnachten überhaupt",
+   "year": 2016,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Meine Freundin Conni - Geheimnis um Kater Mau",
+   "original": "Meine Freundin Conni - Geheimnis um Kater Mau",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Charlie - Ein himmlischer Held",
+   "original": "All Dogs Go to Heaven 2",
+   "year": 1996,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Sam O'Cool - Ein schräger Vogel hebt ab!",
+   "original": "Gus - Petit oiseau, grand voyage",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Marie und der Nussknacker",
+   "original": "Щелкунчик и Волшебная Флейта",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Des Kaisers neue Kleider - Grimms Märchen",
+   "original": "The Emperor's New Clothes",
+   "year": 1991,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.5
+  },
+  {
+   "title": "Trailer: Dune",
+   "original": "Trailer",
+   "year": 2014,
+   "p": [
+    "cr"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Die 7 Bären",
+   "original": "Les 7 Ours",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Ada Twist",
+   "original": "Ada Twist, Scientist",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "H2O - Abenteuer Meerjungfrau",
+   "original": "H2O - Abenteuer Meerjungfrau",
+   "year": 2015,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Adventure Beast",
+   "original": "Adventure Beast",
+   "year": 2021,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Oggy und die Kakerlaken: Die nächste Generation",
+   "original": "Oggy and the Cockroaches: Next Generation",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "DreamWorks The Boss Baby: Weihnachtsbonus",
+   "original": "The Boss Baby: Christmas Bonus",
+   "year": 2022,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Dr. Seuss's Die Schnipfen",
+   "original": "Dr. Seuss's The Sneetches",
+   "year": 2025,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Die Supermonster - Tierisch gute Freunde",
+   "original": "Super Monsters Furever Friends",
+   "year": 2019,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Die Supermonster retten Halloween",
+   "original": "Super Monsters Save Halloween",
+   "year": 2018,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Benjamin Blümchen",
+   "original": "Benjamin Blümchen",
+   "year": 1989,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Fairfax",
+   "original": "Fairfax",
+   "year": 2021,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Zoés Zauberschrank",
+   "original": "Chloe's Closet",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Gecko's Garage",
+   "original": "Gecko's Garage 3D",
+   "year": 2020,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Creative Galaxy",
+   "original": "Creative Galaxy",
+   "year": 2013,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Carved - The Slit Mouthed Woman",
+   "original": "口裂け女",
+   "year": 2007,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Die Häschenschule 2 – Der große Eierklau",
+   "original": "Die Häschenschule 2 – Der große Eierklau",
+   "year": 2022,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Outside the Box",
+   "original": "Outside the Box",
+   "year": 2015,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Knerten traut sich",
+   "original": "Knerten gifter seg",
+   "year": 2010,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Manou - flieg' flink!",
+   "original": "Manou the Swift",
+   "year": 2019,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Heavy Metal F.A.K.K. 2",
+   "original": "Heavy Metal 2000",
+   "year": 2000,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Pettersson und Findus - Kleiner Quälgeist, große Freundschaft",
+   "original": "Pettersson und Findus - Kleiner Quälgeist, große Freundschaft",
+   "year": 2014,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "Ploey - Du fliegst niemals allein",
+   "original": "Ploey: You Never Fly Alone",
+   "year": 2018,
+   "p": [
+    "pv"
+   ],
+   "imdb": 5.4
+  },
+  {
+   "title": "PJ Masks – Pyjamahelden",
+   "original": "PJ Masks",
+   "year": 2015,
+   "p": [
+    "nf",
+    "pv"
+   ],
+   "imdb": 5.3
+  },
+  {
+   "title": "Wir sind Lalaloopsy",
+   "original": "Lalaloopsy",
+   "year": 2013,
+   "p": [
+    "nf"
+   ],
+   "imdb": 5.3
+  }
+ ],
+ "offenAb": 5.3,
+ "geprueft": 1006
+}
