@@ -18,6 +18,10 @@ on:
         description: "Nur Details: Titel für die JustWatch-Suche (mit | getrennt)"
         required: false
         default: ""
+      rest:
+        description: "Nur Rest: 1 = nur die Titel ohne oder mit niedriger IMDb-Wertung nachschlagen (gross-rest.json)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -33,12 +37,16 @@ jobs:
         with:
           node-version: 20
       - name: Verfügbarkeit aller Titel
-        if: inputs.jw == '' && inputs.al == '' && inputs.suche == ''
+        if: inputs.jw == '' && inputs.al == '' && inputs.suche == '' && inputs.rest == ''
         run: node tools/verfuegbar.js
         continue-on-error: true
       - name: Ton und neue Titel
-        if: inputs.jw == '' && inputs.al == '' && inputs.suche == ''
+        if: inputs.jw == '' && inputs.al == '' && inputs.suche == '' && inputs.rest == ''
         run: node tools/gross.js
+        continue-on-error: true
+      - name: Rest – Titel ohne IMDb-Wertung
+        if: inputs.rest != ''
+        run: node tools/gross.js rest
         continue-on-error: true
       - name: Details zu ausgewählten Titeln
         if: inputs.jw != '' || inputs.al != '' || inputs.suche != ''
@@ -52,7 +60,7 @@ jobs:
         run: |
           git config user.name "verfuegbar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in verfuegbar.json tools/jw-ids.json gross.json gross-details.json; do [ -f "$f" ] && git add "$f"; done
+          for f in verfuegbar.json tools/jw-ids.json gross.json gross-details.json gross-rest.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Große Prüfung: Daten Stand $(date -u +%F)"
             git pull --rebase

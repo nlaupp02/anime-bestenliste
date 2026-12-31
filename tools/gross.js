@@ -6,6 +6,10 @@
 //      der Liste stehen, mit Wertungen (IMDb über JustWatch, AniList) und AniList-Angaben (Genres, BL/GL-Tags, Vorgänger).
 // Ergebnis: gross.json. Ändert nichts an der App.
 // Aufruf: node tools/gross.js   (Umgebung: SCHNELL=1 ohne Pausen zum Testen)
+//   node tools/gross.js rest  → nur Teil 2, in umgekehrter Reihenfolge: zuerst die Titel OHNE IMDb-Wertung, dann aufsteigend ab 6,8.
+//   Der normale Lauf arbeitet von der höchsten IMDb-Wertung abwärts und hört nach 35 Minuten auf; die Titel ohne Wertung (neu, wenig
+//   bekannt) stehen dort ganz hinten und wurden deshalb nie nachgeschlagen („offen“). Ergebnis: gross-rest.json, zusätzlich mit
+//   „ohneImdb“ (alle gefundenen Animes ohne IMDb-Wertung, auch ohne oder mit niedriger AniList-Wertung – zum Durchsehen von Hand).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const src = fs.readFileSync(path.join(ROOT, "src", "index.html"), "utf8");
@@ -141,13 +145,14 @@ async function details() {
   console.log(`Details: ${Object.keys(out.jw).length} JustWatch, ${Object.keys(out.suche).length} Suchen, ${Object.keys(out.al).length} AniList`);
 }
 
+const REST = process.argv[2] === "rest";
 if (process.argv[2] === "details") details();
 else (async () => {
   const T0 = Date.now(), out = { stand: new Date().toISOString().slice(0, 10), ton: [], kandidaten: [], fehler: "" };
   // 1. Ton der bekannten Titel
   let ids = {}; try { ids = JSON.parse(fs.readFileSync(path.join(__dirname, "jw-ids.json"), "utf8")); } catch (e) {}
   const withId = list.filter(t => ids[t.key]), inList = new Set(Object.values(ids));
-  for (let i = 0; i < withId.length; i += 25) {
+  for (let i = 0; i < (REST ? 0 : withId.length); i += 25) {
     const part = withId.slice(i, i + 25), res = await jwNodes(part.map(t => ids[t.key]));
     if (res) for (const t of part) {
       const n = res[ids[t.key]]; if (!n) continue;
@@ -182,11 +187,11 @@ else (async () => {
   }
   console.log(`Kandidaten vor AniList: ${cands.length}`);
   // AniList nur für Titel mit Aussicht (IMDb ab 6,8 oder ohne IMDb-Wertung), Zeitgrenze 35 Minuten insgesamt
-  cands.sort((a, b) => (b.imdb || 0) - (a.imdb || 0));
+  cands.sort((a, b) => REST ? (a.imdb || 0) - (b.imdb || 0) : (b.imdb || 0) - (a.imdb || 0));
   let done = 0;
   for (const c of cands) {
     if (c.imdb && c.imdb < 6.8) continue;
-    if (Date.now() - T0 > 35 * 60e3) { c.offen = true; continue; }
+    if (Date.now() - T0 > (REST ? 45 : 35) * 60e3) { c.offen = true; continue; }
     c.al = al2(await anilist(c));
     if (++done % 50 === 0) console.log(`… AniList ${done}`);
   }
@@ -196,6 +201,9 @@ else (async () => {
   out.offen = cands.filter(c => c.offen).length;
   out.ohneAniList = cands.filter(c => !c.al && !c.offen && !(c.imdb && c.imdb < 6.8)).map(c => ({ title: c.title, original: c.original, year: c.year, p: c.p, imdb: c.imdb }));
   if (fails / Math.max(1, calls) > 0.2) out.fehler = `${fails} von ${calls} Anfragen ohne Antwort (zuletzt: ${lastErr})`;
-  fs.writeFileSync(path.join(ROOT, "gross.json"), JSON.stringify(out, null, 1) + "\n");
+  if (REST) out.ohneImdb = cands.filter(c => !c.imdb && c.al && !c.al.adult && ["JP", "CN", "KR"].includes(c.al.land))
+    .map(c => ({ jw: c.jw, title: c.title, original: c.original, year: c.year, objectType: c.objectType, p: c.p, ton: c.ton, ut: c.ut, warGone: c.warGone, al: c.al }))
+    .sort((a, b) => (b.al.s || 0) - (a.al.s || 0) || (b.al.pop || 0) - (a.al.pop || 0));
+  fs.writeFileSync(path.join(ROOT, REST ? "gross-rest.json" : "gross.json"), JSON.stringify(out, null, 1) + "\n");
   console.log(`Fertig: ${out.ton.length} Tonabweichungen, ${out.kandidaten.length} Kandidaten, ${out.ohneAniList.length} ohne AniList, ${out.offen} offen, Anfragen ${calls}, Fehler ${fails}${out.fehler ? " – " + out.fehler : ""}`);
 })();
