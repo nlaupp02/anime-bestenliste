@@ -1517,7 +1517,7 @@ html.prisc .ach-ban { background: #2E1727; border-color: #4A2238; }
 .cl-x > span { display: block; color: var(--muted); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cl-r.nu .cl-x > span { color: var(--ink); font-weight: 600; }
 .cl-ck { display: inline-block; vertical-align: -1px; margin-right: 5px; font-style: normal; color: var(--muted); --ck: var(--paper); } .cl-ck svg { display: block; }
-.cl-rt { display: grid; justify-items: end; gap: 6px; flex: none; }
+.cl-rt { display: grid; justify-items: end; gap: 6px; flex: none; align-self: stretch; align-content: start; padding-top: 4px; } /* V628: Uhrzeit immer oben neben dem Namen – ohne rote Zahl stand sie mittig, mit roter Zahl oben */
 .cl-rt small { color: var(--muted); font-size: 13px; } .cl-r.nu .cl-rt small { color: var(--ink); font-weight: 700; }
 .cl-rt em { font-style: normal; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #E5534B; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
 .cl-go { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; background: var(--chip); border: 1px solid var(--line); font-size: 14px; font-weight: 700; display: grid; place-items: center; }
@@ -2016,7 +2016,8 @@ html.prisc .chat-ov { --cpill: #281923; --cpill-t: #D9C8D2; }
 .ch-all { order: -1; flex: none; height: 44px; border-radius: 22px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .ch-all[hidden] { display: none; }
 .chat.sel .ch-pf, .chat.sel .ch-hd > .ch-bk[data-close] { display: none; }
-.ch-seln { flex: 1; min-width: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 52px; } /* V442: „Alle löschen“ ist in die Chat-Info gewandert – der Abstand links gleicht den ✕-Knopf rechts aus, so steht der Name in der Mitte */
+.ch-seln { position: absolute; left: 50%; top: var(--ctop); transform: translateX(-50%); box-sizing: border-box; max-width: calc(100% - 136px); height: 44px; line-height: 42px; padding: 0 18px; border-radius: 22px; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .10); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); } /* V628: der Name stand lose über den Nachrichten und überdeckte deren Text – jetzt im gleichen Kasten wie die Knöpfe oben, mittig auf dem Bildschirm (V442: „Alle löschen“ ist in die Chat-Info gewandert) */
+.ch-selx { margin-left: auto; }
 .ch-seln[hidden], .ch-selx[hidden] { display: none; }
 .ch-selx svg { width: 17px; height: 17px; margin: 0; }
 .sel-sp { width: 47px; flex: none; }
@@ -2818,7 +2819,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V627</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V628</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -10906,7 +10907,14 @@ function chatFindOpen() {
   chatSelEnd(); chatEdEnd(); chatAttSet(false); chatMenuClose();
   chatFindSt = { q: "", hits: [], i: 0 };
   chatOv.firstElementChild.classList.add("find"); ["#chatFind", "#chatFindUp", "#chatFindDn", "#chatFindX"].forEach(x => { $(x).hidden = false; });
-  const inp = $("#chatFindIn"); inp.value = ""; chatFindShow(); inp.focus({ preventScroll: true });
+  const inp = $("#chatFindIn"); inp.value = ""; chatFindPh(inp); chatFindShow(); inp.focus({ preventScroll: true });
+}
+// V628: Auf dem kleinsten iPhone (320 breit) ist das Feld schmaler als „Im Chat suchen“ – der Text war abgeschnitten („Im Chat sucl“). Passt er nicht, steht dort „Suchen“.
+var chatFindCv = null;
+function chatFindPh(inp) {
+  let fits = true;
+  try { const s = getComputedStyle(inp); chatFindCv = chatFindCv || document.createElement("canvas").getContext("2d"); chatFindCv.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; fits = inp.clientWidth === 0 || chatFindCv.measureText("Im Chat suchen").width + 2 <= inp.clientWidth; } catch (e) {}
+  inp.placeholder = fits ? "Im Chat suchen" : "Suchen";
 }
 function chatFindClose() {
   if (!chatFindSt) return; chatFindSt = null; clearTimeout(chatFindT);
