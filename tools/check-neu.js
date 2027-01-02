@@ -3,7 +3,7 @@
 //          kein BL/GL, nur Crunchyroll/Netflix/Prime Video, nur die laufende Season, die 15 beliebtesten plus alle Romanzen, Handpflege aus tools/neu.json.
 // Teil 2 – die echte App mit festen Beispieldaten und festem Datum (20.01.2027), in 4 Größen, als App und in Safari:
 //          Reihenfolge, Marken („ab 6. Jan.“ vor dem Start, „Folge 3“ danach), die Zeile „Noch nicht in der Liste · Wertung folgt“ (V630),
-//          vorläufige Wertung im gestrichelten Kreis, Priscilla-Modus, „Nur meine Titel“, Fenster beim Antippen,
+//          vorläufige Wertung im gestrichelten Kreis, Priscilla-Modus, „Nur meine Titel“ (Reihe bleibt, V631), Fenster beim Antippen,
 //          Knopf zur Serienseite nur nach dem Start, Hinweis ohne Trailer, unsaubere Daten (werden nie als HTML eingesetzt), Abstände.
 // Aufruf: node tools/check-neu.js   (V=1 zeigt jeden Schritt)
 const { chromium, devices } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
@@ -148,11 +148,12 @@ const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyro
     const lt = await p.evaluate(() => { const k = Object.keys(TRAILER).find(k => items.some(x => x.key === k)), it = items.find(x => x.key === k); const r = trOpen(k); return { r, title: document.getElementById("trTtl").textContent, want: it.title, rt: (document.querySelector("#trMt .rt") || {}).textContent, wantRt: fmt(it.mine), nn: !!document.querySelector("#trMt .rt.nn"), none: !!document.querySelector("#trVid .tr-no"), acts: document.getElementById("trAct").children.length, neu: trNew }; });
     okT(lt.r === true && lt.title === lt.want && lt.rt === lt.wantRt && !lt.nn && !lt.none && lt.acts >= 2 && lt.neu === null, "Trailer eines Listentitels danach wie gewohnt (Wertung, Knöpfe, kein Hinweis)");
     await close();
-    // „Nur meine Titel“: Reihe weg, zurück: wieder da
+    // V631: „Nur meine Titel“ filtert nur die Neuigkeiten zu Listentiteln – die Reihe bleibt stehen (unverändert, an derselben Stelle)
     await p.locator("#newsSeg .nw-sw").tap(); await p.waitForTimeout(400);
-    okT((await read()) === null, "„Nur meine Titel“ blendet die Reihe aus");
+    d = await read(); const mine = await p.evaluate(() => ({ an: document.querySelector("#newsSeg .nw-sw").getAttribute("aria-checked") === "true", erste: (document.querySelector("#news").firstElementChild || {}).className || "", leer: !!document.querySelector("#news .nw-empty"), vorLeer: (() => { const s = document.querySelector("#news .nw-neu"), e = document.querySelector("#news .nw-empty"); return !s || !e || !!(s.compareDocumentPosition(e) & 4); })() }));
+    okT(mine.an && !!d && JSON.stringify(d.rows) === JSON.stringify(WANT) && d.abst.hL === 16 && d.abst.cL === 16 && d.sw === d.vw && mine.vorLeer, "„Nur meine Titel“ an: Reihe steht weiter da, vor dem Hinweis auf leere Neuigkeiten – " + JSON.stringify(mine));
     await p.locator("#newsSeg .nw-sw").tap(); await p.waitForTimeout(400);
-    d = await read(); okT(!!d && d.rows.length === WANT.length, "Schalter zurück: Reihe wieder da");
+    d = await read(); okT(!!d && d.rows.length === WANT.length, "Schalter zurück: Reihe unverändert");
     // Priscilla-Modus: nur Romanzen, dann alle (auch die nicht meisterwartete)
     await p.evaluate(() => { prisc = true; newsSig = ""; renderNews(); }); await p.waitForTimeout(300);
     d = await read(); okT(!!d && JSON.stringify(d.rows) === JSON.stringify(WANT_P), "Priscilla-Modus: nur die Romanzen – " + JSON.stringify(d && d.rows));

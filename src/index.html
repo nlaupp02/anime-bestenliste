@@ -2835,7 +2835,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V630</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V631</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5846,7 +5846,7 @@ function renderDayTip() {
 // Ganz neue Serien und Filme, die gerade starten und noch nicht in der Liste stehen (Daten: air.n aus news.json, Regeln in tools/news.js).
 // Vor dem Start steht auf dem Cover das Startdatum. Nach den ersten Folgen kommt eine vorläufige Wertung im gestrichelten Kreis dazu
 // (Wertung der AniList-Community). Der normale Kreis bleibt den Titeln der Liste vorbehalten. Im Priscilla-Modus nur Romanzen (dann alle),
-// sonst die meisterwarteten. Bei „Nur meine Titel“ ist die Reihe ausgeblendet.
+// sonst die meisterwarteten. Die Reihe steht auch bei „Nur meine Titel“ da (V631).
 const NN_PF = { cr: "Crunchyroll", nf: "Netflix", pv: "Prime Video" };
 const NN_PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
 const NN_MON = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
@@ -5940,7 +5940,7 @@ function renderNews(pre) {
   }
   // V411: Alles, was die Zeilen zeigen, steckt in der Kennung – nur bei echten Änderungen wird neu gebaut (sonst blitzen die Cover)
   const bellL = items.filter(it => bells.has(it.key) && (!prisc || isRom(it))), bellW = bellWarn(); // V581
-  const neu = mode === "mine" ? [] : neuShown(); // V629: Reihe „Neue Anime“
+  const neu = neuShown(); // V629: Reihe „Neue Anime“. V631: auch bei „Nur meine Titel“ – der Schalter filtert nur die Neuigkeiten zu Listentiteln; wer ihn immer an hat, sah die Reihe sonst nie
   const sig = JSON.stringify([air.t, prisc, isoDay(new Date()), mode, mine.length, every.length, bellL.map(it => it.id), bellW, air.ns, neu.map(x => [x.id, nnBadge(x), x.val, x.cover, x.title, x.pf]), all.map(x => [x.it.id, x.at, coverOf(x.it), x.kind, x.ep, x.tm ? 1 : 0, x.first ? 1 : 0, x.own ? 1 : 0, x.d ? 1 : 0, x.kind === "ep" ? 0 : soonText(x)])]);
   if (sig === newsSig) return; newsSig = sig;
   // V534: Die ersten 10 Zeilen laden ihr Cover sofort (auch im noch versteckten Reiter), erst die weiteren beim Hinscrollen. Vorher lud jedes Cover erst,
@@ -5965,7 +5965,7 @@ function renderNews(pre) {
   const rowBell = it => `<button type="button" class="nw-it" data-open="${it.id}">${th(it)}<span class="tx"><small class="gld">Glocke an<i class="nw-bl" aria-hidden="true">${ICON.bellFill}</i></small><b>${esc(it.title)}</b><span class="ln">${esc(bellState(it).t)}</span></span>${st(it)}</button>`;
   const bellH = wait.length ? `<h3 class="nw-h">Wartet auf Neues</h3>` + wait.map(rowBell).join("") : "";
   h = bellW + h;
-  if (!big && !week.length && !soon.length && !neu.length) h += `<p class="nw-empty">${mode === "mine" ? (saved.size + seen.size ? "Zu deinen gemerkten und gesehenen Titeln gibt es gerade nichts Neues." : "Hier erscheinen Neuigkeiten zu Titeln, die du gemerkt oder als gesehen markiert hast.") : "Gerade läuft keine neue Staffel von Titeln aus der Liste."}</p>`;
+  if (!big && !week.length && !soon.length) h += `<p class="nw-empty">${mode === "mine" ? (saved.size + seen.size ? "Zu deinen gemerkten und gesehenen Titeln gibt es gerade nichts Neues." : "Hier erscheinen Neuigkeiten zu Titeln, die du gemerkt oder als gesehen markiert hast.") : "Gerade läuft keine neue Staffel von Titeln aus der Liste."}</p>`;
   h += bellH;
   h += `<p class="nw-stand">Stand ${esc(new Date(air.t * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long" }))}</p>`; // V454: Stand steht jetzt unten (oben ist die Zahlenzeile weg)
   // V407: Erklärtext unten komplett entfernt (in jeder Zeile steht schon „Untertitel“)
