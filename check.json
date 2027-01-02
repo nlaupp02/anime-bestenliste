@@ -1,5 +1,5 @@
 {
- "t": 1798888259,
+ "t": 1798897094,
  "serien": 664,
  "auto": [
   {
@@ -57,6 +57,11 @@
    "text": "3 Staffeln, Staffel 3 läuft gerade",
    "neu": "3 Staffeln · 36 Folgen",
    "grund": "Folgenzahl ist von AniList zusammengezählt – mit Crunchyroll vergleichen"
+  },
+  {
+   "k": "The Cat and the Dragon",
+   "text": "12 Folgen",
+   "grund": "neue Staffel gestartet (ONA)"
   },
   {
    "k": "The Ramparts of Ice",
