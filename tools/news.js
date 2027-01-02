@@ -11,7 +11,8 @@
 //   n, ns: Reihe „Neue Anime“ (V629) – ganz neue Serien und Filme, die noch nicht in der Liste stehen; ns = Name der Season („Winter 2027“).
 //      Je Eintrag: [AniList-Nummer, Titel, Jahr, Monat, Tag (0 = offen), Plattform cr/nf/pv, Genres „A|B“, Cover (Pfad wie COVER0), YouTube-Nummer des Trailers,
 //      Beliebtheit bei AniList, Wertung der AniList-Community (0–100, 0 = noch keine), gelaufene Folgen, Folgen gesamt (0 = offen), Art S/F,
-//      Zeitpunkt der nächsten Folge (Sekunden, 0 = offen), Link zur Serienseite oder "", 1 = gehört zu den meisterwarteten]
+//      Zeitpunkt der nächsten Folge (Sekunden, 0 = offen), Link zur Serienseite oder "", 1 = gehört zu den meisterwarteten,
+//      deutscher Text aus tools/neu.json oder "" (V632)]
 //      Regeln und Handpflege: siehe neuAnime() unten und tools/neu.json
 // Daneben covers.json: je Titel die Adresse des Covers bei AniList (für die Momentaufnahme COVER0 in der App, siehe tools/seed.js)
 //
@@ -153,9 +154,12 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
 //   - kein BL/GL ist, nicht Steins;Gate, kein Kurzformat und nichts für Kleinkinder,
 //   - auf Crunchyroll, Netflix oder Prime Video läuft: laut tools/neu.json (von Hand für Deutschland geprüft) oder laut dem Streaming-Link bei AniList
 //     (der gilt nicht sicher für Deutschland – die App nennt die Plattform deshalb nur als Angabe, geprüft wird bei der Aufnahme in die Liste).
+//   - eine Chance auf die Liste hat (V632): Ist die Vorlage (Manga, Roman) bei AniList schwach bewertet (unter 6,5), bleibt der Titel draußen –
+//     außer er läuft schon und hält sich bei 7,0 oder mehr. Wer nach drei Folgen unter 6,5 liegt, fliegt wieder raus.
 // Gezeigt werden die 15 beliebtesten (Merkliste bei AniList = „meisterwartet“) und zusätzlich alle Romanzen (für den Priscilla-Modus).
 // tools/neu.json: { "pf": { "Titel oder AniList-Nummer": "cr" | "nf" | "pv" | "" }, "aus": ["Titel oder AniList-Nummer", …],
-//   "rom": { "Titel oder Nummer": true | false }, "name": { "Titel oder Nummer": "Anzeigename" } } – "" bei pf und alles in aus blendet aus.
+//   "rom": { "Titel oder Nummer": true | false }, "name": { "Titel oder Nummer": "Anzeigename" }, "text": { "Titel oder Nummer": "deutsche Beschreibung" } }
+//   – "" bei pf und alles in aus blendet aus. text steht auf der Seite „Bald neu“ (AniList hat nur englische Beschreibungen).
 //   rom legt fest, ob ein Titel als Romanze zählt (AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt); ohne Eintrag gilt AniList.
 const G_DE = { Action: "Action", Adventure: "Abenteuer", Comedy: "Comedy", Drama: "Drama", Fantasy: "Fantasy", Horror: "Horror", Mystery: "Mystery", Romance: "Romance", "Sci-Fi": "Sci-Fi", "Slice of Life": "Slice of Life", Sports: "Sport", Thriller: "Thriller", Supernatural: "Fantasy", Mecha: "Sci-Fi", "Mahou Shoujo": "Fantasy", Psychological: "Thriller" };
 const nNorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
@@ -165,6 +169,7 @@ function neuPick(media, inList, ov, nowMs, all) {
   Object.entries(ov.pf || {}).forEach(([k, v]) => { pfOv[nNorm(k)] = v; });
   Object.entries(ov.rom || {}).forEach(([k, v]) => { romOv[nNorm(k)] = v === true; });
   Object.entries(ov.name || {}).forEach(([k, v]) => { if (typeof v === "string" && v.trim()) nameOv[nNorm(k)] = v.trim(); });
+  const textOv = {}; Object.entries(ov.text || {}).forEach(([k, v]) => { if (typeof v === "string" && v.trim()) textOv[nNorm(k)] = v.trim().slice(0, 700); });
   const nd = new Date(nowMs), q0 = Date.UTC(nd.getUTCFullYear(), Math.floor(nd.getUTCMonth() / 3) * 3, 1) - 24 * 864e5; // Beginn der Season (24 Tage vor dem Quartal)
   const pick = (map, x, names) => { if (map[String(x.id)] !== undefined) return map[String(x.id)]; const k = names.find(n => map[n] !== undefined); return k === undefined ? undefined : map[k]; };
   const out = [];
@@ -203,8 +208,15 @@ function neuPick(media, inList, ov, nowMs, all) {
     const cv = x.coverImage && (x.coverImage.large || x.coverImage.medium) || "", PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
     const yt = x.trailer && x.trailer.site === "youtube" && /^[\w-]{6,15}$/.test(x.trailer.id || "") ? x.trailer.id : "";
     const nx = x.nextAiringEpisode, aired = x.status === "NOT_YET_RELEASED" ? 0 : nx ? Math.max(0, nx.episode - 1) : x.status === "FINISHED" ? (x.episodes || (film ? 1 : 0)) : 0;
+    // V632: Chance auf die Liste. Wertung der Vorlage bei AniList (beste, 0 = unbekannt) und die eigene Wertung, sobald Folgen gelaufen sind.
+    const vor = Math.max(0, ...((x.relations && x.relations.edges) || []).filter(e => (e.relationType === "SOURCE" || e.relationType === "ADAPTATION") && e.node && e.node.type === "MANGA").map(e => e.node.averageScore || 0));
+    const sc = x.averageScore || 0;
+    if (!all) {
+      if (vor > 0 && vor < 65 && !(aired >= 2 && sc >= 70)) continue; // schwache Vorlage
+      if (aired >= 3 && sc > 0 && sc < 65) continue;                  // läuft und fällt durch
+    }
     out.push({ pop: x.popularity || 0, rom, row: [x.id, pick(nameOv, x, names) || title, s.year, s.month, s.day || 0, pf, gs.slice(0, 3).join("|"), cv.startsWith(PRE) ? cv.slice(PRE.length) : "", yt,
-      x.popularity || 0, x.averageScore || 0, aired, x.episodes || 0, film ? "F" : "S", nx ? nx.airingAt : 0, link, 0] });
+      x.popularity || 0, x.averageScore || 0, aired, x.episodes || 0, film ? "F" : "S", nx ? nx.airingAt : 0, link, 0, pick(textOv, x, names) || ""] });
   }
   out.sort((a, b) => b.pop - a.pop || a.row[0] - b.row[0]);
   out.forEach((o, i) => { o.row[16] = i < 15 ? 1 : 0; });

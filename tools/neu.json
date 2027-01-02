@@ -1,5 +1,5 @@
 {
- "_": "Handpflege für die Reihe „Neue Anime“ (tools/news.js, neuAnime). pf: Plattform in Deutschland je Titel oder AniList-Nummer (cr = Crunchyroll, nf = Netflix, pv = Prime Video, leer = läuft in Deutschland woanders, nicht zeigen). aus: nie zeigen. rom: zählt als Romanze (true) oder nicht (false) – AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt. name: kürzerer Anzeigename. Ohne Eintrag gilt der Streaming-Link bei AniList. Stand Winter 2027: deutsche Simulcast-Übersicht von aniSearch vom 01.01.2027.",
+ "_": "Handpflege für die Reihe „Neue Anime“ (tools/news.js, neuAnime). pf: Plattform in Deutschland je Titel oder AniList-Nummer (cr = Crunchyroll, nf = Netflix, pv = Prime Video, leer = läuft in Deutschland woanders, nicht zeigen). aus: nie zeigen. rom: zählt als Romanze (true) oder nicht (false) – AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt. name: kürzerer Anzeigename. text: deutsche Beschreibung für die Seite „Bald neu“ (selbst geschrieben, AniList hat nur englische). Ohne Eintrag gilt der Streaming-Link bei AniList. Stand Winter 2027: deutsche Simulcast-Übersicht von aniSearch vom 01.01.2027.",
  "pf": {
   "Huo Wang": "cr",
   "Star Gate": "cr",
@@ -54,7 +54,8 @@
  "aus": [
   "The Guy She Was Interested In Wasn't a Guy at All",
   "Ore to Yuunii!",
-  "Aoharu Once More"
+  "Aoharu Once More",
+  "214049"
  ],
  "rom": {
   "207782": true,
@@ -71,5 +72,24 @@
  },
  "name": {
   "209224": "Dan-Katsu: Reincarnated in a World of Roleplaying Game"
+ },
+ "text": {
+  "171630": "Neuverfilmung von One Piece durch WIT Studio. Sie erzählt die Geschichte noch einmal von vorn, ab dem East Blue: Ruffy sucht seine ersten Gefährten und will König der Piraten werden.",
+  "197620": "Nach dem Spiel Sekiro: Shadows Die Twice. Japan zur Sengoku-Zeit: Das Land Ashina ist bedroht, und Genichiro greift zu verbotenen Kräften, um es zu retten. Alle Hoffnung liegt auf einem entführten Jungen, dem Göttlichen Erben, und seinem schweigsamen Beschützer, dem Shinobi Sekiro.",
+  "202564": "Zwei Oberschüler wollen Manga zeichnen und bekommen dieselbe Absage: Ihren Liebesgeschichten fehle die Erfahrung. Also schlägt Niina ihrem Mitschüler Yuuki eine Beziehung zum Schein vor. Nur ist keiner von beiden so, wie der andere seine Traumfigur gezeichnet hat.",
+  "204579": "Zum neuen Halbjahr sitzt neben ihm ausgerechnet Chihara, vor der alle warnen: Sie gilt als Mädchen, das nur Ärger bringt. Aber stimmt überhaupt, was man sich über sie erzählt?",
+  "216624": "Ein Turm voller Monster lockt Jäger an, die für Ruhm und Reichtum ihr Leben riskieren. Gong-Ja Kim ist der Schwächste von ihnen und beneidet den Besten. Dann bekommt er eine seltene Fähigkeit mit einem Haken: Um sie zu nutzen, muss er sterben.",
+  "202503": "Nach einem kurzen, gewöhnlichen Leben wird Liese als Elf wiedergeboren, mit tausend Jahren Lebenszeit. Er zieht los, um die Magie zu meistern, erlebt Abenteuer, Begegnungen und Abschiede und wird nach und nach zur Legende.",
+  "186741": "Die Ritterprinzessin Arwin kämpft sich durch eine gesetzlose Stadt und ihr riesiges Verlies, um ihre Heimat zurückzugewinnen. Matthew lebt von ihrem Geld und vertrödelt seine Tage mit Alkohol. Hinter der seltsamen Verbindung der beiden steckt ein Geheimnis. Düster.",
+  "196333": "Hiroto ist 29, hat keine feste Arbeit, keine Freundin und keinen Plan, und er ist damit zufrieden. Von einer mürrischen alten Nachbarin, mit der er sich angefreundet hat, erbt er ein Haus. Dann zieht seine 18-jährige Cousine Natsumi ein, eine Kunststudentin mit eigenen Sorgen. Ruhig und warm.",
+  "208766": "Aia galt schon immer als geborenes Model, Jun wurde wegen ihrer Sommersprossen gehänselt. Zusammen wollen sie selbst bestimmen, was schön ist. Eine Geschichte über Mode und Make-up und darüber, ob Talent mehr zählt als harte Arbeit.",
+  "197619": "Hana stammt aus einer Nebenfamilie eines der fünf Clans, die Japan mit magischen Barrieren schützen. Ihre Eltern sehen nur ihre begabte Zwillingsschwester. Als mit fünfzehn Hanas wahre Kraft erwacht, verschweigt sie das, um ihre Ruhe zu haben. Doch das neue Oberhaupt des mächtigen Ichinomiya-Clans sucht eine Braut und hat sie im Blick.",
+  "200578": "Die strenge Polizeiinspektorin Isshiki wird von allen respektiert. Nur wenn ihr Kollege Rokutanda in der Nähe ist, gelingt ihr nichts mehr. Weil sie solche Gefühle nicht kennt, schlägt sie ihm eine Beziehung auf Probe vor, um herauszufinden, was Liebe ist.",
+  "207251": "Ableger von Iruma-kun mit denselben Figuren in einer Mafia-Welt. Der bettelarme Iruma pflegt in einem Armenviertel einen verletzten alten Mann gesund. Der ist Don Sullivan, Chef der Babel-Mafia, und macht Iruma kurzerhand zu seinem Enkel und Nachfolger.",
+  "209661": "Wim ist Unterstützungsmagier: Seine Zauber machen andere stärker, selbst kämpfen kann er damit nicht. Seine Gruppe hält ihn für Ballast und wirft ihn raus. Seine Kindheitsfreundin Heidemarie verschafft ihm ein Vorspielen bei ihrer Elitetruppe. Dort soll er zeigen, was in ihm steckt.",
+  "213052": "Nach dem Tod ihres Bruders bleibt der Oberschülerin Teru nur ein Handy, über das ihr ein Unbekannter namens Daisy Mut zuspricht. Als sie in der Schule ein Fenster einwirft, muss sie beim ruppigen Hausmeister Kurosaki den Schaden abarbeiten. Der lässt sie schuften und passt doch auffällig gut auf sie auf.",
+  "197095": "Mercedes wird als Vampirin wiedergeboren, Tochter eines Adligen und seiner verstoßenen Nebenfrau. Erbin wird sie nie, und ihre Mutter kann die Familie nicht ernähren. Also trainiert sie schon als kleines Kind und steigt in die Verliese hinab, um für alle zu sorgen.",
+  "199590": "Matsurika vergisst nichts: Sie kennt den Inhalt jedes Buches und weiß, wo im Palast alles hingehört. Am liebsten bleibt die Dienerin für sich. Dann wird Kaiser Hakuyou auf ihr Gedächtnis aufmerksam, und mit der Ruhe ist es vorbei.",
+  "214461": "Eliane wird als falsche Heilige verbannt, und ihr Verlobter, der Kronprinz, löst die Verlobung zugunsten der Frau, mit der er sie betrogen hat. Dabei war Eliane die echte Heilige, die das Königreich heimlich mit Barrieren geschützt hat. Sie will nur noch ein ruhiges Leben, während das Reich ohne sie dem Untergang entgegengeht."
  }
 }
