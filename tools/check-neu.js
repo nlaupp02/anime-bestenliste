@@ -2,7 +2,8 @@
 // Teil 1 – Auswahlregeln des täglichen Laufs (tools/news.js, neuPick) mit erfundenen Einträgen: keine Fortsetzungen, nichts aus der Liste,
 //          kein BL/GL, nur Crunchyroll/Netflix/Prime Video, nur die laufende Season, die 15 beliebtesten plus alle Romanzen, Handpflege aus tools/neu.json.
 // Teil 2 – die echte App mit festen Beispieldaten und festem Datum (20.01.2027), in 4 Größen, als App und in Safari:
-//          Reihenfolge, Marken, vorläufige Wertung im gestrichelten Kreis, Priscilla-Modus, „Nur meine Titel“, Fenster beim Antippen,
+//          Reihenfolge, Marken („ab 6. Jan.“ vor dem Start, „Folge 3“ danach), die Zeile „Noch nicht in der Liste · Wertung folgt“ (V630),
+//          vorläufige Wertung im gestrichelten Kreis, Priscilla-Modus, „Nur meine Titel“, Fenster beim Antippen,
 //          Knopf zur Serienseite nur nach dem Start, Hinweis ohne Trailer, unsaubere Daten (werden nie als HTML eingesetzt), Abstände.
 // Aufruf: node tools/check-neu.js   (V=1 zeigt jeden Schritt)
 const { chromium, devices } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
@@ -74,8 +75,8 @@ const SAMPLE = [
   [1012, "Zu kurz"],
   "kein Eintrag",
 ];
-const WANT = ["Beste neue Serie|Folge 3|Crunchyroll|8,2", "Neuer Film|Film|Netflix|7,9", "Fertige Kurzserie|6 Folgen|Prime Video|6,8", "<img src=x onerror=alert(1)>|Folge 3|Crunchyroll|5,0", "Erst eine Folge|Folge 1|Netflix|", "Spätabends in Japan|21. Jan.|Crunchyroll|", LONG + "|4. Feb.|Netflix|", "Tag offen|Februar|Crunchyroll|"];
-const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyroll|7,1", "Spätabends in Japan|21. Jan.|Crunchyroll|"];
+const WANT = ["Beste neue Serie|Folge 3|Crunchyroll|8,2", "Neuer Film|Film|Netflix|7,9", "Fertige Kurzserie|6 Folgen|Prime Video|6,8", "<img src=x onerror=alert(1)>|Folge 3|Crunchyroll|5,0", "Erst eine Folge|Folge 1|Netflix|", "Spätabends in Japan|ab 21. Jan.|Crunchyroll|", LONG + "|ab 4. Feb.|Netflix|", "Tag offen|im Februar|Crunchyroll|"]; // V630: „ab …“ / „im …“
+const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyroll|7,1", "Spätabends in Japan|ab 21. Jan.|Crunchyroll|"];
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split("?")[0]).replace(/^\/+/, "") || "index.html"); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.end(fs.readFileSync(f)); });
   await new Promise(r => srv.listen(0, "127.0.0.1", r));
@@ -94,7 +95,7 @@ const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyro
     await p.locator('[role=tab][data-view="news"]').first().click(); await p.waitForTimeout(700);
     const read = () => p.evaluate(() => { const s = document.querySelector("#news .nw-neu"); if (!s) return null; const vw = document.documentElement.clientWidth, f = n => Math.round(n * 10) / 10, r = e => e.getBoundingClientRect(), h = s.querySelector(".nw-h"), ul = s.querySelector("ul"), lis = [...ul.children], big = document.querySelector("#news .nw-big"), nx = s.nextElementSibling, st = lis.map(li => li.querySelector(".stamp")).find(Boolean);
       return { rows: lis.map(li => [li.querySelector(".tt").textContent, li.querySelector(".nn-d").textContent, li.querySelector(".nn-p").textContent, li.querySelector(".stamp") ? li.querySelector(".stamp").textContent : ""].join("|")), ids: lis.map(li => +li.dataset.nn),
-        season: h.querySelector("i") ? h.querySelector("i").textContent : "", head: h.firstChild.textContent, dashed: st ? getComputedStyle(st).borderTopStyle : "", stIn: lis.filter(li => li.querySelector(".stamp")).every(li => { const a = r(li.querySelector(".stamp")), c = r(li.querySelector(".sc")); return a.right <= c.right + 6 && a.top >= c.top - 8; }),
+        season: h.querySelector("i") ? h.querySelector("i").textContent : "", head: h.firstChild.textContent, sub: (s.querySelector(".nn-s") || {}).textContent || "", subGap: s.querySelector(".nn-s") ? [f(r(s.querySelector(".nn-s")).top - r(h).bottom), f(r(lis[0].querySelector(".sc")).top - r(s.querySelector(".nn-s")).bottom), f(r(s.querySelector(".nn-s")).left), r(s.querySelector(".nn-s")).height < 20, s.querySelector(".nn-s").scrollWidth <= s.querySelector(".nn-s").clientWidth] : null, dashed: st ? getComputedStyle(st).borderTopStyle : "", stIn: lis.filter(li => li.querySelector(".stamp")).every(li => { const a = r(li.querySelector(".stamp")), c = r(li.querySelector(".sc")); return a.right <= c.right + 6 && a.top >= c.top - 8; }),
         html: ul.querySelectorAll("b, img[src*='evil'], img[onerror], script").length, imgs: ul.querySelectorAll("img").length, nocv: lis.filter(li => !li.querySelector("img")).length,
         clamp: lis.every(li => r(li.querySelector(".tt")).height <= 32), badgeIn: lis.every(li => { const a = r(li.querySelector(".nn-d")), c = r(li.querySelector(".sc")); return a.left >= c.left && a.right <= c.right && a.bottom <= c.bottom; }),
         aria: lis.every(li => li.getAttribute("role") === "button" && li.tabIndex === 0 && li.getAttribute("aria-label").length > 8),
@@ -102,6 +103,7 @@ const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyro
         sw: document.documentElement.scrollWidth, vw, scroll: ul.scrollWidth > ul.clientWidth, first: document.querySelector("#news").firstElementChild === s || !!big }; });
     let d = await read();
     okT(!!d && d.head === "Neue Anime" && d.season === "Winter 2027", "Reihe steht da, mit Überschrift und Season");
+    okT(!!d && d.sub === "Noch nicht in der Liste · Wertung folgt" && !!d.subGap && d.subGap[0] >= 2 && d.subGap[0] <= 5 && d.subGap[1] >= 12 && d.subGap[1] <= 16 && d.subGap[2] === 16 && d.subGap[3] && d.subGap[4], "V630: Zeile unter der Überschrift, einzeilig, am Rand 16 – " + JSON.stringify(d && [d.sub, d.subGap]));
     if (!d) { await ctx.close(); continue; }
     okT(JSON.stringify(d.rows) === JSON.stringify(WANT), "Titel, Reihenfolge, Marken, Plattform und vorläufige Wertung stimmen\n      ist:  " + JSON.stringify(d.rows) + "\n      soll: " + JSON.stringify(WANT));
     okT(d.dashed === "dashed" && d.stIn, "vorläufige Wertung im gestrichelten Kreis, sitzt am Cover");
@@ -109,7 +111,7 @@ const WANT_P = ["Neuer Film|Film|Netflix|7,9", "Romanze läuft|Folge 2|Crunchyro
     okT(d.clamp && d.badgeIn && d.aria, "Titel höchstens zwei Zeilen, Marke im Cover, als Knopf beschriftet");
     okT(d.sw === d.vw && d.scroll, "Seite nicht breiter als der Bildschirm, Reihe lässt sich wischen");
     okT(d.abst.hL === 16 && d.abst.sR === 16 && d.abst.cL === 16, `Ränder 16 (${d.abst.hL}/${d.abst.sR}/${d.abst.cL})`);
-    okT((d.abst.ban === null || Math.abs(d.abst.ban - 20) <= 1) && d.abst.hc >= 10 && d.abst.hc <= 16 && (d.abst.nx === null || d.abst.nxT !== "H3" || Math.abs(d.abst.nx - 20) <= 1), `Abstände: Kachel→Überschrift ${d.abst.ban}, Überschrift→Cover ${d.abst.hc}, Reihe→nächste Überschrift ${d.abst.nx} (${d.abst.nxT})`);
+    okT((d.abst.ban === null || Math.abs(d.abst.ban - 20) <= 1) && d.abst.hc >= 28 && d.abst.hc <= 38 && (d.abst.nx === null || d.abst.nxT !== "H3" || Math.abs(d.abst.nx - 20) <= 1), `Abstände: Kachel→Überschrift ${d.abst.ban}, Überschrift→Cover ${d.abst.hc}, Reihe→nächste Überschrift ${d.abst.nx} (${d.abst.nxT})`);
     // Fenster
     const openId = async id => { await p.locator(`#nwNeu li[data-nn="${id}"]`).scrollIntoViewIfNeeded(); await p.locator(`#nwNeu li[data-nn="${id}"]`).tap(); await p.waitForTimeout(350); return p.evaluate(() => { const o = document.getElementById("trOv"), c = o.querySelector(".tr-card").getBoundingClientRect(), a = document.querySelector("#trAct a"); return { open: !o.hidden, title: document.getElementById("trTtl").textContent, meta: [...document.querySelectorAll("#trMt > span")].map(s => s.textContent), rt: (document.querySelector("#trMt .rt.nn") || {}).textContent || "", rtDash: document.querySelector("#trMt .rt.nn") ? getComputedStyle(document.querySelector("#trMt .rt.nn")).borderTopStyle : "", href: a ? a.getAttribute("href") : "", btn: a ? a.textContent.trim() : "", none: !!document.querySelector("#trVid .tr-no"), ext: (document.querySelector("#trVid a.tr-ext") || { getAttribute: () => "" }).getAttribute("href"), inView: c.left >= 0 && c.right <= innerWidth + 0.5, cv: !!document.querySelector("#trCv img"), acts: document.getElementById("trAct").children.length }; }); };
     const close = async () => { await p.locator("#trOv .tr-x").tap(); await p.waitForTimeout(250); return p.evaluate(() => document.getElementById("trOv").hidden); };

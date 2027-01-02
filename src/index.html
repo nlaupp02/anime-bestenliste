@@ -2686,6 +2686,7 @@ html:not(.app) .dt { max-width: 560px; }
 .news .nw-neu > .nw-h, .app .news .nw-neu > .nw-h { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .nw-neu > .nw-h i { font-family: var(--f-body); font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .nw-neu .shelf.hrow { padding-top: 14px; padding-bottom: 0; }
+.nw-neu .nn-s { margin: 3px 0 0; font-size: 12.5px; line-height: 1.3; color: var(--muted); } /* V630: sagt in einer Zeile, dass diese Serien noch nicht in der Liste stehen */
 .app .news .nw-neu { margin-top: 20px; }
 .app .news .nw-neu:first-child { margin-top: 0; }
 .nw-neu .nn-d { position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px); box-sizing: border-box; background: rgba(12, 14, 22, .84); color: var(--gold); border-radius: 6px; padding: 3px 7px 2px; font-size: 11px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2834,7 +2835,7 @@ html.app header.top .counts { display: none; } html.app header.top:not(.sub) h1 
     </div>
     <button type="button" class="vback" id="vBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil</button>
     <h2 class="vtitle" id="vtitle"><span id="vtText"></span></h2>
-    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V629</span></span></div>
+    <div class="eyebrow"><button type="button" class="acct" id="acct" hidden aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><span class="stand">Stand: Dezember 2026 <span class="ver">· V630</span></span></div>
     <h1>Die besten Animes</h1>
     <div class="counts" id="counts"></div>
     <button type="button" class="pick-btn" id="pick"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.6" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.6" fill="currentColor"/></svg></span><span class="pick-s a">Anderer Tipp</span><span class="pick-txt"><b>Was soll ich schauen?</b><small>Hier tippen für einen zufälligen Tipp</small></span><span class="pick-go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -5879,7 +5880,7 @@ function neuItems() {
   return out;
 }
 // Marke unten links auf dem Cover
-const nnBadge = x => x.started ? (x.film ? "Film" : x.total && x.aired >= x.total ? `${x.total} Folgen` : x.aired ? `Folge ${x.aired}` : "Neu") : x.day ? `${x.day}. ${NN_MON[x.m - 1]}` : MON_DE[x.m - 1];
+const nnBadge = x => x.started ? (x.film ? "Film" : x.total && x.aired >= x.total ? `${x.total} Folgen` : x.aired ? `Folge ${x.aired}` : "Neu") : x.day ? `ab ${x.day}. ${NN_MON[x.m - 1]}` : `im ${MON_DE[x.m - 1]}`; // V630: „ab 6. Jan.“ statt „6. Jan.“ – so ist klar, dass die Serie erst startet
 // Text zum Start für das Fenster und die Vorlese-Beschriftung
 const nnStart = x => x.started ? (x.film ? "Film" : x.total && x.aired >= x.total ? `${x.total} Folgen` : x.aired ? `läuft · Folge ${x.aired}` : "gerade gestartet")
   : x.day ? "Start am " + new Date(x.y, x.m - 1, x.day).toLocaleDateString("de-DE", x.y !== new Date().getFullYear() ? { weekday: "short", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "long" })
@@ -5893,7 +5894,7 @@ function neuShown() {
 function neuRowHTML(L) {
   if (!L.length) return "";
   const ns = typeof air.ns === "string" ? air.ns : "";
-  return `<section class="nw-neu" aria-label="Neue Anime"><h3 class="nw-h">Neue Anime${ns ? `<i>${esc(ns)}</i>` : ""}</h3><ul class="shelf hrow" id="nwNeu">` + L.map((x, i) =>
+  return `<section class="nw-neu" aria-label="Neue Anime"><h3 class="nw-h">Neue Anime${ns ? `<i>${esc(ns)}</i>` : ""}</h3><p class="nn-s">Noch nicht in der Liste · Wertung folgt</p><ul class="shelf hrow" id="nwNeu">` + L.map((x, i) =>
     `<li data-nn="${x.id}" tabindex="0" role="button" aria-label="${esc(x.title)}, ${esc(nnStart(x))}${x.val ? `, vorläufige Wertung ${fmt(x.val)}` : ""}, ${NN_PF[x.pf]}"><div class="sc">${x.cover ? `<img${coverAttrs(x.cover)} alt="" loading="${i < 5 ? "eager" : "lazy"}" decoding="sync" draggable="false" data-cv="rm">` : ""}<span class="nn-d">${esc(nnBadge(x))}</span></div>${x.val ? `<div class="stamp ${tier(x.val)}" title="Vorläufige Wertung ${fmt(x.val)} von 10">${fmt(x.val)}</div>` : ""}<div class="tt">${esc(x.title)}</div><span class="nn-p">${NN_PF[x.pf]}</span></li>`).join("") + `</ul></section>`;
 }
 // Antippen: das Trailer-Fenster mit Start, Genre und Plattform. Ohne Trailer steht dort ein Hinweis.
