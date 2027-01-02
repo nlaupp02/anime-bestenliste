@@ -159,7 +159,7 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
 //   rom legt fest, ob ein Titel als Romanze zählt (AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt); ohne Eintrag gilt AniList.
 const G_DE = { Action: "Action", Adventure: "Abenteuer", Comedy: "Comedy", Drama: "Drama", Fantasy: "Fantasy", Horror: "Horror", Mystery: "Mystery", Romance: "Romance", "Sci-Fi": "Sci-Fi", "Slice of Life": "Slice of Life", Sports: "Sport", Thriller: "Thriller", Supernatural: "Fantasy", Mecha: "Sci-Fi", "Mahou Shoujo": "Fantasy", Psychological: "Thriller" };
 const nNorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
-function neuPick(media, inList, ov, nowMs) {
+function neuPick(media, inList, ov, nowMs, all) {
   const day = d => d && d.year && d.month ? Date.UTC(d.year, d.month - 1, d.day || 1) : 0;
   const pfOv = {}, romOv = {}, nameOv = {}, aus = new Set((ov.aus || []).map(x => nNorm(x)));
   Object.entries(ov.pf || {}).forEach(([k, v]) => { pfOv[nNorm(k)] = v; });
@@ -187,7 +187,7 @@ function neuPick(media, inList, ov, nowMs) {
     const lk = re => links.find(l => re.test(l.site || ""));
     let pf = pick(pfOv, x, names);
     if (pf === undefined) pf = lk(/crunchyroll/i) ? "cr" : lk(/netflix/i) ? "nf" : lk(/amazon|prime video/i) ? "pv" : "";
-    if (!["cr", "nf", "pv"].includes(pf)) continue;
+    if (!["cr", "nf", "pv"].includes(pf)) { if (!all) continue; pf = pf || "--"; }
     // Link nur zur Serienseite (nie eine Suche)
     let link = "";
     const l = lk(pf === "cr" ? /crunchyroll/i : pf === "nf" ? /netflix/i : /^$/), u = l ? String(l.url) : "";
@@ -208,12 +208,13 @@ function neuPick(media, inList, ov, nowMs) {
   }
   out.sort((a, b) => b.pop - a.pop || a.row[0] - b.row[0]);
   out.forEach((o, i) => { o.row[16] = i < 15 ? 1 : 0; });
+  if (all) return out.map(o => o.row);
   return out.filter((o, i) => i < 15 || o.rom).slice(0, 40).map(o => o.row);
 }
 function seasonName(nowMs) { const d = new Date(nowMs); return ["Winter", "Frühling", "Sommer", "Herbst"][Math.floor(d.getUTCMonth() / 3)] + " " + d.getUTCFullYear(); }
 async function neuAnime(inList, nowMs) {
   const fz = ms => { const d = new Date(ms); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
-  const F = "id idMal title{english romaji} synonyms format status episodes duration startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode} averageScore popularity genres tags{name rank} coverImage{large medium} trailer{id site} externalLinks{site type url} relations{edges{relationType(version:2) node{id type format}}}";
+  const F = "id idMal title{english romaji} synonyms format status episodes duration startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode} averageScore popularity genres tags{name rank} coverImage{large medium} trailer{id site} externalLinks{site type url} relations{edges{relationType(version:2) node{id type format title{english romaji} averageScore popularity}}} description(asHtml:false) source favourites studios(isMain:true){nodes{name}}";
   const media = [];
   for (let p = 1; p <= 5; p++) {
     const js = await gql(`query{Page(page:${p},perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_in:[TV,ONA,MOVIE],startDate_greater:${fz(nowMs - 120 * 864e5)},startDate_lesser:${fz(nowMs + 36 * 864e5)},sort:POPULARITY_DESC){${F}}}}`);
@@ -221,7 +222,16 @@ async function neuAnime(inList, nowMs) {
     if (!js.data.Page.pageInfo.hasNextPage) break;
   }
   let ov = {}; try { ov = JSON.parse(fs.readFileSync(path.join(__dirname, "neu.json"), "utf8")); } catch (e) {}
-  return neuPick(media, inList, ov, nowMs);
+  const rows = neuPick(media, inList, ov, nowMs);
+  // Prüfliste (nur bei einem von Hand gestarteten Lauf): alle Kandidaten der Season – auch die, die es nicht in die Auswahl schaffen –
+  // mit Beschreibung, Vorlage und deren Wertung. Daraus entstehen die Einschätzung und die deutschen Texte in tools/neu.json.
+  if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+    const all = neuPick(media, inList, ov, nowMs, true), by = {}; media.forEach(x => { by[x.id] = x; });
+    const shown = new Set(rows.map(r => r[0]));
+    for (const r of all) { const x = by[r[0]] || {}, src = ((x.relations && x.relations.edges) || []).filter(e => e.relationType === "ADAPTATION" && e.node && e.node.type === "MANGA").map(e => `${e.node.format}:${e.node.averageScore || 0}:${e.node.popularity || 0}`);
+      console.log("NEU-ROH " + JSON.stringify({ id: r[0], t: r[1], ro: x.title && x.title.romaji, d: `${r[2]}-${r[3]}-${r[4]}`, pf: r[5], g: r[6], pop: r[9], fav: x.favourites || 0, sc: r[10], ep: r[12], src: x.source || "", vor: src, st: ((x.studios && x.studios.nodes) || []).map(s => s.name).join("/"), in: shown.has(r[0]) ? 1 : 0, text: String(x.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900) })); }
+  }
+  return rows;
 }
 if (typeof module !== "undefined") module.exports = { neuPick, seasonName };
 if (require.main !== module) return;
