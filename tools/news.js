@@ -8,6 +8,11 @@
 //   m: je AniList-Nummer [Status 1 läuft / 2 angekündigt, Zeitpunkt nächste Folge, Folge, Startjahr, -monat, -tag, Folgen gesamt]
 //   l: je Titel eine berichtigte Längenangabe („12 Folgen“ statt „12 Folgen, läuft gerade“) – siehe Abgleich unten
 //   e: Ereignisse für die Glocke (V581): [Zeit, Titel, AniList-Nummer, Art, Text] – siehe tools/news-ev.js
+//   n, ns: Reihe „Neue Anime“ (V629) – ganz neue Serien und Filme, die noch nicht in der Liste stehen; ns = Name der Season („Winter 2027“).
+//      Je Eintrag: [AniList-Nummer, Titel, Jahr, Monat, Tag (0 = offen), Plattform cr/nf/pv, Genres „A|B“, Cover (Pfad wie COVER0), YouTube-Nummer des Trailers,
+//      Beliebtheit bei AniList, Wertung der AniList-Community (0–100, 0 = noch keine), gelaufene Folgen, Folgen gesamt (0 = offen), Art S/F,
+//      Zeitpunkt der nächsten Folge (Sekunden, 0 = offen), Link zur Serienseite oder "", 1 = gehört zu den meisterwarteten]
+//      Regeln und Handpflege: siehe neuAnime() unten und tools/neu.json
 // Daneben covers.json: je Titel die Adresse des Covers bei AniList (für die Momentaufnahme COVER0 in der App, siehe tools/seed.js)
 //
 // Abgleich (seit V381): Stimmen „Staffeln · Folgen“ in der Liste noch?
@@ -137,6 +142,79 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   return { l, auto, pruefen };
 }
 
+// V629: Reihe „Neue Anime“ im News-Reiter. Gesucht wird bei AniList nach allem, was in den letzten 100 Tagen gestartet ist oder in den
+// nächsten 60 Tagen startet. Übrig bleibt, was
+//   - noch läuft oder noch nicht gestartet ist (Serien bleiben bis 21 Tage nach der letzten Folge, dann entscheidet die große Prüfung über die Liste),
+//   - ein festes Startdatum mit Monat hat,
+//   - keine Fortsetzung ist (kein Vorgänger bei AniList) – neue Staffeln von Listentiteln stehen schon als „Neue Staffel“ in den News,
+//   - noch nicht in der Liste steht,
+//   - kein BL/GL ist, nicht Steins;Gate, kein Kurzformat und nichts für Kleinkinder,
+//   - auf Crunchyroll, Netflix oder Prime Video läuft: laut tools/neu.json (von Hand für Deutschland geprüft) oder laut dem Streaming-Link bei AniList
+//     (der gilt nicht sicher für Deutschland – die App nennt die Plattform deshalb nur als Angabe, geprüft wird bei der Aufnahme in die Liste).
+// Gezeigt werden die 15 beliebtesten (Merkliste bei AniList = „meisterwartet“) und zusätzlich alle Romanzen (für den Priscilla-Modus).
+// tools/neu.json: { "pf": { "Titel oder AniList-Nummer": "cr" | "nf" | "pv" | "" }, "aus": ["Titel oder AniList-Nummer", …] } – "" bei pf und alles in aus blendet aus.
+const G_DE = { Action: "Action", Adventure: "Abenteuer", Comedy: "Comedy", Drama: "Drama", Fantasy: "Fantasy", Horror: "Horror", Mystery: "Mystery", Romance: "Romance", "Sci-Fi": "Sci-Fi", "Slice of Life": "Slice of Life", Sports: "Sport", Thriller: "Thriller", Supernatural: "Fantasy", Mecha: "Sci-Fi", "Mahou Shoujo": "Fantasy", Psychological: "Thriller" };
+const nNorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+function neuPick(media, inList, ov, nowMs) {
+  const day = d => d && d.year && d.month ? Date.UTC(d.year, d.month - 1, d.day || 1) : 0;
+  const pfOv = {}, aus = new Set((ov.aus || []).map(x => nNorm(x)));
+  Object.entries(ov.pf || {}).forEach(([k, v]) => { pfOv[nNorm(k)] = v; });
+  const out = [];
+  for (const x of media) {
+    if (!x || !x.id || !x.title) continue;
+    const names = [x.title.english, x.title.romaji, ...(x.synonyms || [])].filter(Boolean).map(nNorm).filter(Boolean), title = x.title.english || x.title.romaji;
+    if (!title || inList(x)) continue;
+    const s = x.startDate || {}, st = day(s); if (!st) continue;
+    const film = x.format === "MOVIE";
+    if (!["TV", "ONA", "MOVIE"].includes(x.format)) continue;
+    if (!film && x.duration && x.duration < 15) continue;
+    if (x.status === "FINISHED") { const e = day(x.endDate) || st; if (nowMs - e > 21 * 864e5) continue; }
+    else if (x.status !== "RELEASING" && x.status !== "NOT_YET_RELEASED") continue;
+    if (((x.relations && x.relations.edges) || []).some(e => e.relationType === "PREQUEL" && e.node && e.node.type === "ANIME")) continue;
+    const tag = n => ((x.tags || []).find(t => t.name === n) || {}).rank || 0;
+    if (tag("Boys' Love") >= 30 || tag("Yuri") >= 30 || tag("Kids") >= 70 || /steins.?gate/i.test(title + " " + (x.title.romaji || ""))) continue;
+    if (aus.has(String(x.id)) || names.some(n => aus.has(n))) continue;
+    // Plattform: erst die Handpflege (AniList-Nummer oder Titel), dann der Streaming-Link bei AniList
+    const links = (x.externalLinks || []).filter(l => l && l.url && (!l.type || l.type === "STREAMING"));
+    const lk = re => links.find(l => re.test(l.site || ""));
+    let pf = pfOv[String(x.id)]; if (pf === undefined) { const k = names.find(n => pfOv[n] !== undefined); if (k !== undefined) pf = pfOv[k]; }
+    if (pf === undefined) pf = lk(/crunchyroll/i) ? "cr" : lk(/netflix/i) ? "nf" : lk(/amazon|prime video/i) ? "pv" : "";
+    if (!["cr", "nf", "pv"].includes(pf)) continue;
+    // Link nur zur Serienseite (nie eine Suche)
+    let link = "";
+    const l = lk(pf === "cr" ? /crunchyroll/i : pf === "nf" ? /netflix/i : /^$/), u = l ? String(l.url) : "";
+    let m;
+    if (pf === "cr" && (m = u.match(/crunchyroll\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?series\/([A-Z0-9]{6,12})(?:\/([a-z0-9-]+))?/i))) link = `https://www.crunchyroll.com/de/series/${m[1]}${m[2] ? "/" + m[2] : ""}`;
+    else if (pf === "nf" && (m = u.match(/netflix\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?title\/(\d{6,10})/i))) link = `https://www.netflix.com/title/${m[1]}`;
+    const g = []; (x.genres || []).forEach(n => { const d = G_DE[n]; if (d && !g.includes(d)) g.push(d); });
+    if (tag("Isekai") >= 60 && !g.includes("Isekai")) g.unshift("Isekai");
+    if (tag("Historical") >= 70 && !g.includes("Historie")) g.push("Historie");
+    const cv = x.coverImage && (x.coverImage.large || x.coverImage.medium) || "", PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
+    const yt = x.trailer && x.trailer.site === "youtube" && /^[\w-]{6,15}$/.test(x.trailer.id || "") ? x.trailer.id : "";
+    const nx = x.nextAiringEpisode, aired = x.status === "NOT_YET_RELEASED" ? 0 : nx ? Math.max(0, nx.episode - 1) : (x.episodes || (film ? 1 : 0));
+    out.push({ pop: x.popularity || 0, rom: g.includes("Romance"), row: [x.id, title, s.year, s.month, s.day || 0, pf, g.slice(0, 3).join("|"), cv.startsWith(PRE) ? cv.slice(PRE.length) : "", yt,
+      x.popularity || 0, x.averageScore || 0, aired, x.episodes || 0, film ? "F" : "S", nx ? nx.airingAt : 0, link, 0] });
+  }
+  out.sort((a, b) => b.pop - a.pop || a.row[0] - b.row[0]);
+  out.forEach((o, i) => { o.row[16] = i < 15 ? 1 : 0; });
+  return out.filter((o, i) => i < 15 || o.rom).slice(0, 40).map(o => o.row);
+}
+function seasonName(nowMs) { const d = new Date(nowMs); return ["Winter", "Frühling", "Sommer", "Herbst"][Math.floor(d.getUTCMonth() / 3)] + " " + d.getUTCFullYear(); }
+async function neuAnime(inList, nowMs) {
+  const fz = ms => { const d = new Date(ms); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
+  const F = "id idMal title{english romaji} synonyms format status episodes duration startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode} averageScore popularity genres tags{name rank} coverImage{large medium} trailer{id site} externalLinks{site type url} relations{edges{relationType(version:2) node{id type format}}}";
+  const media = [];
+  for (let p = 1; p <= 5; p++) {
+    const js = await gql(`query{Page(page:${p},perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_in:[TV,ONA,MOVIE],startDate_greater:${fz(nowMs - 100 * 864e5)},startDate_lesser:${fz(nowMs + 60 * 864e5)},sort:POPULARITY_DESC){${F}}}}`);
+    media.push(...js.data.Page.media);
+    if (!js.data.Page.pageInfo.hasNextPage) break;
+  }
+  let ov = {}; try { ov = JSON.parse(fs.readFileSync(path.join(__dirname, "neu.json"), "utf8")); } catch (e) {}
+  return neuPick(media, inList, ov, nowMs);
+}
+if (typeof module !== "undefined") module.exports = { neuPick, seasonName };
+if (require.main !== module) return;
+
 (async () => {
   const ids = loadIds(), keys = Object.keys(ids);
   const F = "id idMal status format episodes averageScore endDate{year month day} coverImage{large} nextAiringEpisode{airingAt episode} startDate{year month day} relations{edges{relationType(version:2) node{id type format status}}}";
@@ -202,7 +280,13 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   // V581: Ereignisse für die Glocke (neue Staffel angekündigt, Starttermin, Start) – Vergleich mit dem vorigen Stand, siehe tools/news-ev.js
   let prevNews = null; try { prevNews = JSON.parse(fs.readFileSync(path.join(ROOT, "news.json"), "utf8")); } catch (e) {}
   const e = require("./news-ev.js").evDiff(prevNews, w, m, t);
-  fs.writeFileSync(path.join(ROOT, "news.json"), JSON.stringify({ t, w, m, l: chk.l, e }) + "\n");
+  // V629: Reihe „Neue Anime“. Ein Fehler hier hält die News nie auf: dann bleibt der Stand vom letzten Lauf stehen.
+  let n = prevNews && Array.isArray(prevNews.n) ? prevNews.n : [], nf = "";
+  try {
+    const listMal = new Set(Object.values(ids).map(Number)), listAl = new Set(Object.keys(M).map(Number));
+    n = await neuAnime(x => listAl.has(x.id) || (x.idMal && listMal.has(x.idMal)), Date.now());
+  } catch (er) { nf = String(er && er.message || er); }
+  fs.writeFileSync(path.join(ROOT, "news.json"), JSON.stringify({ t, w, m, l: chk.l, e, n, ns: seasonName(Date.now()) }) + "\n");
   // Wertungsprüfung (eigene Datei wertung.json, die Montagsprüfung arbeitet sie ab). Fehler hier halten die News nie auf.
   let wl = [], wf = "";
   try {
@@ -212,5 +296,6 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   fs.writeFileSync(path.join(ROOT, "wertung.json"), JSON.stringify({ t, liste: wl, fehler: wf }, null, 1) + "\n");
   console.log(`${keys.length} Titel, ${found} gefunden, ${Object.keys(M).length} Staffeln geprüft, ${Object.keys(w).length} Titel mit Neuigkeiten, ${Object.keys(cov).length} Cover`);
   console.log(`Wertungen: ${wl.length} auffällig${wf ? " – Fehler: " + wf : ""}`);
+  console.log(`Neue Anime: ${n.length}${nf ? " – Fehler: " + nf : ""}` + (n.length ? " · " + n.map(x => `${x[1]} [${x[5]}${x[16] ? "" : ", nur Romanze"}]`).join(" | ") : ""));
   console.log(`Abgleich: ${Object.keys(ord).length} Serien (${Object.keys(ord).length - had} neu festgehalten), ${chk.auto.length} automatisch angepasst, ${chk.pruefen.length} zu prüfen`);
 })().catch(e => { console.error(e.message || e); process.exit(1); });
