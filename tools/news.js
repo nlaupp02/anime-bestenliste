@@ -142,9 +142,11 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
   return { l, auto, pruefen };
 }
 
-// V629: Reihe „Neue Anime“ im News-Reiter. Gesucht wird bei AniList nach allem, was in den letzten 100 Tagen gestartet ist oder in den
-// nächsten 60 Tagen startet. Übrig bleibt, was
-//   - noch läuft oder noch nicht gestartet ist (Serien bleiben bis 21 Tage nach der letzten Folge, dann entscheidet die große Prüfung über die Liste),
+// V629: Reihe „Neue Anime“ im News-Reiter. Gesucht wird bei AniList nach allem, was in der laufenden Season gestartet ist (Season = Quartal;
+// dazu zählt, was bis zu 24 Tage vor Quartalsbeginn anlief, z. B. Ende Dezember für den Winter) oder in den nächsten 35 Tagen startet.
+// Was aus der vorigen Season noch läuft oder gerade zu Ende ging, gehört nicht dazu – darüber hat die große Prüfung schon entschieden.
+// Übrig bleibt, was
+//   - noch läuft oder noch nicht gestartet ist (Fertiges bleibt noch 21 Tage, dann entscheidet die große Prüfung über die Liste),
 //   - ein festes Startdatum mit Monat hat,
 //   - keine Fortsetzung ist (kein Vorgänger bei AniList) – neue Staffeln von Listentiteln stehen schon als „Neue Staffel“ in den News,
 //   - noch nicht in der Liste steht,
@@ -152,19 +154,25 @@ function lenCheck(keys, rows, chain, M, base, nowMs) {
 //   - auf Crunchyroll, Netflix oder Prime Video läuft: laut tools/neu.json (von Hand für Deutschland geprüft) oder laut dem Streaming-Link bei AniList
 //     (der gilt nicht sicher für Deutschland – die App nennt die Plattform deshalb nur als Angabe, geprüft wird bei der Aufnahme in die Liste).
 // Gezeigt werden die 15 beliebtesten (Merkliste bei AniList = „meisterwartet“) und zusätzlich alle Romanzen (für den Priscilla-Modus).
-// tools/neu.json: { "pf": { "Titel oder AniList-Nummer": "cr" | "nf" | "pv" | "" }, "aus": ["Titel oder AniList-Nummer", …] } – "" bei pf und alles in aus blendet aus.
+// tools/neu.json: { "pf": { "Titel oder AniList-Nummer": "cr" | "nf" | "pv" | "" }, "aus": ["Titel oder AniList-Nummer", …],
+//   "rom": { "Titel oder Nummer": true | false }, "name": { "Titel oder Nummer": "Anzeigename" } } – "" bei pf und alles in aus blendet aus.
+//   rom legt fest, ob ein Titel als Romanze zählt (AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt); ohne Eintrag gilt AniList.
 const G_DE = { Action: "Action", Adventure: "Abenteuer", Comedy: "Comedy", Drama: "Drama", Fantasy: "Fantasy", Horror: "Horror", Mystery: "Mystery", Romance: "Romance", "Sci-Fi": "Sci-Fi", "Slice of Life": "Slice of Life", Sports: "Sport", Thriller: "Thriller", Supernatural: "Fantasy", Mecha: "Sci-Fi", "Mahou Shoujo": "Fantasy", Psychological: "Thriller" };
 const nNorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
 function neuPick(media, inList, ov, nowMs) {
   const day = d => d && d.year && d.month ? Date.UTC(d.year, d.month - 1, d.day || 1) : 0;
-  const pfOv = {}, aus = new Set((ov.aus || []).map(x => nNorm(x)));
+  const pfOv = {}, romOv = {}, nameOv = {}, aus = new Set((ov.aus || []).map(x => nNorm(x)));
   Object.entries(ov.pf || {}).forEach(([k, v]) => { pfOv[nNorm(k)] = v; });
+  Object.entries(ov.rom || {}).forEach(([k, v]) => { romOv[nNorm(k)] = v === true; });
+  Object.entries(ov.name || {}).forEach(([k, v]) => { if (typeof v === "string" && v.trim()) nameOv[nNorm(k)] = v.trim(); });
+  const nd = new Date(nowMs), q0 = Date.UTC(nd.getUTCFullYear(), Math.floor(nd.getUTCMonth() / 3) * 3, 1) - 24 * 864e5; // Beginn der Season (24 Tage vor dem Quartal)
+  const pick = (map, x, names) => { if (map[String(x.id)] !== undefined) return map[String(x.id)]; const k = names.find(n => map[n] !== undefined); return k === undefined ? undefined : map[k]; };
   const out = [];
   for (const x of media) {
     if (!x || !x.id || !x.title) continue;
     const names = [x.title.english, x.title.romaji, ...(x.synonyms || [])].filter(Boolean).map(nNorm).filter(Boolean), title = x.title.english || x.title.romaji;
     if (!title || inList(x)) continue;
-    const s = x.startDate || {}, st = day(s); if (!st) continue;
+    const s = x.startDate || {}, st = day(s); if (!st || st < q0 || st > nowMs + 35 * 864e5) continue;
     const film = x.format === "MOVIE";
     if (!["TV", "ONA", "MOVIE"].includes(x.format)) continue;
     if (!film && x.duration && x.duration < 15) continue;
@@ -177,7 +185,7 @@ function neuPick(media, inList, ov, nowMs) {
     // Plattform: erst die Handpflege (AniList-Nummer oder Titel), dann der Streaming-Link bei AniList
     const links = (x.externalLinks || []).filter(l => l && l.url && (!l.type || l.type === "STREAMING"));
     const lk = re => links.find(l => re.test(l.site || ""));
-    let pf = pfOv[String(x.id)]; if (pf === undefined) { const k = names.find(n => pfOv[n] !== undefined); if (k !== undefined) pf = pfOv[k]; }
+    let pf = pick(pfOv, x, names);
     if (pf === undefined) pf = lk(/crunchyroll/i) ? "cr" : lk(/netflix/i) ? "nf" : lk(/amazon|prime video/i) ? "pv" : "";
     if (!["cr", "nf", "pv"].includes(pf)) continue;
     // Link nur zur Serienseite (nie eine Suche)
@@ -189,10 +197,13 @@ function neuPick(media, inList, ov, nowMs) {
     const g = []; (x.genres || []).forEach(n => { const d = G_DE[n]; if (d && !g.includes(d)) g.push(d); });
     if (tag("Isekai") >= 60 && !g.includes("Isekai")) g.unshift("Isekai");
     if (tag("Historical") >= 70 && !g.includes("Historie")) g.push("Historie");
+    // Romanze: Handpflege vor AniList. Zählt der Titel als Romanze, steht „Romance“ vorn (gezeigt und gespeichert werden nur 3 Genres).
+    const ro = pick(romOv, x, names), rom = ro === undefined ? g.includes("Romance") : ro;
+    const gs = g.filter(n => n !== "Romance"); if (rom) gs.unshift("Romance");
     const cv = x.coverImage && (x.coverImage.large || x.coverImage.medium) || "", PRE = "https://s4.anilist.co/file/anilistcdn/media/anime/cover/";
     const yt = x.trailer && x.trailer.site === "youtube" && /^[\w-]{6,15}$/.test(x.trailer.id || "") ? x.trailer.id : "";
-    const nx = x.nextAiringEpisode, aired = x.status === "NOT_YET_RELEASED" ? 0 : nx ? Math.max(0, nx.episode - 1) : (x.episodes || (film ? 1 : 0));
-    out.push({ pop: x.popularity || 0, rom: g.includes("Romance"), row: [x.id, title, s.year, s.month, s.day || 0, pf, g.slice(0, 3).join("|"), cv.startsWith(PRE) ? cv.slice(PRE.length) : "", yt,
+    const nx = x.nextAiringEpisode, aired = x.status === "NOT_YET_RELEASED" ? 0 : nx ? Math.max(0, nx.episode - 1) : x.status === "FINISHED" ? (x.episodes || (film ? 1 : 0)) : 0;
+    out.push({ pop: x.popularity || 0, rom, row: [x.id, pick(nameOv, x, names) || title, s.year, s.month, s.day || 0, pf, gs.slice(0, 3).join("|"), cv.startsWith(PRE) ? cv.slice(PRE.length) : "", yt,
       x.popularity || 0, x.averageScore || 0, aired, x.episodes || 0, film ? "F" : "S", nx ? nx.airingAt : 0, link, 0] });
   }
   out.sort((a, b) => b.pop - a.pop || a.row[0] - b.row[0]);
@@ -205,7 +216,7 @@ async function neuAnime(inList, nowMs) {
   const F = "id idMal title{english romaji} synonyms format status episodes duration startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode} averageScore popularity genres tags{name rank} coverImage{large medium} trailer{id site} externalLinks{site type url} relations{edges{relationType(version:2) node{id type format}}}";
   const media = [];
   for (let p = 1; p <= 5; p++) {
-    const js = await gql(`query{Page(page:${p},perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_in:[TV,ONA,MOVIE],startDate_greater:${fz(nowMs - 100 * 864e5)},startDate_lesser:${fz(nowMs + 60 * 864e5)},sort:POPULARITY_DESC){${F}}}}`);
+    const js = await gql(`query{Page(page:${p},perPage:50){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,format_in:[TV,ONA,MOVIE],startDate_greater:${fz(nowMs - 120 * 864e5)},startDate_lesser:${fz(nowMs + 36 * 864e5)},sort:POPULARITY_DESC){${F}}}}`);
     media.push(...js.data.Page.media);
     if (!js.data.Page.pageInfo.hasNextPage) break;
   }

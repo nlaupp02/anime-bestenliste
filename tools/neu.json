@@ -1,5 +1,5 @@
 {
- "_": "Handpflege für die Reihe „Neue Anime“ (tools/news.js, neuAnime). pf: Plattform in Deutschland je Titel oder AniList-Nummer (cr = Crunchyroll, nf = Netflix, pv = Prime Video, leer = läuft in Deutschland woanders, nicht zeigen). aus: nie zeigen. Ohne Eintrag gilt der Streaming-Link bei AniList. Stand Winter 2027: deutsche Simulcast-Übersicht von aniSearch vom 01.01.2027.",
+ "_": "Handpflege für die Reihe „Neue Anime“ (tools/news.js, neuAnime). pf: Plattform in Deutschland je Titel oder AniList-Nummer (cr = Crunchyroll, nf = Netflix, pv = Prime Video, leer = läuft in Deutschland woanders, nicht zeigen). aus: nie zeigen. rom: zählt als Romanze (true) oder nicht (false) – AniList führt „Romance“ auch bei Serien, in denen sie nur am Rand vorkommt. name: kürzerer Anzeigename. Ohne Eintrag gilt der Streaming-Link bei AniList. Stand Winter 2027: deutsche Simulcast-Übersicht von aniSearch vom 01.01.2027.",
  "pf": {
   "Huo Wang": "cr",
   "Star Gate": "cr",
@@ -55,5 +55,21 @@
   "The Guy She Was Interested In Wasn't a Guy at All",
   "Ore to Yuunii!",
   "Aoharu Once More"
- ]
+ ],
+ "rom": {
+  "207782": true,
+  "204579": true,
+  "200578": true,
+  "202564": true,
+  "213052": true,
+  "214049": true,
+  "214461": true,
+  "197619": true,
+  "194030": false,
+  "209224": false,
+  "207328": false
+ },
+ "name": {
+  "209224": "Dan-Katsu: Reincarnated in a World of Roleplaying Game"
+ }
 }
