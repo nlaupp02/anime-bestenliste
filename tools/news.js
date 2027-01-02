@@ -228,7 +228,7 @@ async function neuAnime(inList, nowMs) {
   if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
     const all = neuPick(media, inList, ov, nowMs, true), by = {}; media.forEach(x => { by[x.id] = x; });
     const shown = new Set(rows.map(r => r[0]));
-    for (const r of all) { const x = by[r[0]] || {}, src = ((x.relations && x.relations.edges) || []).filter(e => e.relationType === "ADAPTATION" && e.node && e.node.type === "MANGA").map(e => `${e.node.format}:${e.node.averageScore || 0}:${e.node.popularity || 0}`);
+    for (const r of all) { const x = by[r[0]] || {}, src = ((x.relations && x.relations.edges) || []).filter(e => (e.relationType === "SOURCE" || e.relationType === "ADAPTATION") && e.node && e.node.type === "MANGA").map(e => `${e.node.format}:${e.node.averageScore || 0}:${e.node.popularity || 0}`);
       console.log("NEU-ROH " + JSON.stringify({ id: r[0], t: r[1], ro: x.title && x.title.romaji, d: `${r[2]}-${r[3]}-${r[4]}`, pf: r[5], g: r[6], pop: r[9], fav: x.favourites || 0, sc: r[10], ep: r[12], src: x.source || "", vor: src, st: ((x.studios && x.studios.nodes) || []).map(s => s.name).join("/"), in: shown.has(r[0]) ? 1 : 0, text: String(x.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900) })); }
   }
   return rows;
