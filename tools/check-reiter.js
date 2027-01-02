@@ -25,10 +25,10 @@ const png = (() => {
 const up = p => p.waitForFunction(() => window.__appUp === true && !document.getElementById("boot"), null, { timeout: 30000 });
 // ---- BEREICHE: was ist sichtbar, was dürfte es sein ----
 const SECT = () => {
-  const names = ["prog", "pfSw", "pfSaved", "pfSeenH", "favg", "gbar", "gNew", "tiles", "dayTip", "news", "newsSeg", "chats", "chatsBar", "tipRow", "list", "shelf", "goneBox", "cmp", "empty"];
+  const names = ["prog", "pfSw", "pfSaved", "pfSeenH", "favg", "gbar", "gNew", "tiles", "dayTip", "baldBtn", "bald", "baldBar", "news", "newsSeg", "chats", "chatsBar", "tipRow", "list", "shelf", "goneBox", "cmp", "empty"]; // V632: Knopf, Seite und Leiste „Bald neu“
   const vis = id => { const c = document.getElementById(id); if (!c) return false; for (let x = c; x && x.nodeType === 1; x = x.parentElement) { if (x.hidden) return false; const cs = getComputedStyle(x); if (cs.display === "none" || cs.visibility === "hidden") return false; } return c.getBoundingClientRect().height > 0; };
-  const v = state.view === "genres" ? (state.g2 ? "genre" : "tiles") : state.view === "seen" ? (pfAll ? "seenAll" : "pf") : state.view;
-  const allow = { all: ["dayTip", "list", "empty"], tiles: ["tiles", "empty"], genre: ["gbar", "gNew", "list", "empty"], news: ["news", "newsSeg"], chats: ["chats", "chatsBar"], pf: ["prog", "pfSw", "pfSaved", "shelf", "goneBox", "tipRow", "empty"], seenAll: ["shelf", "goneBox", "list", "empty"], saved: ["cmp", "tipRow", "empty", "list"] }[v] || [];
+  const v = state.view === "genres" ? (state.g2 ? "genre" : "tiles") : state.view === "seen" ? (pfAll ? "seenAll" : "pf") : state.view === "all" && baldView ? "bald" : state.view;
+  const allow = { all: ["dayTip", "baldBtn", "list", "empty"], bald: ["bald", "baldBar"], tiles: ["tiles", "empty"], genre: ["gbar", "gNew", "list", "empty"], news: ["news", "newsSeg"], chats: ["chats", "chatsBar"], pf: ["prog", "pfSw", "pfSaved", "shelf", "goneBox", "tipRow", "empty"], seenAll: ["shelf", "goneBox", "list", "empty"], saved: ["cmp", "tipRow", "empty", "list"] }[v] || [];
   const on = names.filter(vis), bad = on.filter(n => !allow.includes(n));
   if (v === "pf") { const t = pfTabNow(); if (t === "sv" && (on.includes("shelf") || on.includes("goneBox"))) bad.push("Gesehen-Cover unter Gemerkt"); if (t === "seen" && on.includes("pfSaved")) bad.push("Gemerkt-Cover unter Gesehen"); }
   // Karten der Liste, die im Bild stehen, obwohl der Reiter keine Liste zeigt
@@ -106,7 +106,8 @@ async function run(w, h, mode) {
     const click = s => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, s);
     const G = await p.evaluate(() => { const L = prisc ? THEME_KEYS : GENRES; return L.find(g => { try { return !prisc && byAddedOf(inG(g).filter(isRecent)).length >= 3; } catch (e) { return false; } }) || L[0]; });
     const places = [
-      ["Alle", async () => { await tab("all"); }],
+      ["Alle", async () => { await tab("all"); await settle(120); await p.evaluate(() => { if (baldView) baldSet(false); }); }],
+      ["Bald neu", async () => { await tab("all"); await settle(160); await p.evaluate(() => { if (!baldView && !document.getElementById("baldBtn").hidden) document.getElementById("baldBtn").click(); }); }], // V632: ohne neue Anime bleibt es bei „Alle“
       ["Genres (Kacheln)", async () => { await tab("genres"); await settle(160); await click("#gback"); }],
       ["Genre geöffnet", async () => { await tab("genres"); await settle(160); await click("#gback"); await settle(160); if (!(await click(`#tiles .tile[data-g="${G}"]`))) await click("#tiles .tile"); }],
       ["News", async () => { await tab("news"); }],
